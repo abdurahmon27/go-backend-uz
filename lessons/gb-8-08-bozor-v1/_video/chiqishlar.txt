@@ -1,0 +1,310 @@
+# 2026-11-30T10:01:32Z · go version go1.27.4 linux/amd64 · docker 29.8.1 · OpenSSH_10.5p1, OpenSSL 3.6.5 29 Sep 2026 · curl 8.22.0 · jq-1.8.2
+
+$ ssh-keygen -q -t ed25519 -f lab/deploy_key -N ''
+[kod 0]
+
+$ ./lab/vps.sh
+VPS tayyor: 203.0.113.10 (bozor-vps)
+[kod 0]
+
+$ ssh -F lab/ssh_config root@vps hostname
+Warning: Permanently added '203.0.113.10' (ED25519) to the list of known hosts.
+bozor-vps
+[kod 0]
+
+$ ssh -F lab/ssh_config root@vps sh < deploy/server-tayyor.sh
+[kod 0]
+
+$ scp -F lab/ssh_config deploy/compose.yaml deploy/Caddyfile deploy/app-rol.sql deploy/yangilash.sh vps:/opt/bozor/
+[kod 0]
+
+$ ./deploy.sh
+sha256:75f8c263a08c18a5bdd0bb11fa8e188220627d4d2b84c3fe8d94939f77dd3462
+Loaded image: bozor:fc9d1a7
+ Network bozor_default Creating 
+ Volume bozor_pgdata Creating 
+ Volume bozor_pgdata Created 
+ Network bozor_default Created 
+ Container bozor-db-1 Creating 
+ Container bozor-db-1 Created 
+ Container bozor-db-1 Starting 
+ Container bozor-db-1 Started 
+ Container bozor-db-1 Waiting 
+ Container bozor-db-1 Healthy 
+ Container bozor-migrate-run-e4324da7300c Creating 
+ Container bozor-migrate-run-e4324da7300c Created 
+migratsiya 00001_products.sql: 4ms
+migratsiya 00002_orders.sql: 7ms
+migratsiya 00003_orders_status.sql: 3ms
+migratsiya 00004_users.sql: 5ms
+migratsiya 00005_sessions.sql: 5ms
+migratsiya 00006_orders_owner.sql: 3ms
+migratsiya 00007_users_role.sql: 2ms
+migratsiya versiyasi: 7
+ Container bozor-db-1 Running 
+ Container bozor-api-1 Creating 
+ Volume bozor_caddydata Creating 
+ Volume bozor_caddydata Created 
+ Container bozor-caddy-1 Creating 
+ Container bozor-api-1 Created 
+ Container bozor-caddy-1 Created 
+ Container bozor-caddy-1 Starting 
+ Container bozor-db-1 Waiting 
+ Container bozor-db-1 Healthy 
+ Container bozor-api-1 Starting 
+ Container bozor-caddy-1 Started 
+ Container bozor-api-1 Started 
+ Container bozor-api-1 Waiting 
+ Container bozor-caddy-1 Waiting 
+ Container bozor-db-1 Waiting 
+ Container bozor-db-1 Healthy 
+ Container bozor-caddy-1 Healthy 
+ Container bozor-api-1 Healthy 
+deploy: fc9d1a7 ishlayapti
+[kod 0]
+
+$ ssh -F lab/ssh_config vps 'cd /opt/bozor && docker compose exec -T db psql -q -v ON_ERROR_STOP=1' < seed.sql
+[kod 0]
+
+$ ssh -F lab/ssh_config vps docker exec bozor-caddy-1 cat /data/caddy/pki/authorities/local/root.crt > lab/caddy-root.crt
+[kod 0]
+
+$ cat lab/curlrc
+# lab/curlrc (GB-8.08): curl -K lab/curlrc — laboratoriya domeni va Caddy CA (GB-8.06). Haqiqiy domenda kerak emas.
+--resolve bozor.test:443:203.0.113.10
+--cacert lab/caddy-root.crt
+[kod 0]
+
+$ curl -K lab/curlrc https://bozor.test/health
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0100     11 100     11   0      0    779      0                              0100     11 100     11   0      0    776      0                              0100     11 100     11   0      0    774      0                              0
+ok fc9d1a7
+[kod 0]
+
+$ curl -K lab/curlrc -c lab/cookie.txt --json '{"email":"dilnoza@bozor.test","password":"tarvuz-osmon-qalam-ariq-27"}' https://bozor.test/login
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0100    125 100     55 100     70    791   1007                              0100    125 100     55 100     70    791   1007                              0100    125 100     55 100     70    791   1006                              0
+{"id":1,"email":"dilnoza@bozor.test","role":"xaridor"}
+[kod 0]
+
+deploy@bozor-vps:/opt/bozor$ docker compose exec db psql -c "ALTER SYSTEM SET log_statement = 'all'" -c 'SELECT pg_reload_conf()'
+ALTER SYSTEM
+ pg_reload_conf 
+----------------
+ t
+(1 row)
+
+[kod 0]
+
+$ curl -v -K lab/curlrc -b lab/cookie.txt --json '{"items":[{"product_id":1,"quantity":2}]}' https://bozor.test/orders
+* [DNS] added bozor.test:443:203.0.113.10 to cache
+* Hostname bozor.test was found in DNS cache
+* Host bozor.test:443 was resolved.
+* IPv6: (none)
+* IPv4: 203.0.113.10
+*   Trying 203.0.113.10:443...
+* GnuTLS priority: NORMAL:%PROFILE_MEDIUM:-ARCFOUR-128:-CTYPE-ALL:+CTYPE-X509:-VERS-SSL3.0:-VERS-TLS-ALL:+VERS-TLS1.3:+VERS-TLS1.2
+* ALPN: curl offers h2,http/1.1
+* SSL Trust Anchors:
+*   CAfile: 1 certificates in lab/caddy-root.crt
+*   CApath: 242 certificates in /etc/ssl/certs
+* SSL connection using TLS1.3 / ECDHE_RSA_AES_128_GCM_SHA256
+*   SSL certificate verified by GnuTLS
+*   SSL certificate expiration date OK
+*   SSL certificate activation date OK
+*   SSL certificate status verification SKIPPED
+* error fetching CN from cert:The requested data were not available.
+*   common name:  (matched)
+*   certificate public key: EC/ECDSA
+*   certificate version: #3
+* Failed to get certificate name
+*   issuer: CN=Caddy Local Authority - ECC Intermediate
+* ALPN: server accepted h2
+* Established connection to bozor.test (203.0.113.10 port 443) from 203.0.113.1 port 35534 
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0* using HTTP/2
+* [HTTP/2] [1] OPENED stream for https://bozor.test/orders
+* [HTTP/2] [1] [:method: POST]
+* [HTTP/2] [1] [:scheme: https]
+* [HTTP/2] [1] [:authority: bozor.test]
+* [HTTP/2] [1] [:path: /orders]
+* [HTTP/2] [1] [user-agent: curl/8.22.0]
+* [HTTP/2] [1] [cookie: __Host-session=…]
+* [HTTP/2] [1] [content-type: application/json]
+* [HTTP/2] [1] [accept: application/json]
+* [HTTP/2] [1] [content-length: 41]
+> POST /orders HTTP/2
+> Host: bozor.test
+> User-Agent: curl/8.22.0
+> Cookie: __Host-session=…
+> Content-Type: application/json
+> Accept: application/json
+> Content-Length: 41
+> 
+} [41 bytes data]
+* upload completely sent off: 41 bytes
+< HTTP/2 201 
+< alt-svc: h3=":443"; ma=2592000
+< cache-control: no-store
+< content-type: application/json
+< date: Mon, 30 Nov 2026 10:01:57 GMT
+< location: /orders/43
+< strict-transport-security: max-age=31536000
+< vary: Origin
+< via: 1.1 Caddy
+< x-request-id: XIV5CWHSX2IV44A4PC6JUAFFKB
+< content-length: 116
+< 
+{ [116 bytes data]
+100    157 100    116 100     41   3523   1245                              0100    157 100    116 100     41   3516   1242                              0100    157 100    116 100     41   3510   1240                              0
+* Connection #0 to host bozor.test:443 left intact
+{"id":43,"user_id":1,"status":"yangi","items":[{"product_id":1,"quantity":2,"unit_price":1200000}],"total":2400000}
+[kod 0]
+
+deploy@bozor-vps:/opt/bozor$ docker compose exec db psql -c 'ALTER SYSTEM RESET log_statement' -c 'SELECT pg_reload_conf()'
+ALTER SYSTEM
+ pg_reload_conf 
+----------------
+ t
+(1 row)
+
+[kod 0]
+
+deploy@bozor-vps:/opt/bozor$ docker compose logs --no-log-prefix caddy | grep /orders | jq '{ip: .request.client_ip, uri: .request.uri, status, duration, id: .resp_headers."X-Request-Id"[0]}'
+{
+  "ip": "203.0.113.1",
+  "uri": "/orders",
+  "status": 201,
+  "duration": 0.01124572,
+  "id": "XIV5CWHSX2IV44A4PC6JUAFFKB"
+}
+[kod 0]
+
+deploy@bozor-vps:/opt/bozor$ docker compose logs --no-log-prefix api | grep XIV5CWHSX2IV44A4PC6JUAFFKB
+{"time":"2026-11-30T10:01:57.738047462Z","level":"INFO","msg":"soʻrov","request_id":"XIV5CWHSX2IV44A4PC6JUAFFKB","method":"POST","path":"/orders","status":201,"dur":10562346,"ip":"172.30.80.3"}
+{"time":"2026-11-30T10:01:59.738469735Z","level":"INFO","msg":"chek yuborildi","request_id":"XIV5CWHSX2IV44A4PC6JUAFFKB","order_id":43}
+[kod 0]
+
+deploy@bozor-vps:/opt/bozor$ docker compose logs --no-log-prefix db | grep -E 'begin|INSERT|UPDATE|commit'
+2026-11-30 10:01:57.731 UTC [90] LOG:  statement: begin
+2026-11-30 10:01:57.732 UTC [90] LOG:  execute stmtcache_e04c793a4a80493a214e5391f1672c4a5967a1fc36e487d2: INSERT INTO orders (user_id, note) VALUES ($1, NULLIF($2, '')) RETURNING id, status
+2026-11-30 10:01:57.734 UTC [90] LOG:  execute stmtcache_bbd9d242428aeed800f318b394d3477daac0584459d054ae: UPDATE products SET stock = stock - $1 WHERE id = $2 AND stock >= $1 RETURNING price
+2026-11-30 10:01:57.735 UTC [90] LOG:  execute stmtcache_cb6f3176fa019c032322c35fbfa7c276b984976e76f0afa1: INSERT INTO order_items (order_id, product_id, quantity, unit_price) VALUES ($1, $2, $3, $4)
+2026-11-30 10:01:57.736 UTC [90] LOG:  statement: commit
+[kod 0]
+
+deploy@bozor-vps:/opt/bozor$ docker compose exec db psql -c 'SELECT id, user_id, status FROM orders WHERE id = 43' -c 'SELECT id, name, stock FROM products WHERE id = 1'
+ id | user_id | status 
+----+---------+--------
+ 43 |       1 | yangi
+(1 row)
+
+ id | name | stock 
+----+------+-------
+  1 | olma |    38
+(1 row)
+
+[kod 0]
+
+$ git diff HEAD~2 --stat
+ CHANGELOG.md        | 22 ++++++++++++++++++++++
+ cmd/api/main.go     |  2 +-
+ deploy/compose.yaml |  1 +
+ 3 files changed, 24 insertions(+), 1 deletion(-)
+[kod 0]
+
+$ GIT_COMMITTER_DATE='2026-11-30T10:31:00+05:00' git tag -a v1.0.0 -m 'bozor v1'
+[kod 0]
+
+$ git describe --tags --always
+v1.0.0
+[kod 0]
+
+$ git log --oneline --decorate -3
+aeafa74 (HEAD -> main, tag: v1.0.0) release: v1.0.0
+970ce36 Caddy ortida mijoz IP'si (TRUSTED_PROXY)
+fc9d1a7 bozor: v1 nomzodi
+[kod 0]
+
+$ scp -F lab/ssh_config deploy/compose.yaml vps:/opt/bozor/
+[kod 0]
+
+$ ./deploy.sh
+sha256:05645b33c00228f9737dd7a63dcdaed508f47f07adfbb27b0ed8af94d0a9c55e
+Loaded image: bozor:aeafa74
+ Container bozor-db-1 Running 
+ Container bozor-db-1 Waiting 
+ Container bozor-db-1 Healthy 
+ Container bozor-migrate-run-3434b73b120a Creating 
+ Container bozor-migrate-run-3434b73b120a Created 
+migratsiya versiyasi: 7
+ Container bozor-caddy-1 Running 
+ Container bozor-db-1 Running 
+ Container bozor-api-1 Recreate 
+ Container bozor-api-1 Recreated 
+ Container bozor-db-1 Waiting 
+ Container bozor-db-1 Healthy 
+ Container bozor-api-1 Starting 
+ Container bozor-api-1 Started 
+ Container bozor-api-1 Waiting 
+ Container bozor-caddy-1 Waiting 
+ Container bozor-db-1 Waiting 
+ Container bozor-caddy-1 Healthy 
+ Container bozor-db-1 Healthy 
+ Container bozor-api-1 Healthy 
+deploy: aeafa74 ishlayapti
+[kod 0]
+
+$ curl -K lab/curlrc https://bozor.test/health
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0100     10 100     10   0      0    663      0                              0100     10 100     10   0      0    661      0                              0100     10 100     10   0      0    660      0                              0
+ok v1.0.0
+[kod 0]
+
+$ curl -K lab/curlrc -s -o /dev/null -H 'X-Forwarded-For: 6.6.6.6' https://bozor.test/health
+[kod 0]
+
+deploy@bozor-vps:/opt/bozor$ docker compose logs --no-log-prefix api | tail -1
+{"time":"2026-11-30T10:02:14.646857613Z","level":"INFO","msg":"soʻrov","request_id":"XAT5SIWGWFJVIGCLVYGFMN3SCJ","method":"GET","path":"/health","status":200,"dur":143284,"ip":"203.0.113.1"}
+[kod 0]
+
+deploy@bozor-vps:/opt/bozor$ docker compose logs --no-log-prefix api | grep '"config"'
+{"time":"2026-11-30T10:02:13.136996644Z","level":"INFO","msg":"config","config":{"addr":":8765","db":"db:5432/bozor","trusted_proxy":"172.30.80.0/24"}}
+[kod 0]
+
+$ curl -K lab/curlrc -b lab/cookie.txt --json '{"items":[{"product_id":4,"quantity":3}]}' https://bozor.test/orders
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0100    215 100    174 100     41  10160   2394                              0100    215 100    174 100     41  10144   2390                              0100    215 100    174 100     41  10125   2385                              0
+{"type":"/problems/insufficient-stock","title":"Omborda yetarli emas","status":409,"detail":"oʻrik: omborda 2 dona, soʻralgan 3","request_id":"46YVO3HQC43BMBLNB3IXSSFCYJ"}
+[kod 0]
+
+deploy@bozor-vps:/opt/bozor$ docker compose exec db psql -At -c 'SELECT left(password_hash, 31) FROM users LIMIT 1'
+$argon2id$v=19$m=47104,t=1,p=1$
+[kod 0]
+
+deploy@bozor-vps:/opt/bozor$ docker compose exec db psql -At -c 'SELECT length(token_hash) FROM sessions LIMIT 1'
+32
+[kod 0]
+
+$ go run ./cmd/smoke -resolve 203.0.113.10 -cacert lab/caddy-root.crt -version v1.0.0
+smoke: ok v1.0.0
+[kod 0]
+
+$ go run ./cmd/smoke -resolve 203.0.113.10 -cacert lab/caddy-root.crt -version v1.0.1
+smoke: xato: /health: "ok v1.0.0", kutilgan "ok v1.0.1"
+exit status 1
+[kod 1]
+
+$ git describe --tags --always
+v1.0.0-1-gec252f5
+[kod 0]
+
+$ ./lab/vps.sh down
+VPS oʻchirildi
+[kod 0]
+# tugadi

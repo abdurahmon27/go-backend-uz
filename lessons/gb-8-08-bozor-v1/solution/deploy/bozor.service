@@ -1,0 +1,16 @@
+# bozor.service — ikkinchi variant (GB-8.06): Docker'siz, binary systemd ostida. Bu darsda tanlanmagan, namuna.
+# Serverda: /opt/bozor/api (CGO_ENABLED=0 go build), /etc/bozor/bozor.env (0600: DATABASE_URL=…), bozor foydalanuvchisi
+# (useradd --system bozor). Postgres va Caddy alohida oʻrnatiladi. Yoqish: sudo systemctl enable --now bozor
+[Unit]
+Description=bozor API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=bozor
+EnvironmentFile=/etc/bozor/bozor.env
+ExecStart=/opt/bozor/api
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,9 @@
+.env
+.git
+/api
+/tekshir
+/smoke
+zaxira/
+# GB-8.06: SSH kalitlari va server fayllari image yigʻish kontekstiga tushmasin
+lab/
+deploy/

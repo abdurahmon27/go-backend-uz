@@ -1,0 +1,13 @@
+.env
+/api
+/tekshir
+/smoke
+zaxira/
+# GB-8.06: laboratoriya kalitlari va sertifikat — faqat shu kompyuterda
+lab/deploy_key
+lab/deploy_key.pub
+lab/known_hosts
+lab/caddy-root.crt
+lab/kodlar.txt
+# GB-8.08: login cookie'si (session tokeni) — faqat shu kompyuterda
+lab/cookie.txt

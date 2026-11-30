@@ -1,0 +1,56 @@
+# bozor CI (GB-8.05): har push va pull request'da toza mashinada tekshiruvlar.
+# GitHub faqat repo ildizidagi .github/workflows/ papkasini oʻqiydi: kurs repo'sining ichida bu fayl
+# ishga tushmaydi. Oʻz repo'ngizda ishlatish uchun shu papkani repo ildiziga koʻchiring (README).
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "0 3 * * 1" # har dushanba 03:00 UTC: kod oʻzgarmasa ham yangi zaifliklar eʼlon qilinadi
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_USER: bozor
+          POSTGRES_PASSWORD: bozor-ci
+          POSTGRES_DB: bozor
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 2s
+          --health-retries 30
+    env:
+      DATABASE_URL: postgres://bozor:bozor-ci@localhost:5432/bozor
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+          cache-dependency-path: go.sum
+      - name: gofmt
+        run: gofmt -l . && test -z "$(gofmt -l .)"
+      - name: go vet
+        run: go vet ./...
+      - name: staticcheck
+        run: go run honnef.co/go/tools/cmd/staticcheck@2026.2.2 ./...
+      - name: go test -race
+        run: go test -race ./...
+      - name: govulncheck
+        run: go run golang.org/x/vuln/cmd/govulncheck@v1.10.0 ./...
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: docker build
+        run: docker build -t bozor:ci .
