@@ -11,8 +11,8 @@ Kurs: **Go backend: noldan guru'gacha** · loyiha: **bozor** · video: YouTube'd
 yuboradigan HTTP POST. Bu darsda ikki yoʻnalish:
 
 **Kiruvchi** — toʻlov provayderi (laboratoriyada soxtasi, `cmd/tolov`; soʻrov haqiqiy HTTP) bozor'ga
-`POST /webhooks/payments` bilan «buyurtma toʻlandi» deydi. Manzil ochiq, session yoʻq: kim yuborganini faqat imzo
-isbotlaydi.
+`POST /webhooks/payments` bilan «buyurtma toʻlandi» deydi. Manzil ochiq, session yoʻq: imzo yuboruvchi umumiy secret
+bilan imzolaganini tasdiqlaydi; qabul qiluvchi ham imzolay oladi.
 
 1. **HMAC-SHA256 imzo** (`internal/webhook`, format — [Standard Webhooks](https://www.standardwebhooks.com/)): uch
    sarlavha `webhook-id`, `webhook-timestamp`, `webhook-signature: v1,<base64>`; imzolanadigan matn —
@@ -23,7 +23,7 @@ isbotlaydi.
    alifbo tartibida, boʻshliqlar yoʻq — baytlar boshqa, imzo mos emas.
 4. **Replay** — ushlangan, oʻzgarmagan soʻrovni qayta yuborish: darhol — `200` (takror: `webhook-id` allaqachon
    `processed_webhooks`da, ish ikkinchi marta yozilmaydi); 6 daqiqadan keyin — `400` (vaqt oynasi ±5 daqiqa; timestamp
-   imzo ichida, uni yangilab boʻlmaydi). Vaqt tekshiruvi takror tekshiruvidan **oldin**.
+   imzo ichida, uni secret'siz yangilab boʻlmaydi). Vaqt tekshiruvi takror tekshiruvidan **oldin**.
 5. **Tez 2xx, ish navbatda** — handler faqat tekshiradi va `processed_webhooks` + `jobs` («tolov» job'i) ga **bitta
    transaction'da** yozadi (`store.AcceptWebhook`; GB-9.04'dagi `processed_events` gʻoyasi, GB-9.01'dagi jobs) va
    `202 Accepted` qaytaradi. Buyurtmani worker belgilaydi (`store.MarkPaid`: summa jamiga teng boʻlsa, `tolandi`).
@@ -37,6 +37,7 @@ isbotlaydi.
    oyna 0.5 s'dan ikki barobardan, 1 daqiqagacha; `Retry-After` hisobga olinadi).
 8. **Secret rotatsiyasi** — relay ikki secret bilan imzolaydi (sarlavhada ikki `v1,…`), qabul qiluvchi yangisiga
    oʻtadi, keyin eskisi oʻchiriladi. Qabul qiluvchi tomonda ham `TOLOV_WEBHOOK_SECRET`ga ikkita qoʻyish mumkin.
+   Eski kalit qabul qilinar ekan, sizgan eski kalit ham ishlaydi: oʻtish davrini qisqa tuting.
 
 Oldingi darslar: [`gb-9-04-outbox`](../gb-9-04-outbox) (bu papka uning `solution/`idan boshlanadi; outbox, relay,
 `processed_events`) · [`gb-9-03-idempotency`](../gb-9-03-idempotency) (`internal/idem` va `00009_idempotency_keys`
@@ -63,8 +64,9 @@ yoʻq. API config log'ida faqat soni chiqadi: `"tolov_secrets":1`.
 ## Laboratoriya
 
 ```bash
+sed 's/PAROL/bozor-lab/g' .env.example > .env          # parol va secret'lar — laboratoriya
+set -a; . ./.env; set +a
 docker compose up -d --wait db
-cp .env.example .env && set -a; . ./.env; set +a     # PAROL → bozor-lab; secret'lar — laboratoriya
 go run ./_video/tayyorla                              # migratsiyalar + seed.sql (goose kutubxonasi orqali)
 go run ./cmd/api                                      # 1-terminal: :8796
 go run ./cmd/tolov -buyurtma 42 -summa 6000000 -id tolov_1 -saqla ushlangan.http   # 2-terminal
@@ -129,7 +131,7 @@ json → map → json, 68 bayt: webhook: imzo mos emas
 ```
 
 `encoding/json` map kalitlarini saralaydi va boʻshliq yozmaydi: maʼno oʻsha, baytlar boshqa. Framework yoki middleware
-body'ni oʻzi oʻqib, sizga tayyor struct bersa ham shunday — imzo uchun xom baytlarni saqlang.
+body'ni oʻqishi muammo emas; asl baytlarni yoʻqotish yoki almashtirish muammo — ularni saqlang.
 
 **4. Replay: oʻsha soʻrov oʻzgarmay — darhol va 6 daqiqadan keyin.**
 
@@ -206,28 +208,28 @@ Faqat **eski** secret bilan qolgan relay esa `HTTP 400 Bad Request` oladi va bac
 - **Tekshiruv tartibi** (`webhook.Verify`): sarlavhalar bormi → vaqt oynasi → imzo. Keyin handler'da JSON va takror.
   Eski soʻrov bazagacha yetmaydi; imzo tekshirilmagan soʻrov hech narsa yozmaydi. Body limiti 64 KiB
   (`maxWebhookBody`): imzo tekshirilguncha soʻrov begona.
-- **Nega `hmac.Equal`.** Oddiy solishtirish (`==`, `bytes.Equal`) birinchi farqli baytda toʻxtaydi: vaqt nechta bayt
-  mos kelganiga bogʻliq. `hmac.Equal` = `subtle.ConstantTimeCompare(…) == 1` (GB-6.03): vaqt faqat uzunlikka bogʻliq.
-  Tarmoq orqali bu farq kichik va shovqinli, lekin uni statistik oʻlchash mumkinligi tadqiqotlarda koʻrsatilgan
-  (Crosby, Wallach, Riedi, «Opportunities and Limits of Remote Timing Attacks», 2009); Go hujjati `Equal`ni tavsiya qiladi.
+- **Nega `hmac.Equal`.** Go ikkita `[]byte`ni `==` bilan solishtirmaydi. `hmac.Equal` =
+  `subtle.ConstantTimeCompare(…) == 1` (GB-6.03): bir xil uzunlikda vaqt baytlar mazmuniga bogʻliq emas.
+  MAC uchun Go hujjati shuni tavsiya qiladi; bu laboratoriyada tarmoq orqali vaqt sizishi oʻlchanmagan.
 - **Vaqt oynasi ikki tomonga** (`.Abs()`): provayderning soati biroz oldinda boʻlishi mumkin. stripe-go v84.4.1
   (`webhook/client.go`, `validatePayload`: `time.Since(t) > tolerance`) faqat oʻtmish tomonini tekshiradi; bizda —
-  ikkalasi. Tartib: bizda avval vaqt (arzon), keyin imzo; Stripe hujjatida avval imzo — natija bir xil.
+  ikkalasi. Tartib: bizda avval vaqt (arzon), keyin imzo; Stripe hujjatida avval imzo — qabul qilish uchun ikkala shart zarur; qaytadigan xato farqlanishi mumkin.
 - **Takror ID'lari qancha saqlanadi.** Vaqt oynasi *hujumchining* eski soʻrovini toʻxtatadi. Lekin *provayderning oʻzi*
-  bitta xabarni kunlab (Stripe: 3 kungacha) qayta yuboradi — har safar **yangi timestamp va oʻsha ID** bilan. Shuning
+  bitta xabarni kunlab (Stripe live: avtomatik 3 kungacha; sandbox: bir necha soatda 3 urinish) qayta yuboradi — har safar **yangi timestamp va oʻsha ID** bilan. Shuning
   uchun `processed_webhooks` 5 daqiqa emas, provayder urinadigan muddatdan uzoq saqlanadi: worker 7 kundan eskisini
-  oʻchiradi (`webhookKeep`).
+  oʻchiradi (`webhookKeep`): bu laboratoriya chegarasi. Stripe qoʻlda qayta yuborishni Dashboard orqali 15 kun,
+  CLI orqali 30 kungacha qoʻllaydi; bunday siyosat uchun 7 kun yetmaydi.
 - **Nega 202, takrorga 200.** 202 Accepted — «qabul qilindi, bajarilishi keyin» (RFC 9110 §15.3.3). Provayder uchun
   ikkalasi ham 2xx — muvaffaqiyat. Bizga kerak boʻlmagan event turi ham 2xx bilan qabul qilinadi: aks holda provayder uni
   kunlab qayta yuboradi.
 - **Summa tekshiruvi** (`MarkPaid`): buyurtma faqat `yangi` holatda va summa `order_items` boʻyicha jamiga teng boʻlsa
   `tolandi` boʻladi; allaqachon `tolandi` — xato emas (job qayta bajarilsa ham natija oʻsha). Summa mos emas — doimiy xato,
   job «xato»da qoladi (qoʻlda koʻriladi).
-- **Chiquvchida har urinish — yangi imzo.** Imzo bir marta hisoblanib saqlansa, bir soatdan keyingi qayta urinishni
+- **Chiquvchida har urinish — imzoni qayta hisoblash.** Imzo bir marta hisoblanib saqlansa, bir soatdan keyingi qayta urinishni
   qabul qiluvchi oynadan tashqari deb rad etadi (Standard Webhooks: «Every time an attempt is retried the timestamp of
-  the attempt is updated»). `webhook-id` esa oʻzgarmaydi — qabul qiluvchi takrorni shu bilan taniydi.
+  the attempt is updated»). Bir Unix soniyasida bir xil ID va body bir xil imzo berishi mumkin. `webhook-id` esa oʻzgarmaydi — qabul qiluvchi takrorni shu bilan taniydi.
 - **Relay backoff.** Har qanday yuborish xatosi qayta urinadi (event outbox'da qoladi, tashlab yuborilmaydi), lekin
-  kutish oʻsib boradi (1 daqiqagacha) va muvaffaqiyatdan keyin qaytadan kichikdan boshlanadi. Bu ataylab: rotatsiya
+  kutish oynasi oʻsib boradi (1 daqiqagacha), tasodifiy kutish esa qisqarishi ham mumkin va muvaffaqiyatdan keyin qaytadan kichikdan boshlanadi. Bu ataylab: rotatsiya
   xatosi kabi 4xx ham tuzatilguncha kutadi, event tashlab yuborilmaydi. Narxi — head-of-line: doimiy rad etilgan event
   shu relay'dagi keyingilarini ham toʻxtatadi; ishda bunday event'lar alohida (dead letter) koʻriladi. Standard Webhooks
   boʻyicha qabul qiluvchi `410 Gone` qaytarsa, *yuboruvchi* shu endpoint'ni oʻchirishi kerak — bu darsda ishlanmaydi.
@@ -239,7 +241,8 @@ Faqat **eski** secret bilan qolgan relay esa `HTTP 400 Bad Request` oladi va bac
 - **Imzosiz yuborilmaydi.** `events.Publisher` secret'siz `ErrNoSecret` qaytaradi; `webhook-id` 1–255 bayt; yetkazish
   `webhook-id` body'dagi `id` bilan mos kelishini ham tekshiradi (dedup body'dagi ID boʻyicha).
 - **Bir nechta endpoint.** Laboratoriyada bitta qabul qiluvchi (yetkazish). Ishda har obunachi uchun alohida URL va
-  secret saqlanadi va har biriga yetkazish alohida kuzatiladi.
+  secret saqlanadi va har biriga yetkazish alohida kuzatiladi. Bitta kalit sizishi boshqa mustaqil kalitli
+  endpoint uchun imzo yasash huquqini bermaydi.
 
 ## Vazifa
 
@@ -257,7 +260,7 @@ Javob: `solution/`.
   kutubxonalarda 5 daqiqalik oyna, rolling secret'da bir nechta `v1`): https://docs.stripe.com/webhooks ·
   https://docs.stripe.com/webhooks/signature
 - stripe-go `webhook/client.go` (`ComputeSignature`, `parseSignatureHeader`, `DefaultTolerance = 300 * time.Second`):
-  https://github.com/stripe/stripe-go/blob/master/webhook/client.go
+  https://github.com/stripe/stripe-go/blob/v84.4.1/webhook/client.go
 - Go `crypto/hmac` («Receivers should be careful to use Equal to compare MACs in order to avoid timing side-channels»):
   https://pkg.go.dev/crypto/hmac · `crypto/subtle.ConstantTimeCompare`: https://pkg.go.dev/crypto/subtle#ConstantTimeCompare
 - Go `encoding/json.Marshal` (map kalitlari saralanadi): https://pkg.go.dev/encoding/json#Marshal

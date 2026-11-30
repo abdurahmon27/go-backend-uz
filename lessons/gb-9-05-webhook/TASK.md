@@ -55,7 +55,9 @@ FAIL
 3. Vaqt oynasi `Verify`dagidek: `now.Sub(time.Unix(t, 0)).Abs() > Tolerance`.
 
 Tekshiruv tartibi: Stripe hujjati avval imzoni, keyin vaqtni solishtiradi; bu yerda `Verify`dagidek avval vaqt
-(arzon), keyin imzo — natija bir xil: ikkalasi ham oʻtishi shart.
+(arzon), keyin imzo — qabul qilish uchun ikkalasi ham oʻtishi shart; qaytadigan xato farqlanishi mumkin.
+Vaqt siyosati ham ataylab farq qiladi: bizda ikki tomonga, stripe-go v84.4.1 da
+`time.Since(t) > tolerance` bilan faqat oʻtmishga. Imzo versiyasidan faqat `v1` olinadi; imzolangan `t` ham zarur.
 
 Manbalar: Stripe, «Receive Stripe events in your webhook endpoint» → «Verify webhook signatures manually»
 (https://docs.stripe.com/webhooks); rasmiy Go kutubxonasi stripe-go v84.4.1, `webhook/client.go` (2026-11-30 da
