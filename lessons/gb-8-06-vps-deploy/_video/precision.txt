@@ -1,0 +1,269 @@
+# Precision re-run: isolated gb806-precision-vps, IP 203.0.113.87; CGO_ENABLED=0, GOTOOLCHAIN=go1.27.4.
+# Original video outputs remain in chiqishlar.txt; timings and counts vary between runs.
+# 2026-11-30T06:42:06Z · go version go1.27.4 linux/amd64 · docker 29.8.1 · OpenSSH_10.5p1, OpenSSL 3.6.5 29 Sep 2026 · curl 8.22.0
+
+$ ssh-keygen -t ed25519 -f lab/deploy_key -N ''
+Generating public/private ed25519 key pair.
+Your identification has been saved in lab/deploy_key
+Your public key has been saved in lab/deploy_key.pub
+The key fingerprint is:
+SHA256:hIxntGez3XbBZ9b5CHQ9lu0SSAYilAKCYf0fGtD874Y …
+The key's randomart image is:
++--[ED25519 256]--+
+|+oo.o.+.. .o+...o|
+|o. o.*.+ . o.o.+=|
+|    +.B =   . ++*|
+|     = * + . ..*o|
+|      + S . o o..|
+|     . . . . .   |
+|        o        |
+|       E o       |
+|        .        |
++----[SHA256]-----+
+[kod 0]
+
+$ ./lab/vps.sh
+VPS tayyor: 203.0.113.87 (bozor-vps)
+[kod 0]
+
+$ ssh -F lab/ssh_config root@vps hostname
+Warning: Permanently added '203.0.113.87' (ED25519) to the list of known hosts.
+bozor-vps
+[kod 0]
+
+$ ssh -F lab/ssh_config root@vps sh < deploy/server-tayyor.sh
+[kod 0]
+
+$ ssh -F lab/ssh_config vps id
+uid=1000(deploy) gid=1000(deploy) groups=1000(deploy),996(docker)
+[kod 0]
+
+$ docker exec gb806-precision-vps sshd -T | rg '^(permitrootlogin|passwordauthentication|kbdinteractiveauthentication|pubkeyauthentication|authenticationmethods|hostbasedauthentication|gssapiauthentication|kerberosauthentication) '
+permitrootlogin no
+hostbasedauthentication no
+pubkeyauthentication yes
+kerberosauthentication no
+gssapiauthentication no
+passwordauthentication no
+kbdinteractiveauthentication no
+authenticationmethods any
+[kod 0]
+
+$ ssh -F lab/ssh_config root@vps hostname
+root@203.0.113.87: Permission denied (publickey).
+[kod 255]
+
+$ ssh -F lab/ssh_config vps hostname
+bozor-vps
+[kod 0]
+
+$ scp -F lab/ssh_config deploy/compose.yaml deploy/Caddyfile deploy/app-rol.sql deploy/yangilash.sh vps:/opt/bozor/
+[kod 0]
+
+deploy@bozor-vps:/opt/bozor$ ls -lA
+total 20
+-rw------- 1 deploy deploy  102 Nov 30 06:42 .env
+-rw-r--r-- 1 deploy deploy  619 Nov 30 06:42 Caddyfile
+-rw-r--r-- 1 deploy deploy  778 Nov 30 06:42 app-rol.sql
+-rw-r--r-- 1 deploy deploy 2526 Nov 30 06:42 compose.yaml
+-rwxr-xr-x 1 deploy deploy  692 Nov 30 06:42 yangilash.sh
+[kod 0]
+
+deploy@bozor-vps:/opt/bozor$ head -1 /etc/os-release; systemctl is-active ssh docker
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+active
+active
+[kod 0]
+
+$ git log --oneline -1
+de2a14d bozor: serverga tayyor
+[kod 0]
+
+$ ./deploy.sh
+sha256:909da0985d0eeca84bffd858fac12bc734b074f1e19f14c25dc5fb80c9ccaec6
+Loaded image: bozor:de2a14d
+ Network bozor_default Creating
+ Volume bozor_pgdata Creating
+ Volume bozor_pgdata Created
+ Network bozor_default Created
+ Container bozor-db-1 Creating
+ Container bozor-db-1 Created
+ Container bozor-db-1 Starting
+ Container bozor-db-1 Started
+ Container bozor-db-1 Waiting
+ Container bozor-db-1 Healthy
+ Container bozor-migrate-run-53f20c34e486 Creating
+ Container bozor-migrate-run-53f20c34e486 Created
+migratsiya 00001_products.sql: 7ms
+migratsiya 00002_orders.sql: 10ms
+migratsiya 00003_orders_status.sql: 4ms
+migratsiya 00004_users.sql: 6ms
+migratsiya 00005_sessions.sql: 5ms
+migratsiya 00006_orders_owner.sql: 4ms
+migratsiya 00007_users_role.sql: 3ms
+migratsiya versiyasi: 7
+ Container bozor-db-1 Running
+ Container bozor-api-1 Creating
+ Volume bozor_caddydata Creating
+ Volume bozor_caddydata Created
+ Container bozor-caddy-1 Creating
+ Container bozor-api-1 Created
+ Container bozor-caddy-1 Created
+ Container bozor-caddy-1 Starting
+ Container bozor-db-1 Waiting
+ Container bozor-db-1 Healthy
+ Container bozor-api-1 Starting
+ Container bozor-caddy-1 Started
+ Container bozor-api-1 Started
+ Container bozor-api-1 Waiting
+ Container bozor-caddy-1 Waiting
+ Container bozor-db-1 Waiting
+ Container bozor-db-1 Healthy
+ Container bozor-caddy-1 Healthy
+ Container bozor-api-1 Healthy
+deploy: de2a14d ishlayapti
+[kod 0]
+
+$ curl --resolve bozor.test:443:203.0.113.87 https://bozor.test/health
+curl: (60) SSL certificate verification failed: certificate signer not trusted. (CAfile: none CRLfile: none)
+More details here: https://curl.se/docs/sslcerts.html
+
+curl failed to verify the legitimacy of the server and therefore could not
+establish a secure connection to it. To learn more about this situation and
+how to fix it, please visit the webpage mentioned above.
+[kod 60]
+
+$ ssh -F lab/ssh_config vps docker exec bozor-caddy-1 cat /data/caddy/pki/authorities/local/root.crt > lab/caddy-root.crt
+[kod 0]
+
+$ head -1 lab/caddy-root.crt
+-----BEGIN CERTIFICATE-----
+[kod 0]
+
+$ curl -sS --resolve bozor.test:443:203.0.113.87 --cacert lab/caddy-root.crt https://bozor.test/health
+ok de2a14d
+[kod 0]
+
+$ curl -sSI --resolve bozor.test:80:203.0.113.87 http://bozor.test/health
+HTTP/1.1 308 Permanent Redirect
+Connection: close
+Location: https://bozor.test/health
+Server: Caddy
+Date: Mon, 30 Nov 2026 06:42:39 GMT
+
+[kod 0]
+
+$ curl -sS --resolve bozor.test:443:203.0.113.87 --cacert lab/caddy-root.crt -I https://bozor.test/health
+HTTP/2 200
+alt-svc: h3=":443"; ma=2592000
+content-type: text/plain; charset=utf-8
+date: Mon, 30 Nov 2026 06:42:39 GMT
+strict-transport-security: max-age=31536000
+vary: Origin
+via: 1.1 Caddy
+x-request-id: JSOH24ERXPNWPTNTI2YPNIKPKH
+content-length: 11
+
+[kod 0]
+
+deploy@bozor-vps:/opt/bozor$ docker compose ps --format 'table {{.Service}}\t{{.Image}}\t{{.Status}}'
+SERVICE   IMAGE                STATUS
+api       bozor:de2a14d        Up 2 seconds (healthy)
+caddy     caddy:2              Up 2 seconds
+db        postgres:18-alpine   Up 5 seconds (healthy)
+[kod 0]
+
+deploy@bozor-vps:/opt/bozor$ docker compose exec db psql -U bozor_app -c 'DROP TABLE orders'
+ERROR:  must be owner of table orders
+[kod 1]
+
+deploy@bozor-vps:/opt/bozor$ docker compose exec db psql -U bozor_app -c 'SELECT count(*) FROM products'
+ count
+-------
+     0
+(1 row)
+
+[kod 0]
+
+deploy@bozor-vps:/opt/bozor$ ss -tln
+State  Recv-Q Send-Q Local Address:Port  Peer Address:Port
+LISTEN 0      4096         0.0.0.0:80         0.0.0.0:*
+LISTEN 0      128          0.0.0.0:22         0.0.0.0:*
+LISTEN 0      4096         0.0.0.0:443        0.0.0.0:*
+LISTEN 0      4096      127.0.0.11:33571      0.0.0.0:*
+LISTEN 0      4096            [::]:80            [::]:*
+LISTEN 0      128             [::]:22            [::]:*
+LISTEN 0      4096            [::]:443           [::]:*
+[kod 0]
+
+$ git log --oneline -2
+44e46d1 chek SMS bilan
+de2a14d bozor: serverga tayyor
+[kod 0]
+
+$ time ./deploy.sh
+sha256:7bbccb40d20e3e6f73967bbc77ddb18a7f06582ab3f1475bf062fa35371d249a
+Loaded image: bozor:44e46d1
+ Container bozor-db-1 Running
+ Container bozor-db-1 Waiting
+ Container bozor-db-1 Healthy
+ Container bozor-migrate-run-ed035cf600fd Creating
+ Container bozor-migrate-run-ed035cf600fd Created
+migratsiya versiyasi: 7
+ Container bozor-caddy-1 Running
+ Container bozor-db-1 Running
+ Container bozor-api-1 Recreate
+ Container bozor-api-1 Recreated
+ Container bozor-db-1 Waiting
+ Container bozor-db-1 Healthy
+ Container bozor-api-1 Starting
+ Container bozor-api-1 Started
+ Container bozor-api-1 Waiting
+ Container bozor-caddy-1 Waiting
+ Container bozor-db-1 Waiting
+ Container bozor-caddy-1 Healthy
+ Container bozor-db-1 Healthy
+container bozor-api-1 is unhealthy
+deploy: 44e46d1 sogʻlom emas, rollback
+api-1  | xato: SMS_TOKEN qoʻyilmagan
+ Container bozor-db-1 Running
+ Container bozor-api-1 Recreate
+ Container bozor-api-1 Recreated
+ Container bozor-db-1 Waiting
+ Container bozor-db-1 Healthy
+ Container bozor-api-1 Starting
+ Container bozor-api-1 Started
+ Container bozor-db-1 Waiting
+ Container bozor-api-1 Waiting
+ Container bozor-db-1 Healthy
+ Container bozor-api-1 Healthy
+
+real	0m18.415s
+user	0m0.211s
+sys	0m0.103s
+[kod 1]
+
+$ curl -sS --resolve bozor.test:443:203.0.113.87 --cacert lab/caddy-root.crt https://bozor.test/health
+ok de2a14d
+[kod 0]
+
+$ uniq -c lab/kodlar.txt
+     65 200
+      6 502
+     10 200
+[kod 0]
+
+deploy@bozor-vps:/opt/bozor$ grep TAG .env && ls -l .env
+TAG=de2a14d
+-rw------- 1 deploy deploy 109 Nov 30 06:42 .env
+[kod 0]
+
+$ ./lab/vps.sh down
+VPS oʻchirildi
+[kod 0]
+
+$ docker rmi gb806-precision-vps:lab
+Untagged: gb806-precision-vps:lab
+Deleted: sha256:79529874c627e327cb2bc539cbf23ae8d565dc356cd1f0c8141899eaf44056a1
+[kod 0]
+# tugadi

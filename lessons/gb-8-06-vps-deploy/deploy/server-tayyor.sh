@@ -9,7 +9,8 @@ set -eu
 useradd -m -s /bin/bash -G docker deploy
 install -d -m 700 -o deploy -g deploy /home/deploy/.ssh
 install -m 600 -o deploy -g deploy /root/.ssh/authorized_keys /home/deploy/.ssh/
-# SSH: root bilan kirish va parol bilan kirish oʻchiq; faqat kalit, faqat deploy.
+# SSH: root bilan kirish va password usuli oʻchiq. Lab Debian sozlamasida KbdInteractiveAuthentication ham no.
+# Boshqa serverda samarali sozlamani sshd -T bilan tekshiring: bu ikki qator barcha usullarni cheklamaydi.
 printf 'PermitRootLogin no\nPasswordAuthentication no\n' > /etc/ssh/sshd_config.d/bozor.conf
 # sshd -t: sozlama xato boʻlsa reload qilinmaydi (aks holda serverga kirolmay qolish mumkin).
 # Haqiqiy serverda: root sessiyasini yopmasdan, ikkinchi terminalda «ssh … deploy@…» ishlashini tekshiring.

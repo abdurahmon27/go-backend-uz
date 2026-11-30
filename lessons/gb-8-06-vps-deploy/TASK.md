@@ -4,8 +4,8 @@ Videoda deploy'ning taqdirini health check hal qildi: `yangilash.sh` yangi versi
 ishga tushiradi, compose esa konteyner ichida `/api health`ni (GB-8.04) ishga tushirib, u `GET /health`dan 200 olishini
 kutadi. Buzuq versiya ishga tushmay yiqildi — compose uni `unhealthy` deb koʻrdi, rollback boʻldi.
 
-Lekin hozirgi `/health` faqat **liveness**ni tekshiradi: «jarayon tirik va HTTP'ga javob beryapti». Baza javob bermasa ham
-(parol notoʻgʻri, Postgres toʻxtagan, tarmoq uzilgan) u `ok` deydi. Shunda deploy ishlamaydigan versiyani sogʻlom deb
+Lekin hozirgi `/health` faqat **liveness**ni tekshiradi: «jarayon tirik va HTTP'ga javob beryapti». Ishga tushishda baza `Ping` bilan tekshiriladi. Lekin keyin baza uzilsa ham
+(Postgres toʻxtagan, tarmoq uzilgan) `/health` `ok` deydi. Shunda deploy ishlamaydigan versiyani sogʻlom deb
 qoldiradi. Kerakli narsa — **readiness**: «bu nusxa soʻrovlarni bajara oladimi?» Bozor bazasiz hech narsa bajarolmaydi.
 
 `cmd/api/ready.go`da hamma narsa ulangan: `newMux` `GET /health`ga `readyHandler(st)`ni beradi, `*store.Store`da `Ping`
@@ -54,5 +54,5 @@ Hammasi `ok` boʻlsa — vazifa bajarildi. Keyin butun papka: `go test ./...` (P
 
 **Qoʻshimcha (🟡, test tekshirmaydi).** Laboratoriya serverini README boʻyicha oʻzingiz koʻtaring va videodagi yoʻlni
 takrorlang: kalit → server → birinchi deploy → HTTPS → buzuq versiya → rollback. Keyin vazifadagi readiness bilan
-yangi versiyani deploy qiling va serverda `docker compose stop db` qiling: 10 soniyadan keyin `docker compose ps` api'ni
-`(unhealthy)` deb koʻrsatadi, `curl … /health` — 503. Oxirida: `./lab/vps.sh down`.
+yangi versiyani deploy qiling va serverda `docker compose stop db` qiling: keyingi health check'lar muvaffaqiyatsiz boʻlgach `docker compose ps` api'ni
+`(unhealthy)` deb koʻrsatadi (interval, urinishlar va timeout'ga bogʻliq), `curl … /health` — 503. Oxirida: `./lab/vps.sh down`.

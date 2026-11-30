@@ -22,13 +22,13 @@ Bu darsda:
 2. **serverni tayyorlash** (`deploy/server-tayyor.sh`, root, bir marta): `deploy` foydalanuvchisi (docker guruhida),
    root va parol bilan kirish oʻchiq, `/opt/bozor`, `.env` (0600, parollar **serverda** `openssl rand` bilan yaratiladi);
 3. **ikki variant**: binary + systemd (`deploy/bozor.service`, namuna) yoki GB-8.04 image + compose — **compose
-   tanlandi** (CI tekshirgan image serverda ham oʻsha; Postgres va Caddy bitta faylda; eski image serverda → rollback);
+   tanlandi** (CI bilan bir Dockerfile, image lokal quriladi; Postgres va Caddy bitta faylda; eski image serverda → rollback);
 4. **serverdagi compose** (`deploy/compose.yaml`): `image: bozor:${TAG}`, `restart: unless-stopped`, tashqarida faqat
    Caddy (80, 443), db va api'da `ports` yoʻq;
 5. **Caddy** (`deploy/Caddyfile`): `reverse_proxy api:8765`, laboratoriyada `tls internal` (Caddy'ning lokal CA'si),
    HTTP → HTTPS yoʻnaltirish (308) va HSTS sarlavhasi;
 6. **ilova uchun oddiy rol** (`deploy/app-rol.sql`): `bozor_app` faqat SELECT/INSERT/UPDATE/DELETE; jadvallar egasi
-   `bozor`, uning paroli faqat migratsiyaga;
+   `bozor`, uning paroli db init va migratsiyaga;
 7. **`api migrate`** (`cmd/api/migrate.go`): migratsiyalar binary ichida (goose, `go:embed`), Postgres sessiya qulfi
    bilan; serverda compose'ning `migrate` servisi;
 8. **deploy**: `deploy.sh` (noutbukda: image teg = commit SHA, `docker save | ssh … docker load`) va
@@ -158,8 +158,8 @@ koʻrdi va ~0,5 soniyada xato bilan qaytdi — 30 soniyalik `--wait-timeout`ni k
 bermasa (vazifadagi readiness), `--wait` healthcheck natijasini `--wait-timeout`gacha kutadi.
 
 **Uzilish.** Compose api'ni almashtirganda eski konteyner toʻxtaydi (SIGTERM, GB-8.03), yangisi keyin ishga tushadi:
-oradagi vaqtda Caddy `502` qaytaradi (`dial tcp: lookup api … no such host`). Videodagi oʻlchovda (har ~0,25 s bitta
-soʻrov, `uniq -c lab/kodlar.txt`): `55 200`, `5 502`, `11 200`; boshqa ishga tushirishlarda 1–3 ta `502`, bir marta
+oradagi vaqtda Caddy `502` qaytaradi (`dial tcp: lookup api … no such host`). Videodagi oʻlchovda (har soʻrovdan keyin 0,2 s kutish;
+soʻrov vaqti ham qoʻshiladi, `uniq -c lab/kodlar.txt`): `55 200`, `5 502`, `11 200`; boshqa ishga tushirishlarda 1–3 ta `502`, bir marta
 `000` (2 soniyada javob kelmadi — `--max-time 2`), jami 1–3 soniya. Uzilishsiz almashtirish uchun bir vaqtda ikki nusxa va ular orasida
 almashadigan proxy kerak (blue-green yoki rolling update; Kubernetes'da — GB-12.05).
 
@@ -200,15 +200,18 @@ almashadigan proxy kerak (blue-green yoki rolling update; Kubernetes'da — GB-1
   superuser esa faqat `postgres`. `CREATE ROLE … PASSWORD` matni `log_statement` yoqilgan serverda log'ga tushishi
   mumkin; `docker inspect` konteyner muhitidagi parollarni koʻrsatadi — serverga kira oladiganlar shularni koʻradi.
 - **Migratsiya va ishlayotgan versiya**: migratsiya almashtirishdan **oldin** qoʻllanadi, demak eski versiya yangi
-  sxemada ham bir necha soniya ishlaydi, rollback'dan keyin esa doim. Qoida (expand/contract): ustun/jadval qoʻshish
-  bir deploy'da, eski kod ishlatmay qoʻygach oʻchirish keyingisida.
+  sxemada ham bir necha soniya ishlaydi, rollback'dan keyin esa doim. Qoida: qoʻshilgan ustun ham eski kodga mos boʻlsin;
+  eski kod ishlatmay qoʻygachgina ustunni oʻchiring.
 - **Health check almashtirishdan keyin**: `up --wait` eski api'ni toʻxtatib yangisini ishga tushiradi, keyin tekshiradi.
-  Buzuq versiya qisqa vaqt sayt oʻrnida turadi (videoda: bitta `502`). Tekshiruvni almashtirishdan oldin qilish uchun
+  Buzuq versiya qisqa vaqt sayt oʻrnida turadi (videoda: beshta `502`). Tekshiruvni almashtirishdan oldin qilish uchun
   ikkinchi nusxa kerak (blue-green: `api-yangi` servisi, sogʻlom boʻlsa Caddy upstream'i almashadi; yoki rolling update).
-- **SSH**: `server-tayyor.sh` `sshd -t` bilan sozlamani tekshiradi, keyin `reload`. Haqiqiy serverda root sessiyasini
+- **SSH**: lab Debian sozlamasida `KbdInteractiveAuthentication no` ham bor (`sshd -T` bilan tekshirildi).
+  `PasswordAuthentication no`ning oʻzi barcha usullarni cheklamaydi. `server-tayyor.sh` `sshd -t` bilan sozlamani tekshiradi, keyin `reload`. Haqiqiy serverda root sessiyasini
   yopmasdan, ikkinchi terminalda deploy bilan kirish ishlashini tekshiring. Qoʻshimcha: `AllowUsers deploy`.
   Skript ikkinchi marta ishga tushirilsa, `useradd` «already exists» bilan toʻxtaydi: `.env` parollari qayta yaratilmaydi.
-- **deploy.sh** commit qilinmagan oʻzgarish boʻlsa deploy qilmaydi (`git diff --quiet HEAD`): aks holda image tegidagi
+- **deploy.sh** Bash ishlatadi: `set -euo pipefail`, quvurning chapidagi xato ham qaytadi.
+  `set -e` oddiy buyruq xatosida chiqadi; `if` shartidagi xato esa `else`ga oʻtadi.
+  Skript commit qilinmagan oʻzgarish boʻlsa deploy qilmaydi (`git status --porcelain --untracked-files=all`, yangi fayllar ham): aks holda image tegidagi
   commit ichidagi koddan farq qiladi. `yangilash.sh` tegni faqat SHA belgilaridan iborat boʻlsa qabul qiladi.
 
 ## Ikkinchi variant: binary + systemd
@@ -216,7 +219,7 @@ almashadigan proxy kerak (blue-green yoki rolling update; Kubernetes'da — GB-1
 `deploy/bozor.service` — Docker'siz yoʻl (Let's Go Further shunday qiladi): `CGO_ENABLED=0 go build -o api ./cmd/api`,
 binary `scp` bilan `/opt/bozor/api`ga, sozlama `/etc/bozor/bozor.env` (0600), `useradd --system bozor`,
 `sudo systemctl enable --now bozor`. Postgres va Caddy paket sifatida alohida oʻrnatiladi, rollback — eski binary'ni
-saqlab, qaytarib qoʻyish. Bu darsda compose tanlandi: CI qurgan image serverda ham aynan oʻsha, Postgres va Caddy bitta
+saqlab, qaytarib qoʻyish. Bu darsda compose tanlandi: CI bilan bir Dockerfile, image lokal quriladi, Postgres va Caddy bitta
 faylda, eski image serverda turadi.
 
 ## Vazifa

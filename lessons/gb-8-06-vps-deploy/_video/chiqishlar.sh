@@ -64,7 +64,7 @@ open(p,'w').write(s)
 PY
 GIT_AUTHOR_DATE='2026-11-30T10:00:00+05:00' GIT_COMMITTER_DATE='2026-11-30T10:00:00+05:00' git commit -qam "chek SMS bilan"
 run "git log --oneline -2"
-# Deploy paytida sayt: ikkinchi terminalda har 0,2 s bitta soʻrov, status kodi lab/kodlar.txt'ga (README'dagi buyruq)
+# Deploy paytida sayt: ikkinchi terminalda har soʻrovdan keyin 0,2 s kutish, status kodi lab/kodlar.txt'ga (README'dagi buyruq)
 ( while :; do $CURL --cacert lab/caddy-root.crt -o /dev/null -w '%{http_code}\n' --max-time 2 https://bozor.test/health 2>/dev/null; sleep 0.2; done ) > lab/kodlar.txt &
 LOOP=$!
 run "time ./deploy.sh"
