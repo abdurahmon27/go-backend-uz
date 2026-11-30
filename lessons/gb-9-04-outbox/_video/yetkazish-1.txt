@@ -1,0 +1,5 @@
+yetkazish: 127.0.0.1:8795 tinglayapti · dedup=false
+qabul: order.created · buyurtma 44
+qabul: event 1 · order.created · buyurtma 45
+qabul: event 2 · order.created · buyurtma 46
+qabul: event 2 · order.created · buyurtma 46

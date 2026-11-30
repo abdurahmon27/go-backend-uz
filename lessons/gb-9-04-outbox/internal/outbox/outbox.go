@@ -1,0 +1,135 @@
+// Package outbox — transactional outbox (GB-9.04).
+//
+// Muammo (dual write): buyurtma Postgres'ga, event esa boshqa servisga ketadi — ikki tizim, umumiy transaction yoʻq.
+// Qaysi tartibda yozmang, jarayon ikkisining orasida oʻlsa, bittasi bor, ikkinchisi yoʻq (cmd/dualwrite).
+//
+// Yechim: event ham Postgres'ga, buyurtma bilan BITTA transaction'da, outbox jadvaliga yoziladi (Add). Keyin alohida
+// jarayon — relay (Relay.Once, cmd/relay) — yuborilmagan event'larni oladi, qabul qiluvchiga yuboradi va sent_at'ni
+// qoʻyadi. Yuborish va belgilash orasida relay oʻlsa, event yana yuboriladi: kafolat at-least-once, demak qabul
+// qiluvchi takrorni event ID boʻyicha tashlab yuboradi (cmd/yetkazish: processed_events).
+//
+// Manba: microservices.io, «Pattern: Transactional outbox» — https://microservices.io/patterns/data/transactional-outbox.html
+package outbox
+
+import (
+	"context"
+	"encoding/json"
+	"time"
+
+	"github.com/abdurahmon27/bozor/internal/events"
+	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgxpool"
+)
+
+// Channel — LISTEN/NOTIFY kanali. Add COMMIT paytida relay'ni uygʻotadi; bu faqat kechikishni qisqartiradi,
+// yetkazish kafolati — outbox jadvali (xabar yoʻqolsa ham, relay keyingi soʻrovda oladi).
+const Channel = "outbox"
+
+// Add tx ichida yangi event yozadi. tx oladi, pool emas: event uni yaratgan yozuv (buyurtma) bilan birga COMMIT
+// boʻladi yoki birga bekor boʻladi. payload JSON'ga aylantiriladi (pgx jsonb uchun json.Marshal qiladi).
+// NOTIFY ham shu transaction'niki: Postgres uni faqat COMMIT'da yetkazadi, ROLLBACK'da — yoʻq.
+func Add(ctx context.Context, tx pgx.Tx, orderID int64, typ string, payload any) error {
+	_, err := tx.Exec(ctx,
+		"INSERT INTO outbox (order_id, type, payload) VALUES ($1, $2, $3)", orderID, typ, payload)
+	if err != nil {
+		return err
+	}
+	_, err = tx.Exec(ctx, "NOTIFY "+Channel)
+	return err
+}
+
+// Claimed — relay olgan event va u qachon yozilgani (kechikishni oʻlchash uchun).
+type Claimed struct {
+	events.Event
+	CreatedAt time.Time
+}
+
+// Claim n tagacha yuborilmagan event'ni id tartibida oladi va ularni tx'ga qulflaydi (FOR UPDATE SKIP LOCKED,
+// GB-9.01): boshqa relay ularni shu paytda olmaydi, oʻtkazib yuboradi. Qulf tx tugaguncha turadi: relay oʻlsa,
+// ulanish uziladi, Postgres tx'ni bekor qiladi va qulf yechiladi — event'lar yana olinadi.
+//
+// TARTIB (vazifa, TASK.md): bitta buyurtmaning event'lari yaratilgan tartibda ketishi kerak. Hozir Claim
+// buyurtmaning keyingi event'ini ham oladi, oldingisi hali yuborilmagan (yoki boshqa relay'da qulflangan) boʻlsa ham.
+func Claim(ctx context.Context, tx pgx.Tx, n int) ([]Claimed, error) {
+	rows, err := tx.Query(ctx, `
+		SELECT id, order_id, type, payload, created_at FROM outbox
+		WHERE sent_at IS NULL
+		ORDER BY id LIMIT $1
+		FOR UPDATE SKIP LOCKED`, n)
+	if err != nil {
+		return nil, err
+	}
+	return pgx.CollectRows(rows, func(row pgx.CollectableRow) (Claimed, error) {
+		var c Claimed
+		var payload []byte
+		err := row.Scan(&c.ID, &c.OrderID, &c.Type, &payload, &c.CreatedAt)
+		c.Payload = json.RawMessage(payload)
+		return c, err
+	})
+}
+
+// Publisher — event'ni qabul qiluvchiga yetkazadi (events.Publisher; testlarda soxtasi).
+type Publisher interface {
+	Publish(ctx context.Context, e events.Event) error
+}
+
+// Relay — outbox'dan event'larni olib, yuboradigan jarayonning yadrosi (cmd/relay).
+type Relay struct {
+	Pool  *pgxpool.Pool
+	Pub   Publisher
+	Batch int // bitta Once'da koʻpi bilan shuncha event
+
+	// AfterPublish — faqat sinov uchun (cmd/relay -oldir, testlar): yuborishdan keyin, sent_at yozilishidan oldin
+	// chaqiriladi. Ishlab turgan relay'da nil.
+	AfterPublish func(events.Event)
+	// Sent — har yuborilgan event'dan keyin (log uchun); nil boʻlishi mumkin.
+	Sent func(Claimed)
+}
+
+// Once bitta tsikl: transaction ochadi, event'larni oladi (Claim), har birini yuboradi va sent_at qoʻyadi, COMMIT.
+// Yuborish xato bersa, qolganlari keyingi safarga qoladi (tartib saqlansin): shu paytgacha yuborilganlar COMMIT
+// boʻladi, xato qaytadi. Nechta event yuborilganini qaytaradi.
+func (r *Relay) Once(ctx context.Context) (int, error) {
+	tx, err := r.Pool.Begin(ctx)
+	if err != nil {
+		return 0, err
+	}
+	defer tx.Rollback(ctx)
+	evs, err := Claim(ctx, tx, r.Batch)
+	if err != nil {
+		return 0, err
+	}
+	sent := 0
+	var pubErr error
+	for _, e := range evs {
+		if pubErr = r.Pub.Publish(ctx, e.Event); pubErr != nil {
+			break // keyingilari kutadi: shu event'dan oldin ketmasin
+		}
+		if r.AfterPublish != nil {
+			r.AfterPublish(e.Event) // sinov: -oldir shu yerda
+		}
+		_, err = tx.Exec(ctx, "UPDATE outbox SET sent_at = now() WHERE id = $1", e.ID)
+		if err != nil {
+			return 0, err
+		}
+		sent++
+		if r.Sent != nil {
+			r.Sent(e)
+		}
+	}
+	if err := tx.Commit(ctx); err != nil {
+		return 0, err
+	}
+	return sent, pubErr
+}
+
+// Cleanup yuborilganiga keep'dan koʻp vaqt oʻtgan event'larni oʻchiradi (outbox cheksiz oʻsmasin). Yuborilmaganlarga
+// tegmaydi. keep qabul qiluvchi takrorni eslab turadigan muddatdan (processed_events) qisqa boʻlmasin.
+func Cleanup(ctx context.Context, pool *pgxpool.Pool, keep time.Duration) (int64, error) {
+	tag, err := pool.Exec(ctx,
+		"DELETE FROM outbox WHERE sent_at < now() - $1::interval", keep)
+	if err != nil {
+		return 0, err
+	}
+	return tag.RowsAffected(), nil
+}

@@ -1,0 +1,7 @@
+{"time":"2026-11-30T16:21:17.14354593+05:00","level":"INFO","msg":"relay ishga tushdi","url":"http://127.0.0.1:8795/events","listen":true}
+{"time":"2026-11-30T16:21:19.145853525+05:00","level":"INFO","msg":"event yuborildi","event":9,"type":"order.created","order_id":53,"kechikish":"13ms"}
+{"time":"2026-11-30T16:21:19.727701618+05:00","level":"INFO","msg":"event yuborildi","event":10,"type":"order.created","order_id":54,"kechikish":"13ms"}
+{"time":"2026-11-30T16:21:19.910994492+05:00","level":"INFO","msg":"event yuborildi","event":11,"type":"order.created","order_id":55,"kechikish":"14ms"}
+{"time":"2026-11-30T16:21:20.698223843+05:00","level":"INFO","msg":"event yuborildi","event":12,"type":"order.created","order_id":56,"kechikish":"13ms"}
+{"time":"2026-11-30T16:21:21.067129993+05:00","level":"INFO","msg":"event yuborildi","event":13,"type":"order.created","order_id":57,"kechikish":"13ms"}
+{"time":"2026-11-30T16:21:23.172142663+05:00","level":"INFO","msg":"relay toʻxtadi"}

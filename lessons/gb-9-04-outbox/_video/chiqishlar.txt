@@ -1,0 +1,144 @@
+go version go1.27.4 linux/amd64
+
+### 1. yetkazish, dedup oʻchiq
+
+### 2. commit → publish, orasida SIGKILL
+$ go run ./cmd/dualwrite -yol commit-publish -oldir
+buyurtma 43: COMMIT
+signal: killed
+kod: 1
+$ docker compose exec db psql -v id=43 -f /lab/holat.sql
+ buyurtma | yetkazish 
+----------+-----------
+        1 |         0
+(1 row)
+
+
+### 3. publish → commit, orasida SIGKILL
+$ go run ./cmd/dualwrite -yol publish-commit -oldir
+buyurtma 44: event yuborildi
+signal: killed
+kod: 1
+$ docker compose exec db psql -v id=44 -f /lab/holat.sql
+ buyurtma | yetkazish 
+----------+-----------
+        0 |         1
+(1 row)
+
+
+### 4. outbox, COMMIT dan keyin SIGKILL
+$ go run ./cmd/dualwrite -yol outbox -oldir
+buyurtma 45: COMMIT (event outbox'da)
+signal: killed
+kod: 1
+$ docker compose exec db psql -c SELECT id, order_id, type, sent_at FROM outbox
+ id | order_id |     type      | sent_at 
+----+----------+---------------+---------
+  1 |       45 | order.created | 
+(1 row)
+
+
+### 5. relay
+{"time":"2026-11-30T16:21:01.908665727+05:00","level":"INFO","msg":"relay ishga tushdi","url":"http://127.0.0.1:8795/events","listen":true}
+{"time":"2026-11-30T16:21:01.914459221+05:00","level":"INFO","msg":"event yuborildi","event":1,"type":"order.created","order_id":45,"kechikish":"174ms"}
+{"time":"2026-11-30T16:21:03.8514015+05:00","level":"INFO","msg":"relay toʻxtadi"}
+$ docker compose exec db psql -v id=45 -f /lab/holat.sql
+ buyurtma | yetkazish 
+----------+-----------
+        1 |         1
+(1 row)
+
+
+### 6. relay -oldir: POST dan keyin, COMMIT dan oldin
+$ go run ./cmd/dualwrite -yol outbox
+buyurtma 46: COMMIT (event outbox'da)
+kod: 0
+$ go run ./cmd/relay -oldir
+{"time":"2026-11-30T16:21:04.148457286+05:00","level":"INFO","msg":"relay ishga tushdi","url":"http://127.0.0.1:8795/events","listen":true}
+signal: killed
+kod: 1
+$ docker compose exec db psql -c SELECT id, order_id, sent_at FROM outbox WHERE id = 2
+ id | order_id | sent_at 
+----+----------+---------
+  2 |       46 | 
+(1 row)
+
+{"time":"2026-11-30T16:21:04.362518806+05:00","level":"INFO","msg":"relay ishga tushdi","url":"http://127.0.0.1:8795/events","listen":true}
+{"time":"2026-11-30T16:21:04.369791037+05:00","level":"INFO","msg":"event yuborildi","event":2,"type":"order.created","order_id":46,"kechikish":"313ms"}
+{"time":"2026-11-30T16:21:06.287178817+05:00","level":"INFO","msg":"relay toʻxtadi"}
+$ docker compose exec db psql -v id=46 -f /lab/holat.sql
+ buyurtma | yetkazish 
+----------+-----------
+        1 |         2
+(1 row)
+
+--- yetkazish-1
+yetkazish: 127.0.0.1:8795 tinglayapti · dedup=false
+qabul: order.created · buyurtma 44
+qabul: event 1 · order.created · buyurtma 45
+qabul: event 2 · order.created · buyurtma 46
+qabul: event 2 · order.created · buyurtma 46
+
+### 7. yetkazish dedup bilan, oʻsha holat
+$ go run ./cmd/dualwrite -yol outbox
+buyurtma 47: COMMIT (event outbox'da)
+kod: 0
+$ go run ./cmd/relay -oldir
+{"time":"2026-11-30T16:21:08.544349491+05:00","level":"INFO","msg":"relay ishga tushdi","url":"http://127.0.0.1:8795/events","listen":true}
+signal: killed
+kod: 1
+{"time":"2026-11-30T16:21:08.617775691+05:00","level":"INFO","msg":"relay ishga tushdi","url":"http://127.0.0.1:8795/events","listen":true}
+{"time":"2026-11-30T16:21:08.622779863+05:00","level":"INFO","msg":"event yuborildi","event":3,"type":"order.created","order_id":47,"kechikish":"153ms"}
+{"time":"2026-11-30T16:21:10.556268199+05:00","level":"INFO","msg":"relay toʻxtadi"}
+$ docker compose exec db psql -v id=47 -f /lab/holat.sql
+ buyurtma | yetkazish 
+----------+-----------
+        1 |         1
+(1 row)
+
+$ docker compose exec db psql -c SELECT event_id FROM processed_events ORDER BY event_id
+ event_id 
+----------
+        3
+(1 row)
+
+
+### 8. kechikish: -listen=false (har 1 s) va -listen
+--- relay -listen=false
+{"time":"2026-11-30T16:21:10.820594906+05:00","level":"INFO","msg":"relay ishga tushdi","url":"http://127.0.0.1:8795/events","listen":false}
+{"time":"2026-11-30T16:21:13.829354049+05:00","level":"INFO","msg":"event yuborildi","event":4,"type":"order.created","order_id":48,"kechikish":"1.01s"}
+{"time":"2026-11-30T16:21:13.838960536+05:00","level":"INFO","msg":"event yuborildi","event":5,"type":"order.created","order_id":49,"kechikish":"41ms"}
+{"time":"2026-11-30T16:21:14.845965068+05:00","level":"INFO","msg":"event yuborildi","event":6,"type":"order.created","order_id":50,"kechikish":"574ms"}
+{"time":"2026-11-30T16:21:14.849395589+05:00","level":"INFO","msg":"event yuborildi","event":7,"type":"order.created","order_id":51,"kechikish":"104ms"}
+{"time":"2026-11-30T16:21:15.85462072+05:00","level":"INFO","msg":"event yuborildi","event":8,"type":"order.created","order_id":52,"kechikish":"908ms"}
+{"time":"2026-11-30T16:21:17.062357582+05:00","level":"INFO","msg":"relay toʻxtadi"}
+--- relay -listen=true
+{"time":"2026-11-30T16:21:17.14354593+05:00","level":"INFO","msg":"relay ishga tushdi","url":"http://127.0.0.1:8795/events","listen":true}
+{"time":"2026-11-30T16:21:19.145853525+05:00","level":"INFO","msg":"event yuborildi","event":9,"type":"order.created","order_id":53,"kechikish":"13ms"}
+{"time":"2026-11-30T16:21:19.727701618+05:00","level":"INFO","msg":"event yuborildi","event":10,"type":"order.created","order_id":54,"kechikish":"13ms"}
+{"time":"2026-11-30T16:21:19.910994492+05:00","level":"INFO","msg":"event yuborildi","event":11,"type":"order.created","order_id":55,"kechikish":"14ms"}
+{"time":"2026-11-30T16:21:20.698223843+05:00","level":"INFO","msg":"event yuborildi","event":12,"type":"order.created","order_id":56,"kechikish":"13ms"}
+{"time":"2026-11-30T16:21:21.067129993+05:00","level":"INFO","msg":"event yuborildi","event":13,"type":"order.created","order_id":57,"kechikish":"13ms"}
+{"time":"2026-11-30T16:21:23.172142663+05:00","level":"INFO","msg":"relay toʻxtadi"}
+--- yetkazish-2
+yetkazish: 127.0.0.1:8795 tinglayapti · dedup=true
+qabul: event 3 · order.created · buyurtma 47
+takror: event 3 · oʻtkazib yuborildi
+qabul: event 4 · order.created · buyurtma 48
+qabul: event 5 · order.created · buyurtma 49
+qabul: event 6 · order.created · buyurtma 50
+qabul: event 7 · order.created · buyurtma 51
+qabul: event 8 · order.created · buyurtma 52
+qabul: event 9 · order.created · buyurtma 53
+qabul: event 10 · order.created · buyurtma 54
+qabul: event 11 · order.created · buyurtma 55
+qabul: event 12 · order.created · buyurtma 56
+qabul: event 13 · order.created · buyurtma 57
+
+### 9. tozalash
+$ docker compose exec db psql -c SELECT count(*) FILTER (WHERE sent_at IS NOT NULL) AS yuborilgan, count(*) FILTER (WHERE sent_at IS NULL) AS kutmoqda FROM outbox
+ yuborilgan | kutmoqda 
+------------+----------
+         13 |        0
+(1 row)
+

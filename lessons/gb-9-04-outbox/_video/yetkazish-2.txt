@@ -1,0 +1,13 @@
+yetkazish: 127.0.0.1:8795 tinglayapti · dedup=true
+qabul: event 3 · order.created · buyurtma 47
+takror: event 3 · oʻtkazib yuborildi
+qabul: event 4 · order.created · buyurtma 48
+qabul: event 5 · order.created · buyurtma 49
+qabul: event 6 · order.created · buyurtma 50
+qabul: event 7 · order.created · buyurtma 51
+qabul: event 8 · order.created · buyurtma 52
+qabul: event 9 · order.created · buyurtma 53
+qabul: event 10 · order.created · buyurtma 54
+qabul: event 11 · order.created · buyurtma 55
+qabul: event 12 · order.created · buyurtma 56
+qabul: event 13 · order.created · buyurtma 57
