@@ -1,0 +1,189 @@
+
+===== 0. muhit
+go version go1.27.4 linux/amd64
+Docker Engine 29.8.1
+Docker Compose version 5.4.0
+ Container gb901-db-1 Healthy 
+PostgreSQL 18.7 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+2026/11/30 11:07:14 goose: successfully migrated database to version: 7
+
+===== 1. eski: chek goroutine'da (GB-8.03), kill -9
+$ ./buyurtma.sh 8791 && pkill -9 -x api
+POST /orders → 201
+_video/chiqishlar.sh: line 57: 706779 Killed                     ./api -port 8791 > "$w/api-eski.log" 2>&1
+--- 1-terminal (./api -port 8791; echo "kod: $?"):
+{"time":"11:07:14","level":"INFO","msg":"config","config":{"addr":":8791","db":"localhost:5591/bozor"}}
+{"time":"11:07:14","level":"INFO","msg":"bozor API ishga tushdi","addr":":8791"}
+{"time":"11:07:15","level":"INFO","msg":"login","request_id":"CZK3RA66QIRUIOVIMCFZ42YO3L","user":{"id":2,"role":"xaridor"}}
+{"time":"11:07:15","level":"INFO","msg":"soʻrov","request_id":"CZK3RA66QIRUIOVIMCFZ42YO3L","method":"POST","path":"/login","status":200,"dur":82306871}
+{"time":"11:07:15","level":"INFO","msg":"soʻrov","request_id":"2BSJIKEBTDHXOMZEC6BA52KWNV","method":"POST","path":"/orders","status":201,"dur":8455028}
+kod: 137
+$ docker compose exec db psql -c 'SELECT id, status FROM orders ORDER BY id DESC LIMIT 1'
+ id | status 
+----+--------
+ 43 | yangi
+(1 row)
+
+
+===== 2. jobs jadvali: goose up, yangi API
+$ goose up
+2026/11/30 11:07:18 OK   00008_jobs.sql (5.63ms)
+2026/11/30 11:07:18 goose: successfully migrated database to version: 8
+$ ./buyurtma.sh 8791 && pkill -9 -x api
+POST /orders → 201
+_video/chiqishlar.sh: line 68: 707086 Killed                     ./api -port 8791 > "$w/api.log" 2>&1
+--- 1-terminal:
+{"time":"11:07:19","level":"INFO","msg":"config","config":{"addr":":8791","db":"localhost:5591/bozor"}}
+{"time":"11:07:19","level":"INFO","msg":"bozor API ishga tushdi","addr":":8791"}
+{"time":"11:07:19","level":"INFO","msg":"login","request_id":"3EU6KMAYLNW45DK37UM7J547QW","user":{"id":2,"role":"xaridor"}}
+{"time":"11:07:19","level":"INFO","msg":"soʻrov","request_id":"3EU6KMAYLNW45DK37UM7J547QW","method":"POST","path":"/login","status":200,"dur":46361084}
+{"time":"11:07:19","level":"INFO","msg":"soʻrov","request_id":"ZVHR4755UXLQUZMU6JJY2YPQGX","method":"POST","path":"/orders","status":201,"dur":6917870}
+kod: 137
+$ docker compose exec db psql -c 'SELECT id, kind, payload, status, attempts FROM jobs'
+ id | kind |     payload      |  status  | attempts 
+----+------+------------------+----------+----------
+  1 | chek | {"order_id": 44} | kutmoqda |        0
+(1 row)
+
+
+===== 3. ikki psql seansi: FOR UPDATE SKIP LOCKED
+$ docker compose exec db psql -v n=200 -f /lab/navbat.sql
+INSERT 0 200
+[A] BEGIN;
+BEGIN
+
+[A] SELECT id FROM jobs ORDER BY id LIMIT 1 FOR UPDATE SKIP LOCKED;
+ id 
+----
+  1
+(1 row)
+
+[B] BEGIN;
+BEGIN
+
+[B] SELECT id FROM jobs ORDER BY id LIMIT 1 FOR UPDATE SKIP LOCKED;
+ id 
+----
+  2
+(1 row)
+
+[B] ROLLBACK;
+ROLLBACK
+
+--- README: SKIP LOCKED'siz (faqat FOR UPDATE) B kutadi (GB-5.08)
+
+[B] BEGIN;
+BEGIN
+
+[B] SELECT id FROM jobs ORDER BY id LIMIT 1 FOR UPDATE;
+(2 soniya javob yoʻq: kutyapti = True)
+
+[A] ROLLBACK;
+ROLLBACK
+
+[B] (kutgan SELECT'ning javobi, A ROLLBACK qilgach)
+ id 
+----
+  1
+(1 row)
+
+[B] ROLLBACK;
+ROLLBACK
+
+
+===== 4. ikki worker: A va B
+201 job: 5.5 s
+--- 1-terminal (./worker -nom A -ish 50ms): boshi va oxiri
+{"time":"11:07:22","level":"INFO","msg":"worker ishga tushdi","worker":"A","lease":"30s"}
+{"time":"11:07:22","level":"INFO","msg":"job olindi","worker":"A","job":1,"kind":"chek","attempts":1}
+{"time":"11:07:22","level":"INFO","msg":"chek yuborildi","worker":"A","job":1,"order_id":44,"attempts":1}
+…
+{"time":"11:07:27","level":"INFO","msg":"job olindi","worker":"A","job":200,"kind":"chek","attempts":1}
+{"time":"11:07:28","level":"INFO","msg":"chek yuborildi","worker":"A","job":200,"order_id":199,"attempts":1}
+{"time":"11:07:28","level":"INFO","msg":"worker toʻxtadi","worker":"A"}
+--- 2-terminal (./worker -nom B -ish 50ms): boshi va oxiri
+{"time":"11:07:22","level":"INFO","msg":"worker ishga tushdi","worker":"B","lease":"30s"}
+{"time":"11:07:22","level":"INFO","msg":"job olindi","worker":"B","job":2,"kind":"chek","attempts":1}
+{"time":"11:07:22","level":"INFO","msg":"chek yuborildi","worker":"B","job":2,"order_id":1,"attempts":1}
+…
+{"time":"11:07:28","level":"INFO","msg":"job olindi","worker":"B","job":201,"kind":"chek","attempts":1}
+{"time":"11:07:28","level":"INFO","msg":"chek yuborildi","worker":"B","job":201,"order_id":200,"attempts":1}
+{"time":"11:07:28","level":"INFO","msg":"worker toʻxtadi","worker":"B"}
+$ docker compose exec db psql -c 'SELECT locked_by, status, attempts, count(*) FROM jobs GROUP BY locked_by, status, attempts ORDER BY locked_by'
+ locked_by |  status   | attempts | count 
+-----------+-----------+----------+-------
+ A         | bajarildi |        1 |   100
+ B         | bajarildi |        1 |   101
+(2 rows)
+
+chek yuborildi: A 100, B 101
+
+===== 5. xato: SKIP LOCKED'siz — qulfsiz SELECT
+$ docker compose exec db psql -c 'TRUNCATE jobs'
+TRUNCATE TABLE
+$ docker compose exec db psql -v n=200 -f /lab/navbat.sql
+INSERT 0 200
+$ docker compose exec db psql -c 'SELECT locked_by, status, attempts, count(*) FROM jobs GROUP BY locked_by, status, attempts ORDER BY locked_by, attempts'
+ locked_by |  status   | attempts | count 
+-----------+-----------+----------+-------
+ A         | bajarildi |        1 |     4
+ B         | bajarildi |        1 |     4
+ B         | bajarildi |        2 |   192
+(3 rows)
+
+chek yuborildi: A 196, B 196 (200 job)
+--- xato versiya, A: boshi
+{"time":"11:07:28","level":"INFO","msg":"worker ishga tushdi","worker":"A","lease":"30s"}
+{"time":"11:07:28","level":"INFO","msg":"job olindi","worker":"A","job":202,"kind":"chek","attempts":1}
+{"time":"11:07:28","level":"INFO","msg":"chek yuborildi","worker":"A","job":202,"order_id":1,"attempts":1}
+{"time":"11:07:28","level":"INFO","msg":"job olindi","worker":"A","job":203,"kind":"chek","attempts":1}
+--- xato versiya, B: boshi
+{"time":"11:07:28","level":"INFO","msg":"worker ishga tushdi","worker":"B","lease":"30s"}
+{"time":"11:07:28","level":"INFO","msg":"job olindi","worker":"B","job":202,"kind":"chek","attempts":2}
+{"time":"11:07:28","level":"INFO","msg":"chek yuborildi","worker":"B","job":202,"order_id":1,"attempts":2}
+{"time":"11:07:28","level":"INFO","msg":"job olindi","worker":"B","job":203,"kind":"chek","attempts":2}
+
+===== 6. worker oʻldi: lease
+$ docker compose exec db psql -c 'TRUNCATE jobs'
+TRUNCATE TABLE
+$ docker compose exec db psql -v n=1 -f /lab/navbat.sql && sleep 1.5 && pkill -9 -x worker
+INSERT 0 1
+_video/chiqishlar.sh: line 122: 713419 Killed                     ./worker -nom B -lease 10s > "$w/ob.log" 2>&1
+--- 1-terminal (./worker -nom B -lease 10s; echo "kod: $?"):
+{"time":"11:07:39","level":"INFO","msg":"worker ishga tushdi","worker":"B","lease":"10s"}
+{"time":"11:07:41","level":"INFO","msg":"job olindi","worker":"B","job":402,"kind":"chek","attempts":1}
+kod: 137
+$ docker compose exec db psql -c 'SELECT id, status, attempts, locked_by FROM jobs'
+ id  |   status    | attempts | locked_by 
+-----+-------------+----------+-----------
+ 402 | ishlanmoqda |        1 | B
+(1 row)
+
+--- 1-terminal (./worker -nom A -lease 10s):
+{"time":"11:07:42","level":"INFO","msg":"worker ishga tushdi","worker":"A","lease":"10s"}
+{"time":"11:07:51","level":"INFO","msg":"job olindi","worker":"A","job":402,"kind":"chek","attempts":2}
+{"time":"11:07:53","level":"INFO","msg":"chek yuborildi","worker":"A","job":402,"order_id":1,"attempts":2}
+{"time":"11:07:54","level":"INFO","msg":"worker toʻxtadi","worker":"A"}
+$ docker compose exec db psql -c 'SELECT id, status, attempts, locked_by FROM jobs'
+ id  |  status   | attempts | locked_by 
+-----+-----------+----------+-----------
+ 402 | bajarildi |        2 | A
+(1 row)
+
+
+===== 7. vazifa: go test
+$ go test ./internal/jobs; echo "kod: $?"
+--- FAIL: TestDoneLeaseLost (0.09s)
+    jobs_test.go:228: A'ning lease'i tugagan, job B'da: Done(A) = <nil>; kutilgan jobs.ErrLeaseLost.
+        Done faqat job hali shu olishniki boʻlsa yozsin: WHERE'ga status = 'ishlanmoqda' va attempts = $2 (TASK.md)
+    jobs_test.go:232: Done(A)'dan keyin job: status "bajarildi", locked_by "B"; kutilgan «ishlanmoqda», «B» — B hali ishlayapti
+    jobs_test.go:241: ikkinchi Done(B) = <nil>; kutilgan ErrLeaseLost: bajarilgan job'ni qayta belgilab boʻlmaydi
+FAIL
+FAIL	github.com/abdurahmon27/bozor/internal/jobs	0.968s
+FAIL
+kod: 1
+$ cd solution && go test ./internal/jobs
+ok  	github.com/abdurahmon27/bozor/internal/jobs	0.961s
+
+===== 8. tozalash
+ Network gb901_default Removed 

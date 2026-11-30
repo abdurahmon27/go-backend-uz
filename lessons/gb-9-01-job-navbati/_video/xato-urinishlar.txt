@@ -1,0 +1,6 @@
+1-urinish: ikki marta olingan 60, bajarilmagan 0, chek 260
+2-urinish: ikki marta olingan 110, bajarilmagan 0, chek 310
+3-urinish: ikki marta olingan 122, bajarilmagan 0, chek 322
+4-urinish: ikki marta olingan 194, bajarilmagan 0, chek 394
+5-urinish: ikki marta olingan 160, bajarilmagan 0, chek 360
+6-urinish: ikki marta olingan 160, bajarilmagan 0, chek 360
