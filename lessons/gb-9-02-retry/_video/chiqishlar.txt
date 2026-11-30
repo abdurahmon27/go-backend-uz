@@ -1,0 +1,22 @@
+go version go1.27.4 linux/amd64
+$ go run ./cmd/xatolar
+true   Post "http://127.0.0.1:33715/sms": dial tcp 127.0.0.1:33715: connect: connection refused
+true   Post "http://127.0.0.1:40551/sms": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+true   HTTP 503 Service Unavailable
+true   HTTP 429 Too Many Requests (Retry-After: 2s)
+false  HTTP 422 Unprocessable Entity
+$ go run ./cmd/bosim -jitter=false -budget=false
+soʻrovlar: 900 · yetkazildi: 50 · voz kechdi: 150 · oxirgisi: 7.6 s
+100 ms ichida: boshida 200, keyin eng koʻp 190
+$ go run ./cmd/bosim -budget=false
+soʻrovlar: 520 · yetkazildi: 200 · voz kechdi: 0 · oxirgisi: 2.7 s
+100 ms ichida: boshida 231, keyin eng koʻp 53
+$ go run ./cmd/bosim -yiqilgan -budget=false
+soʻrovlar: 1000 · yetkazildi: 0 · voz kechdi: 200 · oxirgisi: 6.6 s
+100 ms ichida: boshida 243, keyin eng koʻp 69
+$ go run ./cmd/bosim -yiqilgan
+soʻrovlar: 210 · yetkazildi: 0 · voz kechdi: 200 · oxirgisi: 0.5 s
+100 ms ichida: boshida 202, keyin eng koʻp 5
+$ go run ./cmd/bosim 
+soʻrovlar: 210 · yetkazildi: 18 · voz kechdi: 182 · oxirgisi: 0.5 s
+100 ms ichida: boshida 202, keyin eng koʻp 3

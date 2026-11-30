@@ -1,0 +1,7 @@
+soʻrovlar: 210 · yetkazildi: 0 · voz kechdi: 200 · oxirgisi: 0.5 s
+100 ms ichida: boshida 202, keyin eng koʻp 5
+0 202
+100 1
+200 1
+300 5
+400 1
