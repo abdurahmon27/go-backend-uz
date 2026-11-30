@@ -42,7 +42,7 @@ services:
     image: bozor:${TAG}
     environment:
       DATABASE_URL: postgres://bozor_app:${APP_PASSWORD:?}@db:5432/bozor
-      TRUSTED_PROXY: 172.30.80.0/24 # GB-8.08: shu tarmoqdan (Caddy) kelgan X-Forwarded-For'ga ishonamiz (realip.go)
+      TRUSTED_PROXY: 172.30.80.0/24 # GB-8.08: shu tarmoqdagi HAMMA konteynerga ishonamiz; bitta proksi — Caddy (realip.go)
     depends_on:
       db:
         condition: service_healthy

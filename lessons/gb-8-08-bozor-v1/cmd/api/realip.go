@@ -2,7 +2,8 @@ package main
 
 // Mijozning IP manzili Caddy ortida (GB-8.08). bozor serverda Caddy ortida ishlaydi (GB-8.06): TCP ulanishni Caddy ochadi,
 // shuning uchun r.RemoteAddr — Caddy konteynerining manzili. Shu manzil boʻyicha limitByIP (GB-6.07) hamma mijozni
-// bitta chelakka soladi: begona odamning beshta notoʻgʻri paroli hammaning login'ini 429 qiladi.
+// bitta chelakka soladi: beshta tezkor urinish burst'ni tugatadi; keyingisi token toʻlguncha 429 oladi.
+// IP cheklovi har 12 soniyada bitta token bilan toʻladi (handlers.go).
 //
 // Caddy mijozning haqiqiy IP'sini X-Forwarded-For sarlavhasiga yozadi. Bu sarlavhani har kim yuborishi mumkin, shuning
 // uchun unga faqat ulanish ishonchli proksidan (TRUSTED_PROXY tarmogʻidan) kelganda ishonamiz va faqat OXIRGI qiymatiga:

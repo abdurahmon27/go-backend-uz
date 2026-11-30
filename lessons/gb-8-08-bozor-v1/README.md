@@ -24,6 +24,8 @@ yozilgan, ikkalasi ham GB-8.04 snapshot'idan oʻsgan; bu yerda birinchi marta bi
    - Go: shu ID bilan `logRequests` qatori (`status`, `dur`, `ip`) va 2 soniyadan keyin fondagi chek qatori (GB-8.03);
    - middleware zanjiri (`realIP → stats → requestID → logRequests → recoverPanic → cors → protectCSRF → muxErrors →
      mux → requireUser → requireJSON → createOrder`; `limitByIP` faqat `POST /login`da; `realIP` — shu darsda);
+     A nomzodini kuzatishda: tashqi middleware → ServeMux → route middleware → handler → Postgres; `realIP` hali ulanmagan.
+     `muxErrors` — 404 va 405; bu curl `Origin` ham, `Sec-Fetch-Site` ham yubormaydi, CSRF tekshiruvi oʻtkazadi.
    - Postgres: `log_statement = 'all'` (faqat tajriba uchun, keyin `RESET`) — bitta backend jarayonida `begin`,
      `INSERT orders`, `UPDATE products`, `INSERT order_items`, `commit`;
    - vaqtlar ichma-ich: Caddy ≈ 11 ms ⊃ Go ≈ 10.6 ms ⊃ transaction ≈ 5 ms (bitta oʻlchov, noutbukdagi ichma-ich
@@ -112,11 +114,13 @@ qatorida session tokeni ochiq koʻrinadi: `-v` chiqishini hech qayerga joylamang
 ```console
 $ docker compose exec db psql -c "ALTER SYSTEM SET log_statement = 'all'" -c 'SELECT pg_reload_conf()'
 ALTER SYSTEM
-…
-$ docker compose logs --no-log-prefix caddy | grep /orders | jq '{ip: .request.client_ip, uri: .request.uri, status, duration, id: .resp_headers."X-Request-Id"[0]}'
+ pg_reload_conf
+----------------
+ t
+(1 row)
+$ docker compose logs --no-log-prefix caddy | grep /orders | jq '{ip: .request.client_ip, status, duration, id: .resp_headers."X-Request-Id"[0]}'
 {
   "ip": "203.0.113.1",
-  "uri": "/orders",
   "status": 201,
   "duration": 0.01124572,
   "id": "XIV5CWHSX2IV44A4PC6JUAFFKB"
@@ -131,12 +135,18 @@ $ docker compose logs --no-log-prefix db | grep -E 'begin|INSERT|UPDATE|commit'
 2026-11-30 10:01:57.735 UTC [90] LOG:  execute stmtcache_cb6f…: INSERT INTO order_items (order_id, product_id, quantity, unit_price) VALUES ($1, $2, $3, $4)
 2026-11-30 10:01:57.736 UTC [90] LOG:  statement: commit
 $ docker compose exec db psql -c 'ALTER SYSTEM RESET log_statement' -c 'SELECT pg_reload_conf()'
+ALTER SYSTEM
+ pg_reload_conf
+----------------
+ t
+(1 row)
 ```
 
 - Caddy `log` direktivasi access log'ni stderr'ga yozadi (terminal boʻlmasa — JSON). `Cookie`, `Set-Cookie`,
   `Authorization`, `Proxy-Authorization` sarlavhalari standart holda log'da yashiriladi ([Caddy: log](https://caddyserver.com/docs/caddyfile/directives/log));
   `log_credentials` global sozlamasi buni oʻchiradi — yoqmang.
-- Caddy'ning `duration` — soniyada; Go'ning `dur` — nanosekundda (`time.Duration` slog JSON'da butun son).
+- `pg_reload_conf()`dagi `t`: qayta oʻqish signali yuborildi; sozlama qoʻllanganining tasdigʻi emas. `(1 row)` — bitta natija qatori.
+- Caddy'ning `duration` — HTTP ishlovi, mijozning DNS/TCP/TLS ulanishisiz, soniyada; Go'ning `dur` — nanosekundda (`time.Duration` slog JSON'da butun son).
 - Go `ip` = `172.30.80.3`: **bu A commit'i** (realIP yoʻq). Shu sabab: Go TCP ulanishni Caddy'dan oladi.
 - `[90]` — Postgres backend jarayonining PID'i: bitta ulanish, bitta transaction (GB-5.07). `stmtcache_…` — pgx'ning
   tayyorlangan soʻrov keshidagi nom ([pgx QueryExecMode](https://pkg.go.dev/github.com/jackc/pgx/v5#QueryExecMode)),
@@ -173,6 +183,9 @@ Serverda: `docker compose logs --no-log-prefix api | tail -1` →
 ishonmaydi ([reverse_proxy, Defaults](https://caddyserver.com/docs/caddyfile/directives/reverse_proxy#defaults): «the
 proxy will ignore their values from incoming requests, to prevent spoofing»), `realIP` esa faqat ulanish
 `TRUSTED_PROXY` tarmogʻidan kelganda va faqat **oxirgi** qiymatga qaraydi.
+Bu tinch laboratoriyada oxirgi qator shu soʻrovniki; parallel trafikda javobdagi request ID bilan qidiring.
+
+IP limiti: boshlangʻich burst 5; beshta tezkor urinishdan keyingisi token toʻlguncha 429 oladi. Har 12 soniyada bitta token toʻladi (`handlers.go`).
 
 **Faraz: bitta boʻgʻin.** Caddy oldida yana proksi (CDN, yuk balanslagich) boʻlsa, oxirgi qiymat oʻsha proksining
 manzili boʻladi, mijozniki emas. Unda: Caddy'ga `trusted_proxies` (CDN tarmoqlari) qoʻyiladi, Go tomonda esa ishonchli
@@ -217,6 +230,8 @@ Eslatma: `gb-9-01` papkasi GB-8.07 snapshot'idan boshlangan (bu dars bilan paral
 
 [TASK.md](TASK.md): `cmd/smoke` — deploy'dan keyingi smoke test (versiya, `X-Request-Id` bor, uni server yasaydi, har
 soʻrovniki alohida). Tekshirish: `go test ./cmd/smoke` (server ham, Postgres ham kerak emas). Javob: `solution/`.
+
+Smoke testda jami **6 holat**: `TestSmoke`dagi 5 ssenariy va `TestSmokeStatus`dagi 503.
 
 Toʻliq testlar (Postgres kerak): `docker compose up -d --wait db`, keyin `go test ./...`. `realip_test.go` —
 `realIP`ning holatlari (proksi ortida, soxta qiymat, IPv6, zona, portsiz manzil): `go test ./cmd/api -run RealIP`.

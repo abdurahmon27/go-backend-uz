@@ -1,0 +1,30 @@
+# GB-8.08 focused precision rerun; frozen video measurements unchanged.
+# Local postgres:18-alpine, unique container gb808-precision-50caf88d21; removed after run.
+# GOTOOLCHAIN=go1.27.4 CGO_ENABLED=0
+
+$ psql -c "ALTER SYSTEM SET log_statement = 'all'" -c 'SELECT pg_reload_conf()'
+ALTER SYSTEM
+ pg_reload_conf
+----------------
+ t
+(1 row)
+$ psql -At -c 'SHOW log_statement'
+all
+
+$ psql -c "ALTER SYSTEM RESET log_statement" -c 'SELECT pg_reload_conf()'
+ALTER SYSTEM
+ pg_reload_conf
+----------------
+ t
+(1 row)
+$ psql -At -c 'SHOW log_statement'
+none
+
+# jq replay of the recorded fields, not a new request measurement.
+$ jq '{ip: .request.client_ip, status, duration, id: .resp_headers."X-Request-Id"[0]}'
+{
+  "ip": "203.0.113.1",
+  "status": 201,
+  "duration": 0.01124572,
+  "id": "XIV5CWHSX2IV44A4PC6JUAFFKB"
+}

@@ -7,8 +7,8 @@ versiya raqamlari: [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.ht
 
 ## [1.0.0] - 2026-11-30
 
-Birinchi barqaror versiya: bozor serverda, Caddy ortida HTTPS'da ishlaydi. HTTP API'ni buzadigan oʻzgarish (yoʻl,
-maydon yoki status kodi oʻchsa yoki maʼnosi oʻzgarsa) bundan keyin faqat 2.0.0'da.
+Birinchi barqaror versiya: bozor serverda, Caddy ortida HTTPS'da ishlaydi. HTTP API buzilsa (yoʻl,
+maydon yoki status kodi oʻchsa yoki maʼnosi oʻzgarsa), bundan keyin har safar MAJOR oshiriladi (keyingisi 2.0.0).
 
 ### Qoʻshildi
 
