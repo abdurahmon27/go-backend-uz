@@ -16,13 +16,13 @@ Bu darsda roʻyxat sahifalarga boʻlinadi:
    bir xil vaqt oldi. Shuning uchun tartib `created_at DESC, id DESC`: teng vaqtni noyob `id` hal qiladi
    (tie-breaker). PostgreSQL hujjati: LIMIT bilan «ORDER BY … that constrains the result rows into a unique order».
 2. **LIMIT/OFFSET va uning narxi.** `OFFSET 500000` index bilan ham 500 020 qatorni oʻqib, 500 000 tasini tashlaydi
-   (`EXPLAIN (ANALYZE, BUFFERS)`: `rows=500020`, `shared hit=6087`). Vaqt chuqurlik bilan chiziqli oʻsadi
+   (`EXPLAIN (ANALYZE, BUFFERS)`: `rows=500020`, `shared hit=6087`). Vaqt chuqurlikka taxminan mutanosib oʻsadi
    (`cmd/olchov`). Hujjat: «The rows skipped by an OFFSET clause still have to be computed inside the server».
 3. **OFFSET toʻgʻrilik xatosi.** Sahifalar orasida yangi buyurtma qoʻshilsa — oldingi sahifaning oxirgi qatori
    keyingisida yana chiqadi; oʻchirilsa — bitta qator hech qaysi sahifada koʻrinmaydi (haqiqiy yugurish quyida).
 4. **Keyset (cursor) pagination.** Chegara — oldingi sahifa oxirgi qatorining `(created_at, id)`'si:
    `WHERE (created_at, id) < ($1, $2) ORDER BY created_at DESC, id DESC LIMIT n` — qator solishtirish (row constructor
-   comparison), index'da `Index Cond`, chuqurlikdan qatʼi nazar ~0,2–0,3 ms. Faqat `created_at < $1` — xato: teng
+   comparison), index'da `Index Cond`, bu yugurishda barcha chuqurliklarda ~0,2–0,3 ms. Faqat `created_at < $1` — xato: teng
    vaqtli qator tushib qoladi (41-buyurtma).
 5. **Cursor belgisi** (`internal/cursor`): `"v1:n:<created_at, µs>:<id>"` → base64url (`RawURLEncoding`). Mijoz uni
    oʻzi yasamaydi: `next`/`prev` havolasidan oladi. `Decode` har qismini tekshiradi; buzuq yoki eski versiya → `400`.
@@ -31,9 +31,9 @@ Bu darsda roʻyxat sahifalarga boʻlinadi:
 6. **API:** `GET /admin/orders?limit=20&cursor=…` → `{"items":[…],"next":"…","prev":"…"}`. `store.OrdersPage` `limit+1`
    qator oʻqiydi (ortiqchasi — «yana bormi?»), `prev` uchun teskari soʻrov (`>` va `ASC`) + `slices.Reverse`.
    `limit` 1–100, standart 20.
-7. **Narxi:** istalgan sahifaga sakrash yoʻq (faqat next/prev; «yana yuklash» yoki filtr), tartib ustunlari = index
-   ustunlari, jami son qimmat: `count(*)` — har soʻrovda butun jadval; taxmin — `pg_class.reltuples` (VACUUM/ANALYZE
-   yangilaydi).
+7. **Narxi:** istalgan sahifaga sakrash yoʻq (faqat next/prev; «yana yuklash» yoki filtr), tezlik uchun shart va tartibga mos index
+   kerak; aniq jami qimmat: `count(*)` barcha koʻrinadigan qatorlarni hisoblaydi (index-only scan ham mumkin).
+   Taxmin — `pg_class.reltuples`; VACUUM/ANALYZE va ayrim DDL yangilaydi, eskirishi mumkin.
 
 Sahifadagi buyurtma — yangi tur `store.OrderRow` (`id`, `user_id`, `status`, `created_at`, UTC): faqat `orders`
 jadvalining ustunlari. GB-6.08'dagi `store.OrderSummary` (`total` bilan) har buyurtma uchun `order_items`ni qoʻshib
@@ -81,7 +81,8 @@ Tozalash: `docker compose down -v` (faqat shu papkaning `gb906` konteynerlari va
 Hammasi [`_video/chiqishlar.sh`](_video/chiqishlar.sh) bilan shu kompyuterda, 2026-11-30: go1.27.4 linux/amd64,
 `CGO_ENABLED=0`, postgres:18-alpine (PostgreSQL 18.7), goose v3.30.2. Toʻliq chiqish:
 [`_video/chiqishlar.txt`](_video/chiqishlar.txt), API log'i — `_video/api.txt`. Vaqtlar umumiy (boshqa ishlar ham
-ketayotgan) kompyuterda: yugurishdan yugurishga ±30 % farq qiladi; qatorlar va buffer sonlari oʻzgarmaydi.
+ketayotgan) kompyuterda: vaqtlar va buffer murojaatlari (hit/read/written) yugurishdan yugurishga oʻzgaradi;
+qator natijalari shu maʼlumot va amallar ketma-ketligida takrorlanadi.
 
 **1. Migratsiya va 2 mln buyurtma.**
 
@@ -135,7 +136,7 @@ $ go run ./cmd/olchov -usul offset
    1000000   94.59 ms
 ```
 
-`EXPLAIN ANALYZE`dagi vaqt kattaroq: u har tugunni oʻlchab, oʻzi sekinlashtiradi (PostgreSQL hujjati, «Caveats»).
+Bu yugurishda `EXPLAIN ANALYZE` vaqti kattaroq: tugunlarni oʻlchash qoʻshimcha vaqt oladi (PostgreSQL hujjati, «Caveats»).
 
 **5. OFFSET sahifalar orasida.**
 
@@ -227,22 +228,32 @@ Time: 0.602 ms
 ```
 
 `reltuples` — rejalashtiruvchining taxmini, `VACUUM`, `ANALYZE` va baʼzi DDL (masalan, `CREATE INDEX`) yangilaydi:
-oxirgi `INSERT`lar unda yoʻq.
+bu yugurishda oxirgi `INSERT` unda yoʻq; avtomatik yangilash keyin uni hisobga olishi mumkin.
+Nom bilan birga sxemani ham cheklang:
+
+```sql
+SELECT reltuples::bigint FROM pg_class
+WHERE relname = 'orders' AND relnamespace = 'public'::regnamespace;
+```
+
+`relnamespace` sxemani bildiradi; `::regnamespace` nomidan OID raqamini oladi. Bu soʻrov ham 2 000 002 qaytardi
+(aniqlik tekshiruvida 2.593 ms); yuqoridagi 0.602 ms dastlabki soʻrovdan saqlangan.
 
 ## Kod haqida eslatmalar
 
 - **Nega `(created_at, id)`, `id` emas?** Tartib biznes maʼnosida «yangisi birinchi». ID'lar ham koʻpincha shu
   tartibda, lekin import, qayta urinish yoki bir nechta yozuvchi bilan ID tartibi va vaqt tartibi ajralishi mumkin;
   bu yerda import qilingan tarixning ID'lari (43…) 41–42 dan katta, vaqti esa eski. Sahifalash qaysi tartib boʻlsa
-  ham bir xil ishlaydi: muhimi — tartib yagona (tie-breaker) va index aynan shu ustunlarda.
+  ham bir xil ishlaydi: muhimi — tartib yagona (tie-breaker); tezlikka shart va tartibga mos index kerak.
+  Masalan, tenglik bilan cheklangan `user_id` oldinda kelishi mumkin.
 - **Index yoʻnalishi.** Index `(created_at, id)` oʻsish tartibida; `ORDER BY created_at DESC, id DESC`ni Postgres uni
   oxiridan oʻqib beradi (`Index Scan Backward`, hujjat: «The index can also be scanned backward»). Aralash tartib
   (`created_at DESC, id ASC`) uchun index ham aralash boʻlishi kerak edi — shuning uchun ikkala ustun bir yoʻnalishda.
-- **Mikrosekund.** `timestamptz` mikrosekundgacha saqlanadi; belgi ham `UnixMicro`. Millisekundga yaxlitlansa,
-  chegara qatorning oʻzidan biroz kichik boʻlib qoladi va shu millisekunddagi qatorlar tushib qolishi mumkin.
+- **Mikrosekund.** `timestamptz` mikrosekundgacha saqlanadi; belgi ham `UnixMicro`. Millisekundga yaxlitlash vaqt
+  chegarasini siljitadi: pastga boʻlsa qator tushishi, yuqoriga boʻlsa takrorlanishi mumkin; `id` oʻzgarmaydi.
 - **`limit+1`.** «Keyingi sahifa bormi?» uchun `count(*)` emas, bitta ortiqcha qator: `more = len(rows) > limit`.
 - **`prev`.** Orqaga: `(created_at, id) > chegara ORDER BY created_at, id LIMIT n+1` (chegaraga eng yaqinlari) →
-  `slices.Reverse` — ekranda har doim yangisi birinchi.
+  `slices.Reverse` — ekranda har doim yangisi birinchi. Bu hozirgi bazadan qayta soʻrov, avvalgi sahifa nusxasi emas.
 - **Ishlab turgan katta jadvalda** `CREATE INDEX` jadvalga yozishni toʻxtatib turadi; u yerda `CREATE INDEX
   CONCURRENTLY` alohida goose faylida, boshida `-- +goose NO TRANSACTION` bilan: `CONCURRENTLY` tranzaksiya ichida
   ishlamaydi (GB-6.06 README). `ADD COLUMN … DEFAULT now()` esa PostgreSQL
@@ -256,8 +267,8 @@ oxirgi `INSERT`lar unda yoʻq.
 - **Boʻsh sahifa.** Chegaradan keyingi hamma qator oʻchirilgan boʻlsa, javob `{"items":[]}` — havolasiz: mijoz
   oldingi sahifasini allaqachon koʻrsatgan. Chegara qatori oʻchirilsa ham belgi ishlaydi: `WHERE` qiymatlar bilan
   solishtiradi, qator bormi-yoʻqmi muhim emas.
-- **Belgidagi vaqt** 1–9999-yil oraligʻida boʻlishi shart (`Decode`): undan tashqarisi Postgres'da
-  «timestamp out of range» boʻlib, 500 qaytarardi; endi 400 (`TestPageParamsBad`).
+- **Belgidagi vaqt** uchun API 1–9999-yilni qabul qiladi (`Decode`); Postgres oraligʻi kengroq.
+  Tekshiruvdan oʻtmagan vaqt → 400 (`TestPageParamsBad`); ixtiyoriy int64 mikrosekund Postgres oraligʻidan ham chiqishi mumkin.
 - **Belgi imzolanmagan.** Bu yerda kerak emas: belgi faqat joy, ruxsat tekshiruvi undan oldin. Belgi ichida
   maxfiy yoki ruxsatga taʼsir qiladigan narsa boʻlsa (masalan, filtr), uni HMAC bilan imzolang (GB-6.05, GB-9.05).
 

@@ -41,7 +41,7 @@ const (
 // OrdersPage — hamma buyurtmalardan bitta sahifa (yangisi birinchi): c chegarasidan keyingi (c.Prev boʻlsa —
 // oldingi) limit ta qator. c.ID == 0 — birinchi sahifa. limit+1 ta oʻqiladi: ortiqchasi faqat «shu yoʻnalishda
 // yana bormi?» degan savolga javob (more), u qaytarilmaydi. OFFSET yoʻq: qancha chuqur sahifa boʻlsa ham Postgres
-// index'da chegarani topadi va limit+1 qator oʻqiydi.
+// mos index'da chegarani topib, koʻpi bilan limit+1 qator qaytaradi (bu barcha index murojaatlari soni emas).
 func (s *Store) OrdersPage(ctx context.Context, c cursor.Cursor, limit int) (rows []OrderRow, more bool, err error) {
 	switch {
 	case c.ID == 0:

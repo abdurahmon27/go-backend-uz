@@ -29,7 +29,7 @@ type Cursor struct {
 // version — belgi formati. Format oʻzgarsa, "v2" boʻladi va eski belgilar ErrBad bilan rad etiladi.
 const version = "v1"
 
-// Belgidagi vaqt chegarasi: 1-yildan 9999-yilgacha. Tashqarisi — qoʻlda yasalgan belgi; Postgres uni rad etardi.
+// Belgidagi vaqt chegarasi: 1-yildan 9999-yilgacha. Bu API chegarasi; Postgres oraligʻi kengroq.
 var (
 	minMicro = time.Date(1, 1, 1, 0, 0, 0, 0, time.UTC).UnixMicro()
 	maxMicro = time.Date(9999, 12, 31, 23, 59, 59, 999999000, time.UTC).UnixMicro()
@@ -61,7 +61,7 @@ func Decode(s string) (Cursor, error) {
 	}
 	us, err := strconv.ParseInt(parts[2], 10, 64)
 	if err != nil || us < minMicro || us > maxMicro {
-		return Cursor{}, ErrBad // Postgres'ga «timestamp out of range» (500) yetib bormasin
+		return Cursor{}, ErrBad // API qabul qiladigan vaqt oraligʻi
 	}
 	id, err := strconv.ParseInt(parts[3], 10, 64)
 	if err != nil || id <= 0 {

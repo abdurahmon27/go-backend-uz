@@ -19,7 +19,7 @@ func TestRoundTrip(t *testing.T) {
 	}
 }
 
-// Buzuq, eski versiyadagi va oʻzgartirilgan belgilar — ErrBad (API: 400), panic emas.
+// Tekshiruvdan oʻtmaydigan belgilar — ErrBad (API: 400), panic emas.
 func TestDecodeBad(t *testing.T) {
 	enc := func(s string) string { return base64.RawURLEncoding.EncodeToString([]byte(s)) }
 	for _, tok := range []string{
