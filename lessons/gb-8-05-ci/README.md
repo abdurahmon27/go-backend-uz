@@ -8,7 +8,7 @@ Kurs: **Go backend: noldan guru'gacha** · loyiha: **bozor** · video: YouTube'd
 > hol; `GOTOOLCHAIN=local` qoʻygan boʻlsangiz, Go'ni go.dev/dl'dan yangilang.
 
 8-modulning ("serverga chiqaramiz") beshinchi darsi. GB-8.04'dagi Docker image'li bozor API'siga **CI** qoʻshiladi:
-`.github/workflows/ci.yml` — GitHub Actions workflow'i. Har push (main'ga) va har pull request'da GitHub yangi, toza
+`.github/workflows/ci.yml` — GitHub Actions workflow'i. Main'ga push yoki PR ochilganda, qayta ochilganda, yangi commit kelganda GitHub yangi, toza
 mashina (runner) beradi va unda tartib bilan: gofmt tekshiruvi, `go vet`, Postgres bilan `go test -race`, govulncheck;
 alohida job'da — `docker build`. Qadam xato bilan tugasa, job qizil, branch himoyasi qizil PR'ni merge qildirmaydi.
 
@@ -32,7 +32,7 @@ olib tashlangan: `Dockerfile.oddiy`, `boshqa/` (GB-8.04'ning taqqoslash fayllari
 ## Asosiy qoidalar
 
 ```yaml
-on:                                  # qachon: main'ga push va har PR (unga qoʻshilgan har commit)
+on:                                  # main'ga push; PR ochilishi, qayta ochilishi, commit
   push:
     branches: [main]
   pull_request:
@@ -54,9 +54,10 @@ jobs:
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: go.mod    # go 1.27 → mos 1.27.x
+          check-latest: true         # eng yangi mos patch
           cache-dependency-path: go.sum
       - name: gofmt
-        run: gofmt -l . && test -z "$(gofmt -l .)"   # gofmt -l oʻzi doim 0 bilan chiqadi!
+        run: gofmt -l . && test -z "$(gofmt -l .)"   # format farqi oʻzi chiqish kodini oʻzgartirmaydi
       - …                            # go vet, go test -race, govulncheck (go run …@v1.10.0)
   docker:                            # alohida runner, parallel
     …
@@ -65,9 +66,9 @@ jobs:
 
 | | nega |
 |---|---|
-| action'lar toʻliq commit SHA bilan | teg (`@v7`) boshqa commit'ga koʻchirilishi mumkin; 2025-yil martida tj-actions/changed-files teglari zararli commit'ga koʻchirildi va CI log'lariga secret'lar chiqdi (CVE-2025-30066). GitHub: «full-length commit SHA — the only way to use an action as an immutable release» |
+| action'lar toʻliq commit SHA bilan | teg (`@v7`) boshqa commit'ga koʻchirilishi mumkin; 2025-yil martida tj-actions/changed-files buzilib, secret'lar oshkor boʻlish xavfi tugʻildi (CVE-2025-30066). GitHub: «full-length commit SHA — the only way to use an action as an immutable release» |
 | `-race` CI'da | Linux'da race detector cgo'ga, ya'ni C kompilyatoriga tayanadi. Runner'da gcc bor; gcc'siz noutbukda `go: -race requires cgo` |
-| Postgres service | testlar haqiqiy bazada; `pgtest` har testga yangi sxema ochib **hamma migratsiyani** qoʻllaydi — migratsiyalar ham tekshiriladi |
+| Postgres service | testlar haqiqiy bazada; `pgtest` har testga yangi sxema ochib **hamma migratsiyani** qoʻllaydi — testlar ishlaganda migratsiyalar ham tekshiriladi (natija keshdan kelishi mumkin) |
 | govulncheck pinned (`@v1.10.0`) | har safar bir xil tekshiruvchi; zaiflik bazasi esa har kuni yangilanadi → kod oʻzgarmasa ham qizarishi mumkin (vazifa: haftalik `schedule`) |
 | branch himoyasi | qizil belgining oʻzi hech narsani toʻxtatmaydi: repo Settings → main uchun qoida → «Require status checks to pass» → `test`, `docker` |
 
@@ -93,7 +94,7 @@ Talab: Docker va internet (go.dev/dl, vuln.go.dev, modullar). Skript:
 
 - **runner** → `buildpack-deps:resolute` konteyneri (Ubuntu 26.04, ichida gcc; GitHub'ning `ubuntu-latest`i ham 26.04);
 - **checkout** → papkaning nusxasi konteynerga (`docker cp`);
-- **setup-go** → go.mod'dagi `go` qatori: `1.27` → eng soʻnggi 1.27.x, `1.27.3` → aynan shu; go.dev/dl'dan yuklanadi va
+- **setup-go + `check-latest: true`** → go.mod'dagi `go` qatori: `1.27` → eng soʻnggi 1.27.x, `1.27.3` → aynan shu; go.dev/dl'dan yuklanadi va
   `bozor-ci-go` volume'ida qoladi; modullar va build keshi — `bozor-ci-gomod`, `bozor-ci-gocache` volume'larida;
 - **services.postgres** → shu image, env va health bilan konteyner; runner uning tarmogʻini ulashadi
   (`--network container:…`), shuning uchun `localhost:5432` — xuddi GitHub'dagidek service;
@@ -109,7 +110,7 @@ oʻzgartirishsiz ishlamaydi.
 
 ## Videodagi buyruqlar (haqiqiy chiqishlar)
 
-Hammasi `_video/chiqishlar.sh` bilan, bitta ishga tushirishda (2026-11-28): go1.27.4 linux/amd64, bu kompyuterda gcc
+Bosqichlar `_video/chiqishlar.sh` tartibida qayta tekshirildi (2026-11-30): go1.27.4 linux/amd64, bu kompyuterda gcc
 yoʻq (`CGO_ENABLED=0`), Docker 29.8.1, govulncheck v1.10.0. Bosqichlar `_video/pr1` (jamoadoshning PR'i), `_video/pr2`
 (ikkinchi commit) — vaqtinchalik nusxada, `ci_test.go`siz (u videodan keyingi vazifaning tekshiruvi); toʻliq chiqish: [`_video/chiqishlar.txt`](_video/chiqishlar.txt).
 
@@ -198,7 +199,7 @@ test: ✅ gofmt  ✅ go vet  ✅ go test -race  ❌ govulncheck
 
 `go 1.27` qaytarilgach: `test: ✅ gofmt  ✅ go vet  ✅ go test -race  ✅ govulncheck` (setup-go → go1.27.4).
 
-**7. Keng tarqalgan xato: `gofmt -l` doim 0 bilan chiqadi** (stats.go'da bir qator boʻshliqlar bilan surilgan):
+**7. Keng tarqalgan xato: `gofmt -l` format farqi uchun 0 bilan chiqadi** (stats.go'da bir qator boʻshliqlar bilan surilgan). Sintaksis xatosida esa 2 bilan chiqadi:
 
 ```
 $ gofmt -l .; echo $?

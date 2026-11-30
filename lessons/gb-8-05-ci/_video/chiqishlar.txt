@@ -208,3 +208,69 @@ $ test -z "$(gofmt -l .)"; echo $?
 $ grep -n 'gofmt -l' .github/workflows/ci.yml
 39:        run: gofmt -l . && test -z "$(gofmt -l .)"
 [kod 0]
+
+### narration precision verification · 2026-11-30
+Host: GOTOOLCHAIN=go1.27.4 CGO_ENABLED=0; race jobs run inside the gcc runner.
+Workflow includes check-latest: true. Temporary copies use unique Docker tags/volumes and a free host database port.
+Original frozen outputs above remain historical; excerpts below verify the revised workflow/script.
+
+[pr1] $ ./ci-yerel.sh
+test: postgres:18-alpine sogʻlom · go1.27.4 (go.mod: go 1.27)
+test: ✅ gofmt  ✅ go vet  ❌ go test -race  ⏭️ govulncheck
+  | WARNING: DATA RACE
+  | WARNING: DATA RACE
+docker: ✅ docker build
+[kod 1]
+
+[pr2] $ ./ci-yerel.sh test
+test: postgres:18-alpine sogʻlom · go1.27.4 (go.mod: go 1.27)
+test: ✅ gofmt  ❌ go vet  ⏭️ go test -race  ⏭️ govulncheck
+  | cmd/api/stats.go:22:9: Requests passes lock by value: github.com/abdurahmon27/bozor/cmd/api.stats contains sync/atomic.Int64 contains sync/atomic.noCopy
+[kod 1]
+
+[final] $ ./ci-yerel.sh
+test: postgres:18-alpine sogʻlom · go1.27.4 (go.mod: go 1.27)
+test: ✅ gofmt  ✅ go vet  ✅ go test -race  ✅ govulncheck
+docker: ✅ docker build
+[kod 0]
+
+[vuln] $ ./ci-yerel.sh test
+test: postgres:18-alpine sogʻlom · go1.27.3 (go.mod: go 1.27.3)
+test: ✅ gofmt  ✅ go vet  ✅ go test -race  ❌ govulncheck
+  | Vulnerability #1: GO-2026-6859
+  |     Found in: net/http@go1.27.3
+  |     Fixed in: net/http@go1.27.4
+  |       #7: cmd/api/main.go:113:40: api.run calls http.Server.ListenAndServe
+  | exit status 3
+[kod 1]
+
+[final] $ ./ci-yerel.sh test
+test: postgres:18-alpine sogʻlom · go1.27.4 (go.mod: go 1.27)
+test: ✅ gofmt  ✅ go vet  ✅ go test -race  ✅ govulncheck
+[kod 0]
+
+[format] $ grep -n 'gofmt -l' .github/workflows/ci.yml
+40:        run: gofmt -l . && test -z "$(gofmt -l .)"
+[kod 0]
+
+[solution] $ ./ci-yerel.sh
+test: postgres:18-alpine sogʻlom · go1.27.4 (go.mod: go 1.27)
+test: ✅ gofmt  ✅ go vet  ✅ staticcheck  ✅ go test -race  ✅ govulncheck
+docker: ✅ docker build
+[kod 0]
+
+[broken] $ ./ci-yerel.sh test
+
+gzip: stdin: not in gzip format
+tar: Child returned status 1
+tar: Error is not recoverable: exiting now
+test: ❌ setup-go
+test: postgres:18-alpine sogʻlom
+test: ⏭️ gofmt  ⏭️ go vet  ⏭️ go test -race  ⏭️ govulncheck
+[kod 1]
+
+Setup regression (temporary harness using the actual setup_go body):
+bad-archive: PASS (exit 1; success version printed: False)
+archive-without-gofmt: PASS (exit 1; success version printed: False)
+cache-without-gofmt: PASS (exit 1; success version printed: False)
+complete-tools: PASS (exit 0; success version printed: True)

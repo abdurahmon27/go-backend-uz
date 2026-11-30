@@ -62,7 +62,7 @@ start_test_job() {
 		"$image" sleep infinity) || return 1
 }
 
-# setup-go: go.mod'dagi versiya; «1.27» → eng soʻnggi 1.27.x (go.dev/dl roʻyxatidan).
+# setup-go + check-latest: true: go.mod'dagi versiya; «1.27» → eng soʻnggi 1.27.x (go.dev/dl roʻyxatidan).
 setup_go() {
 	local want v
 	want=$(awk '$1 == "go" { print $2; exit }' go.mod)
@@ -72,11 +72,13 @@ setup_go() {
 			tr -d '"go' | sort -t. -k3,3n | tail -1)
 	fi
 	[ -n "$v" ] || { echo "Go versiyasi aniqlanmadi (go.mod: $want)"; return 1; }
-	docker exec "$job_ctr" bash -ec "
-		if [ ! -x /opt/go/$v/go/bin/go ]; then
+	docker exec "$job_ctr" bash -e -o pipefail -c "
+		if [ ! -x /opt/go/$v/go/bin/go ] || [ ! -x /opt/go/$v/go/bin/gofmt ]; then
 			mkdir -p /opt/go/$v && curl -fsSL https://go.dev/dl/go$v.linux-amd64.tar.gz | tar -xz -C /opt/go/$v
 		fi
-		ln -sfn /opt/go/$v/go /opt/go/current"
+		test -x /opt/go/$v/go/bin/go
+		test -x /opt/go/$v/go/bin/gofmt
+		ln -sfn /opt/go/$v/go /opt/go/current" || return 1
 	info="$info · go$v (go.mod: go $want)"
 }
 
@@ -97,7 +99,7 @@ run_job() {
 			actions/checkout)
 				[ "$job" = test ] && docker cp . "$job_ctr:/work" >/dev/null ;;
 			actions/setup-go)
-				setup_go || failed=1 ;;
+				setup_go || { echo "$job: ❌ setup-go"; failed=1; } ;;
 			*)
 				echo "$job: $name — bu skript faqat checkout va setup-go'ni biladi"; failed=1 ;;
 			esac
