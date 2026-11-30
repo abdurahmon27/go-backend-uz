@@ -1,0 +1,562 @@
+== versiyalar
+go version go1.27.4 linux/amd64
+Docker Engine 29.8.1
+Docker Compose version 5.4.0
+golang:1.27 7bbeef4f5aa5 886MB
+gcr.io/distroless/static-debian13:nonroot 8f5251a103b7 2.37MB
+postgres:18-alpine 4ea77c7055de 304MB
+gcc (Debian 14.2.0-19) 14.2.0
+Debian GNU/Linux 13 (trixie)
+
+== 1. oddiy
+FROM golang:1.27
+WORKDIR /src
+COPY . .
+RUN go build -o /api ./cmd/api
+CMD ["/api"]
+$ docker build --progress=plain -t bozor:oddiy -f Dockerfile.oddiy .
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.oddiy
+#1 transferring dockerfile: 126B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/golang:1.27
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/4] FROM docker.io/library/golang:1.27
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 290.09kB done
+#5 DONE 0.0s
+
+#6 [2/4] WORKDIR /src
+#6 CACHED
+
+#7 [3/4] COPY . .
+#7 DONE 0.1s
+
+#8 [4/4] RUN go build -o /api ./cmd/api
+#8 0.163 go: downloading golang.org/x/time v0.16.0
+#8 0.164 go: downloading github.com/jackc/pgx/v5 v5.13.0
+#8 0.179 go: downloading golang.org/x/crypto v0.59.0
+#8 1.687 go: downloading github.com/jackc/puddle/v2 v2.2.3
+#8 1.687 go: downloading github.com/jackc/pgservicefile v0.0.0-20240606120523-5a60cdf6a761
+#8 1.687 go: downloading golang.org/x/text v0.44.0
+#8 1.687 go: downloading github.com/jackc/pgpassfile v1.0.0
+#8 1.705 go: downloading golang.org/x/sys v0.50.0
+#8 2.250 go: downloading golang.org/x/sync v0.25.0
+#8 DONE 12.8s
+
+#9 exporting to image
+#9 exporting layers
+#9 exporting layers 0.6s done
+#9 writing image sha256:f70af3c04477af376f6b8c0d5099d60e673e5bc0816dbfeb0f7d3d471186e5b1 done
+#9 naming to docker.io/library/bozor:oddiy done
+#9 DONE 0.6s
+(kod: 0)
+$ docker images bozor
+IMAGE         ID             DISK USAGE   CONTENT SIZE   EXTRA
+bozor:ci      b6d6a43e90b0       14.4MB             0B        
+bozor:oddiy   f70af3c04477        1.1GB             0B        
+(kod: 0)
+$ docker history bozor:oddiy
+IMAGE          CREATED          CREATED BY                                      SIZE      COMMENT
+f70af3c04477   1 second ago     CMD ["/api"]                                    0B        buildkit.dockerfile.v0
+<missing>      1 second ago     RUN /bin/sh -c go build -o /api ./cmd/api # …   218MB     buildkit.dockerfile.v0
+<missing>      14 seconds ago   COPY . . # buildkit                             278kB     buildkit.dockerfile.v0
+<missing>      45 minutes ago   WORKDIR /src                                    0B        buildkit.dockerfile.v0
+<missing>      4 days ago       WORKDIR /go                                     0B        buildkit.dockerfile.v0
+<missing>      4 days ago       RUN /bin/sh -c mkdir -p "$GOPATH/src" "$GOPA…   0B        buildkit.dockerfile.v0
+<missing>      4 days ago       COPY /target/ / # buildkit                      244MB     buildkit.dockerfile.v0
+<missing>      4 days ago       ENV PATH=/go/bin:/usr/local/go/bin:/usr/loca…   0B        buildkit.dockerfile.v0
+<missing>      4 days ago       ENV GOPATH=/go                                  0B        buildkit.dockerfile.v0
+<missing>      4 days ago       ENV GOTOOLCHAIN=local                           0B        buildkit.dockerfile.v0
+<missing>      4 days ago       ENV GOLANG_VERSION=1.27.4                       0B        buildkit.dockerfile.v0
+<missing>      4 days ago       RUN /bin/sh -c set -eux;  apt-get update;  a…   276MB     buildkit.dockerfile.v0
+<missing>      4 days ago       RUN /bin/sh -c set -eux;  apt-get update;  a…   185MB     buildkit.dockerfile.v0
+<missing>      4 days ago       RUN /bin/sh -c set -eux;  apt-get update;  a…   60.2MB    buildkit.dockerfile.v0
+<missing>      5 days ago       # debian.sh --arch 'amd64' out/ 'trixie' '@1…   120MB     debuerreotype 0.17
+(kod: 0)
+$ docker run --rm bozor:oddiy du -sh /root/.cache/go-build /go/pkg/mod /api
+142M	/root/.cache/go-build
+63M	/go/pkg/mod
+16M	/api
+(kod: 0)
+$ docker run --rm bozor:oddiy go env CGO_ENABLED
+1
+(kod: 0)
+$ docker run --rm bozor:oddiy cat /src/.env
+# Nusxa oling: cp .env.example .env — haqiqiy qiymatlar faqat .env'da (u gitga tushmaydi).
+PORT=8765
+DATABASE_URL=postgres://bozor:bozor-lab@localhost:5584/bozor
+(kod: 0)
+
+== 2. .dockerignore
+$ cat .dockerignore
+.env
+.git
+/api
+(kod: 0)
+$ docker build -q -t bozor:oddiy -f Dockerfile.oddiy . && docker run --rm bozor:oddiy cat /src/.env
+sha256:daea224ceba9866f4409772bee3ae99f41e04aaab63a5a35e276632e3033e29c
+cat: /src/.env: No such file or directory
+(kod: 1)
+$ docker run --rm bozor:oddiy ls -a /src
+.
+..
+.dockerignore
+.env.example
+.gitignore
+Dockerfile
+Dockerfile.oddiy
+boshqa
+cmd
+compose.yaml
+go.mod
+go.sum
+internal
+migrate.go
+migrations
+seed.sql
+(kod: 0)
+
+== 3. kesh-1: Dockerfile.oddiy, bitta qator oʻzgardi
+$ echo '// kesh sinovi' >> cmd/api/handlers.go
+(kod: 0)
+$ docker build --progress=plain -t bozor:oddiy -f Dockerfile.oddiy .
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.oddiy
+#1 transferring dockerfile: 126B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/golang:1.27
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 55B done
+#3 DONE 0.0s
+
+#4 [1/4] FROM docker.io/library/golang:1.27
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 13.26kB done
+#5 DONE 0.0s
+
+#6 [2/4] WORKDIR /src
+#6 CACHED
+
+#7 [3/4] COPY . .
+#7 DONE 0.1s
+
+#8 [4/4] RUN go build -o /api ./cmd/api
+#8 0.183 go: downloading golang.org/x/time v0.16.0
+#8 0.184 go: downloading github.com/jackc/pgx/v5 v5.13.0
+#8 0.230 go: downloading golang.org/x/crypto v0.59.0
+#8 1.591 go: downloading golang.org/x/sys v0.50.0
+#8 1.664 go: downloading github.com/jackc/puddle/v2 v2.2.3
+#8 1.664 go: downloading github.com/jackc/pgpassfile v1.0.0
+#8 1.664 go: downloading golang.org/x/text v0.44.0
+#8 1.664 go: downloading github.com/jackc/pgservicefile v0.0.0-20240606120523-5a60cdf6a761
+#8 2.330 go: downloading golang.org/x/sync v0.25.0
+#8 DONE 13.2s
+
+#9 exporting to image
+#9 exporting layers
+#9 exporting layers 0.6s done
+#9 writing image sha256:4d1380386a8f27bdd2dd83ad17e2a144d70d970eab331977f45921aefaf0d5b7 done
+#9 naming to docker.io/library/bozor:oddiy done
+#9 DONE 0.7s
+(kod: 0)
+
+== 4. multi-stage
+# 1-bosqich: yigʻish. Go kompilyatori faqat shu bosqichda.
+FROM golang:1.27 AS build
+WORKDIR /src
+COPY go.mod go.sum ./
+RUN go mod download
+COPY . .
+RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /api ./cmd/api
+
+# 2-bosqich: ishga tushirish. Faqat binary; root emas.
+FROM gcr.io/distroless/static-debian13:nonroot
+COPY --from=build /api /api
+USER nonroot:nonroot
+ENTRYPOINT ["/api"]
+$ docker build -q -t bozor:distroless . && docker images bozor
+sha256:7815ece267f9435f6a35a9cee89031fcbb47e333c4ea6ca58427c1f5ec7f7fa5
+IMAGE              ID             DISK USAGE   CONTENT SIZE   EXTRA
+bozor:ci           b6d6a43e90b0       14.4MB             0B        
+bozor:distroless   7815ece267f9       13.9MB             0B        
+bozor:oddiy        4d1380386a8f        1.1GB             0B        
+(kod: 0)
+$ echo '// kesh sinovi' >> cmd/api/handlers.go && docker build --progress=plain -t bozor:distroless .
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 433B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for gcr.io/distroless/static-debian13:nonroot
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/golang:1.27
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 55B done
+#4 DONE 0.0s
+
+#5 [build 1/6] FROM docker.io/library/golang:1.27
+#5 DONE 0.0s
+
+#6 [stage-1 1/2] FROM gcr.io/distroless/static-debian13:nonroot
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 transferring context: 13.27kB done
+#7 DONE 0.0s
+
+#8 [build 3/6] COPY go.mod go.sum ./
+#8 CACHED
+
+#9 [build 2/6] WORKDIR /src
+#9 CACHED
+
+#10 [build 4/6] RUN go mod download
+#10 CACHED
+
+#11 [build 5/6] COPY . .
+#11 DONE 0.0s
+
+#12 [build 6/6] RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /api ./cmd/api
+#12 DONE 10.0s
+
+#13 [stage-1 2/2] COPY --from=build /api /api
+#13 CACHED
+
+#14 exporting to image
+#14 exporting layers done
+#14 writing image sha256:74cad2a81fa30b746842b7946af218ca442c441de5f24f4cdc4dd02fe16820d7 done
+#14 naming to docker.io/library/bozor:distroless done
+#14 DONE 0.0s
+(kod: 0)
+$ docker history bozor:distroless
+IMAGE          CREATED         CREATED BY                                      SIZE      COMMENT
+74cad2a81fa3   7 minutes ago   ENTRYPOINT ["/api"]                             0B        buildkit.dockerfile.v0
+<missing>      7 minutes ago   USER nonroot:nonroot                            0B        buildkit.dockerfile.v0
+<missing>      7 minutes ago   COPY /api /api # buildkit                       11.5MB    buildkit.dockerfile.v0
+<missing>      N/A             bazel build //common:cacerts_debian13_amd64_…   258kB     
+<missing>      N/A             bazel build //common:os_release_debian13        344B      
+<missing>      N/A             bazel build //static:nsswitch                   497B      
+<missing>      N/A             bazel build //common:tmp                        0B        
+<missing>      N/A             bazel build //common:group                      64B       
+<missing>      N/A             bazel build //common:home                       0B        
+<missing>      N/A             bazel build //common:passwd                     149B      
+<missing>      N/A             bazel build //common:rootfs                     0B        
+<missing>      N/A             bazel build @trixie//media-types/amd64:data_…   88.8kB    
+<missing>      N/A             bazel build @trixie//tzdata-legacy/amd64:dat…   824kB     
+<missing>      N/A             bazel build @trixie//tzdata/amd64:data_statu…   757kB     
+<missing>      N/A             bazel build @trixie//netbase/amd64:data_stat…   23.2kB    
+<missing>      N/A             bazel build @trixie//base-files/amd64:data_s…   422kB     
+(kod: 0)
+$ docker inspect -f '{{.Config.User}} {{.Config.Entrypoint}}' bozor:distroless
+nonroot:nonroot [/api]
+(kod: 0)
+binary: oddiy 16748019 bayt, -trimpath -s -w 11485344 bayt
+ichida uy papkasi yoʻli: oddiy 1001 marta, -trimpath 0 marta
+
+== 5. scratch
+$ docker build -q -t bozor:scratch -f boshqa/Dockerfile.scratch-xato . && docker run --rm bozor:scratch
+sha256:4e029c5d6d85a274af536c9f5c81bb80cad1154ce24bf020d4de8658342756fe
+docker: Error response from daemon: unable to find user nonroot: no matching entries in passwd file
+
+Run 'docker run --help' for more information
+(kod: 125)
+$ grep -E '^(FROM|USER)' boshqa/Dockerfile.scratch
+FROM golang:1.27 AS build
+FROM scratch
+USER 65532:65532
+(kod: 0)
+$ docker build -q -t bozor:scratch -f boshqa/Dockerfile.scratch . && docker run --rm bozor:scratch
+sha256:c66988c45c6086fc6cf0bc07b789ab8ab99a2a9fd9dee093ced63c6f089f6850
+xato: DATABASE_URL qoʻyilmagan: .env.example'ga qarang
+(kod: 1)
+$ docker images bozor
+IMAGE              ID             DISK USAGE   CONTENT SIZE   EXTRA
+bozor:ci           b6d6a43e90b0       14.4MB             0B        
+bozor:distroless   74cad2a81fa3       13.9MB             0B        
+bozor:oddiy        4d1380386a8f        1.1GB             0B        
+bozor:scratch      c66988c45c60       11.5MB             0B        
+(kod: 0)
+
+== 5b. shell shakli: ENTRYPOINT /api (kvadrat qavssiz)
+$ docker build -q -t bozor:shell -f boshqa/Dockerfile.shell . && docker run --rm bozor:shell
+sha256:a1abf9d8553cdc14de50d8aff1b91377a83c4beeac98e59229d74727002b10ff
+docker: Error response from daemon: failed to create task for container: failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: error during container init: exec: "/bin/sh": stat /bin/sh: no such file or directory
+
+Run 'docker run --help' for more information
+(kod: 127)
+$ docker inspect -f '{{.Config.Entrypoint}}' bozor:shell
+[/bin/sh -c /api]
+(kod: 0)
+
+== 6. cgo
+$ docker build -q -t bozor:cgo -f boshqa/Dockerfile.cgo . && docker run --rm bozor:cgo
+sha256:35196b688b539f4b2aa5fff172f88f33308eaca6c873fe62dd1ee6e9ef7d0549
+exec /api: no such file or directory
+(kod: 255)
+$ docker build -q --target build -t bozor:cgo-build -f boshqa/Dockerfile.cgo . && docker run --rm bozor:cgo-build ldd /api
+sha256:0141d29f674f8afdee8aaf4a13582d47296727c107f1b37bcf02b6d24b1da8f6
+	linux-vdso.so.1 (0x0000783bd78ca000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x0000783bd76cb000)
+	/lib64/ld-linux-x86-64.so.2 (0x0000783bd78cc000)
+(kod: 0)
+$ docker run --rm bozor:cgo-build go env CGO_ENABLED
+1
+(kod: 0)
+
+== 7. compose
+$ docker compose up -d --build --wait
+ Image gb804-api Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 486B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 433B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/golang:1.27
+#3 DONE 0.0s
+
+#4 [internal] load metadata for gcr.io/distroless/static-debian13:nonroot
+#4 DONE 0.0s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 55B done
+#5 DONE 0.0s
+
+#6 [build 1/6] FROM docker.io/library/golang:1.27
+#6 DONE 0.0s
+
+#7 [stage-1 1/2] FROM gcr.io/distroless/static-debian13:nonroot
+#7 DONE 0.0s
+
+#8 [internal] load build context
+#8 transferring context: 13.37kB done
+#8 DONE 0.0s
+
+#9 [build 3/6] COPY go.mod go.sum ./
+#9 CACHED
+
+#10 [build 2/6] WORKDIR /src
+#10 CACHED
+
+#11 [build 4/6] RUN go mod download
+#11 CACHED
+
+#12 [build 5/6] COPY . .
+#12 DONE 0.0s
+
+#13 [build 6/6] RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /api ./cmd/api
+#13 DONE 9.9s
+
+#14 [stage-1 2/2] COPY --from=build /api /api
+#14 CACHED
+
+#15 exporting to image
+#15 exporting layers done
+#15 writing image sha256:aeae95c7b2a1713644e6bb743d25229dc990b6227bc168e46e6576b5f596f7c3 done
+#15 naming to docker.io/library/gb804-api done
+#15 DONE 0.0s
+
+#16 resolving provenance for metadata file
+#16 DONE 0.0s
+ Image gb804-api Built 
+ Network gb804_default Creating 
+ Network gb804_default Creating 
+ Volume gb804_pgdata Creating 
+ Volume gb804_pgdata Creating 
+ Volume gb804_pgdata Created 
+ Volume gb804_pgdata Created 
+ Network gb804_default Created 
+ Network gb804_default Created 
+ Container gb804-db-1 Creating 
+ Container gb804-db-1 Created 
+ Container gb804-api-1 Creating 
+ Container gb804-api-1 Created 
+ Container gb804-db-1 Starting 
+ Container gb804-db-1 Started 
+ Container gb804-db-1 Waiting 
+ Container gb804-db-1 Healthy 
+ Container gb804-api-1 Starting 
+ Container gb804-api-1 Started 
+ Container gb804-db-1 Waiting 
+ Container gb804-api-1 Waiting 
+ Container gb804-api-1 Healthy 
+ Container gb804-db-1 Healthy 
+(kod: 0)
+$ curl -s localhost:8784/health
+ok
+(kod: 0)
+$ docker compose top api
+SERVICE  #   UID    PID      PPID     C   STIME  TTY  TIME      CMD
+api      1   65532  1715672  1715647  15  19:05  ?    00:00:00  /api
+(kod: 0)
+$ docker compose logs api
+api-1  | {"time":"2026-11-28T14:05:21.619860876Z","level":"INFO","msg":"config","config":{"addr":":8765","db":"db:5432/bozor"}}
+api-1  | {"time":"2026-11-28T14:05:21.635171003Z","level":"INFO","msg":"bozor API ishga tushdi","addr":":8765"}
+api-1  | {"time":"2026-11-28T14:05:22.042731584Z","level":"INFO","msg":"soʻrov","request_id":"3VIM3L5BVAOICJIA22BTWFUCBM","method":"GET","path":"/health","status":200,"dur":16328}
+(kod: 0)
+2026/11/28 19:05:22 goose: successfully migrated database to version: 7
+$ curl -s localhost:8784/products
+[{"id":1,"name":"olma","price":1200000,"stock":40},{"id":2,"name":"non","price":400000,"stock":3},{"id":3,"name":"choy","price":2500000,"stock":8},{"id":4,"name":"oʻrik","price":3500000,"stock":2}]
+(kod: 0)
+
+== 7b. stop: sekin soʻrov paytida
+$ curl -sS 'localhost:8784/health?sekin=3s'
+$ time docker compose stop api
+ Container gb804-api-1 Stopping 
+ok
+(kod: 0)
+ Container gb804-api-1 Stopped 
+
+real	0m2.609s
+user	0m0.068s
+sys	0m0.029s
+(kod: 0)
+$ docker compose logs api | tail -n 3
+api-1  | {"time":"2026-11-28T14:05:23.824171376Z","level":"INFO","msg":"toʻxtash boshlandi"}
+api-1  | {"time":"2026-11-28T14:05:25.743268424Z","level":"INFO","msg":"soʻrov","request_id":"TGPKWIUFDAGVHCL37LFYE66L2L","method":"GET","path":"/health","status":200,"dur":3001000568}
+api-1  | {"time":"2026-11-28T14:05:25.965439057Z","level":"INFO","msg":"toʻxtadi"}
+(kod: 0)
+$ docker compose ps -a api --format '{{.Name}} {{.Status}}'
+gb804-api-1 Exited (0) Less than a second ago
+(kod: 0)
+
+== 8. vazifa
+$ go test ./cmd/api -run Health
+--- FAIL: TestHealthOK (0.00s)
+    health_test.go:23: server 200 «ok» qaytardi, healthCheck esa xato berdi: healthCheck hali yozilmagan
+          kutilgan nil (TASK.md, 1-qadam)
+--- FAIL: TestHealthStatus (0.00s)
+    health_test.go:35: server 503 qaytardi, healthCheck: healthCheck hali yozilmagan
+          kutilgan xato, matnida «503» (TASK.md, 1-qadam: resp.StatusCode)
+--- FAIL: TestHealthCompose (0.00s)
+    health_test.go:100: compose.yaml: api xizmatida healthcheck yoʻq yoki u «/api health»ni ishga tushirmaydi.
+          kutilgan: healthcheck: test: ["CMD", "/api", "health"] (TASK.md, 3-qadam)
+          hozir api:
+            build: .
+            environment:
+              DATABASE_URL: postgres://bozor:${POSTGRES_PASSWORD:-bozor-lab}@db:5432/bozor
+            ports:
+              - "127.0.0.1:8784:8765"
+            depends_on:
+              db:
+                condition: service_healthy
+            stop_grace_period: 10s # SIGTERM'dan keyin SIGKILL'gacha; shutdownTimeout (8 s) undan qisqa boʻlishi shart
+        
+FAIL
+FAIL	github.com/abdurahmon27/bozor/cmd/api	0.090s
+FAIL
+(kod: 1)
+$ go test ./cmd/api -run Health
+ok  	github.com/abdurahmon27/bozor/cmd/api	0.289s
+(kod: 0)
+$ docker compose up -d --build --wait
+ Image gb804-api Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 486B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 433B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for gcr.io/distroless/static-debian13:nonroot
+#3 DONE 0.0s
+
+#4 [internal] load metadata for docker.io/library/golang:1.27
+#4 DONE 0.0s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 55B done
+#5 DONE 0.0s
+
+#6 [stage-1 1/2] FROM gcr.io/distroless/static-debian13:nonroot
+#6 DONE 0.0s
+
+#7 [build 1/6] FROM docker.io/library/golang:1.27
+#7 DONE 0.0s
+
+#8 [internal] load build context
+#8 transferring context: 5.69kB 0.0s done
+#8 DONE 0.0s
+
+#9 [build 2/6] WORKDIR /src
+#9 CACHED
+
+#10 [build 3/6] COPY go.mod go.sum ./
+#10 CACHED
+
+#11 [build 4/6] RUN go mod download
+#11 CACHED
+
+#12 [build 5/6] COPY . .
+#12 DONE 1.2s
+
+#13 [build 6/6] RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /api ./cmd/api
+#13 DONE 33.1s
+
+#14 [stage-1 2/2] COPY --from=build /api /api
+#14 CACHED
+
+#15 exporting to image
+#15 exporting layers done
+#15 writing image sha256:4f8c167ee021263016d84aa7846138cc034115398a21c0be98382c147dc32397 0.0s done
+#15 naming to docker.io/library/gb804-api 0.0s done
+#15 DONE 0.1s
+
+#16 resolving provenance for metadata file
+#16 DONE 0.1s
+ Image gb804-api Built 
+ Container gb804-db-1 Running 
+ Container gb804-api-1 Recreate 
+ Container gb804-api-1 Recreated 
+ Container gb804-db-1 Waiting 
+ Container gb804-db-1 Healthy 
+ Container gb804-api-1 Starting 
+ Container gb804-api-1 Started 
+ Container gb804-db-1 Waiting 
+ Container gb804-api-1 Waiting 
+ Container gb804-db-1 Healthy 
+ Container gb804-api-1 Healthy 
+(kod: 0)
+$ docker compose ps api --format '{{.Name}} {{.Status}}'
+gb804-api-1 Up 2 seconds (healthy)
+(kod: 0)
+$ docker inspect -f '{{json .State.Health.Log}}' gb804-api-1 | head -c 300; echo
+[{"Start":"2026-11-28T19:06:08.236412802+05:00","End":"2026-11-28T19:06:08.503391649+05:00","ExitCode":0,"Output":""}]
+
+(kod: 0)
+
+== 9. chuqurroq: build keshi (RUN --mount=type=cache)
+7:RUN --mount=type=cache,target=/root/.cache/go-build CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /api ./cmd/api
+$ docker build --progress=plain -t bozor:kesh -f /tmp/tmp.jYY5NRDi6q/Dockerfile.kesh . 2>&1 | grep -E 'go build|DONE [0-9.]+s$' | tail -n 4
+#11 DONE 0.0s
+#12 [build 6/6] RUN --mount=type=cache,target=/root/.cache/go-build CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /api ./cmd/api
+#12 DONE 1.2s
+#14 DONE 0.0s
+(kod: 0)
+
+== tozalash
+bozor:ci
+volume yoʻq

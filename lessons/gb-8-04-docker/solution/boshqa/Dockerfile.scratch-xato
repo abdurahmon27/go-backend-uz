@@ -1,0 +1,16 @@
+# XATO variant (videodagi oraliq savol): Dockerfile'ning oʻzi, faqat 2-bosqich scratch'da. scratch'da /etc/passwd yoʻq,
+# shuning uchun «USER nonroot:nonroot» ishlamaydi:
+#   docker build -q -t bozor:scratch -f boshqa/Dockerfile.scratch-xato . && docker run --rm bozor:scratch
+#   docker: Error response from daemon: unable to find user nonroot: no matching entries in passwd file
+# Tuzatilgani: boshqa/Dockerfile.scratch (USER 65532:65532).
+FROM golang:1.27 AS build
+WORKDIR /src
+COPY go.mod go.sum ./
+RUN go mod download
+COPY . .
+RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /api ./cmd/api
+
+FROM scratch
+COPY --from=build /api /api
+USER nonroot:nonroot
+ENTRYPOINT ["/api"]

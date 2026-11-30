@@ -1,0 +1,15 @@
+# Variant: ikkinchi bosqich scratch'da (boʻm-boʻsh image). Videoda: hajmini solishtirish va oraliq savol.
+# scratch'da /etc/passwd yoʻq, shuning uchun «USER nonroot:nonroot» ishlamaydi («unable to find user nonroot»):
+# foydalanuvchi raqam bilan yoziladi. CA sertifikatlar va vaqt zonalari ham yoʻq: kerak boʻlsa, qoʻlda koʻchiriladi.
+# Yigʻish (papka ildizidan): docker build -t bozor:scratch -f boshqa/Dockerfile.scratch .
+FROM golang:1.27 AS build
+WORKDIR /src
+COPY go.mod go.sum ./
+RUN go mod download
+COPY . .
+RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /api ./cmd/api
+
+FROM scratch
+COPY --from=build /api /api
+USER 65532:65532
+ENTRYPOINT ["/api"]
