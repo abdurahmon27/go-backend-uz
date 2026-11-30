@@ -92,7 +92,7 @@ func (w *worker) loop(ctx context.Context) {
 	for ctx.Err() == nil {
 		j, err := jobs.Claim(ctx, w.pool, w.name, w.lease)
 		if err != nil {
-			w.idle(ctx, err) // ErrEmpty: navbat boʻsh; boshqa xato — log'ga
+			w.idle(ctx, err) // ErrEmpty: tayyor job yoʻq; boshqa xato — log'ga
 			continue
 		}
 		w.process(j)

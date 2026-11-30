@@ -8,9 +8,9 @@ Kurs: **Go backend: noldan guru'gacha** · loyiha: **bozor** · video: YouTube'd
 > hol; `GOTOOLCHAIN=local` qoʻygan boʻlsangiz, Go'ni go.dev/dl'dan yangilang.
 
 9-modulning ("ishonchli backend") birinchi darsi. GB-8.03'da buyurtma cheki goroutine'da ketardi va server toʻxtashda
-uni kutardi (`a.bg.Go` + `waitBG`). Bu faqat jarayon **oʻzi** toʻxtaganda ishlaydi. `kill -9` (SIGKILL), xotira tugashi,
+uni muddatgacha kutardi (`a.bg.Go` + `waitBG`); ish shu muddat ichida tugashi kerak. `kill -9` (SIGKILL), xotira tugashi,
 server oʻchishi yoki Shutdown muddati tugashida chek yoʻqoladi va buni hech kim bilmaydi: buyurtma bazada, chekning izi
-yoʻq. Bu darsda:
+yoʻq. Chek yuborish bu yerda simulyatsiya: kutish va `chek yuborildi` log qatori. Bu darsda:
 
 1. yoʻqolishni haqiqatda koʻrish: `./buyurtma.sh 8791 && pkill -9 -x api` → `201`, log'da `chek yuborildi` yoʻq,
    `kod: 137` (128 + 9), buyurtma esa bazada;
@@ -77,7 +77,8 @@ $ docker compose exec db psql -c 'SELECT id, status FROM orders ORDER BY id DESC
 `chek yuborildi` qatori yoʻq: `sendReceipt` 2 soniya kutardi, jarayon esa birinchi millisekundlarda oʻldi. `137` =
 128 + 9: jarayonni 9-signal (SIGKILL) oʻldirdi (shell shunday yozadi). SIGKILL'ni dastur ushlay olmaydi: `defer`,
 Shutdown, `waitBG` — hech biri ishlamaydi. Xuddi shu natija: xotira tugab yadro jarayonni oʻldirsa (OOM killer), server
-oʻchsa, `docker stop` 10 soniyadan keyin SIGKILL yuborsa yoki Shutdown muddati (`shutdownTimeout`) tugasa.
+oʻchsa yoki `docker stop` 10 soniyadan keyin SIGKILL yuborsa ham tugamagan ish yoʻqoladi. Shutdown muddati
+(`shutdownTimeout`) tugashi SIGKILL emas: dastur oʻzi chiqadi, qolgan goroutine'lar kutilmaydi.
 
 **2. jobs jadvali.**
 
@@ -98,9 +99,9 @@ CREATE INDEX jobs_ready_idx ON jobs (id) WHERE status IN ('kutmoqda', 'ishlanmoq
 
 `jsonb` — Postgres JSON'ni tekshirib, ikkilik (decomposed binary) shaklda saqlaydi: qayta tahlil qilmasdan
 oʻqiladi (kalitlar tartibi, boʻsh joylar va takroriy kalitlar saqlanmaydi). `timestamptz` — aniq lahza, UTC'da
-saqlanadi (GB-6.04). Indeks **partial**: unda faqat bajarilmagan qatorlar bor, shuning uchun bajarilganlar koʻpaygani
-bilan u kattalashmaydi (kelajakdagi `run_at` yoki band qatorlar baribir koʻrib oʻtiladi: navbat katta boʻlsa,
-`EXPLAIN` bilan oʻlchang).
+saqlanadi (GB-6.04). **Partial** indeks faqat `kutmoqda` / `ishlanmoqda` holatlarini qamraydi; jismoniy hajmi
+oʻzgarmas emas: eski versiyalar va boʻsh joy qolishi mumkin. Kelajakdagi `run_at` yoki band qatorlar baribir
+koʻrib oʻtiladi: navbat katta boʻlsa, `EXPLAIN` bilan oʻlchang.
 
 `PlaceOrder` (`internal/store/orders.go`), `COMMIT`dan oldin:
 
@@ -214,11 +215,11 @@ $ ./worker -nom A -lease 10s                                                    
 ```
 
 `Claim`ning `WHERE`i: `(status = 'kutmoqda' AND run_at <= now()) OR (status = 'ishlanmoqda' AND locked_at < now() -
-$1::interval)`. `$1` — Go'dagi `time.Duration` (pgx uni `interval`ga aylantiradi). Vaqtni Postgres'ning `now()`i
+$1::interval)`. `$1` — qayta olayotgan worker'ning lease qiymati, Go'dagi `time.Duration` (pgx uni `interval`ga aylantiradi). Vaqtni Postgres'ning `now()`i
 hisoblaydi: worker'lar soatining farqi rol oʻynamaydi.
 
-**At-least-once.** B chekni yuborib, `Done`ga ulgurmay oʻlsa, A uni yana yuboradi: har job **kamida** bir marta
-bajariladi, baʼzan ikki marta. Shuning uchun ish idempotent boʻlsin (GB-9.03: idempotency key); boshqa tizimga
+**At-least-once.** B chekni yuborib, `Done`ga ulgurmay oʻlsa, A uni yana yuborishi mumkin. Takror bajarilish mumkin; muvaffaqiyat kafolatlanmaydi:
+`MaxAttempts` chegarasida job `xato` holatida qolishi mumkin. Shuning uchun ish idempotent boʻlsin (GB-9.03: idempotency key); boshqa tizimga
 xabar yuborish — transactional outbox (GB-9.04), u shu jadval va shu worker ustiga quriladi.
 
 **Lease uzunligi — kafolat emas.** Lease odatdagi ishdan ancha uzun boʻlsin: aks holda sogʻ worker ishlayotgan job'ni
@@ -239,8 +240,8 @@ kech qolgan worker uni buzolmaydi. Allaqachon yuborilgan chekni esa qaytarib bo�
 - **Soʻrash oʻrniga uygʻotish.** Worker har soniyada `Claim` qiladi (`pollEvery`). `LISTEN`/`NOTIFY` bilan yangi job
   kelganda Postgres worker'ni uygʻotadi; soʻrash baribir zaxira sifatida qoladi (bildirishnoma yoʻqolishi mumkin).
 - **Boshqa yoʻl: transaction ish davomida ochiq.** `BEGIN; SELECT … FOR UPDATE SKIP LOCKED; <ish>; UPDATE … 'bajarildi';
-  COMMIT` — worker oʻlsa ulanish uziladi, Postgres transaction'ni bekor qiladi va qulf darhol yechiladi (lease kerak
-  emas). Narxi: har ishlayotgan job — bitta band ulanish va uzoq ochiq transaction (VACUUM eski qator versiyalarini
+  COMMIT` — ulanish uzilgani aniqlangach, Postgres transaction'ni bekor qilib qulfni yechadi (lease kerak
+  emas); uzilish darhol aniqlanishi shart emas. Narxi: har ishlayotgan job — bitta band ulanish va uzoq ochiq transaction (VACUUM eski qator versiyalarini
   tozalay olmaydi). Qisqa ishlar uchun mos; bu darsdagi lease usuli — tashqi servisga boradigan ishlar uchun.
 - **Tayyor kutubxonalar.** Go'da Postgres ustidagi navbatlar shu gʻoyada: masalan, River (`riverqueue/river`). Ichini
   bilish uchun avval oʻzingiz yozing.
@@ -249,7 +250,8 @@ kech qolgan worker uni buzolmaydi. Allaqachon yuborilgan chekni esa qaytarib bo�
 
 ## Vazifa
 
-[TASK.md](TASK.md): `Done` lease'i tugagan eski worker'ning natijasini yozmasin (`ErrLeaseLost`).
+[TASK.md](TASK.md): `Done` boshqa olishga oʻtgan job uchun eski natijani yozmasin (`ErrLeaseLost`).
+Lease oʻtganining oʻzi yetarli emas: belgi — status va `attempts`.
 
 ```bash
 docker compose up -d --wait db

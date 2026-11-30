@@ -1,4 +1,4 @@
-# Vazifa · GB-9.01: `Done` lease'i tugagan eski worker'ning natijasini yozmasin
+# Vazifa · GB-9.01: `Done` boshqa olishga oʻtgan job uchun eski natijani yozmasin
 
 Videoda worker job'ni `jobs.Claim` bilan oladi: status `ishlanmoqda`, `locked_at = now()`, `attempts` bittaga ortadi.
 Worker oʻlsa yoki osilib qolsa, **lease** tugagach job boshqa worker'ga oʻtadi (`attempts` yana ortadi).
@@ -20,6 +20,8 @@ job hali shu olishniki (status 'ishlanmoqda', attempts = j.Attempts)  → status
 lease tugab, job boshqa worker'ga oʻtgan (attempts boshqa)            → hech narsa yozilmaydi, ErrLeaseLost
 job allaqachon «bajarildi»                                           → hech narsa yozilmaydi, ErrLeaseLost
 ```
+
+Lease oʻtgan, lekin job qayta olinmagan boʻlsa, `Done` qabul qilinadi: tekshiruv vaqtni emas, olish belgisini solishtiradi.
 
 `Claim`, `Enqueue`, `Fail` va `internal/jobs/jobs_test.go`ni oʻzgartirmang.
 

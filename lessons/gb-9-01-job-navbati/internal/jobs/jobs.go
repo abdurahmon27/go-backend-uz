@@ -4,8 +4,8 @@
 // yoziladi: buyurtma bilan bitta transaction'da (Enqueue). Jarayon oʻlsa ham qator qoladi. Uni alohida jarayon —
 // worker (cmd/worker) — oladi (Claim), bajaradi va natijasini yozadi (Done yoki Fail).
 //
-// Kafolat: at-least-once — har job kamida bir marta bajariladi, lekin ba'zan ikki marta (worker ishni qilib,
-// Done'ga ulgurmay oʻlsa, lease tugagach job boshqa worker'ga oʻtadi). Shuning uchun ish idempotent boʻlsin
+// At-least-once modeli: worker ishni qilib, Done'ga ulgurmay oʻlsa, job qayta bajarilishi mumkin.
+// MaxAttempts muvaffaqiyatni kafolatlamaydi: job «xato»da qolishi mumkin. Shuning uchun ish idempotent boʻlsin
 // (GB-9.03); boshqa tizimga xabar yuborish — transactional outbox (GB-9.04).
 package jobs
 
@@ -62,9 +62,9 @@ func Enqueue(ctx context.Context, tx pgx.Tx, kind string, payload any) error {
 // Claim bitta tayyor job'ni oladi va uni worker nomiga lease bilan belgilaydi.
 //
 // Tayyor: «kutmoqda» va vaqti kelgan, yoki «ishlanmoqda», lekin lease tugagan (uni olgan worker oʻlgan yoki
-// osilib qolgan). FOR UPDATE SKIP LOCKED: tanlangan qator shu transaction'ga qulflanadi; boshqa worker'ning
-// SELECT'i qulflangan qatorni kutmaydi, oʻtkazib yuborib keyingisini oladi. Shuning uchun parallel worker'lar
-// bitta job'ni olmaydi. COMMIT'dan keyin qulf yechiladi, lekin status endi «ishlanmoqda»: job band.
+// osilib qolgan). FOR UPDATE SKIP LOCKED qatorni shu transaction'ga qulflaydi; boshqasi uni kutmay, oʻtkazadi:
+// bir xil job'ni shu paytda olmaydi. COMMIT qulfni yechadi; qayta olayotgan worker oʻz lease qiymatini tekshiradi.
+// Muhlat oʻtsa, job hali bajarilayotgan boʻlsa ham qayta olinishi mumkin.
 func Claim(ctx context.Context, pool *pgxpool.Pool, worker string, lease time.Duration) (Job, error) {
 	tx, err := pool.Begin(ctx)
 	if err != nil {

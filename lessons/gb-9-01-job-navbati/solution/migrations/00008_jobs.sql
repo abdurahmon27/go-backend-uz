@@ -12,8 +12,8 @@ CREATE TABLE jobs (
     locked_by text,
     CHECK (status IN ('kutmoqda', 'ishlanmoqda', 'bajarildi', 'xato'))
 );
--- Worker'ning soʻrovi faqat bajarilmagan job'larni qidiradi: indeks ham faqat shularni saqlaydi (partial index),
--- bajarilganlar koʻpaygani bilan u kattalashmaydi.
+-- Partial index faqat kutmoqda / ishlanmoqda holatlarini qamraydi.
+-- Jismoniy hajm oʻzgarmas emas: eski versiyalar va boʻsh joy ham qolishi mumkin.
 CREATE INDEX jobs_ready_idx ON jobs (id) WHERE status IN ('kutmoqda', 'ishlanmoqda');
 
 -- +goose Down
