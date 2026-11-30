@@ -15,6 +15,7 @@ import (
 	"unicode/utf8"
 
 	"github.com/abdurahmon27/bozor/internal/events"
+	"github.com/abdurahmon27/bozor/internal/idem"
 	"github.com/abdurahmon27/bozor/internal/jobs"
 	"github.com/abdurahmon27/bozor/internal/outbox"
 	"github.com/jackc/pgx/v5"
@@ -182,8 +183,9 @@ func (s *Store) Delete(ctx context.Context, id int64) error {
 
 // PlaceOrder userID foydalanuvchisi uchun buyurtmani bitta transaction'da yozadi (GB-5.07, GB-5.10): WriteOrder'dagi
 // yozuvlar; GB-9.01: «chek» job'i (jobs.Enqueue); GB-9.04: yetkazish servisi uchun order.created event'i (outbox.Add).
+// GB-9.03: claim nil boʻlmasa, saqlangan javob ham shu transaction ichida yoziladi (claim.Finish).
 // Hammasi birga COMMIT boʻladi yoki birga bekor boʻladi: buyurtma bor-u event yoʻq holat boʻlmaydi.
-func (s *Store) PlaceOrder(ctx context.Context, userID int64, note string, items []OrderItem) (Order, error) {
+func (s *Store) PlaceOrder(ctx context.Context, userID int64, claim *idem.Claim, note string, items []OrderItem) (Order, error) {
 	tx, err := s.pool.Begin(ctx)
 	if err != nil {
 		return Order{}, err
@@ -204,6 +206,16 @@ func (s *Store) PlaceOrder(ctx context.Context, userID int64, note string, items
 	err = jobs.Enqueue(ctx, tx, "chek", jobs.Receipt{OrderID: o.ID})
 	if err != nil {
 		return Order{}, err
+	}
+	// GB-9.03: javob kalit bilan, shu transaction'da: buyurtma bor — javobi ham bor.
+	if claim != nil {
+		resp, err := idem.Created(o)
+		if err != nil {
+			return Order{}, err
+		}
+		if err := claim.Finish(ctx, tx, resp); err != nil {
+			return Order{}, err
+		}
 	}
 	if err := tx.Commit(ctx); err != nil {
 		return Order{}, err

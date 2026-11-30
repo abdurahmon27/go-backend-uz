@@ -24,6 +24,7 @@ import (
 	"syscall"
 	"time"
 
+	"github.com/abdurahmon27/bozor/internal/idem"
 	"github.com/abdurahmon27/bozor/internal/jobs"
 	"github.com/abdurahmon27/bozor/internal/retry"
 	"github.com/abdurahmon27/bozor/internal/sms"
@@ -32,6 +33,9 @@ import (
 
 // pollEvery — navbat boʻsh boʻlsa, keyingi Claim'gacha kutish.
 const pollEvery = time.Second
+
+// cleanupEvery — muddati oʻtgan idempotency kalitlarini oʻchirish oraligʻi (GB-9.03, idem.Cleanup).
+const cleanupEvery = time.Minute
 
 func main() {
 	err := run(os.Args[1:])
@@ -99,15 +103,35 @@ func run(args []string) error {
 	return nil
 }
 
-// loop — job olish, bajarish, natijani yozish; ctx bekor boʻlguncha.
+// loop — job olish, bajarish, natijani yozish; ctx bekor boʻlguncha. GB-9.03: daqiqada bir marta muddati oʻtgan
+// idempotency kalitlarini ham tozalaydi (bir nechta worker boʻlsa, har biri: DELETE takrorlansa zarari yoʻq).
 func (w *worker) loop(ctx context.Context) {
+	var cleaned time.Time
 	for ctx.Err() == nil {
+		if time.Since(cleaned) >= cleanupEvery {
+			w.cleanup(ctx)
+			cleaned = time.Now()
+		}
 		j, err := jobs.Claim(ctx, w.pool, w.name, w.lease)
 		if err != nil {
 			w.idle(ctx, err) // ErrEmpty: tayyor job yoʻq; boshqa xato — log'ga
 			continue
 		}
 		w.process(j)
+	}
+}
+
+// cleanup — muddati oʻtgan Idempotency-Key qatorlari (idem.TTL — 24 soat, «jarayonda» qolganlar idem.Lease).
+func (w *worker) cleanup(ctx context.Context) {
+	n, err := idem.Cleanup(ctx, w.pool)
+	if err != nil {
+		if ctx.Err() == nil {
+			w.log.Error("kalitlar tozalanmadi", "err", err)
+		}
+		return
+	}
+	if n > 0 {
+		w.log.Info("eski kalitlar oʻchirildi", "soni", n)
 	}
 }
 

@@ -143,7 +143,7 @@ func (d *demo) publishThenCommit(ctx context.Context) error {
 
 // withOutbox — store.PlaceOrder: buyurtma va event bitta COMMIT'da. Yetkazish servisiga bu yerda hech narsa ketmaydi.
 func (d *demo) withOutbox(ctx context.Context) error {
-	o, err := store.New(d.pool).PlaceOrder(ctx, jasur, note, items)
+	o, err := store.New(d.pool).PlaceOrder(ctx, jasur, nil, note, items)
 	if err != nil {
 		return err
 	}

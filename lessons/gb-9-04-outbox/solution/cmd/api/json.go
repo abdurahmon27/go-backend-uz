@@ -3,6 +3,7 @@ package main
 // JSON kirish va chiqish (GB-4.06): qat'iy oʻqish va limit. Xato javobi problem.go'da (GB-6.02).
 
 import (
+	"bytes"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -19,6 +20,18 @@ func writeJSON(w http.ResponseWriter, status int, v any) {
 
 // maxBody — body'ning eng katta hajmi, baytda (GB-4.06).
 const maxBody = 4096 // GB-5.10: savatda 20 qatorgacha
+
+// readBody body baytlarini oʻqiydi (eng koʻpi maxBody) va r.Body'ni shu baytlarga qaytaradi: keyin decodeJSON
+// ularni yana oʻqiy oladi (GB-9.03: Idempotency-Key uchun body hash'i kerak). Xato boʻlsa javobni oʻzi yozadi.
+func readBody(w http.ResponseWriter, r *http.Request) ([]byte, bool) {
+	raw, err := io.ReadAll(http.MaxBytesReader(w, r.Body, maxBody))
+	if err != nil {
+		writeError(w, r, fmt.Errorf("%w: %w", errBadJSON, err))
+		return nil, false
+	}
+	r.Body = io.NopCloser(bytes.NewReader(raw))
+	return raw, true
+}
 
 // decodeJSON body'ni dst'ga oʻqiydi: eng koʻpi maxBody bayt, nomaʼlum kalit yoʻq, bitta JSON qiymat.
 // Xato boʻlsa javobni oʻzi yozadi va false qaytaradi: chaqiruvchi darhol return qiladi.

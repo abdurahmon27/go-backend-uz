@@ -1,4 +1,4 @@
-# GB-9.04 laboratoriyasi: bozor (GB-8.07: API + Postgres konteynerda, tiklash mashqi uchun ikkinchi Postgres) + jobs navbati (GB-9.01) + retry (GB-9.02) + outbox va relay (GB-9.04).
+# GB-9.04 laboratoriyasi: bozor (GB-8.07: API + Postgres konteynerda, tiklash mashqi uchun ikkinchi Postgres) + jobs navbati (GB-9.01) + retry (GB-9.02) + idempotency (GB-9.03) + outbox va relay (GB-9.04).
 # Videoda: docker compose up -d --wait db (API kerak boʻlsa: docker compose up -d --build --wait)
 # Hammasini oʻchirish (maʼlumot bilan): docker compose down -v
 name: gb904

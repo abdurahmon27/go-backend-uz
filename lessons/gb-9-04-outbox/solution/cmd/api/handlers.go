@@ -9,12 +9,15 @@ package main
 // Body'li route'lar requireJSON bilan (GB-6.01, 415), u requireUser'ning ichida: avval kimligi, keyin body.
 
 import (
+	"context"
+	"encoding/json"
 	"fmt"
 	"net/http"
 	"strconv"
 	"time"
 	"unicode/utf8"
 
+	"github.com/abdurahmon27/bozor/internal/idem"
 	"github.com/abdurahmon27/bozor/internal/store"
 )
 
@@ -202,7 +205,19 @@ func validateOrder(in orderInput) fieldErrors {
 // createOrder — POST /orders: buyurtma session egasi nomidan yoziladi (currentUser(r).ID), 201.
 // GB-9.01: chek endi goroutine emas: PlaceOrder buyurtma bilan bitta transaction'da «chek» job'ini yozadi
 // (internal/jobs), uni cmd/worker bajaradi. Jarayon javobdan keyin oʻlsa ham chek bazada qoladi.
+// GB-9.03: Idempotency-Key sarlavhasi bor boʻlsa, soʻrov bir marta bajariladi (internal/idem): takrorga
+// saqlangan javob, boshqa body bilan kelgan kalitga 422, hali bajarilayotgan kalitga 409. Sarlavhasiz soʻrov
+// avvalgidek ishlaydi (eski mijozlar buzilmaydi).
 func (a *api) createOrder(w http.ResponseWriter, r *http.Request) {
+	key, err := idem.FromRequest(r) // Idempotency-Key: "…" → kalit; sarlavha yoʻq → ""
+	if err != nil {
+		writeError(w, r, err) // 400: notoʻgʻri kalit
+		return
+	}
+	raw, ok := readBody(w, r) // hash uchun body baytlari; r.Body qayta oʻqiladi
+	if !ok {
+		return
+	}
 	var in orderInput
 	if !decodeJSON(w, r, &in) {
 		return
@@ -211,17 +226,60 @@ func (a *api) createOrder(w http.ResponseWriter, r *http.Request) {
 		writeError(w, r, f)
 		return
 	}
+	uid := currentUser(r).ID
+	var claim *idem.Claim // nil — kalitsiz soʻrov
+	if key != "" {
+		c, saved, err := idem.Begin(r.Context(), a.st.Pool(), uid, key, idem.Hash(raw))
+		if err != nil {
+			writeError(w, r, err) // ErrInProgress → 409, ErrMismatch → 422
+			return
+		}
+		if saved != nil {
+			writeSaved(w, saved) // takror: oʻsha kod, oʻsha baytlar
+			return
+		}
+		claim = &c
+	}
 	items := make([]store.OrderItem, len(in.Items))
 	for i, it := range in.Items {
 		items[i] = store.OrderItem{ProductID: it.ProductID, Quantity: it.Quantity}
 	}
-	o, err := a.st.PlaceOrder(r.Context(), currentUser(r).ID, in.Note, items)
+	// Buyurtma ishi idem.Lease'dan ancha qisqa muddatda tugasin: kalit egasi tirikligida boshqaga oʻtmasin.
+	ctx, cancel := context.WithTimeout(r.Context(), orderTimeout)
+	defer cancel()
+	o, err := a.st.PlaceOrder(ctx, uid, claim, in.Note, items)
 	if err != nil {
+		if claim != nil {
+			// Buyurtma yozilmadi: kalit boʻshatiladi, qayta urinish yangidan bajariladi. Mijoz uzilgan boʻlsa ham
+			// (r.Context() bekor) DELETE ketishi kerak: WithoutCancel (GB-7.07), lekin cheksiz emas.
+			rctx, rcancel := context.WithTimeout(context.WithoutCancel(r.Context()), 2*time.Second)
+			if err := claim.Release(rctx, a.st.Pool()); err != nil {
+				loggerFrom(r.Context()).Error("kalit boʻshatilmadi", "err", err)
+			}
+			rcancel()
+		}
 		writeError(w, r, err)
 		return
 	}
 	w.Header().Set("Location", fmt.Sprintf("/orders/%d", o.ID))
 	writeJSON(w, http.StatusCreated, o)
+}
+
+// orderTimeout — buyurtma ishining (PlaceOrder) eng koʻp vaqti; idem.Lease (1 daqiqa) undan ancha uzun.
+const orderTimeout = 20 * time.Second
+
+// writeSaved — saqlangan javobni qaytaradi: oʻsha status va oʻsha body baytlari (idem.Created ularni writeJSON
+// kabi yozgan). Location body'dagi id'dan tiklanadi.
+func writeSaved(w http.ResponseWriter, saved *idem.Response) {
+	var o struct {
+		ID int64 `json:"id"`
+	}
+	if json.Unmarshal(saved.Body, &o) == nil && o.ID > 0 {
+		w.Header().Set("Location", fmt.Sprintf("/orders/%d", o.ID))
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(saved.Code)
+	w.Write(saved.Body)
 }
 
 // getOrder — GET /orders/{id}: faqat oʻz buyurtmangiz. Begona yoki yoʻq buyurtma → 404 (authz.go).

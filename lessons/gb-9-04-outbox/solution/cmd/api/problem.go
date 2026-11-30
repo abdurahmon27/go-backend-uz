@@ -5,6 +5,8 @@ package main
 // GB-6.03: 422 (fieldErrors) va 409 (email band). GB-6.04: login va session xatolari — 401 Unauthorized.
 // GB-6.06: rol yetmasa — 403 Forbidden; begona buyurtma — 404, xuddi yoʻq buyurtma kabi.
 // GB-6.07: boshqa origin'dan kelgan POST — 403; login urinishlari koʻp — 429 (ratelimit.go, writeProblem'ni oʻzi chaqiradi).
+// GB-9.03: Idempotency-Key — hali bajarilmoqda 409 (+ Retry-After), boshqa body bilan 422 (IETF draft 2.7);
+// formati notoʻgʻri kalit 400 (draft 5: kalitni formatiga qarab tekshiring).
 
 import (
 	"encoding/json"
@@ -12,6 +14,7 @@ import (
 	"fmt"
 	"net/http"
 
+	"github.com/abdurahmon27/bozor/internal/idem"
 	"github.com/abdurahmon27/bozor/internal/store"
 )
 
@@ -74,6 +77,14 @@ func problemFor(err error) problem {
 		return newProblem(http.StatusForbidden, "bu amal uchun ruxsat yoʻq")
 	case errors.Is(err, errCrossOrigin): // GB-6.07: CSRF tekshiruvi
 		return newProblem(http.StatusForbidden, "boshqa saytdan kelgan soʻrov")
+	case errors.Is(err, idem.ErrInProgress), errors.Is(err, idem.ErrLost): // GB-9.03, IETF draft 2.7
+		return problem{Type: "/problems/idempotency-in-progress", Title: "Kalit band", Status: http.StatusConflict,
+			Detail: "shu Idempotency-Key bilan soʻrov hali bajarilmoqda: biroz kutib, oʻsha kalit bilan qayta yuboring"}
+	case errors.Is(err, idem.ErrMismatch): // GB-9.03, IETF draft 2.7
+		return problem{Type: "/problems/idempotency-key-reused", Title: "Kalit boshqa soʻrovda ishlatilgan",
+			Status: http.StatusUnprocessableEntity, Detail: "bu Idempotency-Key boshqa body bilan ishlatilgan: yangi buyurtmaga yangi kalit"}
+	case errors.Is(err, idem.ErrBadKey): // IETF draft 5: format tekshiruvi
+		return newProblem(http.StatusBadRequest, "Idempotency-Key: 1–255 belgi, faqat koʻrinadigan ASCII (masalan, UUID)")
 	case errors.Is(err, store.ErrOrderNotFound): // GB-6.06: yoʻq ham, begona ham — bir xil javob
 		return newProblem(http.StatusNotFound, "bunday buyurtma yoʻq")
 	case errors.Is(err, store.ErrNotFound):
@@ -126,6 +137,9 @@ func problemFor(err error) problem {
 //     matnida email yoʻq (store.go), soʻrovni request_id topadi.
 func writeError(w http.ResponseWriter, r *http.Request, err error) {
 	p := problemFor(err)
+	if p.Type == "/problems/idempotency-in-progress" {
+		w.Header().Set("Retry-After", "1") // GB-9.03: birinchi soʻrov tugashini biroz kutib, oʻsha kalit bilan qayta
+	}
 	logger := loggerFrom(r.Context())
 	if p.Status >= 500 {
 		logger.Error("ichki xato", "status", p.Status, "err", err)

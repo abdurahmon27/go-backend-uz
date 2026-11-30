@@ -26,7 +26,7 @@ import (
 
 // tables — bozor'ning maʼlumot jadvallari (migrations/). goose_db_version alohida: Version maydoni.
 // Nomlar SQL matniga qoʻshiladi, shuning uchun faqat shu roʻyxatdan keladi, hech qachon tashqaridan emas.
-var tables = []string{"users", "products", "orders", "order_items", "sessions", "jobs", "outbox"} // jobs: GB-9.01, outbox: GB-9.04
+var tables = []string{"users", "products", "orders", "order_items", "sessions", "jobs", "idempotency_keys", "outbox"} // jobs: GB-9.01, idempotency_keys: GB-9.03, outbox: GB-9.04
 
 // snapshot — bitta bazaning holati.
 type snapshot struct {

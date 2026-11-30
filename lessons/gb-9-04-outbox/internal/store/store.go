@@ -64,6 +64,11 @@ func New(pool *pgxpool.Pool) *Store {
 	return &Store{pool: pool}
 }
 
+// Pool — Store'ning pool'i: boshqa paketlar (internal/idem, GB-9.03) oʻsha ulanishlar bilan ishlasin.
+func (s *Store) Pool() *pgxpool.Pool {
+	return s.pool
+}
+
 // AddUser yangi foydalanuvchini yozadi (POST /users, GB-6.03). passwordHash — password.Hash natijasi.
 // Email band bo'lsa (unique indeks, SQLSTATE 23505) — ErrEmailTaken.
 // GB-8.02: xato matnida email yoʻq — 5xx xatoning matni log'ga toʻliq yoziladi (writeError), email esa shaxsiy

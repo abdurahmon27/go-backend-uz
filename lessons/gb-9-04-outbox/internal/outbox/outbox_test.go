@@ -225,11 +225,11 @@ func TestPlaceOrderEvent(t *testing.T) {
 	pool := pgtest.New(t)
 	ctx := context.Background()
 	st := store.New(pool)
-	o, err := st.PlaceOrder(ctx, 2, "Chilonzor", []store.OrderItem{{ProductID: 1, Quantity: 1}})
+	o, err := st.PlaceOrder(ctx, 2, nil, "Chilonzor", []store.OrderItem{{ProductID: 1, Quantity: 1}})
 	if err != nil {
 		t.Fatalf("PlaceOrder: %v", err)
 	}
-	_, err = st.PlaceOrder(ctx, 2, "", []store.OrderItem{{ProductID: 2, Quantity: 1000}}) // non: qoldiq 3
+	_, err = st.PlaceOrder(ctx, 2, nil, "", []store.OrderItem{{ProductID: 2, Quantity: 1000}}) // non: qoldiq 3
 	var se *store.StockError
 	if !errors.As(err, &se) {
 		t.Fatalf("PlaceOrder(1000 non) = %v, kutilgan *StockError", err)

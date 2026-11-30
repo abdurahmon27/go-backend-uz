@@ -25,25 +25,26 @@ event'ini olishi kerak. Bu darsda:
 5. bitta buyurtma event'larining **tartibi** (vazifa), outbox'ni **tozalash** (`outbox.Cleanup`), Chuqurroq:
    **LISTEN/NOTIFY** faqat kechikishni qisqartiradi, kafolat — jadval.
 
-Oldingi darslar: [`gb-9-02-retry`](../gb-9-02-retry) (bu papka uning `solution/`idan boshlanadi; timeout ≠ «bajarilmadi») ·
+Bu papka GB-9.03'ning idempotency kodini ham oʻz ichiga oladi: `Idempotency-Key`, `idempotency_keys`,
+`internal/idem`, buyurtma bilan birga saqlanadigan javob va worker'dagi muddati oʻtgan kalitlarni tozalash.
+
+Oldingi darslar: [`gb-9-03-idempotency`](../gb-9-03-idempotency) (idempotency key, `idempotency_keys`) ·
+[`gb-9-02-retry`](../gb-9-02-retry) (timeout ≠ «bajarilmadi») ·
 [`gb-9-01-job-navbati`](../gb-9-01-job-navbati) (jobs, `FOR UPDATE SKIP LOCKED`, lease, at-least-once) ·
-`gb-9-03-idempotency` (idempotency key, `idempotency_keys`) · [`gb-8-08-bozor-v1`](../gb-8-08-bozor-v1) (`realip.go`,
+[`gb-8-08-bozor-v1`](../gb-8-08-bozor-v1) (`realip.go`,
 `TRUSTED_PROXY` shu yerdan olindi) · [`gb-5-07-transaction`](../gb-5-07-transaction) (transaction, ROLLBACK) ·
 keyingi dars: `gb-9-05` (webhook: HMAC imzo, replay oynasi va takroriy event).
 
-Farqlarni koʻrish: `diff -ru ../gb-9-02-retry/solution .` — yangi `migrations/00010_outbox.sql`, `internal/events/`
+Farqlarni koʻrish: `diff -ru ../gb-9-03-idempotency/solution .` — yangi `migrations/00010_outbox.sql`, `internal/events/`
 (`Event{ID, Type, OrderID, Payload}`, `Created`, `NoteChanged`, HTTP `Publisher`), `internal/outbox/` (`Add`, `Claim`,
 `Relay{Pool, Pub, Batch, AfterPublish, Sent}.Once`, `Cleanup` + testlar), `cmd/dualwrite/`, `cmd/relay/`,
 `cmd/yetkazish/` (+ test), `holat.sql`, `_video/`; `internal/store`: `WriteOrder` (buyurtma yozuvlari berilgan tx ichida,
-COMMIT'siz), `PlaceOrder` = `WriteOrder` + `outbox.Add` + `jobs.Enqueue`, `UpdateNote` endi transaction'da va
+COMMIT'siz), `PlaceOrder` = `WriteOrder` + `outbox.Add` + `jobs.Enqueue` + `claim.Finish` (kalit boʻlsa), `UpdateNote` endi transaction'da va
 `order.note_changed` yozadi; `cmd/api`: GB-8.08'dagi `realip.go` (+ test), `TRUSTED_PROXY`, log'da `ip`; `cmd/tekshir`:
 `outbox` jadvali; `seed.sql`: `TRUNCATE outbox, …`; `Dockerfile`: `/relay`; `compose.yaml`: `holat.sql`, `relay` servisi
 (`--profile relay`). Laboratoriya Postgres'i `127.0.0.1:5594` (compose loyihasi `gb904`). Yangi modul yoʻq.
 
-**Migratsiya raqami 00010.** Kursda 00009 — GB-9.03'ning `idempotency_keys` migratsiyasi. Bu papka GB-9.02 snapshot'idan
-boshlangan, shuning uchun unda 00009 yoʻq; goose raqamlar orasidagi boʻshliqqa qaramaydi, faqat tartibga: bazada 00010
-qoʻllangan boʻlsa, keyin qoʻshilgan 00009'ni u standart holda rad etadi (out-of-order). Kurs tartibida (GB-9.03, keyin
-GB-9.04) bu muammo emas.
+**Migratsiyalar.** `00009_idempotency_keys.sql` — GB-9.03, `00010_outbox.sql` — GB-9.04; ikkalasi ham shu papkada.
 
 ## Laboratoriya
 

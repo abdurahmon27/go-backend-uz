@@ -73,7 +73,7 @@ func TestPlaceOrderEnqueuesReceipt(t *testing.T) {
 	pool := pgtest.New(t)
 	ctx := context.Background()
 	st := store.New(pool)
-	o, err := st.PlaceOrder(ctx, 2, "", []store.OrderItem{{ProductID: 1, Quantity: 1}})
+	o, err := st.PlaceOrder(ctx, 2, nil, "", []store.OrderItem{{ProductID: 1, Quantity: 1}})
 	if err != nil {
 		t.Fatalf("PlaceOrder: %v", err)
 	}
@@ -87,7 +87,7 @@ func TestPlaceOrderEnqueuesReceipt(t *testing.T) {
 		t.Errorf("job = (%s, %s, order_id %d); kutilgan (chek, kutmoqda, order_id %d)", kind, status, orderID, o.ID)
 	}
 	// Qoldiqdan koʻp soʻraldi: buyurtma bekor → job ham yozilmasligi kerak.
-	if _, err := st.PlaceOrder(ctx, 2, "", []store.OrderItem{{ProductID: 1, Quantity: 1_000_000}}); err == nil {
+	if _, err := st.PlaceOrder(ctx, 2, nil, "", []store.OrderItem{{ProductID: 1, Quantity: 1_000_000}}); err == nil {
 		t.Fatal("qoldiqdan koʻp buyurtma xato bermadi")
 	}
 	var n int

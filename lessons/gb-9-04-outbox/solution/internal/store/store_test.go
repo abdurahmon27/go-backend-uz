@@ -86,7 +86,7 @@ func TestUsersRole(t *testing.T) {
 func TestPlaceOrderOwner(t *testing.T) {
 	ctx := context.Background()
 	st := New(pgtest.New(t))
-	o, err := st.PlaceOrder(ctx, 2, "", []OrderItem{{ProductID: 3, Quantity: 2}})
+	o, err := st.PlaceOrder(ctx, 2, nil, "", []OrderItem{{ProductID: 3, Quantity: 2}})
 	if err != nil || o.ID != 43 || o.UserID != 2 || o.Total != 5000000 {
 		t.Fatalf("PlaceOrder(jasur) = %+v, %v; kutilgan 43-buyurtma, egasi 2", o, err)
 	}
@@ -94,7 +94,7 @@ func TestPlaceOrderOwner(t *testing.T) {
 		t.Errorf("Jasurning yangi buyurtmasi Dilnozaga koʻrindi: err = %v", err)
 	}
 	var se *StockError
-	if _, err := st.PlaceOrder(ctx, 1, "", []OrderItem{{ProductID: 4, Quantity: 5}}); !errors.As(err, &se) {
+	if _, err := st.PlaceOrder(ctx, 1, nil, "", []OrderItem{{ProductID: 4, Quantity: 5}}); !errors.As(err, &se) {
 		t.Errorf("oʻrik 5 dona: err = %v, kutilgan *StockError", err)
 	}
 }
