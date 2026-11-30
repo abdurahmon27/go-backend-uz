@@ -32,7 +32,7 @@ services:
     depends_on:
       db:
         condition: service_healthy
-    stop_grace_period: 10s # SIGTERM'dan keyin SIGKILL'gacha; shutdownTimeout (8 s) undan qisqa boʻlishi shart
+    stop_grace_period: 10s # SIGTERM'dan 10 s keyin ham ishlasa — SIGKILL; shutdownTimeout 8 s
 
 volumes:
   pgdata:

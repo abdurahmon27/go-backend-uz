@@ -22,7 +22,17 @@ server yoʻq (ulanib boʻlmadi)               → xato
 xato. Testlar `healthTimeout`ni 200 ms'ga qisqartiradi.
 
 **3-qadam.** `compose.yaml`: `api` xizmatiga healthcheck qoʻshing, buyrugʻi `["CMD", "/api", "health"]`
-(`db`dagi kabi `start_period`, `start_interval`, `interval` bilan). Keyin `docker compose up -d --build --wait`
+(`db`dagi kabi `start_period`, `start_interval`, `interval` bilan):
+
+```yaml
+    healthcheck:
+      test: ["CMD", "/api", "health"]
+      start_period: 10s
+      start_interval: 1s
+      interval: 10s
+```
+
+Keyin `docker compose up -d --build --wait`
 `Container gb804-api-1 Healthy` deydi, `docker compose ps` esa `(healthy)`.
 
 **4-qadam (qoʻshimcha, 🟡).** `Dockerfile` va `.dockerignore`ni oʻchirib, videoga qaramasdan qayta yozing: ikki bosqich

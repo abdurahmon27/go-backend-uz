@@ -1,5 +1,5 @@
 # XATO variant (videodagi «tez-tez uchraydigan xato»): CGO_ENABLED=0 yoʻq.
-# golang image'da gcc bor, shuning uchun Go cgo'ni oʻzi yoqadi: net paketi C kutubxonasiga (libc) bogʻlanadi va
+# golang image'da gcc bor, shuning uchun bu native build'da cgo yoqiq: shu API'dagi net C kutubxonasiga (libc) bogʻlanadi va
 # binary dinamik boʻladi. Distroless static'da libc ham, dinamik yuklovchi ham yoʻq:
 #   docker build -t bozor:cgo -f boshqa/Dockerfile.cgo . && docker run --rm bozor:cgo
 #   exec /api: no such file or directory

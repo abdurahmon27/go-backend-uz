@@ -53,10 +53,10 @@ ENTRYPOINT ["/api"]
 | qator | nima qiladi |
 |---|---|
 | `AS build` | bosqichga nom; `COPY --from=build` va `docker build --target build` shu nomni ishlatadi |
-| `COPY go.mod go.sum ./` + `go mod download` | modullar alohida qatlamda: `go.mod`/`go.sum` oʻzgarmasa — `CACHED` |
+| `COPY go.mod go.sum ./` + `go mod download` | modullar alohida qatlamda: oldingi qadamlar va `go.mod`/`go.sum` oʻzgarmasa — `CACHED` |
 | `CGO_ENABLED=0` | cgo oʻchiq: binary libc'ga bogʻlanmaydi. `golang` image'ida gcc bor, shuning uchun cgo **standart holda yoqiq** |
-| `-trimpath` | binary'da kompyuteringizdagi yoʻllar qolmaydi (oddiy build'da uy papkasi yoʻli 1001 marta, `-trimpath` bilan 0) |
-| `-ldflags="-s -w"` | linker belgilar jadvali va DWARF debug maʼlumotini tashlaydi: 16 748 019 → 11 485 344 bayt; panic'dagi `fayl:qator` qoladi |
+| `-trimpath` | manba fayl yoʻllaridan mahalliy prefikslar chiqariladi (oddiy build'da uy papkasi yoʻli 1001 marta, `-trimpath` bilan 0) |
+| `-ldflags="-s -w"` | `-s` belgilar jadvali va debug maʼlumotini tashlaydi (`-w` ham unga kiradi): 16 748 019 → 11 485 344 bayt; panic'dagi `fayl:qator` qoladi |
 | `static-debian13:nonroot` | shell yoʻq, paket menejeri yoʻq, libc yoʻq; bor: CA sertifikatlar, `/etc/passwd` (root, nonroot 65532, nobody), `/tmp`, tzdata |
 | `USER nonroot:nonroot` | `:nonroot` tegi buni allaqachon qiladi; ochiq yozilgani — Dockerfile'ni oʻqiganga koʻrinadi |
 | `ENTRYPOINT ["/api"]` | exec shakli: `/api` konteynerdagi 1-jarayon, `SIGTERM` unga boradi. Qavssiz (`ENTRYPOINT /api`) Docker uni `/bin/sh -c` ichiga oʻraydi — distroless'da `sh` yoʻq, konteyner ishga tushmaydi |
@@ -72,7 +72,7 @@ ENTRYPOINT ["/api"]
 | shell | yoʻq | yoʻq |
 
 bozor hozir tashqi HTTPS soʻrov yubormaydi, lekin ikki megabayt uchun sertifikat va vaqt zonalarini qoʻlda boshqarish
-arzimaydi: **distroless**. scratch varianti: [`boshqa/Dockerfile.scratch`](boshqa/Dockerfile.scratch).
+arzimaydi: **distroless**. scratch varianti: [`boshqa/Dockerfile.scratch`](boshqa/Dockerfile.scratch). Raqam faqat foydalanuvchi nomini qidirishni chetlab oʻtadi; API ishga tushishi uchun DATABASE_URL va ishlayotgan baza ham kerak.
 
 ## compose.yaml (api)
 
@@ -93,13 +93,15 @@ arzimaydi: **distroless**. scratch varianti: [`boshqa/Dockerfile.scratch`](boshq
 - `${POSTGRES_PASSWORD:-bozor-lab}` — compose qiymatni shell muhitidan yoki papkadagi `.env`dan oladi, boʻlmasa standart.
 - `HOST` qoʻyilmagan: server konteynerning hamma manzillarida tinglaydi (GB-8.01). `HOST=127.0.0.1` boʻlsa, xostdan
   `-p`/`ports` orqali ulanib boʻlmaydi.
-- `stop_grace_period` (standart 10 s): `docker compose stop` `SIGTERM`dan keyin shuncha kutadi, keyin `SIGKILL`.
+- `stop_grace_period` (standart 10 s): `docker compose stop` `SIGTERM`dan keyin shuncha vaqt ichida tugamagan jarayonga `SIGKILL` yuboradi.
   `shutdownTimeout` (8 s) undan qisqa boʻlishi shart — aks holda to'xtash yarmida kesiladi.
 - Migratsiyalar konteynerdan emas, xostdan `goose up` bilan (GB-5.06); deploy paytidagi migratsiya — GB-8.06.
 - `db` konteyneriga faqat `seed.sql` ulanadi (`./seed.sql:/lab/seed.sql:ro`): papkani butunlay ulasangiz, `.env` ham
   Postgres konteyneri ichida koʻrinadi.
 - `bozor-lab` standart paroli — faqat shu laboratoriya uchun, ataylab ochiq (GB-8.01). Serverda standart qiymat
   qoʻyilmaydi: `${POSTGRES_PASSWORD:?POSTGRES_PASSWORD qoʻyilmagan}` — oʻzgaruvchi boʻlmasa compose darhol xato beradi (GB-8.06).
+- Healthcheck yoʻq `api` uchun `up --wait` faqat konteyner ishlayotganini kutadi; HTTP javobini `curl` tekshiradi.
+- `db` tekshiruvi ilk muvaffaqiyatgacha (koʻpi bilan `start_period: 30s`) har soniyada; keyin har `interval: 10s`.
 - `api` healthcheck'i (vazifa) faqat «HTTP server javob beryapti» degani: `/health` bazaga murojaat qilmaydi. Server
   Postgres'siz ishga tushmaydi (startda `Ping`), lekin keyin baza yiqilsa, `/health` buni bilmaydi.
 
@@ -201,7 +203,14 @@ gb-8-04-docker/
 ## Vazifa
 
 [`TASK.md`](TASK.md): `api health` — distroless'da curl yoʻq, shuning uchun konteyner ichidagi tekshiruvni binary'ning
-oʻzi qiladi; `compose.yaml`dagi `api`ga `healthcheck: test: ["CMD", "/api", "health"]`. Tekshirish:
+oʻzi qiladi; `compose.yaml`dagi `api`ga:
+
+```yaml
+    healthcheck:
+      test: ["CMD", "/api", "health"]
+```
+
+Tekshirish:
 `go test ./cmd/api -run Health` (Postgres kerak emas); butun papka: `docker compose up -d --wait db && go test ./...`.
 Tozalash: `docker compose down -v --rmi local`.
 
