@@ -1,0 +1,268 @@
+go version go1.27.4 linux/amd64
+goose version: v3.30.2
+PostgreSQL 18.7 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+
+### 1. 00012 migratsiya va 2 mln buyurtma
+$ /home/haywan/go/bin/goose up
+… OK   00012_orders_created_at.sql (11.55ms)
+… goose: successfully migrated database to version: 12
+$ docker compose exec db psql -v n=2000000 -f /lab/buyurtmalar.sql
+INSERT 0 2000000
+VACUUM
+(38 s)
+
+### 0. «oldin»: GB-9.05 API hamma buyurtmani bitta javobda (shu bazada)
+GET /admin/orders → 200, 116889227 bayt, 2.562028 s
+GET /admin/orders → 200, 116889227 bayt, 2.348961 s
+GET /admin/orders → 200, 116889227 bayt, 2.123284 s
+
+### 2. eng yangi buyurtmalar: 41 va 42 created_at bir xil (00012 vaqtidagi now())
+=> SELECT id, created_at FROM orders ORDER BY created_at DESC, id DESC LIMIT 3;
+   id    |          created_at           
+---------+-------------------------------
+      42 | 2026-11-30 12:42:57.666142+00
+      41 | 2026-11-30 12:42:57.666142+00
+ 2000042 | 2026-10-29 22:26:40+00
+(3 rows)
+
+=> SELECT count(*) FROM orders;
+  count  
+---------
+ 2000002
+(1 row)
+
+
+### 3. OFFSET 500 000: EXPLAIN (ANALYZE, BUFFERS) — ikki marta, ikkinchisi (issiq kesh) videoda
+=> EXPLAIN (ANALYZE, BUFFERS, COSTS OFF) SELECT * FROM orders ORDER BY created_at DESC, id DESC LIMIT 20 OFFSET 500000;
+                                                       QUERY PLAN                                                       
+------------------------------------------------------------------------------------------------------------------------
+ Limit (actual time=333.281..333.287 rows=20.00 loops=1)
+   Buffers: shared hit=4171 read=1916
+   ->  Index Scan Backward using orders_created_at_id_idx on orders (actual time=0.037..318.061 rows=500020.00 loops=1)
+         Index Searches: 1
+         Buffers: shared hit=4171 read=1916
+ Planning:
+   Buffers: shared hit=129
+ Planning Time: 0.556 ms
+ Execution Time: 333.321 ms
+(9 rows)
+
+=> EXPLAIN (ANALYZE, BUFFERS, COSTS OFF) SELECT * FROM orders ORDER BY created_at DESC, id DESC LIMIT 20 OFFSET 500000;
+                                                      QUERY PLAN                                                       
+-----------------------------------------------------------------------------------------------------------------------
+ Limit (actual time=75.484..75.489 rows=20.00 loops=1)
+   Buffers: shared hit=6087
+   ->  Index Scan Backward using orders_created_at_id_idx on orders (actual time=0.030..62.264 rows=500020.00 loops=1)
+         Index Searches: 1
+         Buffers: shared hit=6087
+ Planning:
+   Buffers: shared hit=129
+ Planning Time: 0.910 ms
+ Execution Time: 75.528 ms
+(9 rows)
+
+
+### 4. OFFSET chuqurlik boʻyicha
+$ go run ./cmd/olchov -usul offset
+ chuqurlik     OFFSET
+         0    0.21 ms
+     10000    1.58 ms
+    500000   43.83 ms
+   1000000   94.59 ms
+
+### 5. OFFSET sahifalar orasida yangi va oʻchirilgan buyurtma
+=> SELECT id FROM orders ORDER BY created_at DESC, id DESC LIMIT 3 OFFSET 0;
+   id    
+---------
+      42
+      41
+ 2000042
+(3 rows)
+
+=> INSERT INTO orders (user_id) VALUES (1) RETURNING id;
+   id    
+---------
+ 2000043
+(1 row)
+
+INSERT 0 1
+=> SELECT id FROM orders ORDER BY created_at DESC, id DESC LIMIT 3 OFFSET 3;
+   id    
+---------
+ 2000042
+ 2000041
+ 2000040
+(3 rows)
+
+=> DELETE FROM orders WHERE id = 2000043;
+DELETE 1
+=> SELECT id FROM orders ORDER BY created_at DESC, id DESC LIMIT 3 OFFSET 6;
+   id    
+---------
+ 2000038
+ 2000037
+ 2000036
+(3 rows)
+
+
+### 6. xato: faqat created_at boʻyicha keyset — 41 tushib qoladi
+=> SELECT id, created_at FROM orders ORDER BY created_at DESC LIMIT 1;
+ id |          created_at           
+----+-------------------------------
+ 42 | 2026-11-30 12:42:57.666142+00
+(1 row)
+
+=> SELECT id FROM orders WHERE created_at < '2026-11-30 12:42:57.666142+00' ORDER BY created_at DESC LIMIT 1;
+   id    
+---------
+ 2000042
+(1 row)
+
+=> SELECT id FROM orders WHERE (created_at, id) < ('2026-11-30 12:42:57.666142+00', 42) ORDER BY created_at DESC, id DESC LIMIT 1;
+ id 
+----
+ 41
+(1 row)
+
+
+### 7. keyset 500 000-qatordan keyin: EXPLAIN
+=> SELECT created_at, id FROM orders ORDER BY created_at DESC, id DESC LIMIT 1 OFFSET 499999;
+        created_at         |   id    
+---------------------------+---------
+ 2026-10-22 16:50:03.75+00 | 1500045
+(1 row)
+
+=> EXPLAIN (ANALYZE, BUFFERS, COSTS OFF) SELECT * FROM orders WHERE (created_at, id) < ('2026-10-22 16:50:03.75+00', 1500045) ORDER BY created_at DESC, id DESC LIMIT 20;
+                                                    QUERY PLAN                                                    
+------------------------------------------------------------------------------------------------------------------
+ Limit (actual time=0.216..0.222 rows=20.00 loops=1)
+   Buffers: shared hit=4 read=1
+   ->  Index Scan Backward using orders_created_at_id_idx on orders (actual time=0.214..0.219 rows=20.00 loops=1)
+         Index Cond: (ROW(created_at, id) < ROW('2026-10-22 16:50:03.75+00'::timestamp with time zone, 1500045))
+         Index Searches: 1
+         Buffers: shared hit=4 read=1
+ Planning:
+   Buffers: shared hit=128
+ Planning Time: 0.988 ms
+ Execution Time: 0.304 ms
+(10 rows)
+
+=> EXPLAIN (ANALYZE, BUFFERS, COSTS OFF) SELECT * FROM orders WHERE (created_at, id) < ('2026-10-22 16:50:03.75+00', 1500045) ORDER BY created_at DESC, id DESC LIMIT 20;
+                                                    QUERY PLAN                                                    
+------------------------------------------------------------------------------------------------------------------
+ Limit (actual time=0.032..0.038 rows=20.00 loops=1)
+   Buffers: shared hit=5
+   ->  Index Scan Backward using orders_created_at_id_idx on orders (actual time=0.031..0.035 rows=20.00 loops=1)
+         Index Cond: (ROW(created_at, id) < ROW('2026-10-22 16:50:03.75+00'::timestamp with time zone, 1500045))
+         Index Searches: 1
+         Buffers: shared hit=5
+ Planning:
+   Buffers: shared hit=128
+ Planning Time: 0.751 ms
+ Execution Time: 0.098 ms
+(10 rows)
+
+
+### 8. ikkala usul
+$ go run ./cmd/olchov
+ chuqurlik     OFFSET     keyset
+         0    0.22 ms    0.32 ms
+     10000    1.50 ms    0.27 ms
+    500000   46.03 ms    0.20 ms
+   1000000   88.20 ms    0.26 ms
+
+### 9. API: sahifalar, next/prev, yangi buyurtma orada, buzuq cursor
+$ curl -s -c admin.txt --json {"email":"admin@bozor.test","password":"qovun-anjir-tut-uzum-31"} localhost:8806/login
+{"id":3,"email":"admin@bozor.test","role":"admin"}
+
+$ curl -s -b admin.txt 'localhost:8806/admin/orders?limit=3' | jq '.items[0], .next'
+{
+  "id": 42,
+  "user_id": 2,
+  "status": "yangi",
+  "created_at": "2026-11-30T12:42:57.666142Z"
+}
+"/admin/orders?limit=3&cursor=djE6bjoxNzkzMzEyODAwMDAwMDAwOjIwMDAwNDI"
+$ curl -s -b admin.txt 'localhost:8806/admin/orders?limit=3' | jq -c '[.items[].id]'
+[42,41,2000042]
+$ N=$(curl -s -b admin.txt 'localhost:8806/admin/orders?limit=3' | jq -r .next)
+$ echo $N
+/admin/orders?limit=3&cursor=djE6bjoxNzkzMzEyODAwMDAwMDAwOjIwMDAwNDI
+=> INSERT INTO orders (user_id) VALUES (2) RETURNING id;
+   id    
+---------
+ 2000044
+(1 row)
+
+INSERT 0 1
+$ curl -s -b admin.txt "localhost:8806$N" | jq -c '[.items[].id], .prev'
+[2000041,2000040,2000039]
+"/admin/orders?limit=3&cursor=djE6cDoxNzkzMzEyNzk4NzUwMDAwOjIwMDAwNDE"
+$ curl -s -b admin.txt "localhost:8806$P" | jq -c '[.items[].id], .prev'   # P = .prev
+[42,41,2000042]
+"/admin/orders?limit=3&cursor=djE6cDoxNzk2MDQyNTc3NjY2MTQyOjQy"
+$ curl -s -b admin.txt 'localhost:8806/admin/orders?cursor=bozor'
+{"type":"about:blank","title":"Bad Request","status":400,"detail":"cursor notoʻgʻri: next/prev havolasini oʻzgartirmay oching","request_id":"3HT6UVW4RMB5LVEUHM2QR4TUU3"}
+--- api.txt
+{"time":"2026-11-30T17:43:55.150756575+05:00","level":"INFO","msg":"config","config":{"addr":":8806","db":"localhost:5596/bozor","tolov_secrets":1}}
+{"time":"2026-11-30T17:43:55.157559332+05:00","level":"INFO","msg":"bozor API ishga tushdi","addr":":8806"}
+{"time":"2026-11-30T17:43:58.664950037+05:00","level":"INFO","msg":"login","request_id":"DWWYHCXU33NTFTINDV2X3EUYDU","user":{"id":3,"role":"admin"}}
+{"time":"2026-11-30T17:43:58.665694502+05:00","level":"INFO","msg":"soʻrov","request_id":"DWWYHCXU33NTFTINDV2X3EUYDU","method":"POST","path":"/login","status":200,"dur":82465740,"ip":"::1"}
+{"time":"2026-11-30T17:43:58.682206344+05:00","level":"INFO","msg":"soʻrov","request_id":"T5RRKUGZDIXIAFR3EXKOUAAKU2","method":"GET","path":"/admin/orders","status":200,"dur":5537733,"ip":"::1"}
+{"time":"2026-11-30T17:43:58.691671139+05:00","level":"INFO","msg":"soʻrov","request_id":"KVFIAWYTG5FQJPKZCCWJIMPY4B","method":"GET","path":"/admin/orders","status":200,"dur":882012,"ip":"::1"}
+{"time":"2026-11-30T17:43:58.702721807+05:00","level":"INFO","msg":"soʻrov","request_id":"4SLITGDY6VKD5EPSBPHFJXXN6R","method":"GET","path":"/admin/orders","status":200,"dur":965193,"ip":"::1"}
+{"time":"2026-11-30T17:43:58.886832972+05:00","level":"INFO","msg":"soʻrov","request_id":"UVBYWOBBEO5V67FZXFSJI6G3ON","method":"GET","path":"/admin/orders","status":200,"dur":1548242,"ip":"::1"}
+{"time":"2026-11-30T17:43:58.894677473+05:00","level":"INFO","msg":"soʻrov","request_id":"HEOKBOWGTL6GIJMSL6HUVT7FNY","method":"GET","path":"/admin/orders","status":200,"dur":892737,"ip":"::1"}
+{"time":"2026-11-30T17:43:58.903975918+05:00","level":"INFO","msg":"soʻrov","request_id":"RS6VEIDJFIGIJ6MYLUF3RUQ3CJ","method":"GET","path":"/admin/orders","status":200,"dur":1218975,"ip":"::1"}
+{"time":"2026-11-30T17:43:58.912592321+05:00","level":"WARN","msg":"mijoz xatosi","request_id":"3HT6UVW4RMB5LVEUHM2QR4TUU3","status":400,"detail":"cursor notoʻgʻri: next/prev havolasini oʻzgartirmay oching"}
+{"time":"2026-11-30T17:43:58.912712739+05:00","level":"INFO","msg":"soʻrov","request_id":"3HT6UVW4RMB5LVEUHM2QR4TUU3","method":"GET","path":"/admin/orders","status":400,"dur":578729,"ip":"::1"}
+{"time":"2026-11-30T17:43:58.913801094+05:00","level":"INFO","msg":"toʻxtash boshlandi"}
+{"time":"2026-11-30T17:43:58.913868341+05:00","level":"INFO","msg":"toʻxtadi"}
+
+### 10. jami soni qimmat: count(*) va taxmin
+Timing is on.
+  count  
+---------
+ 2000003
+(1 row)
+
+Time: 40.939 ms
+ reltuples 
+-----------
+   2000002
+(1 row)
+
+Time: 3.580 ms
+Timing is on.
+  count  
+---------
+ 2000003
+(1 row)
+
+Time: 33.836 ms
+ reltuples 
+-----------
+   2000002
+(1 row)
+
+Time: 0.602 ms
+
+### 11. vazifa: starter
+--- FAIL: TestMyOrders (0.17s)
+    royxat_test.go:56: javob sahifa emas: [{"id":41,"user_id":1,"status":"yangi","total":3600000}]
+        
+          kutilgan {"items":[…],"next":…,"prev":…} (GB-9.06; items boʻsh boʻlsa ham [] — null emas). GET /orders: TASK.md, 2-qadam
+FAIL
+FAIL	github.com/abdurahmon27/bozor/cmd/api	5.026s
+--- FAIL: TestUserOrdersPage (0.14s)
+    page_test.go:110: UserOrdersPage(Dilnoza, birinchi sahifa): UserOrdersPage hali yozilmagan (TASK.md) — TASK.md, 1-qadam
+--- FAIL: TestUserOrdersIndex (0.12s)
+    page_test.go:168: orders'da (user_id, created_at, id) index yoʻq — TASK.md, 3-qadam: migrations/00013_….sql
+          hozirgi index'lar: CREATE UNIQUE INDEX orders_pkey ON test_1796042640868891127.orders USING btree (id)
+            CREATE INDEX orders_user_id_idx ON test_1796042640868891127.orders USING btree (user_id)
+            CREATE INDEX orders_created_at_id_idx ON test_1796042640868891127.orders USING btree (created_at, id)
+    page_test.go:172: faqat (user_id) index hamon bor: yangi index'ning boshi aynan u, eskisi ortiqcha — TASK.md, 3-qadam (DROP INDEX)
+FAIL
+FAIL	github.com/abdurahmon27/bozor/internal/store	1.704s
+FAIL
+EXIT 0

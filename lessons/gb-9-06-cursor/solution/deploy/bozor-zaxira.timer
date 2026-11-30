@@ -1,0 +1,12 @@
+# /etc/systemd/system/bozor-zaxira.timer — har kecha 03:00 da bozor-zaxira.service (GB-8.07).
+# Yoqish: sudo systemctl daemon-reload && sudo systemctl enable --now bozor-zaxira.timer
+# Koʻrish: systemctl list-timers bozor-zaxira.timer
+[Unit]
+Description=bozor zaxirasi har kecha
+
+[Timer]
+OnCalendar=*-*-* 03:00:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target
