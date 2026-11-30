@@ -22,13 +22,15 @@ Ikki muammo:
 ```
 doimiy xato: retry.Retryable(cause) == false (422, payload xatosi …)   → status = 'xato', darhol
 vaqtinchalik xato (408, 429, 5xx*, timeout, connection refused)         → status = 'kutmoqda',
-    run_at = now() + retry.Backoff(j.Attempts-1, RetryBase, RetryMax)       10 s, 20 s, 40 s … 10 daqiqa oyna, full jitter
-    server Retry-After yuborgan boʻlsa (retry.RetryAfter(cause))           → kutish undan kam emas
+    run_at = now() + retry.Backoff(j.Attempts-1, RetryBase, RetryMax)       oynalar: 10, 20, 40, 80 s; full jitter
+    Retry-After oʻqilgan qiymati (retry.RetryAfter(cause))                → kutish shu qiymatdan kam emas
 j.Attempts >= MaxAttempts (oxirgi urinish)                               → status = 'xato'
 job endi bu olishniki emas (status/attempts boshqa)                      → hech narsa yozilmaydi, ErrLeaseLost
 ```
 
-\* `retry.Retryable`: 500, 502, 503, 504 (501 va 505 — doimiy).
+\* Bu provayder uchun `retry.Retryable`: 500, 502, 503, 504 (501 va 505 qayta urinilmaydi).
+`MaxAttempts = 5`: beshinchi xatoda job qaytmaydi, shuning uchun 10 daqiqalik `RetryMax`ga yetmaydi.
+`ParseRetryAfter` soniyadagi sarlavhani 24 soatgacha kesadi; sana shaklida bu chegara yoʻq.
 
 `Claim`, `Done`, `Enqueue`, `internal/retry` va `internal/jobs/jobs_test.go`ni oʻzgartirmang. `RetryBase` va `RetryMax`
 konstantalari allaqachon bor; `retryDelay` vazifadan keyin kerak boʻlmaydi.

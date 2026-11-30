@@ -10,20 +10,23 @@ Kurs: **Go backend: noldan guru'gacha** · loyiha: **bozor** · video: YouTube'd
 9-modulning ("ishonchli backend") ikkinchi darsi. GB-9.01'da chek Postgres'dagi jobs navbatiga tushdi va worker uni
 oladi. Endi chek haqiqatan tashqi servisga ketadi: **SMS provayderi** (bu kursda soxta, lekin soʻrov haqiqiy HTTP).
 Tashqi servis vaqti-vaqti bilan band yoki yiqilgan boʻladi, demak qayta urinish (retry) kerak, va notoʻgʻri retry
-servisni oʻzimiz yiqitadi. Bu darsda:
+servisga qoʻshimcha yuk beradi. Bu darsda:
 
 1. **qaysi xatoni qayta urinish mumkin**: `retry.Retryable` — HTTP 408, 429, 500, 502, 503, 504 (`transient` map'i),
    `net.Error` `Timeout()`, `syscall.ECONNREFUSED`; 400, 422, qolgan 4xx, 501, 505 — yoʻq. `go run ./cmd/xatolar` beshta haqiqiy xatoni yasaydi;
+   Bu provayder uchun qoida; 500 doimiy bug ham boʻlishi mumkin.
    timeout'dan keyin soʻrov bajarilgan boʻlishi mumkin → takror (GB-9.03, idempotency key);
 2. **qancha kutish**: `retry.Window` (exponential backoff: `base`, keyin ikki barobar, `limit`gacha) va `retry.Backoff`
-   (full jitter: `rand.N(Window(…))`, oyna 0 boʻlsa 0); `Policy.Do` — Retry-After'dan kam kutmaydi, ctx muddatidan oshib
-   uxlamaydi, budget tokenini faqat haqiqatan kutadigan boʻlsa oladi;
+   (full jitter: `rand.N(Window(…))`, oyna 0 boʻlsa 0); `Policy.Do` — oʻqilgan Retry-After va backoff kattasini oladi
+   (soniyadagi sarlavha 24 soatgacha kesiladi); kutish muddatdan oshsa qaytadi. `fn` ctx'ga amal qilishi kerak;
+   ctx allaqachon tugagan boʻlsa ham `Do` avval `fn`ni chaqiradi;
 3. **retry storm oʻlchovi** (`cmd/bosim`): 200 mijoz bir lahzada, provayder bir vaqtda 10 ta soʻrovni bajaradi
-   (ortigʻiga darhol 503). Jitter'siz: 900 soʻrov, besh toʻlqin, 50 SMS. Full jitter: ~520 soʻrov, 200 SMS;
+   (ortigʻiga darhol 503). Jitter'siz: 900 soʻrov, besh toʻlqin, 50 SMS. Full jitter: 520 soʻrov, 200 SMS (shu oʻlchovda, kafolat emas);
 4. **qachon toʻxtash**: `retry.Budget` (retry budget: har retry 1 token, har muvaffaqiyat +0.1): yiqilgan provayderga
    1000 oʻrniga 210 soʻrov; band (yiqilmagan) provayderda esa budget yetkazishni ham kamaytiradi (200 → 18): bu uning
-   narxi, voz kechgan chek job sifatida navbatga qaytadi;
-5. worker'da: `Do` lease'ning yarmi ichida, keyin `jobs.Fail(ctx, pool, j, err)` — **vazifa**: `Fail` sababga qarasin.
+   narxi. `cmd/bosim`da navbat yoʻq; worker'da vaqtinchalik xato va qolgan urinish boʻlsa, job navbatga qaytadi;
+5. worker'da: SMS uchun ctx muddati lease'ning yarmi; natijani yangi context bilan yozish ham lease'ga sigʻishi kerak.
+   Keyin `jobs.Fail(ctx, pool, j, err)` — **vazifa**: `Fail` sababga qarasin.
 
 Oldingi darslar: [`gb-9-01-job-navbati`](../gb-9-01-job-navbati) (bu papka uning `solution/`idan boshlanadi: jobs,
 `Claim`/`Done`/`Fail`, lease) · [`gb-6-07-cookie-csrf-cors`](../gb-6-07-cookie-csrf-cors) (token bucket, 429 + `Retry-After`) ·
@@ -73,7 +76,7 @@ false  HTTP 422 Unprocessable Entity
 ```
 
 Port har safar boshqa (tasodifiy boʻsh port). Birinchisi: portni hech kim tinglamaydi (`ECONNREFUSED`): soʻrov serverga
-yetmagan, qayta yuborish xavfsiz. Ikkinchisi: `http.Client{Timeout: 200ms}` tugadi (`*url.Error`, `net.Error`,
+shu ulanish urinishida yetmagan. Ikkinchisi: `http.Client{Timeout: 200ms}` tugadi (`*url.Error`, `net.Error`,
 `Timeout() == true`): soʻrov **bajarilgan boʻlishi mumkin** — qayta yuborish ikkinchi SMS. RFC 9110 §9.2.2: mijoz
 idempotent boʻlmagan soʻrovni avtomatik qayta yubormasligi kerak, agar takror zararsizligini bilish yoʻli boʻlmasa
 (GB-9.03).
@@ -91,13 +94,13 @@ soʻrovlar: 520 · yetkazildi: 200 · voz kechdi: 0 · oxirgisi: 2.7 s
 ```
 
 Jitter'siz soʻrovlar 0, 0.5, 1.5, 3.5, 7.5 soniyada toʻlqin boʻlib keladi: 200, 190, 180, 170, 160; har toʻlqinda
-sigʻim (10) qadar oʻtadi; beshinchi urinish 7.5 s da tugaydi va 150 mijoz voz kechadi. Full jitter'da 100 ms'dagi eng
-koʻp soʻrov (boshidan keyin) 50 atrofida — sigʻimdan (20 / 100 ms) baribir koʻp: koʻpi 503 oladi, lekin keyingi
-urinish boshqa vaqtga tushadi va oxiri hammasi yetkaziladi. Takroriy yugurishlar (shu kompyuter): jitter'siz har safar
+sigʻim (10) qadar oʻtadi; beshinchi urinish 7.5 s da boshlanadi va 150 mijoz voz kechadi. Full jitter'da 100 ms'dagi eng
+koʻp soʻrov (boshidan keyin) 53 — nominal tezlikdan (20 / 100 ms) baribir koʻp: bu qatʼiy bucket limiti emas.
+Koʻpi 503 oladi, lekin keyingi urinish boshqa vaqtga tushadi; shu yugurishda hammasi yetkazildi. Boshlangʻich choʻqqi qoladi. Takroriy yugurishlar (shu kompyuter): jitter'siz har safar
 aynan 900/50; full jitter 18 yugurishda 512–533 soʻrov, 199–200 SMS, boshdan keyingi choʻqqi 45–60, oxirgisi 2.2–4.7 s.
 
-Modelning cheklovi: soxta provayder band paytda soʻrovni **bepul** rad etadi (darhol 503, navbat yoʻq). Haqiqiy serverda
-rad etish ham protsessor va ulanish oladi, demak haqiqiy retry storm bundan ogʻirroq.
+Soxta provayder band paytda darhol 503 qaytaradi, navbatga qoʻymaydi. Rad etish ham HTTP, protsessor va ulanish oladi;
+faqat 50 ms ish bajarilmaydi.
 
 **3. Retry budget.**
 
@@ -113,10 +116,11 @@ soʻrovlar: 210 · yetkazildi: 18 · voz kechdi: 182 · oxirgisi: 0.5 s
 100 ms ichida: boshida 202, keyin eng koʻp 3
 ```
 
-Budget `NewBudget(10, 0.1)`: 10 ta retry tokeni, har muvaffaqiyat 0.1 qaytaradi — uzoq vaqtda retry'lar
-muvaffaqiyatlarning ~10 % idan oshmaydi (Google SRE kitobi: «A request will only be retried as long as this ratio is
-below 10%»). Provayder band boʻlganda ham budget voz kechtiradi (200 → 18 yetkazildi): bu budget'ning narxi — servis
-himoyalanadi, SMS kechikadi; bozor'da bu job, u navbatga qaytadi (vazifa: qachon). Budget hajmi (10) va ratio (0.1)
+Budget `NewBudget(10, 0.1)`: boshida 10 token, har muvaffaqiyat +0.1 (chelakda koʻpi bilan 10).
+Berilgan retry ruxsatlari ≤ `10 + 0.1 × muvaffaqiyatlar`. Bu Google SRE'ning retry-ratio qoidasidan ilhomlangan,
+uning aynan oʻzi emas. Provayder band boʻlganda ham budget voz kechtiradi (200 → 18 yetkazildi): bu budget'ning narxi — servis
+himoyalanadi, yetkazish kamayadi. `cmd/bosim` navbatga yozmaydi; worker'da vaqtinchalik xato va qolgan urinish
+boʻlsa, job qaytadi (vazifa). Budget hajmi (10) va ratio (0.1)
 trafikka qarab tanlanadi: 200 ta bir lahzalik soʻrovga 10 token kichik.
 
 **Timeout va takror.** Worker timeout'dan keyin ham `POST /sms`ni qayta yuboradi (ichida `Do`, keyin navbat). RFC 9110
@@ -132,7 +136,7 @@ navbatda (`run_at`), u jarayon oʻlsa ham bazada.
 ## Vazifa
 
 [TASK.md](TASK.md): `jobs.Fail` doimiy xatoni darhol «xato» qilsin, vaqtinchalikni `run_at = now() + Backoff` (full
-jitter, Retry-After'dan kam emas) bilan qaytarsin. Tekshirish: `docker compose up -d --wait db && go test ./internal/jobs`.
+jitter, oʻqilgan Retry-After'dan kam emas) bilan qaytarsin. Tekshirish: `docker compose up -d --wait db && go test ./internal/jobs`.
 Javob: `solution/`.
 
 ## Manbalar
