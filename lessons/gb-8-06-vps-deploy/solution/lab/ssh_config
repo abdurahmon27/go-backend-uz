@@ -1,0 +1,8 @@
+# Laboratoriya VPS'iga SSH (GB-8.06). Odatda bu blok ~/.ssh/config'da turadi; bu yerda — noutbukning oʻz SSH
+# sozlamalariga tegmaslik uchun: buyruqlar -F lab/ssh_config bilan. Yoʻllar shu papkaga nisbatan (bozor ildizidan).
+Host vps
+    HostName 203.0.113.10
+    User deploy
+    IdentityFile lab/deploy_key
+    UserKnownHostsFile lab/known_hosts
+    StrictHostKeyChecking accept-new

@@ -1,0 +1,10 @@
+# Caddy (GB-8.06): bozor.test uchun HTTPS, soʻrovlar api konteyneriga.
+# Laboratoriyada domen haqiqiy emas, Let's Encrypt unga sertifikat bera olmaydi: «tls internal» — Caddy'ning
+# oʻz lokal CA'si imzolaydi. Haqiqiy VPS'da: domen nomi yoziladi, tls qatori oʻchiriladi, Caddy sertifikatni
+# Let's Encrypt'dan oʻzi oladi va yangilaydi (shart: DNS A yozuvi server IP'siga, 80 va 443 internetdan ochiq).
+bozor.test {
+	tls internal
+	reverse_proxy api:8765
+	# HSTS: brauzer bu domenga keyingi bir yil faqat HTTPS bilan keladi (browser.go'dagi vaʼda, GB-6.07).
+	header Strict-Transport-Security "max-age=31536000"
+}

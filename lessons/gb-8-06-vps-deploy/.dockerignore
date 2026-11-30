@@ -1,0 +1,6 @@
+.env
+.git
+/api
+# GB-8.06: SSH kalitlari va server fayllari image yigʻish kontekstiga tushmasin
+lab/
+deploy/

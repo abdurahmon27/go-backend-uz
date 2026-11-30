@@ -1,0 +1,8 @@
+.env
+/api
+# GB-8.06: laboratoriya kalitlari va sertifikat — faqat shu kompyuterda
+lab/deploy_key
+lab/deploy_key.pub
+lab/known_hosts
+lab/caddy-root.crt
+lab/kodlar.txt

@@ -1,0 +1,43 @@
+# GB-8.06 laboratoriyasi: bozor API'si (shu papkadagi Dockerfile) va Postgres, ikkalasi konteynerda.
+# Ishga tushirish: docker compose up -d --build --wait · toʻxtatish: docker compose stop
+# Hammasini oʻchirish (maʼlumot bilan): docker compose down -v
+name: gb806
+
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: bozor
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-bozor-lab} # faqat shu laboratoriya uchun; .env'dan oʻqiladi
+      POSTGRES_DB: bozor
+      PGUSER: bozor # psql shu foydalanuvchi va bazaga ulanadi: -U va -d yozish shart emas
+      PGDATABASE: bozor
+    volumes:
+      - pgdata:/var/lib/postgresql
+      - ./seed.sql:/lab/seed.sql:ro # faqat seed.sql: .env va boshqa fayllar konteynerga tushmaydi
+    ports:
+      - "127.0.0.1:5586:5432" # goose, psql va testlar uchun: faqat shu kompyuterdan
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "bozor", "-d", "bozor"]
+      start_period: 30s
+      start_interval: 1s
+      interval: 10s
+
+  api:
+    build: .
+    environment:
+      DATABASE_URL: postgres://bozor:${POSTGRES_PASSWORD:-bozor-lab}@db:5432/bozor
+    ports:
+      - "127.0.0.1:8786:8765"
+    depends_on:
+      db:
+        condition: service_healthy
+    stop_grace_period: 10s # SIGTERM'dan keyin SIGKILL'gacha; shutdownTimeout (8 s) undan qisqa boʻlishi shart
+    healthcheck: # vazifa (TASK.md): distroless'da curl yoʻq — tekshiruvni binary'ning oʻzi qiladi
+      test: ["CMD", "/api", "health"]
+      start_period: 10s
+      start_interval: 1s
+      interval: 10s
+
+volumes:
+  pgdata:

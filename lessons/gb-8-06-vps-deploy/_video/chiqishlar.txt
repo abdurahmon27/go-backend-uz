@@ -1,0 +1,251 @@
+# 2026-11-30T06:13:47Z · go version go1.27.4 linux/amd64 · docker 29.8.1 · OpenSSH_10.5p1, OpenSSL 3.6.5 29 Sep 2026 · curl 8.22.0
+
+$ ssh-keygen -t ed25519 -f lab/deploy_key -N ''
+Generating public/private ed25519 key pair.
+Your identification has been saved in lab/deploy_key
+Your public key has been saved in lab/deploy_key.pub
+The key fingerprint is:
+SHA256:yuvrC+vu2PCc3ub4LEBy8X5gjJvQs5EXksCd0D/OSj8 …
+The key's randomart image is:
++--[ED25519 256]--+
+|oo+..            |
+| .++.            |
+| . B..           |
+|o O *o           |
+| = Xo.. S        |
+|  =..+..         |
+|  o.+.o          |
+|   B.E..         |
+|  .=%B%o         |
++----[SHA256]-----+
+[kod 0]
+
+$ ./lab/vps.sh
+VPS tayyor: 203.0.113.10 (bozor-vps)
+[kod 0]
+
+$ ssh -F lab/ssh_config root@vps hostname
+Warning: Permanently added '203.0.113.10' (ED25519) to the list of known hosts.
+bozor-vps
+[kod 0]
+
+$ ssh -F lab/ssh_config root@vps sh < deploy/server-tayyor.sh
+[kod 0]
+
+$ ssh -F lab/ssh_config vps id
+uid=1000(deploy) gid=1000(deploy) groups=1000(deploy),996(docker)
+[kod 0]
+
+$ ssh -F lab/ssh_config root@vps hostname
+root@203.0.113.10: Permission denied (publickey).
+[kod 255]
+
+$ ssh -F lab/ssh_config vps hostname
+bozor-vps
+[kod 0]
+
+$ scp -F lab/ssh_config deploy/compose.yaml deploy/Caddyfile deploy/app-rol.sql deploy/yangilash.sh vps:/opt/bozor/
+[kod 0]
+
+deploy@bozor-vps:/opt/bozor$ ls -lA
+total 20
+-rw------- 1 deploy deploy  102 Nov 30 06:13 .env
+-rw-r--r-- 1 deploy deploy  619 Nov 30 06:13 Caddyfile
+-rw-r--r-- 1 deploy deploy  778 Nov 30 06:13 app-rol.sql
+-rw-r--r-- 1 deploy deploy 2508 Nov 30 06:13 compose.yaml
+-rwxr-xr-x 1 deploy deploy  692 Nov 30 06:13 yangilash.sh
+[kod 0]
+
+deploy@bozor-vps:/opt/bozor$ head -1 /etc/os-release; systemctl is-active ssh docker
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+active
+active
+[kod 0]
+
+$ git log --oneline -1
+5ff81d5 bozor: serverga tayyor
+[kod 0]
+
+$ ./deploy.sh
+sha256:36faf37a87c06a2893c924545ea817b5f19b1c4c0e499e7bd5f13441d0570558
+Loaded image: bozor:5ff81d5
+ Network bozor_default Creating 
+ Volume bozor_pgdata Creating 
+ Volume bozor_pgdata Created 
+ Network bozor_default Created 
+ Container bozor-db-1 Creating 
+ Container bozor-db-1 Created 
+ Container bozor-db-1 Starting 
+ Container bozor-db-1 Started 
+ Container bozor-db-1 Waiting 
+ Container bozor-db-1 Healthy 
+ Container bozor-migrate-run-6f5137ef21c0 Creating 
+ Container bozor-migrate-run-6f5137ef21c0 Created 
+migratsiya 00001_products.sql: 4ms
+migratsiya 00002_orders.sql: 5ms
+migratsiya 00003_orders_status.sql: 2ms
+migratsiya 00004_users.sql: 3ms
+migratsiya 00005_sessions.sql: 5ms
+migratsiya 00006_orders_owner.sql: 3ms
+migratsiya 00007_users_role.sql: 2ms
+migratsiya versiyasi: 7
+ Container bozor-db-1 Running 
+ Container bozor-api-1 Creating 
+ Volume bozor_caddydata Creating 
+ Volume bozor_caddydata Created 
+ Container bozor-caddy-1 Creating 
+ Container bozor-api-1 Created 
+ Container bozor-caddy-1 Created 
+ Container bozor-caddy-1 Starting 
+ Container bozor-db-1 Waiting 
+ Container bozor-db-1 Healthy 
+ Container bozor-api-1 Starting 
+ Container bozor-caddy-1 Started 
+ Container bozor-api-1 Started 
+ Container bozor-db-1 Waiting 
+ Container bozor-api-1 Waiting 
+ Container bozor-caddy-1 Waiting 
+ Container bozor-db-1 Healthy 
+ Container bozor-caddy-1 Healthy 
+ Container bozor-api-1 Healthy 
+deploy: 5ff81d5 ishlayapti
+[kod 0]
+
+$ curl --resolve bozor.test:443:203.0.113.10 https://bozor.test/health
+curl: (60) SSL certificate verification failed: certificate signer not trusted. (CAfile: none CRLfile: none)
+More details here: https://curl.se/docs/sslcerts.html
+
+curl failed to verify the legitimacy of the server and therefore could not
+establish a secure connection to it. To learn more about this situation and
+how to fix it, please visit the webpage mentioned above.
+[kod 60]
+
+$ ssh -F lab/ssh_config vps docker exec bozor-caddy-1 cat /data/caddy/pki/authorities/local/root.crt > lab/caddy-root.crt
+[kod 0]
+
+$ head -1 lab/caddy-root.crt
+-----BEGIN CERTIFICATE-----
+[kod 0]
+
+$ curl -sS --resolve bozor.test:443:203.0.113.10 --cacert lab/caddy-root.crt https://bozor.test/health
+ok 5ff81d5
+[kod 0]
+
+$ curl -sSI --resolve bozor.test:80:203.0.113.10 http://bozor.test/health
+HTTP/1.1 308 Permanent Redirect
+Connection: close
+Location: https://bozor.test/health
+Server: Caddy
+Date: Mon, 30 Nov 2026 06:14:14 GMT
+
+[kod 0]
+
+$ curl -sS --resolve bozor.test:443:203.0.113.10 --cacert lab/caddy-root.crt -I https://bozor.test/health
+HTTP/2 200 
+alt-svc: h3=":443"; ma=2592000
+content-type: text/plain; charset=utf-8
+date: Mon, 30 Nov 2026 06:14:14 GMT
+strict-transport-security: max-age=31536000
+vary: Origin
+via: 1.1 Caddy
+x-request-id: DWMVA3FCY2IYKU7X2I6QEOJPDF
+content-length: 11
+
+[kod 0]
+
+deploy@bozor-vps:/opt/bozor$ docker compose ps --format 'table {{.Service}}\t{{.Image}}\t{{.Status}}'
+SERVICE   IMAGE                STATUS
+api       bozor:5ff81d5        Up 1 second (healthy)
+caddy     caddy:2              Up 2 seconds
+db        postgres:18-alpine   Up 4 seconds (healthy)
+[kod 0]
+
+deploy@bozor-vps:/opt/bozor$ docker compose exec db psql -U bozor_app -c 'DROP TABLE orders'
+ERROR:  must be owner of table orders
+[kod 1]
+
+deploy@bozor-vps:/opt/bozor$ docker compose exec db psql -U bozor_app -c 'SELECT count(*) FROM products'
+ count 
+-------
+     0
+(1 row)
+
+[kod 0]
+
+deploy@bozor-vps:/opt/bozor$ ss -tln
+State  Recv-Q Send-Q Local Address:Port  Peer Address:Port
+LISTEN 0      4096      127.0.0.11:39881      0.0.0.0:*   
+LISTEN 0      4096         0.0.0.0:80         0.0.0.0:*   
+LISTEN 0      128          0.0.0.0:22         0.0.0.0:*   
+LISTEN 0      4096         0.0.0.0:443        0.0.0.0:*   
+LISTEN 0      4096            [::]:80            [::]:*   
+LISTEN 0      128             [::]:22            [::]:*   
+LISTEN 0      4096            [::]:443           [::]:*   
+[kod 0]
+
+$ git log --oneline -2
+1f3b76f chek SMS bilan
+5ff81d5 bozor: serverga tayyor
+[kod 0]
+
+$ time ./deploy.sh
+sha256:0d34760dc8953297abfb0cfdd98b8b5ddcdc433f4f86110d981e7bcac40e3c2d
+Loaded image: bozor:1f3b76f
+ Container bozor-db-1 Running 
+ Container bozor-db-1 Waiting 
+ Container bozor-db-1 Healthy 
+ Container bozor-migrate-run-45a89d42fad0 Creating 
+ Container bozor-migrate-run-45a89d42fad0 Created 
+migratsiya versiyasi: 7
+ Container bozor-caddy-1 Running 
+ Container bozor-db-1 Running 
+ Container bozor-api-1 Recreate 
+ Container bozor-api-1 Recreated 
+ Container bozor-db-1 Waiting 
+ Container bozor-db-1 Healthy 
+ Container bozor-api-1 Starting 
+ Container bozor-api-1 Started 
+ Container bozor-caddy-1 Waiting 
+ Container bozor-db-1 Waiting 
+ Container bozor-api-1 Waiting 
+ Container bozor-db-1 Healthy 
+ Container bozor-caddy-1 Healthy 
+container bozor-api-1 is unhealthy
+deploy: 1f3b76f sogʻlom emas, rollback
+api-1  | xato: SMS_TOKEN qoʻyilmagan
+ Container bozor-db-1 Running 
+ Container bozor-api-1 Recreate 
+ Container bozor-api-1 Recreated 
+ Container bozor-db-1 Waiting 
+ Container bozor-db-1 Healthy 
+ Container bozor-api-1 Starting 
+ Container bozor-api-1 Started 
+ Container bozor-api-1 Waiting 
+ Container bozor-db-1 Waiting 
+ Container bozor-db-1 Healthy 
+ Container bozor-api-1 Healthy 
+
+real	0m16.089s
+user	0m0.161s
+sys	0m0.111s
+[kod 1]
+
+$ curl -sS --resolve bozor.test:443:203.0.113.10 --cacert lab/caddy-root.crt https://bozor.test/health
+ok 5ff81d5
+[kod 0]
+
+$ uniq -c lab/kodlar.txt
+     55 200
+      5 502
+     11 200
+[kod 0]
+
+deploy@bozor-vps:/opt/bozor$ grep TAG .env && ls -l .env
+TAG=5ff81d5
+-rw------- 1 deploy deploy 109 Nov 30 06:14 .env
+[kod 0]
+
+$ ./lab/vps.sh down
+VPS oʻchirildi
+[kod 0]
+# tugadi
