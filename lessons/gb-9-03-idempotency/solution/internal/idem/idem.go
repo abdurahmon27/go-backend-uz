@@ -13,11 +13,11 @@
 // oʻzgartiradi: muddati oʻtib kalit boshqa soʻrovga oʻtgan boʻlsa (vazifa, TASK.md), eski soʻrov uning qatoriga tegmaydi.
 //
 // Takroriy soʻrov: kalit va body hash'i bir xil → saqlangan javob (baytma-bayt); body boshqa → ErrMismatch (422);
-// birinchisi hali bajarilmoqda → ErrInProgress (409). Buyurtma xato bilan tugasa, Release kalitni boʻshatadi:
-// hech narsa yozilmagan, demak qayta urinish xavfsiz.
+// birinchisi hali bajarilmoqda → ErrInProgress (409). Xatoda Release oʻz «jarayonda» qatorini oʻchirishga urinadi:
+// qator oʻchsa, qayta urinish yangidan boshlanadi.
 //
-// Muddat: «jarayonda» kalit Lease davomida, «tayyor» javob TTL davomida yashaydi; muddati oʻtgan qatorlarni
-// Cleanup oʻchiradi (worker, har daqiqada). Muddati oʻtgan kalit — yoʻq kalit: Begin uni qaytadan egallaydi.
+// Muddat: Lease egallash transactionʻi boshidan, TTL buyurtma transactionʻi boshidan (now()) sanaladi; eski qatorlarni
+// Cleanup oʻchiradi (worker, taxminan har daqiqada). Muddati oʻtgan qatorni Begin qaytadan egallaydi, oʻchirmaydi.
 package idem
 
 import (
@@ -38,11 +38,11 @@ import (
 const Header = "Idempotency-Key"
 
 const (
-	// Lease — «jarayonda» kalitning umri. Jarayon buyurtma oʻrtasida oʻlsa, kalit shu vaqtdan keyin boʻshaydi
+	// Lease — «jarayonda» kalitning muddati; tugagach qator oʻchmaydi. Qayta egallash — vazifadagi Begin
 	// (GB-9.01'dagi lease gʻoyasi). cmd/api buyurtma ishini undan qisqa muddat bilan cheklaydi (orderTimeout, 20 s);
 	// baribir kechikkan soʻrovni claim belgisi toʻxtatadi (Finish → ErrLost).
 	Lease = time.Minute
-	// TTL — tayyor javob shuncha saqlanadi: shu vaqt ichida qayta urinish oʻsha javobni oladi (Stripe ham 24 soat).
+	// TTL — buyurtma transactionʻi boshidan javob muddati (Stripe API v1: kamida 24 soatdan keyin oʻchirish mumkin).
 	TTL = 24 * time.Hour
 	// MaxKeyLen — kalitning eng koʻp uzunligi (Stripe: 255 belgigacha).
 	MaxKeyLen = 255
@@ -196,7 +196,7 @@ func (c Claim) Finish(ctx context.Context, tx pgx.Tx, r Response) error {
 	return nil
 }
 
-// Release — soʻrov xato bilan tugadi (buyurtma yozilmadi): shu soʻrovning «jarayonda» qatori oʻchiriladi, qayta
+// Release — xatoda shu soʻrovning «jarayonda» qatorini oʻchirishga urinadi. Qator oʻchsa, qayta
 // urinish yangidan bajariladi. «tayyor» qatorga ham, boshqa soʻrov egallagan qatorga ham tegmaydi: COMMIT xato
 // qaytarsa-yu, aslida bajarilgan boʻlsa, javob saqlanib qoladi.
 func (c Claim) Release(ctx context.Context, pool *pgxpool.Pool) error {
@@ -207,7 +207,7 @@ func (c Claim) Release(ctx context.Context, pool *pgxpool.Pool) error {
 }
 
 // Cleanup muddati oʻtgan kalitlarni oʻchiradi va nechtasi oʻchganini qaytaradi. Uni worker davriy chaqiradi.
-// Bitta DELETE: laboratoriya hajmida yetarli; katta jadvalda partiyalab (LIMIT bilan) oʻchiriladi.
+// Bitta DELETE: laboratoriyaga yetarli; katta jadvalda ctid subquery ichida LIMIT bilan partiyalar tanlanadi.
 func Cleanup(ctx context.Context, pool *pgxpool.Pool) (int64, error) {
 	tag, err := pool.Exec(ctx, "DELETE FROM idempotency_keys WHERE expires_at < now()")
 	if err != nil {

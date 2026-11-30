@@ -15,7 +15,7 @@ sarlavhasi ([IETF httpapi draft](https://datatracker.ietf.org/doc/draft-ietf-htt
 amalda [Stripe](https://docs.stripe.com/api/idempotent_requests)):
 
 1. **muammo, haqiqiy qatorlarda**: `cmd/mijoz` (GB-9.02'dagi `retry.Policy` bilan, `http.Client{Timeout: 1s}`) va uning
-   ichidagi «sekin tarmoq» proksisi birinchi javobni 1.5 s ushlab turadi → timeout → qayta urinish → buyurtmalar 43 va
+   ichidagi «sekin tarmoq» proksisi birinchi javobni 1.5 s gacha ushlab turadi → timeout → qayta urinish → buyurtmalar 43 va
    44, choy qoldigʻi 8 → 6;
 2. **kalit**: mijoz bitta niyatga bitta UUID yasaydi (urinishlardan **oldin**) va har urinishda
    `Idempotency-Key: "…"` yuboradi;
@@ -31,7 +31,7 @@ amalda [Stripe](https://docs.stripe.com/api/idempotent_requests)):
 4. **isbot**: `-kalit` → bitta buyurtma; curl: oʻsha kalit + oʻsha body → oʻsha baytlar, boshqa body → 422; kalitni
    urinish ichida yasash (`-har-safar`) → yana ikki buyurtma; `qulf.sql` + ikki parallel soʻrov → B 409, A 201;
 5. **muddat**: tayyor javob 24 soat (`idem.TTL`), «jarayonda» kalit 1 daqiqa (`idem.Lease`), `idem.Cleanup` — worker
-   daqiqada bir marta. **Vazifa**: muddati oʻtgan kalitni `Begin` qaytadan egallasin.
+   taxminan daqiqada bir marta. **Vazifa**: muddati oʻtgan kalitni `Begin` qaytadan egallasin.
 
 Oldingi darslar: [`gb-9-02-retry`](../gb-9-02-retry) (bu papka uning `solution/`idan boshlanadi: `retry.Policy`,
 timeout ≠ bajarilmadi) · [`gb-9-01-job-navbati`](../gb-9-01-job-navbati) (chek job'i buyurtma bilan bitta
@@ -186,11 +186,12 @@ $ docker compose exec db psql -c 'SELECT key, status, expires_at - created_at AS
 ```
 
 Siyosat (IETF draft 2.3: «The resource SHOULD define such expiration policy and publish it in the documentation»):
-**bozor'da `POST /orders` uchun tayyor javob 24 soat saqlanadi (Stripe ham kalitlarni kamida 24 soatdan keyin
-oʻchiradi); «jarayonda» kalit 1 daqiqadan keyin boʻshaydi; kalit
+**bozor'da `POST /orders` uchun TTL buyurtma transactionʻi boshidan 24 soat (Postgres `now()`); Stripe API v1
+kalitlarni kamida 24 soatdan keyin oʻchirishga ruxsat beradi. «Jarayonda» kalit 1 daqiqada eskiradi, qator oʻchmaydi:
+qayta egallashni vazifadagi Begin qoʻshadi. Kalit
 1–255 belgi, koʻrinadigan ASCII (UUID tavsiya etiladi), foydalanuvchiga bogʻlangan; sarlavha ixtiyoriy.**
 
-**Worker ham.** GB-9.01'dagi job at-least-once: lease tugasa, chek SMS'i ikkinchi marta ketishi mumkin. Tashqi
+**Worker ham.** GB-9.01'dagi job'ni yetkazish urinishlari at-least-once (muvaffaqiyat kafolatlanmagan): lease tugasa, chek SMS'i ikkinchi marta ketishi mumkin. Tashqi
 servisga job'ning oʻz kaliti (masalan, job ID) borishi kerak; buyurtma va xabarni birga yozish — GB-9.04 (outbox).
 
 ## Vazifa
@@ -208,7 +209,7 @@ servisga job'ning oʻz kaliti (masalan, job ID) borishi kerak; buyurtma va xabar
 - `FromRequest` qoʻshtirnoqsiz qiymatni ham qabul qiladi (Stripe mijozlari shunday yuboradi): `"abc"` va `abc` — bitta
   kalit. Draft 2.1 qiymatni String (qoʻshtirnoqli) deb belgilaydi; qatʼiy server qoʻshtirnoqsizini 400 bilan rad etishi
   mumkin.
-- `Cleanup` bitta `DELETE`: katta jadvalda partiyalab oʻchiring.
+- `Cleanup` bitta `DELETE`: katta jadvalda `ctid` subquery ichidagi `LIMIT` bilan partiyalarni tanlab oʻchiring.
 - Server javobni yozgan, lekin `COMMIT` xato qaytargan (ulanish uzildi) holda `Release` faqat «jarayonda» qatorni
   oʻchiradi: commit aslida oʻtgan boʻlsa, «tayyor» javob saqlanib qoladi.
 - Kalit faqat `POST /orders` uchun; boshqa endpoint'ga qoʻshsangiz, kalitning doirasiga endpoint'ni ham kiriting.
