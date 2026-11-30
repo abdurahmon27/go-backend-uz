@@ -11,7 +11,7 @@ Kurs: **Go backend: noldan guru'gacha** · loyiha: **bozor** · video: YouTube'd
 volume'da. Zaxira fayli borligi hech narsani isbotlamaydi: **isbot — undan boʻsh serverga tiklab, tiklanganini tekshirish**.
 Bu darsda:
 
-1. `pg_dump` — bitta bazani faylga: oddiy SQL (`bozor.sql`, 18 MB) va custom arxiv `-Fc` (`bozor.dump`, 3.0 MB, siqilgan,
+1. `pg_dump` — bitta bazani faylga: oddiy SQL (`bozor.sql`, taxminan 18 MiB) va custom arxiv `-Fc` (`bozor.dump`, taxminan 3.0 MiB, siqilgan,
    faqat `pg_restore` oʻqiydi);
 2. **tiklash mashqi** boʻsh serverda (compose'dagi `tiklash` servisi: faqat standart `postgres` foydalanuvchisi) va
    klassik xato: `role "bozor" does not exist`. `pg_restore` standart holda xatoda **toʻxtamaydi** (`errors ignored on
@@ -20,8 +20,8 @@ Bu darsda:
 3. `pg_restore -1` (`--single-transaction`): hammasi yoki hech narsa (GB-5.07); tuzatish — `pg_dumpall --roles-only`;
 4. **isbot** uch qatlamda: `cmd/tekshir` (har jadvaldagi qatorlar soni va goose migratsiya versiyasi, ikki bazada),
    maʼlum buyurtma (42: 6 000 000 tiyin ikkala bazada), ilovaning oʻzi tiklangan bazada (`GET /products/4`);
-5. vaqt: `time pg_restore …` (RTO), zaxira oraligʻi (RPO);
-6. `zaxira.sh` (sana bilan fayl nomi, vaqtinchalik fayl, arxivni `pg_restore -f /dev/null` bilan tekshirish, `mv`, rollar,
+5. vaqt: tiklashni oʻlchash; RTO/RPO — oldindan belgilangan muddat va yoʻqotish chegarasi;
+6. `zaxira.sh` (sana va noyob qoʻshimchali nom, vaqtinchalik fayl, arxivni `pg_restore -f /dev/null` bilan tekshirish, `mv`, rollar,
    14 kunlik saqlash muddati) va systemd
    `deploy/bozor-zaxira.service` + `deploy/bozor-zaxira.timer` (har kecha 03:00, `Persistent=true`).
 
@@ -80,7 +80,8 @@ oxirlari (`\n` → `\r\n`) oʻzgarishi mumkin va ikkilik arxiv buziladi; `-T` bi
 
 Hammasi `_video/chiqishlar.sh` bilan shu kompyuterda qayta ishga tushirilgan: go1.27.4 linux/amd64, `CGO_ENABLED=0`,
 Docker Engine 29.8.1, Compose 5.4.0, PostgreSQL 18.7 (`postgres:18-alpine`), systemd 260. Toʻliq chiqish:
-[`_video/chiqishlar.txt`](_video/chiqishlar.txt) (skriptda `curl -sS`: chiqish terminal emas, progress chiqmasin;
+[`_video/chiqishlar.txt`](_video/chiqishlar.txt); nom/saqlash tuzatishlari bilan qayta tekshiruv:
+[`_video/precision.txt`](_video/precision.txt) (alohida loyiha, boʻsh portlar; skriptda `curl -sS`: chiqish terminal emas, progress chiqmasin;
 terminalda oddiy `curl` xuddi shu qatorni beradi; `ls` — `command ls`, alias'siz).
 
 **1. Ikki format.**
@@ -98,7 +99,7 @@ total 21M
 -rw-r--r-- 1 haywan users  18M Nov 30 08:59 bozor.sql
 ```
 
-Baza 63 MB (`pg_database_size`, indekslar bilan). Oddiy SQL — matn: `psql` bilan tiklanadi; standart holda u ham xatodan
+`ls -lh`dagi 18M va 3.0M — yaxlitlangan ikkilik birliklar (MiB). Baza 63 MB (`pg_database_size`, indekslar bilan). Oddiy SQL — matn: `psql` bilan tiklanadi; standart holda u ham xatodan
 keyin davom etadi, hammasi-yoki-hech-narsa uchun `psql -1 -v ON_ERROR_STOP=1 -f bozor.sql`. Custom
 arxiv siqilgan, uni `pg_restore` oʻqiydi: ichidan qismlarni tanlab (`-t`, `-L`), tartibini oʻzgartirib va parallel
 (`-j`) tiklay oladi. `pg_restore -l zaxira/bozor.dump` arxivning mundarijasini chiqaradi. Bu faqat fayl arxiv ekanini
@@ -130,8 +131,10 @@ xato: failed to connect to `user=bozor database=bozor`:
 kod: 1
 ```
 
+`echo "kod: $?"` oldingi buyruq kodini chiqaradi; `; echo` zanjirining oxirgi kodi esa echoʼniki.
+
 pgx `localhost`ning har manzilini sinaydi va har urinishni yozadi; videoda faqat oxirgi, haqiqiy sabab qatori qoldirilgan.
-Postgres yoʻq foydalanuvchiga ham «password authentication failed» deydi: tashqaridan qaysi foydalanuvchi borligini
+Notoʻgʻri parol ham shu xatoni beradi; bu labda rol yoʻq. Postgres yoʻq foydalanuvchiga ham «password authentication failed» deydi: tashqaridan qaysi foydalanuvchi borligini
 bilib boʻlmasin.
 
 Hujjat (PostgreSQL 18, «SQL Dump»): *«Before restoring an SQL dump, all the users who own objects or were granted
@@ -192,10 +195,10 @@ ham superuser boʻladi. Standart oʻrnatilgan Postgres'da `pg_dumpall --roles-on
 chiqaradi, uning `ALTER ROLE … PASSWORD` qatori yangi serverdagi `postgres` parolini **almashtiradi**. Keraksiz qatorlarni
 oʻchiring (masalan `grep -v 'ROLE postgres'`), `-v ON_ERROR_STOP=1` bilan birinchi xatoda toʻxtating.
 
-Tiklash vaqti (videodagi oʻlchov): 0.541 s. Kompyuter band paytida shu buyruq bir soniyadan ham oshdi: bitta oʻlchov
-hali RTO emas. Bu — **RTO**ning (Recovery Time Objective,
-tiklashga ketadigan vaqt) bir qismi; oʻz bazangizda, oʻz serveringizda oʻlchang va yozib qoʻying. **RPO** (Recovery
-Point Objective) — qancha vaqtlik maʼlumot yoʻqolishi mumkin: har kecha zaxira → eng yomon holda bir kunlik buyurtmalar.
+Tiklash buyrugʻi videoda 0.541 s oldi: bu bitta oʻlchov, butun xizmatni tiklash emas.
+**RTO** (Recovery Time Objective) — xizmatni tiklash uchun belgilangan muddat; mashqda jami vaqtni oʻlchang.
+**RPO** (Recovery Point Objective) — ruxsat etilgan maʼlumot yoʻqotishining vaqt chegarasi.
+Har kecha zaxira muvaffaqiyatli olinsa, oxirgi nusxadan keyingi bir kungacha maʼlumot yoʻqolishi mumkin.
 
 **5. Isbot.**
 
@@ -240,12 +243,10 @@ sekin rejalar tanlashi mumkin. Dump faqat **bir xil yoki yangiroq** asosiy versi
 
 ### Ishlab turgan bazada
 
-`tekshir` asl bazani **hozir** oʻqiydi. Laboratoriyada unga hech kim yozmaydi, shuning uchun sonlar teng boʻlishi shart.
-Ishlab turgan bozor'da zaxiradan keyin ham buyurtmalar keladi: `orders` aslida koʻproq boʻladi va bu xato emas. U yerda
-solishtirish uchun zaxira paytidagi sonlar kerak: masalan, `zaxira.sh` dump'dan keyin har jadvaldagi qatorlar sonini
-yonidagi faylga yozadi, mashqda tiklangan baza shu fayl bilan solishtiriladi (dump'dan keyin bir necha soniyada kelgan
-buyurtmalar tufayli kichik farq boʻlishi mumkin: tiklangan son yozilgandan katta boʻlmasligi kerak). Migratsiya
-versiyasi esa har doim teng boʻlishi kerak.
+`tekshir` asl bazani **hozir** oʻqiydi. Bu laboratoriyada **dump boshlanishidan tekshiruv tugaguncha** yozuv yoʻq.
+Ishlab turgan tizimda tekshiruv mezonlarini dump bilan bir snapshotʼga bogʻlash kerak; keyin olingan sonlar yetmaydi.
+Starter `compare` faqat qatorlar sonini solishtiradi: migratsiya versiyasini tekshirmaydi, yoʻq jadvalni nol deb oladi.
+Boʻsh farqlar roʻyxati maʼlumot toʻgʻriligini toʻliq isbotlamaydi; TASK.md bu ikki kamchilikni tuzatishni soʻraydi.
 
 **6. Yarim tiklash (vazifa holati).** Tiklangan bazadan `orders` va `order_items` oʻchirilgan:
 
@@ -273,17 +274,25 @@ exit status 1
 
 ```sh
 #!/bin/sh
-set -eu                     # -e: buyruq xato bersa toʻxta; -u: eʼlon qilinmagan oʻzgaruvchi — xato
-umask 077                   # yangi fayllar: -rw------- (zaxirada parol xeshlari va xaridorlar maʼlumoti)
-vaqt=$(date +%F_%H%M)       # 2026-11-30_0859
+# zaxira.sh — bozor bazasining zaxira nusxasi (GB-8.07). Shu papkadan ishga tushiriladi: ./zaxira.sh
+# Jadval boʻyicha: deploy/bozor-zaxira.timer (har kecha 03:00). Tiklash: README, «Tiklash mashqi».
+#   zaxira/<sana_soat>-<noyob>-bozor.dump   pg_dump -Fc: bitta baza, siqilgan
+#   zaxira/<sana_soat>-<noyob>-roles.sql    pg_dumpall --roles-only: rollar va parol xeshlari
+# Ikkala faylda maxfiy maʼlumot bor: yangi fayllar faqat egasiga oʻqish-yozish (umask 077).
+# mktemp har ishga alohida papka yaratadi; fayllar tayyor boʻlgach uning yoniga koʻchadi.
+# Qoʻlda ham systemctl start bozor-zaxira.service bilan ishga tushirish mumkin (README).
+set -eu
+umask 077
 mkdir -p zaxira
-docker compose exec -T db pg_dump -Fc bozor > zaxira/bozor.tmp
-docker compose exec -T db pg_dumpall --roles-only > zaxira/roles.tmp
-grep -q '^CREATE ROLE' zaxira/roles.tmp                                # rollar fayli boʻsh emas
-docker compose exec -T db pg_restore -f /dev/null < zaxira/bozor.tmp   # arxivni oxirigacha oʻqiydi: buzilgan boʻlsa — xato
-mv zaxira/roles.tmp "zaxira/$vaqt-roles.sql"     # yarim yozilgan fayl hech qachon haqiqiy nom olmaydi (GB-3.06)
-mv zaxira/bozor.tmp "zaxira/$vaqt-bozor.dump"
-find zaxira -type f -mtime +14 -delete            # eng oxirida: yangi zaxira tekshiruvdan oʻtgandagina eskilari oʻchadi
+vaqt=$(mktemp -d "zaxira/$(date +%F_%H%M)-XXXXXX")
+docker compose exec -T db pg_dump -Fc bozor > "$vaqt/bozor.tmp"
+docker compose exec -T db pg_dumpall --roles-only > "$vaqt/roles.tmp"
+grep -q '^CREATE ROLE' "$vaqt/roles.tmp" # kamida bitta rol bor
+docker compose exec -T db pg_restore -f /dev/null < "$vaqt/bozor.tmp" # tuzilishni tekshiradi, mazmunni emas
+mv "$vaqt/roles.tmp" "$vaqt-roles.sql"
+mv "$vaqt/bozor.tmp" "$vaqt-bozor.dump"
+rmdir "$vaqt"
+find zaxira -type f -mtime +13 -delete # kamida 14 sutka; faqat yuqoridagilar muvaffaqiyatli boʻlsa
 ```
 
 Nega `pg_restore -f /dev/null`, `-l` emas: `-l` faqat arxiv boshidagi mundarijani oʻqiydi. Kesilgan arxiv bilan
@@ -308,19 +317,18 @@ $ ls zaxira                       # sinash uchun: 20 kunlik ikki fayl (touch -d 
 2026-11-10_0300-roles.sql
 $ ./zaxira.sh && ls -l zaxira
 total 2976
--rw------- 1 haywan users 3041936 Nov 30 08:59 2026-11-30_0859-bozor.dump
--rw------- 1 haywan users     663 Nov 30 08:59 2026-11-30_0859-roles.sql
+-rw------- 1 haywan users 3041937 Nov 30 10:44 2026-11-30_1044-tbwguy-bozor.dump
+-rw------- 1 haywan users     663 Nov 30 10:44 2026-11-30_1044-tbwguy-roles.sql
 ```
 
-`-mtime +14`: oxirgi oʻzgarishidan beri 14 toʻliq sutkadan koʻp oʻtgan fayllar (kunlar pastga yaxlitlanadi, yaʼni
-amalda 15 kun va undan eski). `find` skriptning oxirida turadi va `set -e` tufayli zaxira muvaffaqiyatsiz boʻlsa
-ishlamaydi: zaxira bir necha kun olinmay qolsa ham, eski zaxiralar oʻchib ketmaydi. Saqlash fayl vaqtiga (mtime)
-qaraydi: zaxiralarni boshqa joyga `rsync -a`/`cp -p` bilan koʻchiring, aks holda u yerda vaqt yangilanadi. Qatʼiyroq
-qoida — «oxirgi N tasi qolsin» (nomdagi sana boʻyicha saralab); bu yerda soddalik uchun yosh boʻyicha.
+`-mtime +13`: yosh pastga toʻliq sutkalarga yaxlitlanadi; kamida **14 sutkalik** fayllar oʻchadi.
+`find` faqat yuqoridagi buyruqlar muvaffaqiyatli tugagach ishlaydi. `set -e` shart va pipeline kabi kontekstlarda
+istisnolarga ega; bu skriptda tekshiruvlar mustaqil buyruqlar. Yosh faylning mtimeʼiga qaraydi: koʻchirishda
+`rsync -a` yoki `cp -p` bilan uni saqlang.
 
-Skript bir vaqtda ikki marta ishlamasin (ikkalasi bir `.tmp`ga yozardi). systemd bitta unit'ni parallel ishga
-tushirmaydi, shuning uchun qoʻlda ham `sudo systemctl start bozor-zaxira.service` bilan ishga tushiring; skriptni
-boshqa yoʻl bilan ham chaqirsangiz, `flock` (util-linux) bilan qulf qoʻying.
+`mktemp -d` har ishga noyob papka yaratadi; tayyor fayllar uning yoniga noyob nom bilan koʻchadi, `rmdir` boʻsh papkani
+olib tashlaydi. Parallel yoki bir daqiqada takroriy ishlar bir-birining fayliga yozmaydi. Yangi fayllar `0600`:
+faqat egasi oʻqishi va yozishi mumkin. Xatoda yopiq vaqtinchalik papka qolishi mumkin; ikkala `mv` alohida bajariladi.
 
 Serverda (`/opt/bozor` — bozor papkasi, `deploy/` ichidagi ikki faylni `/etc/systemd/system/`ga koʻchiring):
 
@@ -349,8 +357,9 @@ Normalized form: *-*-* 03:00:00
        From now: 18h left
 ```
 
-`Type=oneshot` — bir marta ishlab tugaydigan jarayon. `Persistent=true` — server 03:00 da oʻchiq boʻlsa, yoqilgach
-oʻtkazib yuborilgan ish darhol bajariladi. Timer'siz muqobil — cron (`0 3 * * * cd /opt/bozor && ./zaxira.sh`), lekin
+`Type=oneshot` — bir marta ishlab tugaydigan jarayon. `OnCalendar` serverning mahalliy vaqti bilan 03:00.
+`Persistent=true` — oʻtkazilgan ishlar timer yoqilgach bitta ishga tushirish bilan qoplanadi.
+`enable --now` timerʼni hozir faollashtiradi; backup jadvalni kutadi yoki oʻtkazilgan ishni qoplaydi. Timer'siz muqobil — cron (`0 3 * * * cd /opt/bozor && ./zaxira.sh`), lekin
 systemd'da natija `journalctl`da va servis xatosi `systemctl --failed`da koʻrinadi.
 
 Unit `User=`siz, yaʼni root bilan ishlaydi: skript `docker compose exec` chaqiradi, Docker'ga kirish esa amalda root
@@ -370,9 +379,10 @@ qoʻying.
 
 ## Chuqurroq: point-in-time recovery
 
-`pg_dump` — bir lahzaning surati: ikki zaxira orasidagi yozuvlar yoʻqoladi (RPO = zaxira oraligʻi). Postgres har
+`pg_dump` — bir lahzaning surati: oxirgi zaxiradan keyingi yozuvlar unda yoʻq. Postgres har
 oʻzgarishni avval **WAL**ga (write-ahead log, `pg_wal/`) yozadi. Fayl tizimi darajasidagi asosiy nusxa (`pg_basebackup`)
-va arxivlangan WAL fayllari bilan bazani asosiy nusxadan keyingi **istalgan lahzaga** tiklash mumkin:
+va shu nusxa boshidan uzluksiz arxivlangan WAL bilan qamrab olingan oraliqdagi holatga tiklash mumkin.
+`pg_dump` bu asosiy nusxa oʻrniga yaramaydi:
 [Continuous Archiving and Point-in-Time Recovery (PITR)](https://www.postgresql.org/docs/18/continuous-archiving.html).
 Amalda buni pgBackRest yoki WAL-G kabi vositalar qiladi; `pg_dump` esa kichik va oʻrta bazalar uchun, migratsiyadan oldin
 va boshqa serverga koʻchirishda qulay boʻlib qoladi.

@@ -1,0 +1,240 @@
+GB-8.07 narration precision rerun, 2026-11-30
+Source: isolated copy of lessons/gb-8-07-zaxira-tiklash, including solution/.
+GOTOOLCHAIN=go1.27.4 CGO_ENABLED=0. Docker postgres:18-alpine (18.7).
+Project gb807-precision-huz6iw_5; free loopback ports db=56227, tiklash=56147, API=39281.
+Only this project's containers/volumes were created and removed; source checkout was not used for Docker runs.
+Original video timings remain original measurements; only the changed backup-script output is replaced.
+The wrong-password probe uses the container network address (loopback is trusted by the image).
+Boundary procedure after step 9:
+  touch -d '13 days 23 hours ago' zaxira/keep-13d23h.dump
+  touch -d '14 days ago' zaxira/remove-14d.dump
+  ./zaxira.sh; assert keep exists and remove does not; remove the test keep file.
+Concurrency procedure: count files, run two ./zaxira.sh processes concurrently, wait for both status 0,
+assert count increased by four; list modes; expand every completed archive with pg_restore -f /dev/null.
+The three starter Compare test failures are intentional homework; solution Compare tests must pass.
+
+
+===== 0. muhit
+go version go1.27.4 linux/amd64
+Docker Engine 29.8.1
+Docker Compose version 5.4.0
+systemd 260 (260.5)
+
+===== 1. laboratoriya: toza boshlash
+ Container gb807-precision-huz6iw_5-tiklash-1 Healthy 
+ Container gb807-precision-huz6iw_5-db-1 Healthy 
+PostgreSQL 18.7 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+2026/11/30 10:44:29 goose: successfully migrated database to version: 7
+$ docker compose exec db psql -f /lab/kop.sql
+INSERT 0 200000
+INSERT 0 400000
+63 MB
+
+===== 2. pg_dump: oddiy SQL va custom format
+$ mkdir zaxira
+$ docker compose exec -T db pg_dump bozor > zaxira/bozor.sql
+$ command ls -lh zaxira
+total 18M
+-rw-r--r-- 1 haywan users 18M Nov 30 10:44 bozor.sql
+$ grep -n -e 'CREATE TABLE public.orders' -e 'orders OWNER' -e 'COPY public.orders' zaxira/bozor.sql
+89:CREATE TABLE public.orders (
+98:ALTER TABLE public.orders OWNER TO bozor;
+400221:COPY public.orders (id, note, status, user_id) FROM stdin;
+$ docker compose exec -T db pg_dump -Fc bozor > zaxira/bozor.dump
+$ command ls -lh zaxira
+total 21M
+-rw-r--r-- 1 haywan users 3.0M Nov 30 10:44 bozor.dump
+-rw-r--r-- 1 haywan users  18M Nov 30 10:44 bozor.sql
+$ head -c 5 zaxira/bozor.dump; echo
+PGDMP
+
+===== 2b. statistika: PostgreSQL 18 pg_dump standart holda planner statistikasini olmaydi (README: ANALYZE)
+$ docker compose exec -T db pg_dump bozor | grep -c 'pg_restore_relation_stats' ; true
+0
+$ docker compose exec -T db pg_dump --statistics bozor | grep -c 'pg_restore_relation_stats'
+16
+
+===== 3. yangi serverga tiklash: rol yoʻq
+$ docker compose exec -T tiklash createdb bozor
+$ docker compose exec -T tiklash pg_restore -d bozor < zaxira/bozor.dump; echo "kod: $?"
+pg_restore: error: could not execute query: ERROR:  role "bozor" does not exist
+Command was: ALTER TABLE public.goose_db_version OWNER TO bozor;
+
+pg_restore: error: could not execute query: ERROR:  role "bozor" does not exist
+Command was: ALTER TABLE public.order_items OWNER TO bozor;
+
+pg_restore: error: could not execute query: ERROR:  role "bozor" does not exist
+Command was: ALTER TABLE public.orders OWNER TO bozor;
+
+pg_restore: error: could not execute query: ERROR:  role "bozor" does not exist
+Command was: ALTER TABLE public.products OWNER TO bozor;
+
+pg_restore: error: could not execute query: ERROR:  role "bozor" does not exist
+Command was: ALTER TABLE public.sessions OWNER TO bozor;
+
+pg_restore: error: could not execute query: ERROR:  role "bozor" does not exist
+Command was: ALTER TABLE public.users OWNER TO bozor;
+
+pg_restore: warning: errors ignored on restore: 6
+kod: 1
+$ docker compose exec -T tiklash psql -d bozor -c '\dt'
+                List of tables
+ Schema |       Name       | Type  |  Owner   
+--------+------------------+-------+----------
+ public | goose_db_version | table | postgres
+ public | order_items      | table | postgres
+ public | orders           | table | postgres
+ public | products         | table | postgres
+ public | sessions         | table | postgres
+ public | users            | table | postgres
+(6 rows)
+
+
+===== 4. ilova tiklangan bazaga ulanadimi?
+$ DATABASE_URL=$TIKLASH_URL ./api -port 39281; echo "kod: $?"
+{"time":"2026-11-30T10:44:48.735569986+05:00","level":"INFO","msg":"config","config":{"addr":":39281","db":"localhost:56147/bozor"}}
+xato: failed to connect to `user=bozor database=bozor`:
+	127.0.0.1:56147 (localhost): tls error: server refused TLS connection
+	[::1]:56147 (localhost): dial error: dial tcp [::1]:56147: connect: connection refused
+	127.0.0.1:56147 (localhost): failed SASL auth: FATAL: password authentication failed for user "bozor" (SQLSTATE 28P01)
+kod: 1
+
+===== 4b. autentifikatsiya sababi
+$ docker compose exec -T tiklash psql -tAc "SELECT count(*) FROM pg_roles WHERE rolname = 'bozor'"
+0
+$ docker compose exec -T -e PGPASSWORD=wrong tiklash psql -h tiklash -U postgres -d postgres -c "SELECT 1"; echo "wrong password code: $?"
+psql: error: connection to server at "tiklash" (172.21.0.2), port 5432 failed: FATAL:  password authentication failed for user "postgres"
+wrong password code: 2
+
+===== 5. -1 (--single-transaction): hammasi yoki hech narsa
+$ docker compose exec -T tiklash dropdb bozor
+$ docker compose exec -T tiklash createdb bozor
+$ docker compose exec -T tiklash pg_restore -1 -d bozor < zaxira/bozor.dump; echo "kod: $?"
+pg_restore: error: could not execute query: ERROR:  role "bozor" does not exist
+Command was: ALTER TABLE public.goose_db_version OWNER TO bozor;
+
+kod: 1
+$ docker compose exec -T tiklash psql -d bozor -c '\dt'
+Did not find any tables.
+
+===== 6. rollar: pg_dumpall --roles-only
+$ docker compose exec -T db pg_dumpall --roles-only > zaxira/roles.sql
+$ grep ROLE zaxira/roles.sql | cut -c1-90
+CREATE ROLE bozor;
+ALTER ROLE bozor WITH SUPERUSER INHERIT CREATEROLE CREATEDB LOGIN REPLICATION BYPASSRLS PA
+$ docker compose exec -T tiklash psql < zaxira/roles.sql
+SET
+SET
+SET
+CREATE ROLE
+ALTER ROLE
+
+===== 7. tiklash, vaqt bilan
+$ time docker compose exec -T tiklash pg_restore -1 -d bozor < zaxira/bozor.dump; echo "kod: $?"
+
+real	0m0.955s
+user	0m0.082s
+sys	0m0.037s
+kod: 0
+
+===== 8. isbot: tekshir, maʼlum buyurtma, ilova
+$ go run ./cmd/tekshir
+users               3        3
+products            4        4
+orders         200002   200002
+order_items    400004   400004
+sessions            0        0
+migratsiya          7        7
+tiklash toʻgʻri
+kod: 0
+$ docker compose exec -T tiklash psql -d bozor -c 'SELECT order_id, sum(quantity * unit_price) FROM order_items WHERE order_id = 42 GROUP BY order_id'
+ order_id |   sum   
+----------+---------
+       42 | 6000000
+(1 row)
+
+$ docker compose exec -T db psql -c 'SELECT order_id, sum(quantity * unit_price) FROM order_items WHERE order_id = 42 GROUP BY order_id'
+ order_id |   sum   
+----------+---------
+       42 | 6000000
+(1 row)
+
+$ curl -sS localhost:39281/products/4
+{"id":4,"name":"oʻrik","price":3500000,"stock":2}
+{"time":"2026-11-30T10:44:51.621557196+05:00","level":"INFO","msg":"config","config":{"addr":":39281","db":"localhost:56147/bozor"}}
+{"time":"2026-11-30T10:44:51.629614532+05:00","level":"INFO","msg":"bozor API ishga tushdi","addr":":39281"}
+{"time":"2026-11-30T10:44:51.659134214+05:00","level":"INFO","msg":"soʻrov","request_id":"UD43Z43D2Q5X7YX2IP4CPVFNOA","method":"GET","path":"/health","status":2
+{"time":"2026-11-30T10:44:51.687700254+05:00","level":"INFO","msg":"soʻrov","request_id":"2EEWWBRBB3V5O3XSNZ33PWY4TJ","method":"GET","path":"/products/4","statu
+{"time":"2026-11-30T10:44:51.694413159+05:00","level":"INFO","msg":"toʻxtash boshlandi"}
+{"time":"2026-11-30T10:44:51.694482578+05:00","level":"INFO","msg":"toʻxtadi"}
+
+===== 8b. tekshir: yarim tiklash (vazifa holati) — orders jadvali yoʻq
+$ go run ./cmd/tekshir
+users               3        3
+products            4        4
+orders         200002     yoʻq
+order_items    400004     yoʻq
+sessions            0        0
+migratsiya          7        7
+FARQ: orders: asl 200002, tiklangan 0
+FARQ: order_items: asl 400004, tiklangan 0
+xato: tiklash toʻliq emas: 2 ta farq
+exit status 1
+kod: 1
+$ cd solution && go run ./cmd/tekshir
+users               3        3
+products            4        4
+orders         200002     yoʻq
+order_items    400004     yoʻq
+sessions            0        0
+migratsiya          7        7
+FARQ: orders: tiklangan bazada yoʻq
+FARQ: order_items: tiklangan bazada yoʻq
+xato: tiklash toʻliq emas: 2 ta farq
+exit status 1
+
+===== 8c. kesilgan arxiv: pg_restore -l oʻtkazadi, pg_restore -f /dev/null ushlaydi (README)
+$ docker compose exec -T db pg_restore -l < zaxira/kesilgan.dump > /dev/null; echo "kod: $?"
+kod: 0
+$ docker compose exec -T db pg_restore -f /dev/null < zaxira/kesilgan.dump; echo "kod: $?"
+pg_restore: error: could not read from input file: end of file
+kod: 1
+
+===== 9. zaxira.sh va saqlash muddati
+$ command ls zaxira
+2026-11-10_0300-bozor.dump
+2026-11-10_0300-roles.sql
+$ ./zaxira.sh && command ls -l zaxira
+total 2976
+-rw------- 1 haywan users 3041937 Nov 30 10:44 2026-11-30_1044-tbwguy-bozor.dump
+-rw------- 1 haywan users     663 Nov 30 10:44 2026-11-30_1044-tbwguy-roles.sql
+
+===== 9b. chegaralar va parallel ishlar
+retention boundary: PASS (13d23h kept, 14d removed)
+parallel runs: PASS (four distinct new files)
+600
+all completed archives: PASS
+$ GOTOOLCHAIN=go1.27.4 CGO_ENABLED=0 go test ./cmd/tekshir -run Compare -count=1
+--- FAIL: TestCompareMissingTable (0.00s)
+    tekshir_test.go:44: tiklangan bazada orders jadvali yoʻq: kutilgan ["orders: tiklangan bazada yoʻq"], compare ["orders: asl 200002, tiklangan 0"] qaytardi.
+        Yoʻq jadval «0 qator» emas: dst.Rows'da kalit borligini tekshiring (v, ok := m[k], GB-2.02)
+--- FAIL: TestCompareVersion (0.00s)
+    tekshir_test.go:54: migratsiya 7 → 6: kutilgan ["migratsiya: asl 7, tiklangan 6"], compare [] qaytardi.
+        Qatorlar soni bir xil boʻlsa ham sxema boshqa — bu ham farq (TASK.md)
+--- FAIL: TestCompareOrder (0.00s)
+    tekshir_test.go:70: uch farq: kutilgan ["users: tiklangan bazada yoʻq" "orders: asl 200002, tiklangan 0" "migratsiya: asl 7, tiklangan 5"] (tables tartibida, migratsiya oxirida), compare ["users: asl 3, tiklangan 0" "orders: asl 200002, tiklangan 0"] qaytardi
+FAIL
+FAIL	github.com/abdurahmon27/bozor/cmd/tekshir	0.003s
+FAIL
+$ cd solution && GOTOOLCHAIN=go1.27.4 CGO_ENABLED=0 go test ./cmd/tekshir -run Compare -count=1
+ok  	github.com/abdurahmon27/bozor/cmd/tekshir	0.002s
+
+===== 10. systemd: jadval
+$ systemd-analyze calendar '*-*-* 03:00:00'
+Normalized form: *-*-* 03:00:00
+    Next elapse: Tue 2026-12-01 03:00:00 +05
+       (in UTC): Mon 2026-11-30 22:00:00 UTC
+       From now: 16h left
+
+===== 11. tozalash
+ Network gb807-precision-huz6iw_5_default Removed 
