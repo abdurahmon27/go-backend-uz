@@ -1,0 +1,113 @@
+go version go1.27.4 linux/amd64
+2026/11/30 16:14:14 goose: no migrations to run. current version: 9
+
+===== 1. muammo
+$ go run ./cmd/mijoz
+1-urinish: Post "http://127.0.0.1:34403/orders": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+2-urinish: 201 Created · buyurtma 44
+$ docker compose exec db psql -c 'SELECT id, status FROM orders WHERE id > 42'
+ id | status 
+----+--------
+ 43 | yangi
+ 44 | yangi
+(2 rows)
+
+$ docker compose exec db psql -c 'SELECT name, stock FROM products WHERE id = 3'
+ name | stock 
+------+-------
+ choy |     6
+(1 row)
+
+
+===== 2. kalit
+$ go run ./cmd/mijoz -kalit
+1-urinish · kalit cd9691f6: Post "http://127.0.0.1:40065/orders": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+2-urinish · kalit cd9691f6: 201 Created · buyurtma 45
+$ docker compose exec db psql -c 'SELECT id, status FROM orders WHERE id > 42'
+ id | status 
+----+--------
+ 43 | yangi
+ 44 | yangi
+ 45 | yangi
+(3 rows)
+
+$ docker compose exec db psql -c 'SELECT name, stock FROM products WHERE id = 3'
+ name | stock 
+------+-------
+ choy |     5
+(1 row)
+
+$ docker compose exec db psql -c 'SELECT user_id, key, status, response_code FROM idempotency_keys'
+ user_id |                 key                  | status | response_code 
+---------+--------------------------------------+--------+---------------
+       2 | cd9691f6-1d1a-4e6d-8f2f-47de72529bb1 | tayyor |           201
+(1 row)
+
+
+===== 3. curl
+$ curl -s -c jar.txt --json '{"email":"jasur@bozor.test","password":"choy-non-qand-27"}' localhost:8794/login; echo
+{"id":2,"email":"jasur@bozor.test","role":"xaridor"}
+
+$ curl -s -b jar.txt -H 'Idempotency-Key: "choy-7"' --json '{"items":[{"product_id":3,"quantity":1}]}' localhost:8794/orders
+{"id":46,"user_id":2,"status":"yangi","items":[{"product_id":3,"quantity":1,"unit_price":2500000}],"total":2500000}
+$ curl -s -b jar.txt -H 'Idempotency-Key: "choy-7"' --json '{"items":[{"product_id":3,"quantity":1}]}' localhost:8794/orders
+{"id":46,"user_id":2,"status":"yangi","items":[{"product_id":3,"quantity":1,"unit_price":2500000}],"total":2500000}
+$ curl -s -b jar.txt -H 'Idempotency-Key: "choy-7"' --json '{"items":[{"product_id":3,"quantity":2}]}' localhost:8794/orders
+{"type":"/problems/idempotency-key-reused","title":"Kalit boshqa soʻrovda ishlatilgan","status":422,"detail":"bu Idempotency-Key boshqa body bilan ishlatilgan: yangi buyurtmaga yangi kalit","request_id":"6NRBAYR6AJNMFZTIBZ4GKVJYX3"}
+
+===== 4. xato
+$ go run ./cmd/mijoz -kalit -har-safar
+1-urinish · kalit bff89724: Post "http://127.0.0.1:42993/orders": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+2-urinish · kalit 246c2891: 201 Created · buyurtma 48
+$ docker compose exec db psql -c 'SELECT id, status FROM orders WHERE id > 46'
+ id | status 
+----+--------
+ 47 | yangi
+ 48 | yangi
+(2 rows)
+
+
+===== 5. parallel
+$ docker compose exec -T db psql -f /lab/qulf.sql > /dev/null & sleep 1; go run ./cmd/mijoz -kalit -parallel; wait
+B: 0.2 s · 409 Conflict · shu Idempotency-Key bilan soʻrov hali bajarilmoqda: biroz kutib, oʻsha kalit bilan qayta yuboring
+A: 2.0 s · 201 Created · buyurtma 49
+$ docker compose exec db psql -c 'SELECT id, status FROM orders WHERE id > 42'
+ id | status 
+----+--------
+ 43 | yangi
+ 44 | yangi
+ 45 | yangi
+ 46 | yangi
+ 47 | yangi
+ 48 | yangi
+ 49 | yangi
+(7 rows)
+
+
+===== 6. muddat
+$ docker compose exec db psql -c 'SELECT key, status, expires_at - created_at AS muddat FROM idempotency_keys LIMIT 3'
+                 key                  | status |        muddat         
+--------------------------------------+--------+-----------------------
+ cd9691f6-1d1a-4e6d-8f2f-47de72529bb1 | tayyor | 1 day 00:00:00.003018
+ choy-7                               | tayyor | 1 day 00:00:00.001812
+ bff89724-a1da-4771-8e0f-5fc7039679bf | tayyor | 1 day 00:00:00.001907
+(3 rows)
+
+
+===== 7. bitta tx'da INSERT boʻlsa (faqat psql): B A tugashini kutadi
+INSERT 0 0
+B kutdi: 2379 ms
+
+===== api log: ishga tushish va POST /orders qatorlari (dur — nanosekund)
+{"time":"16:14:15","level":"INFO","msg":"bozor API ishga tushdi","addr":":8794"}
+{"time":"16:14:15","level":"INFO","msg":"soʻrov","request_id":"MXXRDNW24EAXEFZVGEDIM5XXIO","method":"POST","path":"/orders","status":201,"dur":16532862}
+{"time":"16:14:16","level":"INFO","msg":"soʻrov","request_id":"AQNDHUKOFKPCOJKHRZEFCTEE3X","method":"POST","path":"/orders","status":201,"dur":4844472}
+{"time":"16:14:19","level":"INFO","msg":"soʻrov","request_id":"GRTA7OAM6G3UPMIV2Q5L4GCS55","method":"POST","path":"/orders","status":201,"dur":11130118}
+{"time":"16:14:20","level":"INFO","msg":"soʻrov","request_id":"34SKOI7I7FTG5UZ4UIDXCB4G4A","method":"POST","path":"/orders","status":201,"dur":1518070}
+{"time":"16:14:23","level":"INFO","msg":"soʻrov","request_id":"7SDUYSWQNXDH7IOJ472WZTTNXS","method":"POST","path":"/orders","status":201,"dur":6242734}
+{"time":"16:14:23","level":"INFO","msg":"soʻrov","request_id":"3PJ25PTQZFSMY7ELOPZTIS2WHK","method":"POST","path":"/orders","status":201,"dur":1497387}
+{"time":"16:14:23","level":"INFO","msg":"soʻrov","request_id":"6NRBAYR6AJNMFZTIBZ4GKVJYX3","method":"POST","path":"/orders","status":422,"dur":1512969}
+{"time":"16:14:23","level":"INFO","msg":"soʻrov","request_id":"PHTG26Y3GVYHVGXWAYZTTQZ4EW","method":"POST","path":"/orders","status":201,"dur":6420196}
+{"time":"16:14:24","level":"INFO","msg":"soʻrov","request_id":"NZ3FSNFPXBN3PSR42TJPC7XZKU","method":"POST","path":"/orders","status":201,"dur":4893168}
+{"time":"16:14:28","level":"INFO","msg":"soʻrov","request_id":"5M4RKHGTPWKRE4IM5WEGJKYFHE","method":"POST","path":"/orders","status":409,"dur":10749613}
+{"time":"16:14:29","level":"INFO","msg":"soʻrov","request_id":"SP5XHF7X2U33F5HOINWMZC6GBB","method":"POST","path":"/orders","status":201,"dur":2023491176}
