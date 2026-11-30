@@ -21,13 +21,13 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 
-// Channel — LISTEN/NOTIFY kanali. Add COMMIT paytida relay'ni uygʻotadi; bu faqat kechikishni qisqartiradi,
+// Channel — LISTEN/NOTIFY kanali. Add COMMIT'dan keyin relay'ni uygʻotadi; bu faqat kechikishni qisqartiradi,
 // yetkazish kafolati — outbox jadvali (xabar yoʻqolsa ham, relay keyingi soʻrovda oladi).
 const Channel = "outbox"
 
 // Add tx ichida yangi event yozadi. tx oladi, pool emas: event uni yaratgan yozuv (buyurtma) bilan birga COMMIT
 // boʻladi yoki birga bekor boʻladi. payload JSON'ga aylantiriladi (pgx jsonb uchun json.Marshal qiladi).
-// NOTIFY ham shu transaction'niki: Postgres uni faqat COMMIT'da yetkazadi, ROLLBACK'da — yoʻq.
+// NOTIFY ham shu transaction'niki: Postgres uni faqat COMMIT'dan keyin yetkazadi, ROLLBACK'da — yoʻq.
 func Add(ctx context.Context, tx pgx.Tx, orderID int64, typ string, payload any) error {
 	_, err := tx.Exec(ctx,
 		"INSERT INTO outbox (order_id, type, payload) VALUES ($1, $2, $3)", orderID, typ, payload)
@@ -38,7 +38,7 @@ func Add(ctx context.Context, tx pgx.Tx, orderID int64, typ string, payload any)
 	return err
 }
 
-// Claimed — relay olgan event va u qachon yozilgani (kechikishni oʻlchash uchun).
+// Claimed — relay olgan event va uni yozgan transaction boshlangan vaqt (kechikishni oʻlchash uchun).
 type Claimed struct {
 	events.Event
 	CreatedAt time.Time
@@ -87,7 +87,7 @@ type Relay struct {
 }
 
 // Once bitta tsikl: transaction ochadi, event'larni oladi (Claim), har birini yuboradi va sent_at qoʻyadi, COMMIT.
-// Yuborish xato bersa, qolganlari keyingi safarga qoladi (tartib saqlansin): shu paytgacha yuborilganlar COMMIT
+// Yuborish xato bersa, qolganlari keyingi safarga qoladi (shu batch ichida tartib saqlansin): shu paytgacha yuborilganlar COMMIT
 // boʻladi, xato qaytadi. Nechta event yuborilganini qaytaradi.
 func (r *Relay) Once(ctx context.Context) (int, error) {
 	tx, err := r.Pool.Begin(ctx)
@@ -124,7 +124,7 @@ func (r *Relay) Once(ctx context.Context) (int, error) {
 }
 
 // Cleanup yuborilganiga keep'dan koʻp vaqt oʻtgan event'larni oʻchiradi (outbox cheksiz oʻsmasin). Yuborilmaganlarga
-// tegmaydi. keep qabul qiluvchi takrorni eslab turadigan muddatdan (processed_events) qisqa boʻlmasin.
+// tegmaydi. processed_events saqlanish muddati takror kelishi mumkin boʻlgan butun oynani qoplasin; keepning oʻzi yetarli emas.
 func Cleanup(ctx context.Context, pool *pgxpool.Pool, keep time.Duration) (int64, error) {
 	tag, err := pool.Exec(ctx,
 		"DELETE FROM outbox WHERE sent_at < now() - $1::interval", keep)

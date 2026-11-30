@@ -179,7 +179,7 @@ takror: event 3 · oʻtkazib yuborildi
 | relay | `kechikish` (event yozilgandan POST'gacha) |
 |---|---|
 | `-listen=false` (navbat boʻsh boʻlsa har 1 s tekshiradi) | 1010, 41, 574, 104, 908 ms |
-| `-listen` (standart: `LISTEN outbox`, `outbox.Add`dagi `NOTIFY` COMMIT'da uygʻotadi) | 13, 13, 14, 13, 13 ms |
+| `-listen` (standart: `LISTEN outbox`, `outbox.Add`dagi `NOTIFY` COMMIT'dan keyin uygʻotadi) | 13, 13, 14, 13, 13 ms |
 
 Raqamlar har yugurishda boshqa (oldingi yugurishlar: 48 ms … 1.007 s va 8 … 17 ms; 257 … 969 ms va 11 … 14 ms), shakli
 oʻsha: soʻrov oraligʻigacha (1 s) va oʻn millisekundlar.
@@ -187,8 +187,8 @@ oʻsha: soʻrov oraligʻigacha (1 s) va oʻn millisekundlar.
 ## Kod haqida eslatmalar
 
 - **Relay qulfni COMMIT'gacha ushlaydi** (GB-9.01'dagi lease yoʻq): `Once` bitta transaction'da `Claim` → har event
-  uchun POST → `UPDATE … sent_at = now()` → COMMIT. POST'ning muddati 2 s (`http.Client{Timeout}`), batch 10 ta: qulf
-  ~20 s'dan oshmaydi. Relay oʻlsa, ulanish uziladi va Postgres transaction'ni bekor qiladi: qulf yechiladi, `sent_at`
+  uchun POST → `UPDATE … sent_at = now()` → COMMIT. Mijoz har POST javobini 2 s kutadi (`http.Client{Timeout}`); bu butun transaction
+  yoki server ishining vaqt chegarasi emas. Relay oʻlsa, ulanish uziladi va Postgres transaction'ni bekor qiladi: qulf yechiladi, `sent_at`
   `NULL`ligicha qoladi — event yana yuboriladi (at-least-once). Uzoq ish uchun bu usul emas, GB-9.01'dagi lease kerak.
 - **Bitta POST xato bersa** `Once` toʻxtaydi (`break`): shu paytgacha yuborilganlar COMMIT boʻladi, xato bergan va
   keyingilari keyingi tsiklda. Batch ichida tartib saqlanadi; relay'lar orasidagi tartib — vazifa (TASK.md).
@@ -200,10 +200,10 @@ oʻsha: soʻrov oraligʻigacha (1 s) va oʻn millisekundlar.
   bilan) shu buyurtmaning keyingi event'larini ham toʻxtatadi. Ishda bunday event'lar alohida koʻriladi (dead letter):
   bu darsda — yoʻq, relay log'ga yozadi va qayta urinaveradi.
 - **Tozalash.** `outbox.Cleanup(ctx, pool, keep)` yuborilganiga `keep`dan (relay `-saqlash`, standart 7 kun) koʻp vaqt
-  oʻtgan qatorlarni oʻchiradi, yuborilmaganlariga tegmaydi (`NULL < …` rost emas). Relay uni soatiga bir marta
+  oʻtgan qatorlarni oʻchiradi, yuborilmaganlariga tegmaydi (`NULL < …` rost emas). Relay uni boshlanishda, keyin taxminan soatiga bir marta
   chaqiradi. `processed_events` ham tozalanadi, lekin takror kelishi mumkin boʻlgan muddatdan (relay qayta yuborishi
   mumkin boʻlgan eng uzun vaqt) keyin; bu darsda qabul qiluvchi uni tozalamaydi.
-- **LISTEN/NOTIFY — faqat ishora.** `NOTIFY` transaction ichida boʻlsa, faqat COMMIT'da yetkaziladi; faqat oʻsha paytda
+- **LISTEN/NOTIFY — faqat ishora.** `NOTIFY` transaction ichida boʻlsa, faqat COMMIT'dan keyin yetkaziladi; faqat oʻsha paytda
   `LISTEN` qilib turgan seansga boradi. Relay oʻchiq boʻlsa, xabar unga yetmaydi — shuning uchun davriy tekshiruv
   (`-har 1s`) qoladi va kafolat outbox jadvalida.
 - **Event ID.** `outbox.id` bozor ichida takrorlanmaydi. Qabul qiluvchi bir nechta manbadan event olsa, kalit

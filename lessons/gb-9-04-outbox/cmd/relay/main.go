@@ -6,7 +6,7 @@
 // qabul qiluvchi takrorni event ID boʻyicha tashlab yuboradi. Bir nechta relay parallel ishlashi mumkin.
 //
 // Kechikish: navbat boʻsh boʻlsa relay -har (1 s) kutadi. -listen (standart) bilan LISTEN outbox: outbox.Add'dagi
-// NOTIFY COMMIT paytida relay'ni darhol uygʻotadi. NOTIFY — faqat ishora: relay oʻchiq paytdagi xabar saqlanmaydi,
+// NOTIFY COMMIT'dan keyin relay'ni uygʻotadi. NOTIFY — faqat ishora: relay oʻchiq paytdagi xabar saqlanmaydi,
 // shuning uchun davriy tekshiruv qoladi (PostgreSQL docs: NOTIFY).
 //
 //	set -a; . ./.env; set +a
@@ -93,7 +93,7 @@ func run(args []string) error {
 	var lastCleanup time.Time
 	for ctx.Err() == nil {
 		// Once signal kelsa ham oxirigacha ishlaydi (GB-8.03): boshlangan batch POST qilingan boʻlsa, sent_at yozilsin.
-		// Uning eng uzun vaqti chegaralangan: batch × http.Client.Timeout (10 × 2 s).
+		// HTTP kutishi har POST uchun 2 s; bu butun batch yoki server ishining vaqt chegarasi emas.
 		n, err := r.Once(context.WithoutCancel(ctx))
 		if err != nil && ctx.Err() == nil {
 			log.Error("event yuborilmadi", "err", err) // event outbox'da qoladi; keyingi tsiklda yana

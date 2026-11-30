@@ -1,5 +1,5 @@
 -- +goose Up
--- Raqam 00010: 00009 — GB-9.03 darsining idempotency_keys migratsiyasi (bu papka GB-9.02 snapshot'idan, unda u yoʻq).
+-- Raqam 00010: 00009 — GB-9.03 darsining idempotency_keys migratsiyasi (bu papkaga ham qoʻshilgan).
 -- Transactional outbox (GB-9.04): boshqa servisga yuboriladigan xabar (event) buyurtma bilan BITTA transaction'da
 -- shu jadvalga yoziladi. Uni alohida jarayon — relay (cmd/relay) — oʻqib, yetkazish servisiga yuboradi va sent_at'ni
 -- qoʻyadi. Buyurtma va event birga COMMIT boʻladi yoki birga bekor boʻladi.
