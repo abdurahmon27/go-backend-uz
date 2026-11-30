@@ -1,0 +1,3 @@
+{"time":"2026-11-30T17:10:59.923037652+05:00","level":"INFO","msg":"relay ishga tushdi","url":"http://127.0.0.1:8797/events","listen":true,"secrets":1}
+{"time":"2026-11-30T17:10:59.930819685+05:00","level":"INFO","msg":"event yuborildi","event":1,"type":"order.created","order_id":43,"kechikish":"364ms"}
+{"time":"2026-11-30T17:11:01.582303643+05:00","level":"INFO","msg":"relay toʻxtadi"}

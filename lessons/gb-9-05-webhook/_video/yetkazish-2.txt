@@ -1,0 +1,2 @@
+yetkazish: 127.0.0.1:8797 tinglayapti · dedup=true · secrets=1
+qabul: event 2 · order.created · buyurtma 44

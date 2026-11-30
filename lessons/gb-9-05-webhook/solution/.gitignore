@@ -1,0 +1,11 @@
+.env
+/api
+/tekshir
+zaxira/
+/worker
+/relay
+/dualwrite
+/yetkazish
+/tolov
+/qaytakod
+*.http

@@ -1,0 +1,3 @@
+yetkazish: 127.0.0.1:8797 tinglayapti · dedup=true · secrets=1
+rad: webhook: id yoki timestamp yoʻq
+qabul: event 1 · order.created · buyurtma 43

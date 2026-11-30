@@ -1,0 +1,10 @@
+{"time":"2026-11-30T17:10:50.99050518+05:00","level":"INFO","msg":"config","config":{"addr":":8796","db":"localhost:5595/bozor","tolov_secrets":1}}
+{"time":"2026-11-30T17:10:50.996128608+05:00","level":"INFO","msg":"bozor API ishga tushdi","addr":":8796"}
+{"time":"2026-11-30T17:10:52.762629139+05:00","level":"INFO","msg":"soʻrov","request_id":"5MUCTRFJZY22BDOY3NY62CEUZE","method":"POST","path":"/webhooks/payments","status":202,"dur":4301525,"ip":"127.0.0.1"}
+{"time":"2026-11-30T17:10:52.843797685+05:00","level":"WARN","msg":"mijoz xatosi","request_id":"XW2VMCPIA6TX3TAEGO4YO6FJ2T","status":400,"detail":"webhook imzosi mos emas"}
+{"time":"2026-11-30T17:10:52.843905802+05:00","level":"INFO","msg":"soʻrov","request_id":"XW2VMCPIA6TX3TAEGO4YO6FJ2T","method":"POST","path":"/webhooks/payments","status":400,"dur":153161,"ip":"127.0.0.1"}
+{"time":"2026-11-30T17:10:52.894427178+05:00","level":"INFO","msg":"soʻrov","request_id":"QXSKL5T25ZZXAWI2AGGA2XH43V","method":"POST","path":"/webhooks/payments","status":200,"dur":518909,"ip":"127.0.0.1"}
+{"time":"2026-11-30T17:16:54.879911989+05:00","level":"WARN","msg":"mijoz xatosi","request_id":"PPLEBWBUQSQY25AKG22NXQG7XJ","status":400,"detail":"webhook-timestamp vaqt oynasidan tashqarida"}
+{"time":"2026-11-30T17:16:54.880272781+05:00","level":"INFO","msg":"soʻrov","request_id":"PPLEBWBUQSQY25AKG22NXQG7XJ","method":"POST","path":"/webhooks/payments","status":400,"dur":735793,"ip":"127.0.0.1"}
+{"time":"2026-11-30T17:16:55.094562414+05:00","level":"INFO","msg":"toʻxtash boshlandi"}
+{"time":"2026-11-30T17:16:55.094650982+05:00","level":"INFO","msg":"toʻxtadi"}

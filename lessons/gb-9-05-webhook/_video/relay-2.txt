@@ -1,0 +1,9 @@
+{"time":"2026-11-30T17:11:01.729671812+05:00","level":"INFO","msg":"relay ishga tushdi","url":"http://127.0.0.1:8797/events","listen":true,"secrets":1}
+{"time":"2026-11-30T17:11:01.733449564+05:00","level":"ERROR","msg":"event yuborilmadi","err":"Post \"http://127.0.0.1:8797/events\": dial tcp 127.0.0.1:8797: connect: connection refused","urinish":1,"kutish":"187ms"}
+{"time":"2026-11-30T17:11:01.924820334+05:00","level":"ERROR","msg":"event yuborilmadi","err":"Post \"http://127.0.0.1:8797/events\": dial tcp 127.0.0.1:8797: connect: connection refused","urinish":2,"kutish":"823ms"}
+{"time":"2026-11-30T17:11:02.751185123+05:00","level":"ERROR","msg":"event yuborilmadi","err":"Post \"http://127.0.0.1:8797/events\": dial tcp 127.0.0.1:8797: connect: connection refused","urinish":3,"kutish":"1.857s"}
+{"time":"2026-11-30T17:11:04.612454318+05:00","level":"ERROR","msg":"event yuborilmadi","err":"Post \"http://127.0.0.1:8797/events\": dial tcp 127.0.0.1:8797: connect: connection refused","urinish":4,"kutish":"1.108s"}
+{"time":"2026-11-30T17:11:05.724197931+05:00","level":"ERROR","msg":"event yuborilmadi","err":"Post \"http://127.0.0.1:8797/events\": dial tcp 127.0.0.1:8797: connect: connection refused","urinish":5,"kutish":"2.959s"}
+{"time":"2026-11-30T17:11:08.686647688+05:00","level":"ERROR","msg":"event yuborilmadi","err":"Post \"http://127.0.0.1:8797/events\": dial tcp 127.0.0.1:8797: connect: connection refused","urinish":6,"kutish":"12.53s"}
+{"time":"2026-11-30T17:11:21.223915437+05:00","level":"INFO","msg":"event yuborildi","event":2,"type":"order.created","order_id":44,"kechikish":"19.567s"}
+{"time":"2026-11-30T17:11:22.733764383+05:00","level":"INFO","msg":"relay toʻxtadi"}

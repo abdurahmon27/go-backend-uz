@@ -1,0 +1,6 @@
+yetkazish: 127.0.0.1:8797 tinglayapti · dedup=true · secrets=1
+qabul: event 3 · order.created · buyurtma 45
+rad: webhook: imzo mos emas
+rad: webhook: imzo mos emas
+rad: webhook: imzo mos emas
+rad: webhook: imzo mos emas

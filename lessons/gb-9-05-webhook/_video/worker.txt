@@ -1,0 +1,4 @@
+{"time":"2026-11-30T17:10:53.366944917+05:00","level":"INFO","msg":"worker ishga tushdi","worker":"nixos-1644004","lease":"30s"}
+{"time":"2026-11-30T17:10:53.37129638+05:00","level":"INFO","msg":"job olindi","worker":"nixos-1644004","job":1,"kind":"tolov","attempts":1}
+{"time":"2026-11-30T17:10:53.372944231+05:00","level":"INFO","msg":"toʻlov qabul qilindi","worker":"nixos-1644004","job":1,"order_id":42,"webhook_id":"tolov_1"}
+{"time":"2026-11-30T17:10:57.069175927+05:00","level":"INFO","msg":"worker toʻxtadi","worker":"nixos-1644004"}

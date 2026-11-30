@@ -1,0 +1,137 @@
+go version go1.27.4 linux/amd64
+
+### 1. bozor API (1-terminal)
+
+### 2. toʻlov provayderi: imzolangan webhook, soʻrov faylga ham yoziladi
+$ go run ./cmd/tolov -buyurtma 42 -summa 6000000 -id tolov_1 -saqla ushlangan.http
+POST /webhooks/payments · webhook-id tolov_1 → 202 Accepted
+$ cat ushlangan.http
+POST /webhooks/payments HTTP/1.1
+Host: 127.0.0.1:8796
+User-Agent: Go-http-client/1.1
+Content-Length: 81
+Content-Type: application/json
+Webhook-Id: tolov_1
+Webhook-Signature: v1,TNd67/Z5v45bo2OzIFe7zDdQrcwiwMXDB9M7sA6/YQM=
+Webhook-Timestamp: 1796040652
+
+{
+  "type": "payment.succeeded",
+  "data": {"order_id": 42, "amount": 6000000}
+}
+
+### 3. ushlangan soʻrovda bitta boʻshliq koʻchdi (JSON maʼnosi oʻsha, uzunligi oʻsha), qayta yuborish
+$ sed 's/"order_id": 42,/"order_id":42 ,/' ushlangan.http > soxta.http
+$ grep order_id soxta.http
+  "data": {"order_id":42 , "amount": 6000000}
+$ go run ./cmd/tolov -qayta soxta.http
+qayta: soxta.http (1s oldin ushlangan) → 400 Bad Request · webhook imzosi mos emas
+
+### 4. ushlangan soʻrov oʻzgarmay, darhol qayta
+$ go run ./cmd/tolov -qayta ushlangan.http
+qayta: ushlangan.http (1s oldin ushlangan) → 200 OK
+
+### 5. xato: JSON → map → JSON, keyin imzo
+$ go run ./cmd/qaytakod ushlangan.http
+xom body, 81 bayt: imzo mos
+json → map → json, 68 bayt: webhook: imzo mos emas
+{"data":{"amount":6000000,"order_id":42},"type":"payment.succeeded"}
+
+### 6. worker: tolov job
+{"time":"2026-11-30T17:10:53.366944917+05:00","level":"INFO","msg":"worker ishga tushdi","worker":"nixos-1644004","lease":"30s"}
+{"time":"2026-11-30T17:10:53.37129638+05:00","level":"INFO","msg":"job olindi","worker":"nixos-1644004","job":1,"kind":"tolov","attempts":1}
+{"time":"2026-11-30T17:10:53.372944231+05:00","level":"INFO","msg":"toʻlov qabul qilindi","worker":"nixos-1644004","job":1,"order_id":42,"webhook_id":"tolov_1"}
+{"time":"2026-11-30T17:10:57.069175927+05:00","level":"INFO","msg":"worker toʻxtadi","worker":"nixos-1644004"}
+$ docker compose exec db psql -c SELECT id, status FROM orders ORDER BY id
+ id | status  
+----+---------
+ 41 | yangi
+ 42 | tolandi
+(2 rows)
+
+$ docker compose exec db psql -c SELECT id, kind, status FROM jobs
+ id | kind  |  status   
+----+-------+-----------
+  1 | tolov | bajarildi
+(1 row)
+
+
+### 7. chiquvchi: yetkazish (imzo bilan), soxta event curl bilan
+$ curl -s --json '{"id":99,"type":"order.created","order_id":41,"payload":{"note":"soxta manzil"}}' localhost:8797/events
+webhook: id yoki timestamp yoʻq
+
+### 8. relay imzolab yuboradi
+$ go run ./cmd/dualwrite -yol outbox
+buyurtma 43: COMMIT (event outbox'da)
+{"time":"2026-11-30T17:10:59.923037652+05:00","level":"INFO","msg":"relay ishga tushdi","url":"http://127.0.0.1:8797/events","listen":true,"secrets":1}
+{"time":"2026-11-30T17:10:59.930819685+05:00","level":"INFO","msg":"event yuborildi","event":1,"type":"order.created","order_id":43,"kechikish":"364ms"}
+{"time":"2026-11-30T17:11:01.582303643+05:00","level":"INFO","msg":"relay toʻxtadi"}
+
+### 9. yetkazish oʻchiq: relay backoff bilan kutadi, keyin yetkazadi
+--- yetkazish-1
+yetkazish: 127.0.0.1:8797 tinglayapti · dedup=true · secrets=1
+rad: webhook: id yoki timestamp yoʻq
+qabul: event 1 · order.created · buyurtma 43
+$ go run ./cmd/dualwrite -yol outbox
+buyurtma 44: COMMIT (event outbox'da)
+--- relay-2
+{"time":"2026-11-30T17:11:01.729671812+05:00","level":"INFO","msg":"relay ishga tushdi","url":"http://127.0.0.1:8797/events","listen":true,"secrets":1}
+{"time":"2026-11-30T17:11:01.733449564+05:00","level":"ERROR","msg":"event yuborilmadi","err":"Post \"http://127.0.0.1:8797/events\": dial tcp 127.0.0.1:8797: connect: connection refused","urinish":1,"kutish":"187ms"}
+{"time":"2026-11-30T17:11:01.924820334+05:00","level":"ERROR","msg":"event yuborilmadi","err":"Post \"http://127.0.0.1:8797/events\": dial tcp 127.0.0.1:8797: connect: connection refused","urinish":2,"kutish":"823ms"}
+{"time":"2026-11-30T17:11:02.751185123+05:00","level":"ERROR","msg":"event yuborilmadi","err":"Post \"http://127.0.0.1:8797/events\": dial tcp 127.0.0.1:8797: connect: connection refused","urinish":3,"kutish":"1.857s"}
+{"time":"2026-11-30T17:11:04.612454318+05:00","level":"ERROR","msg":"event yuborilmadi","err":"Post \"http://127.0.0.1:8797/events\": dial tcp 127.0.0.1:8797: connect: connection refused","urinish":4,"kutish":"1.108s"}
+{"time":"2026-11-30T17:11:05.724197931+05:00","level":"ERROR","msg":"event yuborilmadi","err":"Post \"http://127.0.0.1:8797/events\": dial tcp 127.0.0.1:8797: connect: connection refused","urinish":5,"kutish":"2.959s"}
+{"time":"2026-11-30T17:11:08.686647688+05:00","level":"ERROR","msg":"event yuborilmadi","err":"Post \"http://127.0.0.1:8797/events\": dial tcp 127.0.0.1:8797: connect: connection refused","urinish":6,"kutish":"12.53s"}
+{"time":"2026-11-30T17:11:21.223915437+05:00","level":"INFO","msg":"event yuborildi","event":2,"type":"order.created","order_id":44,"kechikish":"19.567s"}
+{"time":"2026-11-30T17:11:22.733764383+05:00","level":"INFO","msg":"relay toʻxtadi"}
+--- yetkazish-2
+yetkazish: 127.0.0.1:8797 tinglayapti · dedup=true · secrets=1
+qabul: event 2 · order.created · buyurtma 44
+
+### 10. rotatsiya: yetkazish faqat YANGI secret bilan, relay ikkalasi bilan
+$ YETKAZISH_WEBHOOK_SECRET=$YETKAZISH_SECRET_YANGI go run ./cmd/yetkazish
+$ go run ./cmd/dualwrite -yol outbox
+buyurtma 45: COMMIT (event outbox'da)
+$ YETKAZISH_WEBHOOK_SECRET="$YETKAZISH_SECRET_YANGI $YETKAZISH_WEBHOOK_SECRET" go run ./cmd/relay
+--- relay-3
+{"time":"2026-11-30T17:11:25.542382598+05:00","level":"INFO","msg":"relay ishga tushdi","url":"http://127.0.0.1:8797/events","listen":true,"secrets":2}
+{"time":"2026-11-30T17:11:25.553518887+05:00","level":"INFO","msg":"event yuborildi","event":3,"type":"order.created","order_id":45,"kechikish":"336ms"}
+{"time":"2026-11-30T17:11:27.231928512+05:00","level":"INFO","msg":"relay toʻxtadi"}
+--- faqat eski secret bilan relay (rotatsiyadan oldingi relay):
+$ go run ./cmd/dualwrite -yol outbox
+buyurtma 46: COMMIT (event outbox'da)
+--- relay-4
+{"time":"2026-11-30T17:11:27.371964191+05:00","level":"INFO","msg":"relay ishga tushdi","url":"http://127.0.0.1:8797/events","listen":true,"secrets":1}
+{"time":"2026-11-30T17:11:27.377064167+05:00","level":"ERROR","msg":"event yuborilmadi","err":"HTTP 400 Bad Request","urinish":1,"kutish":"325ms"}
+{"time":"2026-11-30T17:11:27.706576049+05:00","level":"ERROR","msg":"event yuborilmadi","err":"HTTP 400 Bad Request","urinish":2,"kutish":"976ms"}
+{"time":"2026-11-30T17:11:28.686307513+05:00","level":"ERROR","msg":"event yuborilmadi","err":"HTTP 400 Bad Request","urinish":3,"kutish":"991ms"}
+{"time":"2026-11-30T17:11:29.686426096+05:00","level":"ERROR","msg":"event yuborilmadi","err":"HTTP 400 Bad Request","urinish":4,"kutish":"2.203s"}
+{"time":"2026-11-30T17:11:30.315385336+05:00","level":"INFO","msg":"relay toʻxtadi"}
+--- yetkazish-3
+yetkazish: 127.0.0.1:8797 tinglayapti · dedup=true · secrets=1
+qabul: event 3 · order.created · buyurtma 45
+rad: webhook: imzo mos emas
+rad: webhook: imzo mos emas
+rad: webhook: imzo mos emas
+rad: webhook: imzo mos emas
+
+### 11. ushlangan soʻrov vaqt oynasidan keyin (≥ 6 daqiqa)
+$ go run ./cmd/tolov -qayta ushlangan.http
+qayta: ushlangan.http (6m3s oldin ushlangan) → 400 Bad Request · webhook-timestamp vaqt oynasidan tashqarida
+$ docker compose exec db psql -c SELECT id FROM processed_webhooks
+   id    
+---------
+ tolov_1
+(1 row)
+
+--- api
+{"time":"2026-11-30T17:10:50.99050518+05:00","level":"INFO","msg":"config","config":{"addr":":8796","db":"localhost:5595/bozor","tolov_secrets":1}}
+{"time":"2026-11-30T17:10:50.996128608+05:00","level":"INFO","msg":"bozor API ishga tushdi","addr":":8796"}
+{"time":"2026-11-30T17:10:52.762629139+05:00","level":"INFO","msg":"soʻrov","request_id":"5MUCTRFJZY22BDOY3NY62CEUZE","method":"POST","path":"/webhooks/payments","status":202,"dur":4301525,"ip":"127.0.0.1"}
+{"time":"2026-11-30T17:10:52.843797685+05:00","level":"WARN","msg":"mijoz xatosi","request_id":"XW2VMCPIA6TX3TAEGO4YO6FJ2T","status":400,"detail":"webhook imzosi mos emas"}
+{"time":"2026-11-30T17:10:52.843905802+05:00","level":"INFO","msg":"soʻrov","request_id":"XW2VMCPIA6TX3TAEGO4YO6FJ2T","method":"POST","path":"/webhooks/payments","status":400,"dur":153161,"ip":"127.0.0.1"}
+{"time":"2026-11-30T17:10:52.894427178+05:00","level":"INFO","msg":"soʻrov","request_id":"QXSKL5T25ZZXAWI2AGGA2XH43V","method":"POST","path":"/webhooks/payments","status":200,"dur":518909,"ip":"127.0.0.1"}
+{"time":"2026-11-30T17:16:54.879911989+05:00","level":"WARN","msg":"mijoz xatosi","request_id":"PPLEBWBUQSQY25AKG22NXQG7XJ","status":400,"detail":"webhook-timestamp vaqt oynasidan tashqarida"}
+{"time":"2026-11-30T17:16:54.880272781+05:00","level":"INFO","msg":"soʻrov","request_id":"PPLEBWBUQSQY25AKG22NXQG7XJ","method":"POST","path":"/webhooks/payments","status":400,"dur":735793,"ip":"127.0.0.1"}
+{"time":"2026-11-30T17:16:55.094562414+05:00","level":"INFO","msg":"toʻxtash boshlandi"}
+{"time":"2026-11-30T17:16:55.094650982+05:00","level":"INFO","msg":"toʻxtadi"}
