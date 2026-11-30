@@ -1,0 +1,210 @@
+
+### hook: jamoadoshning laptop'i (pr1)
+$ go test ./...
+?   	github.com/abdurahmon27/bozor	[no test files]
+ok  	github.com/abdurahmon27/bozor/cmd/api	3.236s
+ok  	github.com/abdurahmon27/bozor/internal/password	0.237s
+?   	github.com/abdurahmon27/bozor/internal/pgtest	[no test files]
+ok  	github.com/abdurahmon27/bozor/internal/store	0.569s
+[kod 0]
+
+### race-cgo: -race shu kompyuterda (gcc yoʻq)
+$ go test -race ./cmd/api
+go: -race requires cgo; enable cgo by setting CGO_ENABLED=1
+[kod 2]
+$ CGO_ENABLED=1 go test -race ./cmd/api
+# runtime/cgo
+cgo: C compiler "gcc" not found: exec: "gcc": executable file not found in $PATH
+FAIL	github.com/abdurahmon27/bozor/cmd/api [build failed]
+FAIL
+[kod 1]
+
+### run1: pr1
+$ ./ci-yerel.sh
+test: postgres:18-alpine sogʻlom · go1.27.4 (go.mod: go 1.27)
+test: ✅ gofmt  ✅ go vet  ❌ go test -race  ⏭️ govulncheck
+  | ?   	github.com/abdurahmon27/bozor	[no test files]
+  | ==================
+  | WARNING: DATA RACE
+  | Read at 0x00c0003943f8 by goroutine 1114:
+  |   github.com/abdurahmon27/bozor/cmd/api.(*stats).count.func1()
+  |       /work/cmd/api/stats.go:13 +0x51
+  |   net/http.HandlerFunc.ServeHTTP()
+  |       /opt/go/1.27.4/go/src/net/http/server.go:2362 +0x47
+  |   github.com/abdurahmon27/bozor/cmd/api.get()
+  |       /work/cmd/api/stats_test.go:13 +0x16c
+  |   github.com/abdurahmon27/bozor/cmd/api.TestCountParallel.func1()
+  |       /work/cmd/api/stats_test.go:35 +0x45
+  | 
+  | Previous write at 0x00c0003943f8 by goroutine 1112:
+  |   github.com/abdurahmon27/bozor/cmd/api.(*stats).count.func1()
+  |       /work/cmd/api/stats.go:13 +0x64
+  |   net/http.HandlerFunc.ServeHTTP()
+  |       /opt/go/1.27.4/go/src/net/http/server.go:2362 +0x47
+  |   github.com/abdurahmon27/bozor/cmd/api.get()
+  |       /work/cmd/api/stats_test.go:13 +0x16c
+  |   github.com/abdurahmon27/bozor/cmd/api.TestCountParallel.func1()
+  |       /work/cmd/api/stats_test.go:35 +0x45
+  | 
+  | Goroutine 1114 (running) created at:
+  |   sync.(*WaitGroup).Go()
+  |       /opt/go/1.27.4/go/src/sync/waitgroup.go:238 +0x72
+  |   testing.tRunner()
+  |       /opt/go/1.27.4/go/src/testing/testing.go:2195 +0x21c
+  |   testing.(*T).Run.gowrap1()
+  |       /opt/go/1.27.4/go/src/testing/testing.go:2260 +0x38
+  | 
+  | Goroutine 1112 (running) created at:
+  |   sync.(*WaitGroup).Go()
+  |       /opt/go/1.27.4/go/src/sync/waitgroup.go:238 +0x72
+  |   testing.tRunner()
+  |       /opt/go/1.27.4/go/src/testing/testing.go:2195 +0x21c
+  |   testing.(*T).Run.gowrap1()
+  |       /opt/go/1.27.4/go/src/testing/testing.go:2260 +0x38
+  | ==================
+  | ==================
+  | WARNING: DATA RACE
+  | Write at 0x00c0003943f8 by goroutine 1126:
+  |   github.com/abdurahmon27/bozor/cmd/api.(*stats).count.func1()
+  |       /work/cmd/api/stats.go:13 +0x64
+  |   net/http.HandlerFunc.ServeHTTP()
+  |       /opt/go/1.27.4/go/src/net/http/server.go:2362 +0x47
+  |   github.com/abdurahmon27/bozor/cmd/api.get()
+  |       /work/cmd/api/stats_test.go:13 +0x16c
+  |   github.com/abdurahmon27/bozor/cmd/api.TestCountParallel.func1()
+  |       /work/cmd/api/stats_test.go:35 +0x45
+  | 
+  | Previous write at 0x00c0003943f8 by goroutine 1114:
+  |   github.com/abdurahmon27/bozor/cmd/api.(*stats).count.func1()
+  |       /work/cmd/api/stats.go:13 +0x64
+  |   net/http.HandlerFunc.ServeHTTP()
+  |       /opt/go/1.27.4/go/src/net/http/server.go:2362 +0x47
+  |   github.com/abdurahmon27/bozor/cmd/api.get()
+  |       /work/cmd/api/stats_test.go:13 +0x16c
+  |   github.com/abdurahmon27/bozor/cmd/api.TestCountParallel.func1()
+  |       /work/cmd/api/stats_test.go:35 +0x45
+  | 
+  | Goroutine 1126 (running) created at:
+  |   sync.(*WaitGroup).Go()
+  |       /opt/go/1.27.4/go/src/sync/waitgroup.go:238 +0x72
+  |   testing.tRunner()
+  |       /opt/go/1.27.4/go/src/testing/testing.go:2195 +0x21c
+  |   testing.(*T).Run.gowrap1()
+  |       /opt/go/1.27.4/go/src/testing/testing.go:2260 +0x38
+  | 
+  | Goroutine 1114 (running) created at:
+  |   sync.(*WaitGroup).Go()
+  |       /opt/go/1.27.4/go/src/sync/waitgroup.go:238 +0x72
+  |   testing.tRunner()
+  |       /opt/go/1.27.4/go/src/testing/testing.go:2195 +0x21c
+  |   testing.(*T).Run.gowrap1()
+  |       /opt/go/1.27.4/go/src/testing/testing.go:2260 +0x38
+  | ==================
+  | --- FAIL: TestCountParallel (0.00s)
+  |     testing.go:1867: race detected during execution of test
+  | FAIL
+  | FAIL	github.com/abdurahmon27/bozor/cmd/api	4.127s
+  | ok  	github.com/abdurahmon27/bozor/internal/password	(cached)
+  | ?   	github.com/abdurahmon27/bozor/internal/pgtest	[no test files]
+  | ok  	github.com/abdurahmon27/bozor/internal/store	(cached)
+  | FAIL
+docker: ✅ docker build
+[kod 1]
+
+### run2: pr2
+$ ./ci-yerel.sh test
+test: postgres:18-alpine sogʻlom · go1.27.4 (go.mod: go 1.27)
+test: ✅ gofmt  ❌ go vet  ⏭️ go test -race  ⏭️ govulncheck
+  | cmd/api/stats.go:22:9: Requests passes lock by value: github.com/abdurahmon27/bozor/cmd/api.stats contains sync/atomic.Int64 contains sync/atomic.noCopy
+[kod 1]
+
+### run3: final
+$ grep -n 'Requests()' cmd/api/stats.go
+27:func (s *stats) Requests() int64 {
+[kod 0]
+$ ./ci-yerel.sh
+test: postgres:18-alpine sogʻlom · go1.27.4 (go.mod: go 1.27)
+test: ✅ gofmt  ✅ go vet  ✅ go test -race  ✅ govulncheck
+docker: ✅ docker build
+[kod 0]
+
+### vuln: go 1.27.3
+$ grep -n ^go  go.mod
+3:go 1.27.3
+[kod 0]
+$ ./ci-yerel.sh test
+test: postgres:18-alpine sogʻlom · go1.27.3 (go.mod: go 1.27.3)
+test: ✅ gofmt  ✅ go vet  ✅ go test -race  ❌ govulncheck
+  | === Symbol Results ===
+  | 
+  | Vulnerability #1: GO-2026-6859
+  |     HTTP/1 server crash due to MaxBytesReader header race in net/http
+  |   More info: https://pkg.go.dev/vuln/GO-2026-6859
+  |   Standard library
+  |     Found in: net/http@go1.27.3
+  |     Fixed in: net/http@go1.27.4
+  |     Example traces found:
+  |       #1: internal/pgtest/pgtest.go:31:33: pgtest.New calls pgxpool.ParseConfig, which eventually calls http.CanonicalHeaderKey
+  |       #2: cmd/api/health.go:34:25: api.healthCheck calls http.Client.Get
+  |       #3: cmd/api/browser.go:45:33: api.protectCSRF calls http.CrossOriginProtection.AddTrustedOrigin
+  |       #4: cmd/api/handlers.go:42:12: api.newMux calls http.ServeMux.Handle
+  |       #5: cmd/api/handlers.go:39:16: api.newMux calls http.ServeMux.HandleFunc
+  |       #6: cmd/api/main.go:130:12: api.run calls http.Server.Close
+  |       #7: cmd/api/main.go:113:40: api.run calls http.Server.ListenAndServe
+  |       #8: cmd/api/main.go:126:24: api.run calls http.Server.Shutdown
+  |       #9: cmd/api/health.go:38:2: api.healthCheck calls http.body.Close
+  |       #10: internal/password/password.go:40:11: password.Hash calls rand.Read, which eventually calls http.body.Read
+  |       #11: cmd/api/health.go:38:2: api.healthCheck calls http.bodyEOFSignal.Close
+  |       #12: internal/password/password.go:40:11: password.Hash calls rand.Read, which eventually calls http.bodyEOFSignal.Read
+  |       #13: internal/password/password.go:40:11: password.Hash calls rand.Read, which eventually calls http.bodyLocked.Read
+  |       #14: internal/password/password.go:40:11: password.Hash calls rand.Read, which eventually calls http.bufioFlushWriter.Write
+  |       #15: cmd/api/health.go:38:2: api.healthCheck calls http.cancelTimerBody.Close
+  |       #16: internal/password/password.go:40:11: password.Hash calls rand.Read, which eventually calls http.cancelTimerBody.Read
+  |       #17: cmd/api/health.go:38:2: api.healthCheck calls http2.transportResponseBody.Close, which eventually calls http.checkConnErrorWriter.Write
+  |       #18: cmd/api/health.go:38:2: api.healthCheck calls http2.transportResponseBody.Close, which eventually calls http.chunkWriter.Write
+  |       #19: internal/password/password.go:40:11: password.Hash calls rand.Read, which eventually calls http.connReader.Read
+  |       #20: cmd/api/health.go:38:2: api.healthCheck calls http2.transportResponseBody.Close, which eventually calls http.expectContinueReader.Close
+  |       #21: internal/password/password.go:40:11: password.Hash calls rand.Read, which eventually calls http.expectContinueReader.Read
+  |       #22: cmd/api/health.go:38:2: api.healthCheck calls http.gzipReader.Close
+  |       #23: internal/password/password.go:40:11: password.Hash calls rand.Read, which eventually calls http.gzipReader.Read
+  |       #24: internal/password/password.go:40:11: password.Hash calls rand.Read, which eventually calls http.loggingConn.Read
+  |       #25: migrate.go:31:26: bozor.NewProvider calls goose.NewProvider, which eventually calls http.loggingConn.Write
+  |       #26: cmd/api/health.go:38:2: api.healthCheck calls http2.transportResponseBody.Close, which eventually calls http.maxBytesReader.Close
+  |       #27: internal/password/password.go:40:11: password.Hash calls rand.Read, which eventually calls http.maxBytesReader.Read
+  |       #28: cmd/api/main.go:100:2: api.run calls pgxpool.Pool.Close, which eventually calls http.onceCloseListener.Close
+  |       #29: internal/password/password.go:40:11: password.Hash calls rand.Read, which eventually calls http.persistConn.Read
+  |       #30: internal/store/orders.go:269:27: store.Store.Order calls pgxpool.Pool.Query, which eventually calls http.persistConnWriter.ReadFrom
+  |       #31: cmd/api/health.go:38:2: api.healthCheck calls http2.transportResponseBody.Close, which eventually calls http.persistConnWriter.Write
+  |       #32: cmd/api/health.go:38:2: api.healthCheck calls http2.transportResponseBody.Close, which eventually calls http.readTrackingBody.Close
+  |       #33: internal/password/password.go:40:11: password.Hash calls rand.Read, which eventually calls http.readTrackingBody.Read
+  |       #34: internal/password/password.go:40:11: password.Hash calls rand.Read, which eventually calls http.readWriteCloserBody.Read
+  |       #35: cmd/api/main.go:58:16: api.main calls fmt.Fprintln, which calls http.response.Write
+  |       #36: internal/password/password.go:40:11: password.Hash calls rand.Read, which calls http.transportReadFromServerError.Error
+  | 
+  | Your code is affected by 1 vulnerability from the Go standard library.
+  | This scan found no other vulnerabilities in packages you import or modules you
+  | require.
+  | Use '-show verbose' for more details.
+  | exit status 3
+[kod 1]
+
+### vuln-fix: go 1.27 (final)
+$ grep -n ^go  go.mod
+3:go 1.27
+[kod 0]
+$ ./ci-yerel.sh test
+test: postgres:18-alpine sogʻlom · go1.27.4 (go.mod: go 1.27)
+test: ✅ gofmt  ✅ go vet  ✅ go test -race  ✅ govulncheck
+[kod 0]
+
+### xato: gofmt -l chiqish kodi
+$ gofmt -l .; echo $?
+cmd/api/stats.go
+0
+[kod 0]
+$ test -z "$(gofmt -l .)"; echo $?
+1
+[kod 0]
+$ grep -n 'gofmt -l' .github/workflows/ci.yml
+39:        run: gofmt -l . && test -z "$(gofmt -l .)"
+[kod 0]
