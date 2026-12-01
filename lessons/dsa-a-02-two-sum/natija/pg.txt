@@ -1,0 +1,10 @@
+$ docker compose exec db psql -f /lab/join.sql   # PostgreSQL 18.7 (postgres:18-alpine)
+                     QUERY PLAN                      
+-----------------------------------------------------
+ Hash Join
+   Hash Cond: (order_items.product_id = products.id)
+   ->  Seq Scan on order_items
+   ->  Hash
+         ->  Seq Scan on products
+(5 rows)
+

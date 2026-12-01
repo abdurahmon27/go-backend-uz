@@ -1,0 +1,81 @@
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+                    │ natija/bench.txt │
+                    │      sec/op      │
+Brute                     166.2µ ±  6%
+Map                       19.40µ ±  5%
+TwoSum/brute/n=8          38.05n ±  4%
+TwoSum/map/n=8            111.8n ±  8%
+TwoSum/brute/n=16         105.2n ±  7%
+TwoSum/map/n=16           423.6n ± 26%
+TwoSum/brute/n=32         301.0n ± 19%
+TwoSum/map/n=32           798.3n ± 19%
+TwoSum/brute/n=64         1.092µ ± 23%
+TwoSum/map/n=64           1.425µ ± 26%
+TwoSum/brute/n=128        3.833µ ± 18%
+TwoSum/map/n=128          2.624µ ± 29%
+TwoSum/brute/n=256        13.32µ ± 15%
+TwoSum/map/n=256          5.200µ ± 25%
+TwoSum/brute/n=512        48.00µ ± 18%
+TwoSum/map/n=512          10.04µ ± 28%
+TwoSum/brute/n=1024       178.9µ ± 19%
+TwoSum/map/n=1024         20.58µ ± 27%
+TwoSum/brute/n=2048       703.9µ ± 12%
+TwoSum/map/n=2048         41.51µ ± 17%
+TwoSum/brute/n=4096       2.728m ±  9%
+TwoSum/map/n=4096         80.42µ ±  7%
+geomean                   6.759µ
+
+                    │ natija/bench.txt │
+                    │       B/op       │
+Brute                       16.00 ± 0%
+Map                       36.09Ki ± 0%
+TwoSum/brute/n=8            16.00 ± 0%
+TwoSum/map/n=8              16.00 ± 0%
+TwoSum/brute/n=16           16.00 ± 0%
+TwoSum/map/n=16             632.0 ± 0%
+TwoSum/brute/n=32           16.00 ± 0%
+TwoSum/map/n=32           1.180Ki ± 0%
+TwoSum/brute/n=64           16.00 ± 0%
+TwoSum/map/n=64           2.305Ki ± 0%
+TwoSum/brute/n=128          16.00 ± 0%
+TwoSum/map/n=128          4.805Ki ± 0%
+TwoSum/brute/n=256          16.00 ± 0%
+TwoSum/map/n=256          9.305Ki ± 0%
+TwoSum/brute/n=512          16.00 ± 0%
+TwoSum/map/n=512          18.05Ki ± 0%
+TwoSum/brute/n=1024         16.00 ± 0%
+TwoSum/map/n=1024         36.09Ki ± 0%
+TwoSum/brute/n=2048         16.00 ± 0%
+TwoSum/map/n=2048         72.17Ki ± 0%
+TwoSum/brute/n=4096         16.00 ± 0%
+TwoSum/map/n=4096         144.3Ki ± 0%
+geomean                     310.2
+
+                    │ natija/bench.txt │
+                    │    allocs/op     │
+Brute                       1.000 ± 0%
+Map                         6.000 ± 0%
+TwoSum/brute/n=8            1.000 ± 0%
+TwoSum/map/n=8              1.000 ± 0%
+TwoSum/brute/n=16           1.000 ± 0%
+TwoSum/map/n=16             4.000 ± 0%
+TwoSum/brute/n=32           1.000 ± 0%
+TwoSum/map/n=32             4.000 ± 0%
+TwoSum/brute/n=64           1.000 ± 0%
+TwoSum/map/n=64             4.000 ± 0%
+TwoSum/brute/n=128          1.000 ± 0%
+TwoSum/map/n=128            4.000 ± 0%
+TwoSum/brute/n=256          1.000 ± 0%
+TwoSum/map/n=256            4.000 ± 0%
+TwoSum/brute/n=512          1.000 ± 0%
+TwoSum/map/n=512            4.000 ± 0%
+TwoSum/brute/n=1024         1.000 ± 0%
+TwoSum/map/n=1024           6.000 ± 0%
+TwoSum/brute/n=2048         1.000 ± 0%
+TwoSum/map/n=2048           10.00 ± 0%
+TwoSum/brute/n=4096         1.000 ± 0%
+TwoSum/map/n=4096           18.00 ± 0%
+geomean                     2.175

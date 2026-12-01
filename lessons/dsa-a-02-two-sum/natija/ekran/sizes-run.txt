@@ -1,0 +1,26 @@
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkTwoSum/brute/n=8         	30208154	        39.09 ns/op	      16 B/op	       1 allocs/op
+BenchmarkTwoSum/map/n=8           	10093030	       116.8 ns/op	      16 B/op	       1 allocs/op
+BenchmarkTwoSum/brute/n=16        	11341336	       109.9 ns/op	      16 B/op	       1 allocs/op
+BenchmarkTwoSum/map/n=16          	 2489978	       480.0 ns/op	     632 B/op	       4 allocs/op
+BenchmarkTwoSum/brute/n=32        	 4093536	       299.6 ns/op	      16 B/op	       1 allocs/op
+BenchmarkTwoSum/map/n=32          	 1550434	       772.6 ns/op	    1208 B/op	       4 allocs/op
+BenchmarkTwoSum/brute/n=64        	 1000000	      1086 ns/op	      16 B/op	       1 allocs/op
+BenchmarkTwoSum/map/n=64          	  821077	      1441 ns/op	    2360 B/op	       4 allocs/op
+BenchmarkTwoSum/brute/n=128       	  287679	      3952 ns/op	      16 B/op	       1 allocs/op
+BenchmarkTwoSum/map/n=128         	  437294	      2730 ns/op	    4920 B/op	       4 allocs/op
+BenchmarkTwoSum/brute/n=256       	   90460	     13471 ns/op	      16 B/op	       1 allocs/op
+BenchmarkTwoSum/map/n=256         	  220738	      5506 ns/op	    9528 B/op	       4 allocs/op
+BenchmarkTwoSum/brute/n=512       	   25864	     46709 ns/op	      16 B/op	       1 allocs/op
+BenchmarkTwoSum/map/n=512         	  127089	      9514 ns/op	   18488 B/op	       4 allocs/op
+BenchmarkTwoSum/brute/n=1024      	    6603	    178003 ns/op	      16 B/op	       1 allocs/op
+BenchmarkTwoSum/map/n=1024        	   61095	     19718 ns/op	   36960 B/op	       6 allocs/op
+BenchmarkTwoSum/brute/n=2048      	    1772	    687344 ns/op	      16 B/op	       1 allocs/op
+BenchmarkTwoSum/map/n=2048        	   30274	     39412 ns/op	   73904 B/op	      10 allocs/op
+BenchmarkTwoSum/brute/n=4096      	     434	   2795417 ns/op	      16 B/op	       1 allocs/op
+BenchmarkTwoSum/map/n=4096        	   13838	     85839 ns/op	  147792 B/op	      18 allocs/op
+PASS
+ok  	dsa	23.879s

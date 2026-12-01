@@ -1,0 +1,23 @@
+# DSA-A.02: Postgres JOIN'ni qanday bajaradi (Hash Join). Ishga tushirish: docker compose up -d --wait
+# Toʻxtatish va maʼlumotni oʻchirish: docker compose down -v
+name: dsaa02
+
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: bozor
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-bozor-lab} # faqat shu laboratoriya uchun
+      POSTGRES_DB: bozor
+      PGUSER: bozor
+      PGDATABASE: bozor
+    volumes:
+      - pgdata:/var/lib/postgresql
+      - .:/lab:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "bozor"]
+      interval: 1s
+      retries: 30
+
+volumes:
+  pgdata:

@@ -1,0 +1,15 @@
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+    │ natija/old.txt │            natija/new.txt            │
+    │     sec/op     │    sec/op     vs base                │
+Map     69.10µ ± 15%   19.17µ ± 12%  -72.26% (p=0.000 n=10)
+
+    │ natija/old.txt │            natija/new.txt            │
+    │      B/op      │     B/op      vs base                │
+Map     72.54Ki ± 0%   36.09Ki ± 0%  -50.24% (p=0.000 n=10)
+
+    │ natija/old.txt │           natija/new.txt           │
+    │   allocs/op    │ allocs/op   vs base                │
+Map      21.000 ± 0%   6.000 ± 0%  -71.43% (p=0.000 n=10)

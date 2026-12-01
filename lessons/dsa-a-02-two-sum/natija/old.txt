@@ -1,0 +1,70 @@
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkMap 	   17233	     70791 ns/op	   74280 B/op	      21 allocs/op
+PASS
+ok  	dsa	1.222s
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkMap 	   18008	     65977 ns/op	   74280 B/op	      21 allocs/op
+PASS
+ok  	dsa	1.190s
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkMap 	   12606	     95868 ns/op	   74280 B/op	      21 allocs/op
+PASS
+ok  	dsa	1.215s
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkMap 	   19215	     63054 ns/op	   74280 B/op	      21 allocs/op
+PASS
+ok  	dsa	1.214s
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkMap 	   17935	     67623 ns/op	   74280 B/op	      21 allocs/op
+PASS
+ok  	dsa	1.215s
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkMap 	   16177	     79719 ns/op	   74280 B/op	      21 allocs/op
+PASS
+ok  	dsa	1.292s
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkMap 	   17332	     69073 ns/op	   74280 B/op	      21 allocs/op
+PASS
+ok  	dsa	1.200s
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkMap 	   17724	     67755 ns/op	   74280 B/op	      21 allocs/op
+PASS
+ok  	dsa	1.203s
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkMap 	   16838	     71421 ns/op	   74280 B/op	      21 allocs/op
+PASS
+ok  	dsa	1.205s
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkMap 	   17370	     69123 ns/op	   74280 B/op	      21 allocs/op
+PASS
+ok  	dsa	1.203s

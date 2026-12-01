@@ -1,0 +1,8 @@
+goos: linux
+goarch: amd64
+pkg: dsa/_video/literal
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkBrute 	    6752	    170028 ns/op	      16 B/op	       1 allocs/op
+BenchmarkMap   	   17190	     69330 ns/op	   74280 B/op	      21 allocs/op
+PASS
+ok  	dsa/_video/literal	2.343s

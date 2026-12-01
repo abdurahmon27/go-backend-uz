@@ -1,0 +1,8 @@
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkBrute 	    6741	    169985 ns/op	      16 B/op	       1 allocs/op
+BenchmarkMap   	   61612	     19568 ns/op	   36960 B/op	       6 allocs/op
+PASS
+ok  	dsa	2.355s

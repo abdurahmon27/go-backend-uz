@@ -1,0 +1,100 @@
+goos: linux
+goarch: amd64
+pkg: dsa/_video/olik
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkPairN     	1000000000	         0.1378 ns/op
+BenchmarkPairLoop  	1000000000	         0.5185 ns/op
+BenchmarkEmpty     	1000000000	         0.1428 ns/op
+BenchmarkEmptyLoop 	1000000000	         0.2751 ns/op
+PASS
+ok  	dsa/_video/olik	1.109s
+goos: linux
+goarch: amd64
+pkg: dsa/_video/olik
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkPairN     	1000000000	         0.1345 ns/op
+BenchmarkPairLoop  	1000000000	         0.5155 ns/op
+BenchmarkEmpty     	1000000000	         0.1354 ns/op
+BenchmarkEmptyLoop 	1000000000	         0.2747 ns/op
+PASS
+ok  	dsa/_video/olik	1.094s
+goos: linux
+goarch: amd64
+pkg: dsa/_video/olik
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkPairN     	1000000000	         0.1369 ns/op
+BenchmarkPairLoop  	1000000000	         0.5202 ns/op
+BenchmarkEmpty     	1000000000	         0.1370 ns/op
+BenchmarkEmptyLoop 	1000000000	         0.2733 ns/op
+PASS
+ok  	dsa/_video/olik	1.101s
+goos: linux
+goarch: amd64
+pkg: dsa/_video/olik
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkPairN     	1000000000	         0.1345 ns/op
+BenchmarkPairLoop  	1000000000	         0.5221 ns/op
+BenchmarkEmpty     	1000000000	         0.1342 ns/op
+BenchmarkEmptyLoop 	1000000000	         0.2792 ns/op
+PASS
+ok  	dsa/_video/olik	1.103s
+goos: linux
+goarch: amd64
+pkg: dsa/_video/olik
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkPairN     	1000000000	         0.1425 ns/op
+BenchmarkPairLoop  	1000000000	         0.5390 ns/op
+BenchmarkEmpty     	1000000000	         0.1421 ns/op
+BenchmarkEmptyLoop 	1000000000	         0.2902 ns/op
+PASS
+ok  	dsa/_video/olik	1.147s
+goos: linux
+goarch: amd64
+pkg: dsa/_video/olik
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkPairN     	1000000000	         0.1411 ns/op
+BenchmarkPairLoop  	1000000000	         0.5375 ns/op
+BenchmarkEmpty     	1000000000	         0.1390 ns/op
+BenchmarkEmptyLoop 	1000000000	         0.2773 ns/op
+PASS
+ok  	dsa/_video/olik	1.129s
+goos: linux
+goarch: amd64
+pkg: dsa/_video/olik
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkPairN     	1000000000	         0.1399 ns/op
+BenchmarkPairLoop  	1000000000	         0.5373 ns/op
+BenchmarkEmpty     	1000000000	         0.1369 ns/op
+BenchmarkEmptyLoop 	1000000000	         0.2769 ns/op
+PASS
+ok  	dsa/_video/olik	1.125s
+goos: linux
+goarch: amd64
+pkg: dsa/_video/olik
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkPairN     	1000000000	         0.1333 ns/op
+BenchmarkPairLoop  	1000000000	         0.5262 ns/op
+BenchmarkEmpty     	1000000000	         0.1363 ns/op
+BenchmarkEmptyLoop 	1000000000	         0.2800 ns/op
+PASS
+ok  	dsa/_video/olik	1.108s
+goos: linux
+goarch: amd64
+pkg: dsa/_video/olik
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkPairN     	1000000000	         0.1346 ns/op
+BenchmarkPairLoop  	1000000000	         0.5325 ns/op
+BenchmarkEmpty     	1000000000	         0.1382 ns/op
+BenchmarkEmptyLoop 	1000000000	         0.2940 ns/op
+PASS
+ok  	dsa/_video/olik	1.133s
+goos: linux
+goarch: amd64
+pkg: dsa/_video/olik
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkPairN     	1000000000	         0.1424 ns/op
+BenchmarkPairLoop  	1000000000	         0.5387 ns/op
+BenchmarkEmpty     	1000000000	         0.1376 ns/op
+BenchmarkEmptyLoop 	1000000000	         0.2773 ns/op
+PASS
+ok  	dsa/_video/olik	1.132s
