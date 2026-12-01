@@ -1,0 +1,70 @@
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkGroup/impl=arr26           	     482	   2411034 ns/op	 1363584 B/op	   10043 allocs/op
+BenchmarkGroup/impl=arr26u8         	     702	   1835172 ns/op	 1043328 B/op	    7543 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkGroup/impl=arr26           	     494	   2458886 ns/op	 1363584 B/op	   10043 allocs/op
+BenchmarkGroup/impl=arr26u8         	     698	   1725625 ns/op	 1043328 B/op	    7543 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkGroup/impl=arr26           	     519	   2413175 ns/op	 1363584 B/op	   10043 allocs/op
+BenchmarkGroup/impl=arr26u8         	     686	   1832970 ns/op	 1043328 B/op	    7543 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkGroup/impl=arr26           	     454	   2577244 ns/op	 1363584 B/op	   10043 allocs/op
+BenchmarkGroup/impl=arr26u8         	     631	   1878719 ns/op	 1043328 B/op	    7543 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkGroup/impl=arr26           	     463	   2461798 ns/op	 1363584 B/op	   10043 allocs/op
+BenchmarkGroup/impl=arr26u8         	     676	   1841781 ns/op	 1043328 B/op	    7543 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkGroup/impl=arr26           	     445	   2550598 ns/op	 1363584 B/op	   10043 allocs/op
+BenchmarkGroup/impl=arr26u8         	     700	   1773567 ns/op	 1043328 B/op	    7543 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkGroup/impl=arr26           	     478	   2511340 ns/op	 1363584 B/op	   10043 allocs/op
+BenchmarkGroup/impl=arr26u8         	     596	   1886773 ns/op	 1043328 B/op	    7543 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkGroup/impl=arr26           	     475	   2743007 ns/op	 1363584 B/op	   10043 allocs/op
+BenchmarkGroup/impl=arr26u8         	     522	   2163383 ns/op	 1043328 B/op	    7543 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkGroup/impl=arr26           	     450	   2666813 ns/op	 1363584 B/op	   10043 allocs/op
+BenchmarkGroup/impl=arr26u8         	     624	   1837083 ns/op	 1043328 B/op	    7543 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkGroup/impl=arr26           	     513	   2480685 ns/op	 1363584 B/op	   10043 allocs/op
+BenchmarkGroup/impl=arr26u8         	     654	   1915024 ns/op	 1043328 B/op	    7543 allocs/op
+PASS

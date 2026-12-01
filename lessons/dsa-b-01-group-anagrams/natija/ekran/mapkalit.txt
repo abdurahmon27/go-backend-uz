@@ -1,0 +1,3 @@
+# dsa/_video/mapkalit
+_video/mapkalit/main.go:8:16: invalid map key type map[rune]int
+exit 1

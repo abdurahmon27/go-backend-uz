@@ -1,0 +1,15 @@
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+        │      brute      │               string                │
+        │     sec/op      │   sec/op     vs base                │
+Chegara   14083.471m ± 3%   5.969m ± 6%  -99.96% (p=0.000 n=10)
+
+        │    brute     │                string                 │
+        │     B/op     │     B/op      vs base                 │
+Chegara   1.084Mi ± 0%   2.732Mi ± 0%  +151.99% (p=0.000 n=10)
+
+        │    brute    │                string                │
+        │  allocs/op  │  allocs/op   vs base                 │
+Chegara   10.02k ± 0%   20.10k ± 0%  +100.61% (p=0.000 n=10)

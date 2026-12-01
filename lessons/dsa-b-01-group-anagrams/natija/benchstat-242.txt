@@ -1,0 +1,15 @@
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+          │     map      │                 arr                 │
+          │    sec/op    │   sec/op     vs base                │
+IsAnagram   274.97µ ± 6%   21.92µ ± 9%  -92.03% (p=0.000 n=10)
+
+          │     map      │                  arr                  │
+          │     B/op     │     B/op      vs base                 │
+IsAnagram   1.828Ki ± 0%   0.000Ki ± 0%  -100.00% (p=0.000 n=10)
+
+          │    map     │                arr                 │
+          │ allocs/op  │ allocs/op  vs base                 │
+IsAnagram   10.00 ± 0%   0.00 ± 0%  -100.00% (p=0.000 n=10)

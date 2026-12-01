@@ -1,0 +1,70 @@
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkIsAnagram/impl=map         	    3996	    291942 ns/op	    1872 B/op	      10 allocs/op
+BenchmarkIsAnagram/impl=arr         	   48139	     24224 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkIsAnagram/impl=map         	    3894	    292597 ns/op	    1872 B/op	      10 allocs/op
+BenchmarkIsAnagram/impl=arr         	   51955	     22504 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkIsAnagram/impl=map         	    4538	    260741 ns/op	    1872 B/op	      10 allocs/op
+BenchmarkIsAnagram/impl=arr         	   61363	     19913 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkIsAnagram/impl=map         	    4029	    268332 ns/op	    1872 B/op	      10 allocs/op
+BenchmarkIsAnagram/impl=arr         	   54324	     21250 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkIsAnagram/impl=map         	    3888	    303875 ns/op	    1872 B/op	      10 allocs/op
+BenchmarkIsAnagram/impl=arr         	   45669	     22778 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkIsAnagram/impl=map         	    4741	    263439 ns/op	    1872 B/op	      10 allocs/op
+BenchmarkIsAnagram/impl=arr         	   58471	     19924 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkIsAnagram/impl=map         	    4326	    271150 ns/op	    1872 B/op	      10 allocs/op
+BenchmarkIsAnagram/impl=arr         	   55304	     21867 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkIsAnagram/impl=map         	    3860	    263131 ns/op	    1872 B/op	      10 allocs/op
+BenchmarkIsAnagram/impl=arr         	   51276	     23048 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkIsAnagram/impl=map         	    4784	    286457 ns/op	    1872 B/op	      10 allocs/op
+BenchmarkIsAnagram/impl=arr         	   59456	     21830 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkIsAnagram/impl=map         	    4360	    278791 ns/op	    1872 B/op	      10 allocs/op
+BenchmarkIsAnagram/impl=arr         	   48818	     21976 ns/op	       0 B/op	       0 allocs/op
+PASS

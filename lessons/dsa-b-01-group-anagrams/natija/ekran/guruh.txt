@@ -1,0 +1,19 @@
+$ go run ./_video/guruh   (6 marta ketma-ket, 2026-12-01)
+[[mol lom] [non] [sut tus] [nok kon]]
+[[oʻrik] [gʻoz zogʻ]]
+--
+[[nok kon] [mol lom] [non] [sut tus]]
+[[gʻoz zogʻ] [oʻrik]]
+--
+[[mol lom] [non] [sut tus] [nok kon]]
+[[oʻrik] [gʻoz zogʻ]]
+--
+[[sut tus] [nok kon] [mol lom] [non]]
+[[gʻoz zogʻ] [oʻrik]]
+--
+[[non] [sut tus] [nok kon] [mol lom]]
+[[gʻoz zogʻ] [oʻrik]]
+--
+[[sut tus] [nok kon] [mol lom] [non]]
+[[gʻoz zogʻ] [oʻrik]]
+--

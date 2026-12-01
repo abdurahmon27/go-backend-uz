@@ -1,0 +1,15 @@
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+      │    arr26    │               arr26u8               │
+      │   sec/op    │   sec/op     vs base                │
+Group   2.496m ± 7%   1.839m ± 4%  -26.31% (p=0.000 n=10)
+
+      │     arr26     │                arr26u8                │
+      │     B/op      │     B/op       vs base                │
+Group   1331.6Ki ± 0%   1018.9Ki ± 0%  -23.49% (p=0.000 n=10)
+
+      │    arr26     │               arr26u8               │
+      │  allocs/op   │  allocs/op   vs base                │
+Group   10.043k ± 0%   7.543k ± 0%  -24.89% (p=0.000 n=10)

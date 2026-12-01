@@ -1,0 +1,7 @@
+$ docker compose exec db psql -f /lab/groupby.sql   (postgres:18-alpine, server 18.7, 2026-12-01)
+          QUERY PLAN           
+-------------------------------
+ HashAggregate
+   Group Key: product_id
+   ->  Seq Scan on order_items
+(3 rows)

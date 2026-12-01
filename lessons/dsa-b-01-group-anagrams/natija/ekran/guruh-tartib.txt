@@ -1,0 +1,4 @@
+      5 [[mol lom] [non] [sut tus] [nok kon]]
+      2 [[nok kon] [mol lom] [non] [sut tus]]
+      4 [[non] [sut tus] [nok kon] [mol lom]]
+      9 [[sut tus] [nok kon] [mol lom] [non]]
