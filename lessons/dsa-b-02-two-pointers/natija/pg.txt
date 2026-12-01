@@ -1,0 +1,12 @@
+SET
+SET
+                    QUERY PLAN                     
+---------------------------------------------------
+ Merge Join
+   Merge Cond: (orders.id = order_items.order_id)
+   ->  Index Only Scan using orders_pkey on orders
+   ->  Sort
+         Sort Key: order_items.order_id
+         ->  Seq Scan on order_items
+(6 rows)
+

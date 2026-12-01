@@ -1,0 +1,70 @@
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkChegara/impl=brute         	       1	8537503823 ns/op	   24576 B/op	       1 allocs/op
+BenchmarkChegara/impl=pointers      	      98	  11870716 ns/op	   24576 B/op	       1 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkChegara/impl=brute         	       1	8792110138 ns/op	   24576 B/op	       1 allocs/op
+BenchmarkChegara/impl=pointers      	      92	  12536429 ns/op	   24576 B/op	       1 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkChegara/impl=brute         	       1	8531814681 ns/op	   24576 B/op	       1 allocs/op
+BenchmarkChegara/impl=pointers      	     100	  12282094 ns/op	   24576 B/op	       1 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkChegara/impl=brute         	       1	8473620040 ns/op	   24576 B/op	       1 allocs/op
+BenchmarkChegara/impl=pointers      	      93	  11864032 ns/op	   24576 B/op	       1 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkChegara/impl=brute         	       1	9142683611 ns/op	   24576 B/op	       1 allocs/op
+BenchmarkChegara/impl=pointers      	      90	  12875481 ns/op	   24576 B/op	       1 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkChegara/impl=brute         	       1	9422923085 ns/op	   24576 B/op	       1 allocs/op
+BenchmarkChegara/impl=pointers      	      84	  13597327 ns/op	   24576 B/op	       1 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkChegara/impl=brute         	       1	8873489326 ns/op	   24576 B/op	       1 allocs/op
+BenchmarkChegara/impl=pointers      	      87	  12921810 ns/op	   24576 B/op	       1 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkChegara/impl=brute         	       1	8363958867 ns/op	   24576 B/op	       1 allocs/op
+BenchmarkChegara/impl=pointers      	     100	  11466072 ns/op	   24576 B/op	       1 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkChegara/impl=brute         	       1	9098023297 ns/op	   24576 B/op	       1 allocs/op
+BenchmarkChegara/impl=pointers      	      91	  13193898 ns/op	   24576 B/op	       1 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkChegara/impl=brute         	       1	9063094628 ns/op	   24576 B/op	       1 allocs/op
+BenchmarkChegara/impl=pointers      	      87	  13370198 ns/op	   24576 B/op	       1 allocs/op
+PASS
