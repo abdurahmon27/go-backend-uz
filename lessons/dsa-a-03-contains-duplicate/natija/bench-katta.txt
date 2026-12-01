@@ -1,0 +1,70 @@
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkKatta/impl=sort         	       2	 803732220 ns/op	67108864 B/op	       1 allocs/op
+BenchmarkKatta/impl=map          	       1	1071761981 ns/op	605295352 B/op	   65561 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkKatta/impl=sort         	       2	 780791369 ns/op	67108864 B/op	       1 allocs/op
+BenchmarkKatta/impl=map          	       1	1062233341 ns/op	605258424 B/op	   65557 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkKatta/impl=sort         	       2	 883756158 ns/op	67108864 B/op	       1 allocs/op
+BenchmarkKatta/impl=map          	       2	 980405802 ns/op	605295360 B/op	   65561 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkKatta/impl=sort         	       2	 788264506 ns/op	67108864 B/op	       1 allocs/op
+BenchmarkKatta/impl=map          	       1	1071672281 ns/op	605295352 B/op	   65561 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkKatta/impl=sort         	       2	 795222848 ns/op	67108864 B/op	       1 allocs/op
+BenchmarkKatta/impl=map          	       1	1198724403 ns/op	605295352 B/op	   65561 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkKatta/impl=sort         	       2	 800861656 ns/op	67108864 B/op	       1 allocs/op
+BenchmarkKatta/impl=map          	       1	1063591729 ns/op	605295352 B/op	   65561 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkKatta/impl=sort         	       2	 832307172 ns/op	67108864 B/op	       1 allocs/op
+BenchmarkKatta/impl=map          	       1	1064219967 ns/op	605295368 B/op	   65562 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkKatta/impl=sort         	       2	 799545770 ns/op	67108864 B/op	       1 allocs/op
+BenchmarkKatta/impl=map          	       1	1049330493 ns/op	605258424 B/op	   65557 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkKatta/impl=sort         	       2	 870609867 ns/op	67108864 B/op	       1 allocs/op
+BenchmarkKatta/impl=map          	       1	1089577775 ns/op	605295352 B/op	   65561 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkKatta/impl=sort         	       2	 876664642 ns/op	67108864 B/op	       1 allocs/op
+BenchmarkKatta/impl=map          	       1	1052802610 ns/op	605258424 B/op	   65557 allocs/op
+PASS

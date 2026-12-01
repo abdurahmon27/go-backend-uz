@@ -1,0 +1,70 @@
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkContainsDuplicate/impl=sort         	     100	  10004293 ns/op
+BenchmarkContainsDuplicate/impl=map          	     100	  11156812 ns/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkContainsDuplicate/impl=sort         	     100	  10256423 ns/op
+BenchmarkContainsDuplicate/impl=map          	     100	  11598931 ns/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkContainsDuplicate/impl=sort         	     120	   9878308 ns/op
+BenchmarkContainsDuplicate/impl=map          	     100	  11437508 ns/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkContainsDuplicate/impl=sort         	     100	  10010083 ns/op
+BenchmarkContainsDuplicate/impl=map          	     100	  11992626 ns/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkContainsDuplicate/impl=sort         	     100	  10214568 ns/op
+BenchmarkContainsDuplicate/impl=map          	     100	  11140910 ns/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkContainsDuplicate/impl=sort         	     100	  10282842 ns/op
+BenchmarkContainsDuplicate/impl=map          	     100	  12233948 ns/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkContainsDuplicate/impl=sort         	     100	  10279110 ns/op
+BenchmarkContainsDuplicate/impl=map          	     100	  10257555 ns/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkContainsDuplicate/impl=sort         	     100	  10050131 ns/op
+BenchmarkContainsDuplicate/impl=map          	     100	  11619245 ns/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkContainsDuplicate/impl=sort         	     100	  10337230 ns/op
+BenchmarkContainsDuplicate/impl=map          	     100	  11385354 ns/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkContainsDuplicate/impl=sort         	     100	  10256686 ns/op
+BenchmarkContainsDuplicate/impl=map          	      98	  11548925 ns/op
+PASS

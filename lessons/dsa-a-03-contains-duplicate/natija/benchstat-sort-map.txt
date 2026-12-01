@@ -1,0 +1,15 @@
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+                  │    sort     │                 map                 │
+                  │   sec/op    │   sec/op     vs base                │
+ContainsDuplicate   7.448m ± 5%   5.318m ± 8%  -28.60% (p=0.000 n=10)
+
+                  │     sort     │                  map                   │
+                  │     B/op     │     B/op       vs base                 │
+ContainsDuplicate   784.0Ki ± 0%   4618.6Ki ± 0%  +489.10% (p=0.000 n=10)
+
+                  │    sort    │                   map                   │
+                  │ allocs/op  │  allocs/op    vs base                   │
+ContainsDuplicate   1.000 ± 0%   530.000 ± 0%  +52900.00% (p=0.000 n=10)

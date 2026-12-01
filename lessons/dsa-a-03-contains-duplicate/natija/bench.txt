@@ -1,0 +1,80 @@
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkContainsDuplicate/impl=brute         	       1	1642383199 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContainsDuplicate/impl=sort          	     164	   7422602 ns/op	  802816 B/op	       1 allocs/op
+BenchmarkContainsDuplicate/impl=map           	     232	   5023144 ns/op	 4729336 B/op	     530 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkContainsDuplicate/impl=brute         	       1	1584365828 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContainsDuplicate/impl=sort          	     160	   7358210 ns/op	  802816 B/op	       1 allocs/op
+BenchmarkContainsDuplicate/impl=map           	     208	   5764471 ns/op	 4729336 B/op	     530 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkContainsDuplicate/impl=brute         	       1	1595654845 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContainsDuplicate/impl=sort          	     151	   7788692 ns/op	  802816 B/op	       1 allocs/op
+BenchmarkContainsDuplicate/impl=map           	     187	   6231326 ns/op	 4729545 B/op	     530 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkContainsDuplicate/impl=brute         	       1	1624075130 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContainsDuplicate/impl=sort          	     150	   7832658 ns/op	  802816 B/op	       1 allocs/op
+BenchmarkContainsDuplicate/impl=map           	     217	   5419170 ns/op	 4729697 B/op	     530 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkContainsDuplicate/impl=brute         	       1	1523640142 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContainsDuplicate/impl=sort          	     160	   7392229 ns/op	  802816 B/op	       1 allocs/op
+BenchmarkContainsDuplicate/impl=map           	     225	   5131130 ns/op	 4729336 B/op	     530 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkContainsDuplicate/impl=brute         	       1	1601809993 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContainsDuplicate/impl=sort          	     151	   7834237 ns/op	  802816 B/op	       1 allocs/op
+BenchmarkContainsDuplicate/impl=map           	     229	   5500798 ns/op	 4729336 B/op	     530 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkContainsDuplicate/impl=brute         	       1	1456966816 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContainsDuplicate/impl=sort          	     164	   7166712 ns/op	  802816 B/op	       1 allocs/op
+BenchmarkContainsDuplicate/impl=map           	     220	   5335631 ns/op	 4729514 B/op	     530 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkContainsDuplicate/impl=brute         	       1	1508935005 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContainsDuplicate/impl=sort          	     159	   7505008 ns/op	  802816 B/op	       1 allocs/op
+BenchmarkContainsDuplicate/impl=map           	     226	   5244864 ns/op	 4729509 B/op	     530 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkContainsDuplicate/impl=brute         	       1	1411341491 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContainsDuplicate/impl=sort          	     184	   6552417 ns/op	  802816 B/op	       1 allocs/op
+BenchmarkContainsDuplicate/impl=map           	     258	   4671601 ns/op	 4729488 B/op	     530 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkContainsDuplicate/impl=brute         	       1	1421594378 ns/op	       0 B/op	       0 allocs/op
+BenchmarkContainsDuplicate/impl=sort          	     160	   7473504 ns/op	  802816 B/op	       1 allocs/op
+BenchmarkContainsDuplicate/impl=map           	     228	   5300007 ns/op	 4729336 B/op	     530 allocs/op
+PASS
