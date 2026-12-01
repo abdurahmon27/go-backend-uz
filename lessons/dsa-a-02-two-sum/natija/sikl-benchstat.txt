@@ -1,0 +1,21 @@
+goos: linux
+goarch: amd64
+pkg: dsa/_video/sikl
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+             │ tashqarida.txt │              ichida.txt              │
+             │     sec/op     │   sec/op     vs base                 │
+Setup/n=8        29.14n ±  5%   61.20n ± 9%  +110.06% (p=0.000 n=10)
+Setup/n=1000     134.2µ ± 10%   159.8µ ± 5%   +19.09% (p=0.000 n=10)
+geomean          1.977µ         3.127µ        +58.16%
+
+             │ tashqarida.txt │               ichida.txt                │
+             │      B/op      │     B/op      vs base                   │
+Setup/n=8          16.00 ± 0%     80.00 ± 0%    +400.00% (p=0.000 n=10)
+Setup/n=1000       16.00 ± 0%   8208.00 ± 0%  +51200.00% (p=0.000 n=10)
+geomean            16.00          810.3        +4964.58%
+
+             │ tashqarida.txt │             ichida.txt              │
+             │   allocs/op    │ allocs/op   vs base                 │
+Setup/n=8          1.000 ± 0%   2.000 ± 0%  +100.00% (p=0.000 n=10)
+Setup/n=1000       1.000 ± 0%   2.000 ± 0%  +100.00% (p=0.000 n=10)
+geomean            1.000        2.000       +100.00%

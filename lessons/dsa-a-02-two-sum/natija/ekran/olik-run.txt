@@ -2,9 +2,10 @@ goos: linux
 goarch: amd64
 pkg: dsa/_video/olik
 cpu: 12th Gen Intel(R) Core(TM) i5-12450H
-BenchmarkPairN     	1000000000	         0.1463 ns/op
-BenchmarkPairLoop  	1000000000	         0.5634 ns/op
-BenchmarkEmpty     	1000000000	         0.1467 ns/op
-BenchmarkEmptyLoop 	1000000000	         0.2875 ns/op
-PASS
-ok  	dsa/_video/olik	1.179s
+          │ natija/olik.txt │
+          │     sec/op      │
+PairN          0.1473n ± 4%
+PairLoop       0.6322n ± 1%
+Empty          0.1463n ± 2%
+EmptyLoop      0.2853n ± 2%
+geomean        0.2497n

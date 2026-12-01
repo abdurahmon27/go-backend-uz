@@ -17,3 +17,7 @@ aylanish 9: 7.98 10.03 8.01 4/1583 159091
 aylanish 10: 7.46 9.70 7.97 4/1583 159908
 loadavg keyin: 7.46 9.70 7.97 4/1583 159909
 yt-queue keyin: active
+
+2026-12-01 14:11 qayta oʻlchov (_video/olik: kirish paket darajasidagi var'larda, isPair(300, 700, 1000) konstanta boʻlib yigʻilib qolardi — natija/olik-objdump.txt):
+loadavg oldin: 4.23 5.81 7.98 · keyin: 4.19 5.72 7.92 · yt-queue: active · yadro: taskset -c 1 (boshqa pin qilingan jarayon yoʻq)
+2026-12-01 14:20 _video/sikl (quiz: worstCase sikl ichida): loadavg oldin 3.22 4.86 7.36 · keyin 3.28 4.62 7.14 · yt-queue: active · taskset -c 1

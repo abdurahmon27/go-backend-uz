@@ -1,0 +1,38 @@
+TEXT dsa/_video/olik.BenchmarkPairN(SB) olik_test.go
+  olik_test.go:13	0x543e00		31c9			XORL CX, CX		
+  olik_test.go:13	0x543e02		eb03			JMP 0x543e07		
+  olik_test.go:13	0x543e04		48ffc1			INCQ CX			
+  olik_test.go:13	0x543e07		48398810020000		CMPQ 0x210(AX), CX	
+  olik_test.go:13	0x543e0e		7ff4			JG 0x543e04		
+  olik_test.go:16	0x543e10		c3			RET			
+
+TEXT dsa/_video/olik.BenchmarkPairLoop(SB) olik_test.go
+  olik_test.go:19	0x543e20		493b6610		CMPQ SP, 0x10(R14)				
+  olik_test.go:19	0x543e24		765b			JBE 0x543e81					
+  olik_test.go:19	0x543e26		55			PUSHQ BP					
+  olik_test.go:19	0x543e27		4889e5			MOVQ SP, BP					
+  olik_test.go:19	0x543e2a		4883ec10		SUBQ $0x10, SP					
+  olik_test.go:20	0x543e2e		4889442420		MOVQ AX, 0x20(SP)				
+  olik_test.go:20	0x543e33		eb1a			JMP 0x543e4f					
+  olik_test.go:21	0x543e35		488b0d54a61900		MOVQ dsa/_video/olik.x(SB), CX			
+  olik_test.go:9	0x543e3c		48030d55a61900		ADDQ dsa/_video/olik.y(SB), CX			
+  olik_test.go:9	0x543e43		48390d56a61900		CMPQ dsa/_video/olik.sum(SB), CX		
+  olik_test.go:21	0x543e4a		0f9444240f		SETE 0xf(SP)					
+  benchmark.go:515	0x543e4f		488b88c0020000		MOVQ 0x2c0(AX), CX				
+  benchmark.go:515	0x543e56		483988b8020000		CMPQ 0x2b8(AX), CX				
+  benchmark.go:515	0x543e5d		760c			JBE 0x543e6b					
+  benchmark.go:516	0x543e5f		48ffc1			INCQ CX						
+  benchmark.go:516	0x543e62		488988c0020000		MOVQ CX, 0x2c0(AX)				
+  olik_test.go:20	0x543e69		ebca			JMP 0x543e35					
+  benchmark.go:519	0x543e6b		e810f7f9ff		CALL testing.(*B).loopSlowPath(SB)		
+  benchmark.go:519	0x543e70		84c0			TESTL AL, AL					
+  olik_test.go:20	0x543e72		7407			JE 0x543e7b					
+  benchmark.go:515	0x543e74		488b442420		MOVQ 0x20(SP), AX				
+  olik_test.go:20	0x543e79		ebba			JMP 0x543e35					
+  olik_test.go:23	0x543e7b		4883c410		ADDQ $0x10, SP					
+  olik_test.go:23	0x543e7f		5d			POPQ BP						
+  olik_test.go:23	0x543e80		c3			RET						
+  olik_test.go:19	0x543e81		4889442408		MOVQ AX, 0x8(SP)				
+  olik_test.go:19	0x543e86		e8d572f4ff		CALL runtime.morestack_noctxt.abi0(SB)		
+  olik_test.go:19	0x543e8b		488b442408		MOVQ 0x8(SP), AX				
+  olik_test.go:19	0x543e90		eb8e			JMP dsa/_video/olik.BenchmarkPairLoop(SB)	

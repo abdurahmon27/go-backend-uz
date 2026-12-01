@@ -46,9 +46,10 @@ ishlatadi); `twoSum` — bitta oʻtish, `seen` map'i (narx → indeks), avval qi
 | `TASK.md` | vazifa |
 | `solution/` | javob (`goodpairs.go` + 🟡 `BenchmarkGoodPairs`), oʻzi alohida ishlaydi |
 | `olchov.sh` | butun oʻlchov: 10 aylanish, navbatma-navbat → `natija/` |
-| `natija/` | xom natijalar: `bench.txt`, `old.txt`, `new.txt`, `olik.txt`, `benchstat.txt`, `bench-stat.txt`, `muhit.txt`, `pg.txt`, `ekran/` (videodagi bir martalik ishga tushirishlar) |
+| `natija/` | xom natijalar: `bench.txt`, `old.txt`, `new.txt`, `olik.txt`, `olik-objdump.txt`, `sikl.txt`, `sikl-benchstat.txt`, `benchstat.txt`, `bench-stat.txt`, `muhit.txt`, `pg.txt`, `ekran/` (videodagi bir martalik ishga tushirishlar) |
 | `_video/literal/` | videodagi `map-run` holati: `twoSum` hali `map[int]int{}` bilan (`old.txt` shu yerda oʻlchanadi) |
 | `_video/olik/` | dead-code tuzogʻi: `BenchmarkPairN` (eski `b.N`), `BenchmarkPairLoop`, `BenchmarkEmpty`, `BenchmarkEmptyLoop`; `olchov.sh` |
+| `_video/sikl/` | quiz: `worstCase` sikldan oldin (`BenchmarkTashqarida`) va sikl ichida (`BenchmarkIchida`), n = 8 va 1000; `olchov.sh` |
 | `_video/pg/` | Postgres'da `JOIN` rejasi (Hash Join): `compose.yaml`, `bozor.sql`, `join.sql` |
 | `_video/mediana.sh` | `natija/bench.txt`'dan grafik uchun medianalar |
 
@@ -102,8 +103,21 @@ Map     72.54Ki ± 0%   36.09Ki ± 0%  -50.24% (p=0.000 n=10)
 Map      21.000 ± 0%   6.000 ± 0%  -71.43% (p=0.000 n=10)
 ```
 
+`±` — medianing 95% ishonch oraligʻi (sizning oʻlchovlaringiz tarqalishi emas); 12–15% ehtimol fondagi render tufayli.
+`p` — Mann–Whitney U testi: farq yoʻq boʻlsa, bunday natija chiqish ehtimoli; `0.000` yaxlitlangan, nol emas. `p` `-alpha`
+(standart 0.05) dan kichik boʻlmasa, foiz oʻrnida `~` chiqadi.
+
 `benchstat` oʻrnatish (x/perf'da teg yoʻq, shuning uchun psevdo-versiya):
 `go install golang.org/x/perf/cmd/benchstat@v0.0.0-20261117185222-4febdb082b2c`.
+
+### Tayyorlash sikl ichida (`_video/sikl`, `natija/sikl-benchstat.txt`)
+
+`worstCase(n)` `for b.Loop()` ichiga koʻchirilsa, slice yaratish ham oʻlchanadi (`twoSumBrute`, 10 aylanish):
+
+| n | sikldan oldin | sikl ichida | farq |
+|---|---|---|---|
+| 8 | 29.14 ns, 16 B, 1 alloc | 61.20 ns, 80 B, 2 alloc | +110% (~2×) |
+| 1000 | 134.2 µs, 16 B, 1 alloc | 159.8 µs, 8208 B, 2 alloc | +19% (aylanishlar boʻyicha +6…+27%) |
 
 ### Oʻlchamlar boʻyicha (10 oʻlchov medianasi, `natija/bench.txt`)
 
@@ -118,24 +132,30 @@ Map      21.000 ± 0%   6.000 ± 0%  -71.43% (p=0.000 n=10)
 | 512 | 47 997 | 10 044 | 4.32–4.94 |
 | 1024 | 178 923 | 20 583 | 7.12–9.53 |
 | 2048 | 703 888 | 41 506 | 14.7–21.0 |
-| 4096 | 2 728 420 | 80 421 | 27.4–35.3 (map ~30× tez) |
+| 4096 | 2 728 420 | 80 421 | 27.4–35.3 (mediana 33.4: map ~33× tez) |
 
-Kesishish **64 va 128 orasida**, 10 aylanishning hammasida. n ikki barobar oshganda ichma-ich sikl ~4 barobar,
-map ~2 barobar sekinlashadi. n = 8 da map oʻzi xotira soʻramaydi (`16 B/op, 1 allocs/op` — bu qaytgan slice).
+Kesishish **64 va 128 orasida**, 10 aylanishning hammasida. Katta n'da n ikki barobar oshganda ichma-ich sikl ~4 barobar
+(n ≥ 512 dan), map ~2 barobar (n ≥ 32 dan) sekinlashadi; kichik n'da ichma-ich ×2.8–2.9, map 8 → 16 da ×3.8.
+n = 8 da map oʻzi xotira soʻramaydi (`16 B/op, 1 allocs/op` — bu qaytgan slice); n = 16 da map 632 B va 4 ta ajratish oladi.
+Hajm maslahati bilan ham n = 2048 va 4096 da 10 va 18 ta ajratish: 1024 kalitdan (`maxTableCapacity`) keyin jadval boʻlinadi.
 
 ### Dead-code tuzogʻi (`_video/olik`, `natija/olik.txt`, medianalar)
 
-`_video/olik/olchov.sh 1` (10 aylanish, navbatma-navbat), `benchstat natija/olik.txt`:
+Kirish paket darajasidagi oʻzgaruvchilarda (`var x, y, sum = 300, 700, 1000`): `isPair(300, 700, 1000)` kabi
+konstanta kirishni kompilyator oldindan hisoblab qoʻyadi va `b.Loop` ham faqat tayyor natijani saqlab qoladi
+(`go tool objdump`). `_video/olik/olchov.sh 1` (10 aylanish, navbatma-navbat), `benchstat natija/olik.txt`:
 
 | benchmark | ns/op (mediana) |
 |---|---|
-| `BenchmarkPairN` — `for i := 0; i < b.N; i++ { isPair(300, 700, 1000) }` | 0.1373 ± 4% |
-| `BenchmarkEmpty` — boʻsh `b.N` sikli | 0.1373 ± 3% |
-| `BenchmarkPairLoop` — `for b.Loop() { isPair(300, 700, 1000) }` | 0.5293 ± 2% |
-| `BenchmarkEmptyLoop` — boʻsh `b.Loop` sikli | 0.2773 ± 5% |
+| `BenchmarkPairN` — `for i := 0; i < b.N; i++ { isPair(x, y, sum) }` | 0.1473 ± 4% |
+| `BenchmarkEmpty` — boʻsh `b.N` sikli | 0.1463 ± 2% |
+| `BenchmarkPairLoop` — `for b.Loop() { isPair(x, y, sum) }` | 0.6322 ± 1% |
+| `BenchmarkEmptyLoop` — boʻsh `b.Loop` sikli | 0.2853 ± 2% |
 
-Eski sikldagi chaqiruv boʻsh `b.N` sikli bilan bir xil: natija ishlatilmagani uchun kompilyator uni oʻchirgan.
-`b.Loop` bilan esa chaqiruv boʻsh `b.Loop` siklidan har aylanishda 0.238–0.261 ns (≈ chorak nanosekund) koʻp: ish bajarildi.
+Eski sikldagi chaqiruv boʻsh `b.N` sikli bilan bir xil: natija ishlatilmagani uchun kompilyator uni oʻchirgan
+(`natija/olik-objdump.txt`: `BenchmarkPairN` faqat hisoblagichni oshiradi). `b.Loop` bilan esa chaqiruv boʻsh `b.Loop`
+siklidan har aylanishda 0.30–0.38 ns (mediana 0.34, ≈ uchdan bir nanosekund) koʻp: `x` va `y` oʻqiladi, qoʻshiladi,
+`sum` bilan solishtiriladi va natija saqlanadi.
 `b.Loop` ichidagi chaqiruvlarning argumentlari va natijasi tirik saqlanadi (`go doc testing.B.Loop`; Go 1.24'da qoʻshilgan).
 
 ## Qayerda yashaydi: Postgres JOIN
@@ -156,7 +176,7 @@ $ docker compose down -v
 
 Jadvallar GB-5 bozor jadvallari; maʼlumot — shu laboratoriya uchun sinov maʼlumoti (`bozor.sql`). Hash Join `products`'dan
 hash jadval quradi (bizning `seen`) va `order_items`'ning har qatori uchun undan qidiradi (bizning `nums` ustidagi sikl);
-`Hash Cond` — qidirish sharti (`target - x`'ning jufti). Nested Loop esa ichki jadvalni tashqi jadvalning har qatori uchun
+`Hash Cond` — qidirish sharti, oddiy tenglik (`target - x` emas). Farqi: Hash Join hash jadvalni avval toʻliq quradi, `twoSum` esa uni oʻtish davomida toʻldiradi. Nested Loop esa ichki jadvalni tashqi jadvalning har qatori uchun
 qayta koʻradi (bizning ichma-ich sikl). Qaysi birini tanlashni reja tuzuvchi statistikadan (qatorlar soni, indekslar)
 narxni hisoblab hal qiladi ([PostgreSQL 18: Planner/Optimizer](https://www.postgresql.org/docs/18/planner-optimizer.html)).
 `EXPLAIN` toʻliq GB-11.06'da.
@@ -173,7 +193,8 @@ Go map'ining oʻsishi: [go1.27.4 `internal/runtime/maps/map.go` L100–102](http
 
 ```bash
 ./olchov.sh 1        # 1 — yadro raqami (lscpu -e); ~9 daqiqa, natija/ ga yozadi
-_video/olik/olchov.sh 1   # dead-code oʻlchovi, ~1 daqiqa → natija/olik.txt
+_video/olik/olchov.sh 1   # dead-code oʻlchovi, ~15 soniya → natija/olik.txt
+_video/sikl/olchov.sh 1   # quiz: worstCase sikl ichida, ~1 daqiqa → natija/sikl.txt
 ```
 
 ## Manbalar

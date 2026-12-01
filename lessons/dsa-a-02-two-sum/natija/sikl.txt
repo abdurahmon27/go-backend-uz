@@ -1,0 +1,100 @@
+goos: linux
+goarch: amd64
+pkg: dsa/_video/sikl
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkTashqarida/n=8         	39827575	        29.95 ns/op	      16 B/op	       1 allocs/op
+BenchmarkTashqarida/n=1000      	    7860	    135927 ns/op	      16 B/op	       1 allocs/op
+BenchmarkIchida/n=8             	21381308	        57.38 ns/op	      80 B/op	       2 allocs/op
+BenchmarkIchida/n=1000          	    7587	    160163 ns/op	    8208 B/op	       2 allocs/op
+PASS
+ok  	dsa/_video/sikl	4.707s
+goos: linux
+goarch: amd64
+pkg: dsa/_video/sikl
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkTashqarida/n=8         	37439558	        28.50 ns/op	      16 B/op	       1 allocs/op
+BenchmarkTashqarida/n=1000      	    9187	    129758 ns/op	      16 B/op	       1 allocs/op
+BenchmarkIchida/n=8             	20247810	        55.81 ns/op	      80 B/op	       2 allocs/op
+BenchmarkIchida/n=1000          	    8257	    152332 ns/op	    8208 B/op	       2 allocs/op
+PASS
+ok  	dsa/_video/sikl	4.651s
+goos: linux
+goarch: amd64
+pkg: dsa/_video/sikl
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkTashqarida/n=8         	39768541	        28.49 ns/op	      16 B/op	       1 allocs/op
+BenchmarkTashqarida/n=1000      	    8978	    128740 ns/op	      16 B/op	       1 allocs/op
+BenchmarkIchida/n=8             	21603969	        61.45 ns/op	      80 B/op	       2 allocs/op
+BenchmarkIchida/n=1000          	    7318	    161215 ns/op	    8208 B/op	       2 allocs/op
+PASS
+ok  	dsa/_video/sikl	4.800s
+goos: linux
+goarch: amd64
+pkg: dsa/_video/sikl
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkTashqarida/n=8         	43662997	        28.07 ns/op	      16 B/op	       1 allocs/op
+BenchmarkTashqarida/n=1000      	    8974	    132465 ns/op	      16 B/op	       1 allocs/op
+BenchmarkIchida/n=8             	20867658	        55.47 ns/op	      80 B/op	       2 allocs/op
+BenchmarkIchida/n=1000          	    8346	    148942 ns/op	    8208 B/op	       2 allocs/op
+PASS
+ok  	dsa/_video/sikl	4.819s
+goos: linux
+goarch: amd64
+pkg: dsa/_video/sikl
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkTashqarida/n=8         	43454289	        27.37 ns/op	      16 B/op	       1 allocs/op
+BenchmarkTashqarida/n=1000      	    8962	    129302 ns/op	      16 B/op	       1 allocs/op
+BenchmarkIchida/n=8             	19774057	        59.58 ns/op	      80 B/op	       2 allocs/op
+BenchmarkIchida/n=1000          	    8260	    164620 ns/op	    8208 B/op	       2 allocs/op
+PASS
+ok  	dsa/_video/sikl	4.890s
+goos: linux
+goarch: amd64
+pkg: dsa/_video/sikl
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkTashqarida/n=8         	37753654	        28.22 ns/op	      16 B/op	       1 allocs/op
+BenchmarkTashqarida/n=1000      	    8947	    131956 ns/op	      16 B/op	       1 allocs/op
+BenchmarkIchida/n=8             	18841971	        62.43 ns/op	      80 B/op	       2 allocs/op
+BenchmarkIchida/n=1000          	    7693	    157570 ns/op	    8208 B/op	       2 allocs/op
+PASS
+ok  	dsa/_video/sikl	4.638s
+goos: linux
+goarch: amd64
+pkg: dsa/_video/sikl
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkTashqarida/n=8         	39030068	        29.93 ns/op	      16 B/op	       1 allocs/op
+BenchmarkTashqarida/n=1000      	    7496	    146282 ns/op	      16 B/op	       1 allocs/op
+BenchmarkIchida/n=8             	18753768	        62.52 ns/op	      80 B/op	       2 allocs/op
+BenchmarkIchida/n=1000          	    7398	    166850 ns/op	    8208 B/op	       2 allocs/op
+PASS
+ok  	dsa/_video/sikl	4.676s
+goos: linux
+goarch: amd64
+pkg: dsa/_video/sikl
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkTashqarida/n=8         	36670824	        29.77 ns/op	      16 B/op	       1 allocs/op
+BenchmarkTashqarida/n=1000      	    7242	    149590 ns/op	      16 B/op	       1 allocs/op
+BenchmarkIchida/n=8             	19087532	        61.94 ns/op	      80 B/op	       2 allocs/op
+BenchmarkIchida/n=1000          	    7713	    159453 ns/op	    8208 B/op	       2 allocs/op
+PASS
+ok  	dsa/_video/sikl	4.591s
+goos: linux
+goarch: amd64
+pkg: dsa/_video/sikl
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkTashqarida/n=8         	37639082	        30.48 ns/op	      16 B/op	       1 allocs/op
+BenchmarkTashqarida/n=1000      	    7717	    147416 ns/op	      16 B/op	       1 allocs/op
+BenchmarkIchida/n=8             	18923808	        61.84 ns/op	      80 B/op	       2 allocs/op
+BenchmarkIchida/n=1000          	    7555	    161400 ns/op	    8208 B/op	       2 allocs/op
+PASS
+ok  	dsa/_video/sikl	4.678s
+goos: linux
+goarch: amd64
+pkg: dsa/_video/sikl
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkTashqarida/n=8         	38193102	        30.77 ns/op	      16 B/op	       1 allocs/op
+BenchmarkTashqarida/n=1000      	    7904	    146785 ns/op	      16 B/op	       1 allocs/op
+BenchmarkIchida/n=8             	18863702	        60.95 ns/op	      80 B/op	       2 allocs/op
+BenchmarkIchida/n=1000          	    7587	    155836 ns/op	    8208 B/op	       2 allocs/op
+PASS
+ok  	dsa/_video/sikl	4.671s
