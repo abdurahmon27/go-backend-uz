@@ -1,0 +1,110 @@
+goos: linux
+goarch: amd64
+pkg: dsa/solution
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkBlok/qatorlab         	       5	 214507791 ns/op	        12.79 ns/el
+BenchmarkBlok/b=8              	      32	  42885116 ns/op	         2.556 ns/el
+BenchmarkBlok/b=16             	      18	  57902829 ns/op	         3.451 ns/el
+BenchmarkBlok/b=32             	      20	  57430317 ns/op	         3.423 ns/el
+BenchmarkBlok/b=64             	      21	  52622675 ns/op	         3.137 ns/el
+PASS
+ok  	dsa/solution	5.852s
+goos: linux
+goarch: amd64
+pkg: dsa/solution
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkBlok/qatorlab         	       5	 200456867 ns/op	        11.95 ns/el
+BenchmarkBlok/b=8              	      32	  36953236 ns/op	         2.203 ns/el
+BenchmarkBlok/b=16             	      20	  58452324 ns/op	         3.484 ns/el
+BenchmarkBlok/b=32             	      18	  62659795 ns/op	         3.735 ns/el
+BenchmarkBlok/b=64             	      21	  54208187 ns/op	         3.231 ns/el
+PASS
+ok  	dsa/solution	5.722s
+goos: linux
+goarch: amd64
+pkg: dsa/solution
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkBlok/qatorlab         	       6	 193637172 ns/op	        11.54 ns/el
+BenchmarkBlok/b=8              	      32	  36859653 ns/op	         2.197 ns/el
+BenchmarkBlok/b=16             	      20	  64606354 ns/op	         3.851 ns/el
+BenchmarkBlok/b=32             	      18	  64364138 ns/op	         3.836 ns/el
+BenchmarkBlok/b=64             	      20	  58787229 ns/op	         3.504 ns/el
+PASS
+ok  	dsa/solution	6.071s
+goos: linux
+goarch: amd64
+pkg: dsa/solution
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkBlok/qatorlab         	       6	 207266910 ns/op	        12.35 ns/el
+BenchmarkBlok/b=8              	      31	  38502339 ns/op	         2.295 ns/el
+BenchmarkBlok/b=16             	      19	  59203199 ns/op	         3.529 ns/el
+BenchmarkBlok/b=32             	      18	  69003814 ns/op	         4.113 ns/el
+BenchmarkBlok/b=64             	      16	  65486197 ns/op	         3.903 ns/el
+PASS
+ok  	dsa/solution	5.964s
+goos: linux
+goarch: amd64
+pkg: dsa/solution
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkBlok/qatorlab         	       5	 206932229 ns/op	        12.33 ns/el
+BenchmarkBlok/b=8              	      28	  36820363 ns/op	         2.195 ns/el
+BenchmarkBlok/b=16             	      20	  55806506 ns/op	         3.326 ns/el
+BenchmarkBlok/b=32             	      18	  58882137 ns/op	         3.510 ns/el
+BenchmarkBlok/b=64             	      21	  56974981 ns/op	         3.396 ns/el
+PASS
+ok  	dsa/solution	5.552s
+goos: linux
+goarch: amd64
+pkg: dsa/solution
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkBlok/qatorlab         	       5	 224507204 ns/op	        13.38 ns/el
+BenchmarkBlok/b=8              	      32	  37094431 ns/op	         2.211 ns/el
+BenchmarkBlok/b=16             	      20	  57414450 ns/op	         3.422 ns/el
+BenchmarkBlok/b=32             	      20	  57541960 ns/op	         3.430 ns/el
+BenchmarkBlok/b=64             	      22	  56701614 ns/op	         3.380 ns/el
+PASS
+ok  	dsa/solution	5.978s
+goos: linux
+goarch: amd64
+pkg: dsa/solution
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkBlok/qatorlab         	       5	 205156582 ns/op	        12.23 ns/el
+BenchmarkBlok/b=8              	      32	  36867770 ns/op	         2.197 ns/el
+BenchmarkBlok/b=16             	      20	  58054694 ns/op	         3.460 ns/el
+BenchmarkBlok/b=32             	      20	  59141487 ns/op	         3.525 ns/el
+BenchmarkBlok/b=64             	      21	  53285550 ns/op	         3.176 ns/el
+PASS
+ok  	dsa/solution	5.776s
+goos: linux
+goarch: amd64
+pkg: dsa/solution
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkBlok/qatorlab         	       5	 207429188 ns/op	        12.36 ns/el
+BenchmarkBlok/b=8              	      32	  37231235 ns/op	         2.219 ns/el
+BenchmarkBlok/b=16             	      20	  59765379 ns/op	         3.562 ns/el
+BenchmarkBlok/b=32             	      19	  59315150 ns/op	         3.535 ns/el
+BenchmarkBlok/b=64             	      21	  56453522 ns/op	         3.365 ns/el
+PASS
+ok  	dsa/solution	5.843s
+goos: linux
+goarch: amd64
+pkg: dsa/solution
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkBlok/qatorlab         	       5	 214483361 ns/op	        12.78 ns/el
+BenchmarkBlok/b=8              	      31	  37745602 ns/op	         2.250 ns/el
+BenchmarkBlok/b=16             	      19	  61503990 ns/op	         3.666 ns/el
+BenchmarkBlok/b=32             	      19	  60735392 ns/op	         3.620 ns/el
+BenchmarkBlok/b=64             	      21	  54179520 ns/op	         3.229 ns/el
+PASS
+ok  	dsa/solution	5.816s
+goos: linux
+goarch: amd64
+pkg: dsa/solution
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkBlok/qatorlab         	       5	 201267435 ns/op	        12.00 ns/el
+BenchmarkBlok/b=8              	      32	  37392011 ns/op	         2.229 ns/el
+BenchmarkBlok/b=16             	      19	  59462603 ns/op	         3.544 ns/el
+BenchmarkBlok/b=32             	      20	  57653603 ns/op	         3.436 ns/el
+BenchmarkBlok/b=64             	      21	  52581230 ns/op	         3.134 ns/el
+PASS
+ok  	dsa/solution	5.702s

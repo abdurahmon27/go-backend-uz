@@ -31,7 +31,7 @@ type qator struct {
 	doimiy  float64 // DSA-A.01 da o'lchangan (qayta o'lchanmaydi), ns
 }
 
-// DSA-A.01 (../dsa-a01-cache/natija.txt, Zanjir, 10 o'lchov mediani, taskset -c 2):
+// DSA-A.01 (../dsa-a-01-kesh/natija/pilot-go1.26.8/natija.txt, Zanjir, 10 o'lchov mediani, taskset -c 2):
 // n=1024 (8 KiB, L1 ichida) 1.52 ns · n=32768 (256 KiB, L2) 4.23 ns · n=16777216 (128 MiB, RAM) 105.8 ns.
 var qatorlar = []qator{
 	{nom: "L1 keshdan o'qish", kat: "kesh", mashhur: 0.5, kalit: "dsa", doimiy: 1.52},

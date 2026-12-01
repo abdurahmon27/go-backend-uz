@@ -1,0 +1,110 @@
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkTransposeNo2/n=128/usul=qator         	   34972	     35089 ns/op	         2.142 ns/el
+BenchmarkTransposeNo2/n=128/usul=ustun         	   88922	     13427 ns/op	         0.8195 ns/el
+BenchmarkTransposeNo2/n=130/usul=qator         	   43744	     27586 ns/op	         1.632 ns/el
+BenchmarkTransposeNo2/n=130/usul=ustun         	   86215	     13966 ns/op	         0.8264 ns/el
+BenchmarkTransposeNo2/n=256/usul=qator         	    7069	    164435 ns/op	         2.509 ns/el
+BenchmarkTransposeNo2/n=256/usul=ustun         	   19664	     60042 ns/op	         0.9162 ns/el
+BenchmarkTransposeNo2/n=258/usul=qator         	    9288	    116957 ns/op	         1.757 ns/el
+BenchmarkTransposeNo2/n=258/usul=ustun         	   19369	     60450 ns/op	         0.9081 ns/el
+BenchmarkTransposeNo2/n=512/usul=qator         	    1134	   1009579 ns/op	         3.851 ns/el
+BenchmarkTransposeNo2/n=512/usul=ustun         	    1574	    674559 ns/op	         2.573 ns/el
+BenchmarkTransposeNo2/n=520/usul=qator         	    1909	    625460 ns/op	         2.313 ns/el
+BenchmarkTransposeNo2/n=520/usul=ustun         	    4299	    305226 ns/op	         1.129 ns/el
+BenchmarkTransposeNo2/n=4096/usul=qator        	       5	 211328972 ns/op	        12.60 ns/el
+BenchmarkTransposeNo2/n=4096/usul=ustun        	       6	 203404649 ns/op	        12.12 ns/el
+BenchmarkTransposeNo2/n=4104/usul=qator        	       5	 209732516 ns/op	        12.45 ns/el
+BenchmarkTransposeNo2/n=4104/usul=ustun        	       6	 188475058 ns/op	        11.19 ns/el
+PASS
+ok  	dsa	18.837s
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkTransposeNo2/n=128/usul=qator         	   34766	     34339 ns/op	         2.096 ns/el
+BenchmarkTransposeNo2/n=128/usul=ustun         	   97581	     12835 ns/op	         0.7834 ns/el
+BenchmarkTransposeNo2/n=130/usul=qator         	   43407	     27739 ns/op	         1.641 ns/el
+BenchmarkTransposeNo2/n=130/usul=ustun         	   84756	     13931 ns/op	         0.8243 ns/el
+BenchmarkTransposeNo2/n=256/usul=qator         	    6968	    165901 ns/op	         2.531 ns/el
+BenchmarkTransposeNo2/n=256/usul=ustun         	   19539	     61178 ns/op	         0.9335 ns/el
+BenchmarkTransposeNo2/n=258/usul=qator         	    9915	    117974 ns/op	         1.772 ns/el
+BenchmarkTransposeNo2/n=258/usul=ustun         	   18105	     65618 ns/op	         0.9858 ns/el
+BenchmarkTransposeNo2/n=512/usul=qator         	    1365	    881146 ns/op	         3.361 ns/el
+BenchmarkTransposeNo2/n=512/usul=ustun         	    1833	    717231 ns/op	         2.736 ns/el
+BenchmarkTransposeNo2/n=520/usul=qator         	    1792	    610980 ns/op	         2.260 ns/el
+BenchmarkTransposeNo2/n=520/usul=ustun         	    3813	    301609 ns/op	         1.115 ns/el
+BenchmarkTransposeNo2/n=4096/usul=qator        	       5	 214074761 ns/op	        12.76 ns/el
+BenchmarkTransposeNo2/n=4096/usul=ustun        	       6	 189009459 ns/op	        11.27 ns/el
+BenchmarkTransposeNo2/n=4104/usul=qator        	       5	 209590300 ns/op	        12.44 ns/el
+BenchmarkTransposeNo2/n=4104/usul=ustun        	       6	 196853815 ns/op	        11.69 ns/el
+PASS
+ok  	dsa	18.936s
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkTransposeNo2/n=128/usul=qator         	   34934	     35219 ns/op	         2.150 ns/el
+BenchmarkTransposeNo2/n=128/usul=ustun         	   98280	     12638 ns/op	         0.7714 ns/el
+BenchmarkTransposeNo2/n=130/usul=qator         	   46056	     26271 ns/op	         1.555 ns/el
+BenchmarkTransposeNo2/n=130/usul=ustun         	   90808	     12888 ns/op	         0.7626 ns/el
+BenchmarkTransposeNo2/n=256/usul=qator         	    7341	    164593 ns/op	         2.511 ns/el
+BenchmarkTransposeNo2/n=256/usul=ustun         	   20715	     59783 ns/op	         0.9122 ns/el
+BenchmarkTransposeNo2/n=258/usul=qator         	    9693	    112271 ns/op	         1.687 ns/el
+BenchmarkTransposeNo2/n=258/usul=ustun         	   20401	     58891 ns/op	         0.8847 ns/el
+BenchmarkTransposeNo2/n=512/usul=qator         	    1328	    884005 ns/op	         3.372 ns/el
+BenchmarkTransposeNo2/n=512/usul=ustun         	    1765	    675420 ns/op	         2.577 ns/el
+BenchmarkTransposeNo2/n=520/usul=qator         	    1959	    617165 ns/op	         2.282 ns/el
+BenchmarkTransposeNo2/n=520/usul=ustun         	    3858	    311951 ns/op	         1.154 ns/el
+BenchmarkTransposeNo2/n=4096/usul=qator        	       5	 220899845 ns/op	        13.17 ns/el
+BenchmarkTransposeNo2/n=4096/usul=ustun        	       6	 205603330 ns/op	        12.25 ns/el
+BenchmarkTransposeNo2/n=4104/usul=qator        	       5	 209266205 ns/op	        12.42 ns/el
+BenchmarkTransposeNo2/n=4104/usul=ustun        	       6	 190923625 ns/op	        11.34 ns/el
+PASS
+ok  	dsa	19.094s
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkTransposeNo2/n=128/usul=qator         	   34255	     34928 ns/op	         2.132 ns/el
+BenchmarkTransposeNo2/n=128/usul=ustun         	   97819	     12463 ns/op	         0.7607 ns/el
+BenchmarkTransposeNo2/n=130/usul=qator         	   43068	     27268 ns/op	         1.614 ns/el
+BenchmarkTransposeNo2/n=130/usul=ustun         	   94038	     12973 ns/op	         0.7676 ns/el
+BenchmarkTransposeNo2/n=256/usul=qator         	    7251	    176331 ns/op	         2.691 ns/el
+BenchmarkTransposeNo2/n=256/usul=ustun         	   18548	     61394 ns/op	         0.9368 ns/el
+BenchmarkTransposeNo2/n=258/usul=qator         	   10000	    115142 ns/op	         1.730 ns/el
+BenchmarkTransposeNo2/n=258/usul=ustun         	   20158	     59865 ns/op	         0.8994 ns/el
+BenchmarkTransposeNo2/n=512/usul=qator         	    1365	    904424 ns/op	         3.450 ns/el
+BenchmarkTransposeNo2/n=512/usul=ustun         	    1521	    692898 ns/op	         2.643 ns/el
+BenchmarkTransposeNo2/n=520/usul=qator         	    2032	    625607 ns/op	         2.314 ns/el
+BenchmarkTransposeNo2/n=520/usul=ustun         	    4034	    303714 ns/op	         1.123 ns/el
+BenchmarkTransposeNo2/n=4096/usul=qator        	       5	 208948838 ns/op	        12.45 ns/el
+BenchmarkTransposeNo2/n=4096/usul=ustun        	       6	 190218975 ns/op	        11.34 ns/el
+BenchmarkTransposeNo2/n=4104/usul=qator        	       5	 218168164 ns/op	        12.95 ns/el
+BenchmarkTransposeNo2/n=4104/usul=ustun        	       6	 186886320 ns/op	        11.10 ns/el
+PASS
+ok  	dsa	18.964s
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkTransposeNo2/n=128/usul=qator         	   33423	     35493 ns/op	         2.166 ns/el
+BenchmarkTransposeNo2/n=128/usul=ustun         	   86046	     13070 ns/op	         0.7977 ns/el
+BenchmarkTransposeNo2/n=130/usul=qator         	   45620	     27358 ns/op	         1.619 ns/el
+BenchmarkTransposeNo2/n=130/usul=ustun         	   85519	     13924 ns/op	         0.8239 ns/el
+BenchmarkTransposeNo2/n=256/usul=qator         	    7008	    165701 ns/op	         2.528 ns/el
+BenchmarkTransposeNo2/n=256/usul=ustun         	   16468	     72614 ns/op	         1.108 ns/el
+BenchmarkTransposeNo2/n=258/usul=qator         	    9763	    121024 ns/op	         1.818 ns/el
+BenchmarkTransposeNo2/n=258/usul=ustun         	   17980	     67313 ns/op	         1.011 ns/el
+BenchmarkTransposeNo2/n=512/usul=qator         	    1125	    914176 ns/op	         3.487 ns/el
+BenchmarkTransposeNo2/n=512/usul=ustun         	    1795	    755426 ns/op	         2.882 ns/el
+BenchmarkTransposeNo2/n=520/usul=qator         	    1882	    632872 ns/op	         2.341 ns/el
+BenchmarkTransposeNo2/n=520/usul=ustun         	    3771	    317216 ns/op	         1.173 ns/el
+BenchmarkTransposeNo2/n=4096/usul=qator        	       5	 208202673 ns/op	        12.41 ns/el
+BenchmarkTransposeNo2/n=4096/usul=ustun        	       6	 191681966 ns/op	        11.43 ns/el
+BenchmarkTransposeNo2/n=4104/usul=qator        	       5	 213818802 ns/op	        12.69 ns/el
+BenchmarkTransposeNo2/n=4104/usul=ustun        	       5	 200891407 ns/op	        11.93 ns/el
+PASS
+ok  	dsa	18.744s

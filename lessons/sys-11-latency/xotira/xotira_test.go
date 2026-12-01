@@ -4,7 +4,7 @@
 //	taskset -c 2 go test -run '^$' -bench . -count 10 ./xotira
 //
 // Kesh va operativ xotiradan bitta o'qish (L1, L2, RAM) bu yerda qayta o'lchanmaydi:
-// ular DSA-A.01 darsida o'lchangan (../dsa-a01-cache, Zanjir benchmark'i).
+// ular DSA-A.01 darsida o'lchangan (../dsa-a-01-kesh, Zanjir benchmark'i).
 package xotira
 
 import (

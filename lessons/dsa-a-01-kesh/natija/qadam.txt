@@ -1,0 +1,64 @@
+goos: linux
+goarch: amd64
+pkg: dsa/kesh
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkQadam/n=4096/k=1         	  621841	      1638 ns/op
+BenchmarkQadam/n=4096/k=8         	 5618980	       217.3 ns/op
+BenchmarkQadam/n=16777216/k=1     	     100	  12436379 ns/op
+BenchmarkQadam/n=16777216/k=8     	     150	   7826195 ns/op
+PASS
+ok  	dsa/kesh	8.250s
+BenchmarkQadam/n=4096/k=1         	  586168	      2007 ns/op
+BenchmarkQadam/n=4096/k=8         	 4091580	       274.3 ns/op
+BenchmarkQadam/n=16777216/k=1     	     100	  11129616 ns/op
+BenchmarkQadam/n=16777216/k=8     	     153	   7756617 ns/op
+PASS
+ok  	dsa/kesh	8.356s
+BenchmarkQadam/n=4096/k=1         	  755740	      1490 ns/op
+BenchmarkQadam/n=4096/k=8         	 6150014	       201.8 ns/op
+BenchmarkQadam/n=16777216/k=1     	     100	  10105418 ns/op
+BenchmarkQadam/n=16777216/k=8     	     175	   6857210 ns/op
+PASS
+ok  	dsa/kesh	8.281s
+BenchmarkQadam/n=4096/k=1         	  785010	      1517 ns/op
+BenchmarkQadam/n=4096/k=8         	 6126306	       194.0 ns/op
+BenchmarkQadam/n=16777216/k=1     	     100	  10035798 ns/op
+BenchmarkQadam/n=16777216/k=8     	     187	   6478918 ns/op
+PASS
+ok  	dsa/kesh	8.227s
+BenchmarkQadam/n=4096/k=1         	  720825	      1759 ns/op
+BenchmarkQadam/n=4096/k=8         	 5407546	       222.9 ns/op
+BenchmarkQadam/n=16777216/k=1     	     100	  11264281 ns/op
+BenchmarkQadam/n=16777216/k=8     	     181	   6559735 ns/op
+PASS
+ok  	dsa/kesh	8.394s
+BenchmarkQadam/n=4096/k=1         	  817726	      1413 ns/op
+BenchmarkQadam/n=4096/k=8         	 6410449	       186.0 ns/op
+BenchmarkQadam/n=16777216/k=1     	     123	   9626449 ns/op
+BenchmarkQadam/n=16777216/k=8     	     194	   6453325 ns/op
+PASS
+ok  	dsa/kesh	8.211s
+BenchmarkQadam/n=4096/k=1         	  811386	      1443 ns/op
+BenchmarkQadam/n=4096/k=8         	 6584985	       186.3 ns/op
+BenchmarkQadam/n=16777216/k=1     	     123	   9623315 ns/op
+BenchmarkQadam/n=16777216/k=8     	     184	   6359748 ns/op
+PASS
+ok  	dsa/kesh	8.301s
+BenchmarkQadam/n=4096/k=1         	  735392	      1669 ns/op
+BenchmarkQadam/n=4096/k=8         	 5238903	       222.9 ns/op
+BenchmarkQadam/n=16777216/k=1     	     100	  10674618 ns/op
+BenchmarkQadam/n=16777216/k=8     	     184	   6490411 ns/op
+PASS
+ok  	dsa/kesh	8.308s
+BenchmarkQadam/n=4096/k=1         	  656270	      1796 ns/op
+BenchmarkQadam/n=4096/k=8         	 5128492	       225.3 ns/op
+BenchmarkQadam/n=16777216/k=1     	     100	  10340663 ns/op
+BenchmarkQadam/n=16777216/k=8     	     189	   6267780 ns/op
+PASS
+ok  	dsa/kesh	8.310s
+BenchmarkQadam/n=4096/k=1         	  921765	      1334 ns/op
+BenchmarkQadam/n=4096/k=8         	 6996279	       171.0 ns/op
+BenchmarkQadam/n=16777216/k=1     	     130	   9220612 ns/op
+BenchmarkQadam/n=16777216/k=8     	     196	   6072354 ns/op
+PASS
+ok  	dsa/kesh	8.454s

@@ -1,0 +1,100 @@
+# benchstat golang.org/x/perf v0.0.0-20261117185222-4febdb082b2c, go1.27.4
+
+$ benchstat -col /usul -filter '/usul:(qator OR ustun)' natija/transpose.txt
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+                 │     qator     │                ustun                 │
+                 │    sec/op     │    sec/op     vs base                │
+Transpose/n=64      3.464µ ± 11%   3.389µ ± 14%        ~ (p=0.481 n=10)
+Transpose/n=128     40.21µ ± 13%   15.00µ ± 14%  -62.69% (p=0.000 n=10)
+Transpose/n=256    187.31µ ± 12%   66.49µ ± 10%  -64.50% (p=0.000 n=10)
+Transpose/n=512    1008.5µ ± 11%   775.1µ ± 10%  -23.14% (p=0.000 n=10)
+Transpose/n=1024    5.953m ± 11%   5.204m ± 11%  -12.57% (p=0.011 n=10)
+Transpose/n=2048    39.57m ±  7%   39.38m ±  5%        ~ (p=0.353 n=10)
+Transpose/n=4096    217.2m ±  5%   200.2m ±  5%   -7.85% (p=0.001 n=10)
+geomean             1.043m         727.2µ        -30.31%
+
+                 │     qator     │                 ustun                 │
+                 │    sec/el     │    sec/el      vs base                │
+Transpose/n=64     0.8456n ± 11%   0.8274n ± 14%        ~ (p=0.481 n=10)
+Transpose/n=128    2.4540n ± 13%   0.9156n ± 14%  -62.69% (p=0.000 n=10)
+Transpose/n=256     2.858n ± 12%    1.014n ± 10%  -64.50% (p=0.000 n=10)
+Transpose/n=512     3.847n ± 11%    2.957n ± 10%  -23.15% (p=0.000 n=10)
+Transpose/n=1024    5.677n ± 11%    4.963n ± 11%  -12.57% (p=0.011 n=10)
+Transpose/n=2048    9.436n ±  7%    9.389n ±  5%        ~ (p=0.353 n=10)
+Transpose/n=4096    12.95n ±  5%    11.94n ±  5%   -7.84% (p=0.001 n=10)
+geomean             3.980n          2.774n        -30.31%
+
+$ benchstat -col .name -filter '/n:(1024 OR 16777216 OR 67108864)' natija/kesh.txt
+goos: linux
+goarch: amd64
+pkg: dsa/kesh
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+             │    Ketma    │                 Aralash                  │                TZanjir                 │                   Zanjir                   │
+             │   sec/op    │     sec/op      vs base                  │    sec/op      vs base                 │     sec/op       vs base                   │
+*/n=1024       301.8n ± 8%     382.9n ± 13%    +26.87% (p=0.000 n=10)   1516.0n ±  8%  +402.32% (p=0.000 n=10)     1551.5n ± 15%    +414.08% (p=0.000 n=10)
+*/n=16777216   9.236m ± 8%   143.315m ±  6%  +1451.77% (p=0.000 n=10)   27.277m ±  8%  +195.34% (p=0.000 n=10)   1850.841m ± 13%  +19940.30% (p=0.000 n=10)
+*/n=67108864   36.44m ± 8%    655.07m ±  7%  +1697.58% (p=0.000 n=10)   111.59m ± 14%  +206.21% (p=0.000 n=10)    9405.17m ±  6%  +25708.82% (p=0.000 n=10)
+geomean        466.6µ          3.300m         +607.34%                   1.665m        +256.81%                     30.00m         +6330.36%
+
+             │    Ketma     │                 Aralash                 │                TZanjir                 │                   Zanjir                   │
+             │    sec/el    │    sec/el      vs base                  │    sec/el      vs base                 │     sec/el       vs base                   │
+*/n=1024       0.2947n ± 8%   0.3739n ± 13%    +26.85% (p=0.000 n=10)   1.4805n ±  8%  +402.29% (p=0.000 n=10)     1.5150n ± 15%    +413.99% (p=0.000 n=10)
+*/n=16777216   0.5505n ± 8%   8.5420n ±  6%  +1451.68% (p=0.000 n=10)   1.6260n ±  8%  +195.37% (p=0.000 n=10)   110.3500n ± 13%  +19945.41% (p=0.000 n=10)
+*/n=67108864   0.5430n ± 8%   9.7615n ±  7%  +1697.70% (p=0.000 n=10)   1.6625n ± 14%  +206.17% (p=0.000 n=10)   140.1500n ±  6%  +25710.31% (p=0.000 n=10)
+geomean        0.4450n         3.147n         +607.31%                   1.588n        +256.80%                     28.61n         +6330.66%
+
+$ benchstat -col /k natija/qadam.txt
+goos: linux
+goarch: amd64
+pkg: dsa/kesh
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+                 │       1       │                  8                   │
+                 │    sec/op     │    sec/op     vs base                │
+Qadam/n=4096       1577.5n ± 14%   209.6n ± 11%  -86.72% (p=0.000 n=10)
+Qadam/n=16777216   10.223m ± 10%   6.485m ± 20%  -36.57% (p=0.000 n=10)
+geomean             127.0µ         36.86µ        -70.97%
+
+$ benchstat -col .name natija/blok.txt
+goos: linux
+goarch: amd64
+pkg: dsa/solution
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+           │    Blok     │
+           │   sec/op    │
+*/qatorlab   207.1m ± 4%
+*/b=8        37.16m ± 4%
+*/b=16       58.83m ± 5%
+*/b=32       59.23m ± 9%
+*/b=64       55.33m ± 6%
+geomean      68.28m
+
+           │    Blok     │
+           │   sec/el    │
+*/qatorlab   12.34n ± 4%
+*/b=8        2.215n ± 4%
+*/b=16       3.506n ± 5%
+*/b=32       3.530n ± 9%
+*/b=64       3.298n ± 6%
+geomean      4.069n
+
+$ benchstat -col .name natija/royxat.txt
+goos: linux
+goarch: amd64
+pkg: dsa/kesh
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+            │    Royxat    │
+            │    sec/op    │
+*/yangi       1.752m ±  3%
+*/sochilgan   101.3m ±  3%
+*/slice       380.9µ ± 15%
+geomean       4.074m
+
+            │    Royxat     │
+            │    sec/el     │
+*/yangi        1.670n ±  3%
+*/sochilgan    96.62n ±  3%
+*/slice       0.3633n ± 15%
+geomean        3.885n

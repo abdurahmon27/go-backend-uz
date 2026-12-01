@@ -1,7 +1,7 @@
 # SYS-1.01 · Nanosekunddan millisekundgacha: latency jadvalini oʻzimiz oʻlchaymiz
 
 «Kompyuter qanday ishlaydi» modulining birinchi darsi. Oldingi darslar: [GO-1.07 · test va benchmark](../007-test-bench/),
-[DSA-A.01 · RAM modeli va kesh](../dsa-a01-cache/) · Keyingi dars: SYS-1.02 · Protsessor nima qiladi: Go funksiyasi
+[DSA-A.01 · RAM modeli va kesh](../dsa-a-01-kesh/) · Keyingi dars: SYS-1.02 · Protsessor nima qiladi: Go funksiyasi
 qanday buyruqlarga aylanadi.
 
 **Bitta gʻoya:** kompyuter ichida har bir ish oʻz kutish vaqtiga (kechikish, *latency*) ega, va bu vaqtlar million
@@ -17,7 +17,7 @@ barobar farq qiladi: protsessorning eng tez xotirasidan (keshdan) bitta son ~1,5
 | `uyvazifa/`, `uyvazifa.txt` | uy vazifasi javoblari (Linux) va ularning uchta xom oʻlchovi |
 
 Kesh va operativ xotiradan bitta oʻqish bu yerda **qayta oʻlchanmaydi**: ular DSA-A.01 da zanjir usuli bilan
-oʻlchangan (`../dsa-a01-cache/natija.txt`, `Zanjir`, 10 oʻlchov mediani): 8 KiB (L1) → 1,52 ns, 256 KiB (L2) → 4,23 ns,
+oʻlchangan (`../dsa-a-01-kesh/natija/pilot-go1.26.8/natija.txt`, `Zanjir`, 10 oʻlchov mediani): 8 KiB (L1) → 1,52 ns, 256 KiB (L2) → 4,23 ns,
 128 MiB (operativ xotira) → 105,8 ns. Bu — har bir oʻqish oldingisini kutadigan holatdagi *kechikish*; mustaqil,
 ketma-ket oʻqishlar bir-birini kutmaydi va tezroq (DSA-A.01: L1 da 0,31 ns/element). `time.Now` oʻzi ~25 ns turadi
 (yadro band boʻlsa 40–76 ns), shuning uchun bunday ishlarni bittalab oʻlchab boʻlmaydi.
@@ -148,7 +148,7 @@ internet borib-kelish 2,7 yil, saytdan javob 11,6 yil.
 - RFC 9293 (TCP) §3.5: https://www.rfc-editor.org/rfc/rfc9293#section-3.5 · RFC 8446 (TLS 1.3) §2: https://www.rfc-editor.org/rfc/rfc8446#section-2
 - `net/http/httptrace`: https://pkg.go.dev/net/http/httptrace · `time.Since`: https://pkg.go.dev/time#Since · `testing.B.Loop`: https://pkg.go.dev/testing#B.Loop
 - BioNumbers BNID 100706 (koʻz yumish 0,1–0,4 s): https://bionumbers.hms.harvard.edu/bionumber.aspx?id=100706
-- DSA-A.01 kesh oʻlchovi: [../dsa-a01-cache/](../dsa-a01-cache/)
+- DSA-A.01 kesh oʻlchovi: [../dsa-a-01-kesh/](../dsa-a-01-kesh/)
 
 ## Uy vazifasi
 

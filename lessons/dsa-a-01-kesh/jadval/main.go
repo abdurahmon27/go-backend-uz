@@ -1,17 +1,19 @@
 // jadval: `go test -bench` natijasini (stdin) ekranga sig'adigan jadval va grafikka aylantiradi.
 // Kesh o'lchamlari shu kompyuterning /sys/devices/system/cpu/cpuN/cache papkasidan o'qiladi.
 //
-//	go run ./jadval < natija.txt              grafik: n = 2^10 … 2^26, ns/element
-//	go run ./jadval -daraja < natija.txt      har kesh darajasi ichidagi o'lchamlar: eng kami … eng ko'pi
-//	go run ./jadval -ikki < natija.txt        2×2: tartib (ketma-ket/aralash) × bog'liqlik (mustaqil/zanjir)
-//	go run ./jadval -n 16777216 < natija.txt  bitta o'lcham: vaqt va nisbat
-//	go run ./jadval -tarqoq < natija.txt      o'lchovlar orasidagi farq
-//	go run ./jadval -kesh                     shu kompyuter keshlari
-//	go run ./jadval -xy Zanjir < natija.txt   "n median" qatorlari (video chart sahnasi uchun)
+//	go run ./jadval < natija/kesh.txt              grafik: n = 2^10 … 2^26, ns/element
+//	go run ./jadval -daraja < natija/kesh.txt      har kesh darajasi ichidagi o'lchamlar: eng kami … eng ko'pi
+//	go run ./jadval -ikki < natija/kesh.txt        2×2: tartib (ketma-ket/aralash) × bog'liqlik (mustaqil/zanjir)
+//	go run ./jadval -n 16777216 < natija/kesh.txt  bitta o'lcham: vaqt va nisbat
+//	go run ./jadval -nisbat Zanjir < natija/kesh.txt  doubling: T(n)/T(n/2) har o'lchamda (DSA-A.03)
+//	go run ./jadval -tarqoq < natija/kesh.txt      o'lchovlar orasidagi farq
+//	go run ./jadval -kesh                          shu kompyuter keshlari
+//	go run ./jadval -xy Zanjir < natija/kesh.txt   "n median" qatorlari (video chart sahnasi uchun)
 //
 // Linux bo'lmasa (sysfs yo'q) kesh o'lchamlarini qo'lda bering: -l1 48K -l2 1280K -l3 12M.
 //
-//	go run ./jadval -median < qadam.txt     istalgan benchmark: median va [min … max]
+//	go run ./jadval -median < natija/qadam-royxat.txt   istalgan benchmark: median va [min … max]
+//	go run ./jadval -median < natija/transpose.txt      (transpose: -xy ham ishlaydi, usul = "Transpose/qator")
 package main
 
 import (
@@ -27,7 +29,7 @@ import (
 	"strings"
 )
 
-// usullar: grafik va jadvallardagi asosiy uchtasi. TZanjir (tartibli zanjir) faqat -ikki va -tarqoq da.
+// usullar: grafik va jadvallardagi asosiy uchtasi (kesh paketidagi benchmark nomlari). TZanjir (tartibli zanjir) faqat -ikki va -tarqoq da.
 var usullar = []string{"Ketma", "Aralash", "Zanjir"}
 
 var nomlar = map[string]string{"Ketma": "ketma", "Aralash": "aralash", "Zanjir": "zanjir", "TZanjir": "t.zanjir"}
@@ -54,6 +56,7 @@ func main() {
 	ecpu := flag.Int("ecpu", 8, "tejamkor (E) yadro raqami")
 	xy := flag.String("xy", "", "shu usul uchun \"n median_ns_el\" qatorlari")
 	ikki := flag.Bool("ikki", false, "2×2: tartib × bog'liqlik, eng katta o'lchamda")
+	nisbat := flag.String("nisbat", "", "shu usul uchun doubling: n, ns/element, T(n)/T(n/2)")
 	l1 := flag.String("l1", "", "L1d hajmi qo'lda (masalan 48K), sysfs bo'lmasa")
 	l2 := flag.String("l2", "", "L2 hajmi qo'lda")
 	l3 := flag.String("l3", "", "L3 hajmi qo'lda")
@@ -86,6 +89,8 @@ func main() {
 		}
 	case *ikki:
 		ikkiJadval(data, nlar)
+	case *nisbat != "":
+		nisbatJadval(data, nlar, *nisbat)
 	case *daraja:
 		darajaJadval(data, nlar, keshlar)
 	case *bittaN > 0:
@@ -97,7 +102,9 @@ func main() {
 	}
 }
 
-var qator = regexp.MustCompile(`^Benchmark(\w+)/n=(\d+)(?:-\d+)?\s+\d+\s+([\d.]+) ns/op\s+([\d.]+) ns/el`)
+// qator: "BenchmarkZanjir/n=1024  …  ns/op  … ns/el" yoki "BenchmarkTranspose/n=64/usul=qator …"
+// (transpose'da usul nomi "Transpose/qator" boʻladi).
+var qator = regexp.MustCompile(`^Benchmark(\w+)/n=(\d+)(?:/usul=(\w+))?(?:-\d+)?\s+\d+\s+([\d.]+) ns/op\s+([\d.]+) ns/el`)
 
 func oqi() (map[kalit]*olchov, []int) {
 	data := map[kalit]*olchov{}
@@ -109,9 +116,13 @@ func oqi() (map[kalit]*olchov, []int) {
 			continue
 		}
 		n, _ := strconv.Atoi(m[2])
-		op, _ := strconv.ParseFloat(m[3], 64)
-		el, _ := strconv.ParseFloat(m[4], 64)
-		k := kalit{m[1], n}
+		op, _ := strconv.ParseFloat(m[4], 64)
+		el, _ := strconv.ParseFloat(m[5], 64)
+		usul := m[1]
+		if m[3] != "" {
+			usul += "/" + m[3]
+		}
+		k := kalit{usul, n}
 		if data[k] == nil {
 			data[k] = &olchov{}
 		}
@@ -159,7 +170,7 @@ func keshChiqar(cpus ...int) {
 			q = append(q, k.nom+" "+hajm(k.bayt))
 		}
 		qator := oqiFayl(fmt.Sprintf("/sys/devices/system/cpu/cpu%d/cache/index0", c), "coherency_line_size")
-		fmt.Printf("cpu%d (%s): %s · qator %s bayt\n", c, []string{"P", "E"}[i], strings.Join(q, " · "), qator)
+		fmt.Printf("cpu%d (%s): %s · cache line %s bayt\n", c, []string{"P", "E"}[i], strings.Join(q, " · "), qator)
 	}
 }
 
@@ -390,5 +401,22 @@ func medianJadval() {
 			qator += fmt.Sprintf("  %s ns/el", son(median(e)))
 		}
 		fmt.Println(qator)
+	}
+}
+
+// nisbatJadval: doubling (DSA-A.03): har o'lchamda vaqt mediani oldingi (ikki barobar kichik) o'lchamnikiga bo'linadi.
+// Chiziqli ishda ~2; kesh chegarasidan o'tganda 2 dan katta.
+func nisbatJadval(data map[kalit]*olchov, nlar []int, u string) {
+	fmt.Printf("%s: n, slice, ns/element, vaqt ÷ oldingi qatordagi vaqt\n", nom(u))
+	for i, n := range nlar {
+		o := data[kalit{u, n}]
+		if o == nil {
+			continue
+		}
+		q := fmt.Sprintf("%-5s %6s %6s", daraja2(n), hajm(8*n), son(median(o.nsEl)))
+		if p := data[kalit{u, n / 2}]; i > 0 && p != nil {
+			q += fmt.Sprintf("  %4.1f", median(o.nsOp)/median(p.nsOp))
+		}
+		fmt.Println(q)
 	}
 }

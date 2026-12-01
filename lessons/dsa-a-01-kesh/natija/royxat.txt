@@ -1,0 +1,90 @@
+goos: linux
+goarch: amd64
+pkg: dsa/kesh
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkRoyxat/yangi         	     718	   1717912 ns/op	         1.638 ns/el
+BenchmarkRoyxat/sochilgan     	      10	 100457177 ns/op	        95.80 ns/el
+BenchmarkRoyxat/slice         	    3118	    370387 ns/op	         0.3532 ns/el
+PASS
+ok  	dsa/kesh	3.541s
+goos: linux
+goarch: amd64
+pkg: dsa/kesh
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkRoyxat/yangi         	     688	   1716100 ns/op	         1.637 ns/el
+BenchmarkRoyxat/sochilgan     	      12	 100213297 ns/op	        95.57 ns/el
+BenchmarkRoyxat/slice         	    3302	    355237 ns/op	         0.3388 ns/el
+PASS
+ok  	dsa/kesh	3.659s
+goos: linux
+goarch: amd64
+pkg: dsa/kesh
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkRoyxat/yangi         	     680	   1756973 ns/op	         1.676 ns/el
+BenchmarkRoyxat/sochilgan     	      10	 109069164 ns/op	       104.0 ns/el
+BenchmarkRoyxat/slice         	    3244	    349694 ns/op	         0.3335 ns/el
+PASS
+ok  	dsa/kesh	3.726s
+goos: linux
+goarch: amd64
+pkg: dsa/kesh
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkRoyxat/yangi         	     663	   1809352 ns/op	         1.726 ns/el
+BenchmarkRoyxat/sochilgan     	      10	 103370292 ns/op	        98.58 ns/el
+BenchmarkRoyxat/slice         	    3165	    376262 ns/op	         0.3588 ns/el
+PASS
+ok  	dsa/kesh	3.530s
+goos: linux
+goarch: amd64
+pkg: dsa/kesh
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkRoyxat/yangi         	     661	   1751392 ns/op	         1.670 ns/el
+BenchmarkRoyxat/sochilgan     	      10	 104664151 ns/op	        99.82 ns/el
+BenchmarkRoyxat/slice         	    2506	    438280 ns/op	         0.4180 ns/el
+PASS
+ok  	dsa/kesh	3.432s
+goos: linux
+goarch: amd64
+pkg: dsa/kesh
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkRoyxat/yangi         	     675	   1797721 ns/op	         1.714 ns/el
+BenchmarkRoyxat/sochilgan     	      10	 101889608 ns/op	        97.17 ns/el
+BenchmarkRoyxat/slice         	    2888	    384366 ns/op	         0.3666 ns/el
+PASS
+ok  	dsa/kesh	3.498s
+goos: linux
+goarch: amd64
+pkg: dsa/kesh
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkRoyxat/yangi         	     686	   1715560 ns/op	         1.636 ns/el
+BenchmarkRoyxat/sochilgan     	      10	 101369945 ns/op	        96.67 ns/el
+BenchmarkRoyxat/slice         	    3004	    407863 ns/op	         0.3890 ns/el
+PASS
+ok  	dsa/kesh	3.557s
+goos: linux
+goarch: amd64
+pkg: dsa/kesh
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkRoyxat/yangi         	     672	   1726773 ns/op	         1.647 ns/el
+BenchmarkRoyxat/sochilgan     	      10	 101115438 ns/op	        96.43 ns/el
+BenchmarkRoyxat/slice         	    3140	    466916 ns/op	         0.4453 ns/el
+PASS
+ok  	dsa/kesh	3.742s
+goos: linux
+goarch: amd64
+pkg: dsa/kesh
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkRoyxat/yangi         	     614	   1752297 ns/op	         1.671 ns/el
+BenchmarkRoyxat/sochilgan     	      12	 100497300 ns/op	        95.84 ns/el
+BenchmarkRoyxat/slice         	    3034	    385823 ns/op	         0.3679 ns/el
+PASS
+ok  	dsa/kesh	3.559s
+goos: linux
+goarch: amd64
+pkg: dsa/kesh
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkRoyxat/yangi         	     678	   1785782 ns/op	         1.703 ns/el
+BenchmarkRoyxat/sochilgan     	      10	 101246243 ns/op	        96.56 ns/el
+BenchmarkRoyxat/slice         	    3237	    377419 ns/op	         0.3599 ns/el
+PASS
+ok  	dsa/kesh	3.548s

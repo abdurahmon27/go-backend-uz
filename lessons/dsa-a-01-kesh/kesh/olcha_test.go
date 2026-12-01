@@ -14,7 +14,7 @@ func olcha(b *testing.B, tayyorla func(n int) func() int64) {
 			ish := tayyorla(n) // tayyorlash o'lchanmaydi: b.Loop birinchi chaqiruvda taymerni nolga qaytaradi
 			runtime.GC()       // tayyorlashdan qolgan axlat o'lchov paytida yig'ilmasin
 			for b.Loop() {
-				ish() // b.Loop natijani o'zi "tirik" ushlaydi (GO-1.07)
+				ish() // b.Loop natijani o'zi "tirik" ushlaydi (DSA-A.02)
 			}
 			b.ReportMetric(float64(b.Elapsed().Nanoseconds())/float64(b.N)/float64(n), "ns/el")
 		})

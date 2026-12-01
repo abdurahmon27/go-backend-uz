@@ -1,0 +1,270 @@
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkTranspose/n=64/usul=nusxa         	  335697	      3330 ns/op	         0.8130 ns/el
+BenchmarkTranspose/n=64/usul=qator         	  366358	      3750 ns/op	         0.9155 ns/el
+BenchmarkTranspose/n=64/usul=ustun         	  263871	      3866 ns/op	         0.9439 ns/el
+BenchmarkTranspose/n=128/usul=nusxa        	  105680	     11337 ns/op	         0.6920 ns/el
+BenchmarkTranspose/n=128/usul=qator        	   29241	     40777 ns/op	         2.489 ns/el
+BenchmarkTranspose/n=128/usul=ustun        	   83325	     15018 ns/op	         0.9166 ns/el
+BenchmarkTranspose/n=256/usul=nusxa        	   23649	     45976 ns/op	         0.7015 ns/el
+BenchmarkTranspose/n=256/usul=qator        	    6218	    198698 ns/op	         3.032 ns/el
+BenchmarkTranspose/n=256/usul=ustun        	   14928	     76006 ns/op	         1.160 ns/el
+BenchmarkTranspose/n=512/usul=nusxa        	    5697	    202820 ns/op	         0.7737 ns/el
+BenchmarkTranspose/n=512/usul=qator        	    1098	   1039408 ns/op	         3.965 ns/el
+BenchmarkTranspose/n=512/usul=ustun        	    1696	    776832 ns/op	         2.963 ns/el
+BenchmarkTranspose/n=1024/usul=nusxa       	    1183	    998083 ns/op	         0.9518 ns/el
+BenchmarkTranspose/n=1024/usul=qator       	     216	   5841918 ns/op	         5.571 ns/el
+BenchmarkTranspose/n=1024/usul=ustun       	     202	   5859001 ns/op	         5.588 ns/el
+BenchmarkTranspose/n=2048/usul=nusxa       	     266	   4490019 ns/op	         1.071 ns/el
+BenchmarkTranspose/n=2048/usul=qator       	      27	  40520438 ns/op	         9.661 ns/el
+BenchmarkTranspose/n=2048/usul=ustun       	      32	  39589759 ns/op	         9.439 ns/el
+BenchmarkTranspose/n=4096/usul=nusxa       	      72	  16570883 ns/op	         0.9877 ns/el
+BenchmarkTranspose/n=4096/usul=qator       	       5	 218702542 ns/op	        13.04 ns/el
+BenchmarkTranspose/n=4096/usul=ustun       	       6	 199065752 ns/op	        11.87 ns/el
+PASS
+ok  	dsa	25.074s
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkTranspose/n=64/usul=nusxa         	  234606	      5058 ns/op	         1.235 ns/el
+BenchmarkTranspose/n=64/usul=qator         	  196766	      6046 ns/op	         1.476 ns/el
+BenchmarkTranspose/n=64/usul=ustun         	  198568	      5944 ns/op	         1.451 ns/el
+BenchmarkTranspose/n=128/usul=nusxa        	   65654	     18203 ns/op	         1.111 ns/el
+BenchmarkTranspose/n=128/usul=qator        	   27873	     43147 ns/op	         2.633 ns/el
+BenchmarkTranspose/n=128/usul=ustun        	   49119	     24565 ns/op	         1.499 ns/el
+BenchmarkTranspose/n=256/usul=nusxa        	   17380	     69103 ns/op	         1.054 ns/el
+BenchmarkTranspose/n=256/usul=qator        	    5172	    223250 ns/op	         3.407 ns/el
+BenchmarkTranspose/n=256/usul=ustun        	   17188	     69703 ns/op	         1.064 ns/el
+BenchmarkTranspose/n=512/usul=nusxa        	    6302	    184917 ns/op	         0.7054 ns/el
+BenchmarkTranspose/n=512/usul=qator        	    1156	   1067582 ns/op	         4.073 ns/el
+BenchmarkTranspose/n=512/usul=ustun        	    1374	    842579 ns/op	         3.214 ns/el
+BenchmarkTranspose/n=1024/usul=nusxa       	    1296	    975170 ns/op	         0.9300 ns/el
+BenchmarkTranspose/n=1024/usul=qator       	     187	   6170698 ns/op	         5.885 ns/el
+BenchmarkTranspose/n=1024/usul=ustun       	     223	   5499276 ns/op	         5.245 ns/el
+BenchmarkTranspose/n=2048/usul=nusxa       	     217	   5308524 ns/op	         1.266 ns/el
+BenchmarkTranspose/n=2048/usul=qator       	      27	  42350875 ns/op	        10.10 ns/el
+BenchmarkTranspose/n=2048/usul=ustun       	      28	  41383223 ns/op	         9.867 ns/el
+BenchmarkTranspose/n=4096/usul=nusxa       	      70	  17706728 ns/op	         1.055 ns/el
+BenchmarkTranspose/n=4096/usul=qator       	       5	 228343121 ns/op	        13.61 ns/el
+BenchmarkTranspose/n=4096/usul=ustun       	       5	 209380068 ns/op	        12.48 ns/el
+PASS
+ok  	dsa	24.955s
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkTranspose/n=64/usul=nusxa         	  377370	      3120 ns/op	         0.7618 ns/el
+BenchmarkTranspose/n=64/usul=qator         	  339898	      3417 ns/op	         0.8342 ns/el
+BenchmarkTranspose/n=64/usul=ustun         	  374509	      3248 ns/op	         0.7929 ns/el
+BenchmarkTranspose/n=128/usul=nusxa        	  107317	     11303 ns/op	         0.6899 ns/el
+BenchmarkTranspose/n=128/usul=qator        	   30932	     39640 ns/op	         2.419 ns/el
+BenchmarkTranspose/n=128/usul=ustun        	   79978	     15628 ns/op	         0.9538 ns/el
+BenchmarkTranspose/n=256/usul=nusxa        	   25543	     45899 ns/op	         0.7004 ns/el
+BenchmarkTranspose/n=256/usul=qator        	    6325	    179679 ns/op	         2.742 ns/el
+BenchmarkTranspose/n=256/usul=ustun        	   18633	     64908 ns/op	         0.9904 ns/el
+BenchmarkTranspose/n=512/usul=nusxa        	    7372	    173183 ns/op	         0.6606 ns/el
+BenchmarkTranspose/n=512/usul=qator        	    1369	    904972 ns/op	         3.452 ns/el
+BenchmarkTranspose/n=512/usul=ustun        	    1729	    707081 ns/op	         2.697 ns/el
+BenchmarkTranspose/n=1024/usul=nusxa       	    1280	    926135 ns/op	         0.8832 ns/el
+BenchmarkTranspose/n=1024/usul=qator       	     195	   5968021 ns/op	         5.692 ns/el
+BenchmarkTranspose/n=1024/usul=ustun       	     218	   4962514 ns/op	         4.733 ns/el
+BenchmarkTranspose/n=2048/usul=nusxa       	     306	   3910369 ns/op	         0.9323 ns/el
+BenchmarkTranspose/n=2048/usul=qator       	      30	  38619022 ns/op	         9.207 ns/el
+BenchmarkTranspose/n=2048/usul=ustun       	      30	  38306821 ns/op	         9.133 ns/el
+BenchmarkTranspose/n=4096/usul=nusxa       	      75	  16304433 ns/op	         0.9718 ns/el
+BenchmarkTranspose/n=4096/usul=qator       	       5	 214246639 ns/op	        12.77 ns/el
+BenchmarkTranspose/n=4096/usul=ustun       	       6	 205864085 ns/op	        12.27 ns/el
+PASS
+ok  	dsa	25.109s
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkTranspose/n=64/usul=nusxa         	  382771	      3196 ns/op	         0.7802 ns/el
+BenchmarkTranspose/n=64/usul=qator         	  346888	      3452 ns/op	         0.8427 ns/el
+BenchmarkTranspose/n=64/usul=ustun         	  358510	      3346 ns/op	         0.8169 ns/el
+BenchmarkTranspose/n=128/usul=nusxa        	   98602	     11699 ns/op	         0.7141 ns/el
+BenchmarkTranspose/n=128/usul=qator        	   32403	     37114 ns/op	         2.265 ns/el
+BenchmarkTranspose/n=128/usul=ustun        	   78925	     15037 ns/op	         0.9178 ns/el
+BenchmarkTranspose/n=256/usul=nusxa        	   26712	     45371 ns/op	         0.6923 ns/el
+BenchmarkTranspose/n=256/usul=qator        	    6548	    169889 ns/op	         2.592 ns/el
+BenchmarkTranspose/n=256/usul=ustun        	   18156	     66049 ns/op	         1.008 ns/el
+BenchmarkTranspose/n=512/usul=nusxa        	    7647	    185671 ns/op	         0.7083 ns/el
+BenchmarkTranspose/n=512/usul=qator        	    1356	    951084 ns/op	         3.628 ns/el
+BenchmarkTranspose/n=512/usul=ustun        	    1627	    710649 ns/op	         2.711 ns/el
+BenchmarkTranspose/n=1024/usul=nusxa       	    1383	    883438 ns/op	         0.8425 ns/el
+BenchmarkTranspose/n=1024/usul=qator       	     217	   5273164 ns/op	         5.029 ns/el
+BenchmarkTranspose/n=1024/usul=ustun       	     258	   4654497 ns/op	         4.439 ns/el
+BenchmarkTranspose/n=2048/usul=nusxa       	     284	   4305849 ns/op	         1.027 ns/el
+BenchmarkTranspose/n=2048/usul=qator       	      30	  38041217 ns/op	         9.070 ns/el
+BenchmarkTranspose/n=2048/usul=ustun       	      31	  37069926 ns/op	         8.838 ns/el
+BenchmarkTranspose/n=4096/usul=nusxa       	      78	  15453765 ns/op	         0.9211 ns/el
+BenchmarkTranspose/n=4096/usul=qator       	       5	 210812303 ns/op	        12.57 ns/el
+BenchmarkTranspose/n=4096/usul=ustun       	       6	 189551561 ns/op	        11.30 ns/el
+PASS
+ok  	dsa	25.162s
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkTranspose/n=64/usul=nusxa         	  331099	      3531 ns/op	         0.8620 ns/el
+BenchmarkTranspose/n=64/usul=qator         	  305941	      3840 ns/op	         0.9375 ns/el
+BenchmarkTranspose/n=64/usul=ustun         	  384069	      3532 ns/op	         0.8622 ns/el
+BenchmarkTranspose/n=128/usul=nusxa        	  105992	     12775 ns/op	         0.7797 ns/el
+BenchmarkTranspose/n=128/usul=qator        	   26828	     44266 ns/op	         2.702 ns/el
+BenchmarkTranspose/n=128/usul=ustun        	   76330	     16030 ns/op	         0.9784 ns/el
+BenchmarkTranspose/n=256/usul=nusxa        	   25810	     47478 ns/op	         0.7245 ns/el
+BenchmarkTranspose/n=256/usul=qator        	    5342	    208887 ns/op	         3.187 ns/el
+BenchmarkTranspose/n=256/usul=ustun        	   17700	     66940 ns/op	         1.021 ns/el
+BenchmarkTranspose/n=512/usul=nusxa        	    6979	    192821 ns/op	         0.7356 ns/el
+BenchmarkTranspose/n=512/usul=qator        	    1039	   1173831 ns/op	         4.478 ns/el
+BenchmarkTranspose/n=512/usul=ustun        	    1574	    849783 ns/op	         3.242 ns/el
+BenchmarkTranspose/n=1024/usul=nusxa       	    1161	   1035336 ns/op	         0.9874 ns/el
+BenchmarkTranspose/n=1024/usul=qator       	     196	   6276753 ns/op	         5.986 ns/el
+BenchmarkTranspose/n=1024/usul=ustun       	     217	   5610963 ns/op	         5.351 ns/el
+BenchmarkTranspose/n=2048/usul=nusxa       	     280	   4234140 ns/op	         1.009 ns/el
+BenchmarkTranspose/n=2048/usul=qator       	      27	  39190188 ns/op	         9.344 ns/el
+BenchmarkTranspose/n=2048/usul=ustun       	      28	  39741855 ns/op	         9.475 ns/el
+BenchmarkTranspose/n=4096/usul=nusxa       	      73	  21085350 ns/op	         1.257 ns/el
+BenchmarkTranspose/n=4096/usul=qator       	       5	 228033190 ns/op	        13.59 ns/el
+BenchmarkTranspose/n=4096/usul=ustun       	       5	 206118606 ns/op	        12.29 ns/el
+PASS
+ok  	dsa	25.761s
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkTranspose/n=64/usul=nusxa         	  399984	      2900 ns/op	         0.7081 ns/el
+BenchmarkTranspose/n=64/usul=qator         	  382237	      3134 ns/op	         0.7652 ns/el
+BenchmarkTranspose/n=64/usul=ustun         	  388359	      3020 ns/op	         0.7372 ns/el
+BenchmarkTranspose/n=128/usul=nusxa        	  116456	     10325 ns/op	         0.6302 ns/el
+BenchmarkTranspose/n=128/usul=qator        	   33651	     35539 ns/op	         2.169 ns/el
+BenchmarkTranspose/n=128/usul=ustun        	   87855	     13384 ns/op	         0.8169 ns/el
+BenchmarkTranspose/n=256/usul=nusxa        	   30536	     40430 ns/op	         0.6169 ns/el
+BenchmarkTranspose/n=256/usul=qator        	    6771	    180090 ns/op	         2.748 ns/el
+BenchmarkTranspose/n=256/usul=ustun        	   16327	     70887 ns/op	         1.082 ns/el
+BenchmarkTranspose/n=512/usul=nusxa        	    7843	    157357 ns/op	         0.6003 ns/el
+BenchmarkTranspose/n=512/usul=qator        	    1264	    920897 ns/op	         3.513 ns/el
+BenchmarkTranspose/n=512/usul=ustun        	    1778	    708384 ns/op	         2.702 ns/el
+BenchmarkTranspose/n=1024/usul=nusxa       	    1171	   1104208 ns/op	         1.053 ns/el
+BenchmarkTranspose/n=1024/usul=qator       	     223	   5334237 ns/op	         5.087 ns/el
+BenchmarkTranspose/n=1024/usul=ustun       	     254	   5031255 ns/op	         4.798 ns/el
+BenchmarkTranspose/n=2048/usul=nusxa       	     280	   4189794 ns/op	         0.9989 ns/el
+BenchmarkTranspose/n=2048/usul=qator       	      31	  39917394 ns/op	         9.517 ns/el
+BenchmarkTranspose/n=2048/usul=ustun       	      30	  39175825 ns/op	         9.340 ns/el
+BenchmarkTranspose/n=4096/usul=nusxa       	      78	  15549880 ns/op	         0.9268 ns/el
+BenchmarkTranspose/n=4096/usul=qator       	       5	 205759482 ns/op	        12.26 ns/el
+BenchmarkTranspose/n=4096/usul=ustun       	       6	 189011500 ns/op	        11.27 ns/el
+PASS
+ok  	dsa	25.252s
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkTranspose/n=64/usul=nusxa         	  421471	      2822 ns/op	         0.6890 ns/el
+BenchmarkTranspose/n=64/usul=qator         	  392960	      3078 ns/op	         0.7514 ns/el
+BenchmarkTranspose/n=64/usul=ustun         	  404371	      2957 ns/op	         0.7218 ns/el
+BenchmarkTranspose/n=128/usul=nusxa        	  117602	     10518 ns/op	         0.6420 ns/el
+BenchmarkTranspose/n=128/usul=qator        	   32982	     35014 ns/op	         2.137 ns/el
+BenchmarkTranspose/n=128/usul=ustun        	   94478	     12867 ns/op	         0.7853 ns/el
+BenchmarkTranspose/n=256/usul=nusxa        	   31106	     39834 ns/op	         0.6078 ns/el
+BenchmarkTranspose/n=256/usul=qator        	    7279	    166654 ns/op	         2.543 ns/el
+BenchmarkTranspose/n=256/usul=ustun        	   20355	     60010 ns/op	         0.9157 ns/el
+BenchmarkTranspose/n=512/usul=nusxa        	    7866	    156110 ns/op	         0.5955 ns/el
+BenchmarkTranspose/n=512/usul=qator        	    1362	    977544 ns/op	         3.729 ns/el
+BenchmarkTranspose/n=512/usul=ustun        	    1312	    908679 ns/op	         3.466 ns/el
+BenchmarkTranspose/n=1024/usul=nusxa       	    1122	    960692 ns/op	         0.9162 ns/el
+BenchmarkTranspose/n=1024/usul=qator       	     196	   6181204 ns/op	         5.895 ns/el
+BenchmarkTranspose/n=1024/usul=ustun       	     226	   5256064 ns/op	         5.013 ns/el
+BenchmarkTranspose/n=2048/usul=nusxa       	     288	   4151934 ns/op	         0.9899 ns/el
+BenchmarkTranspose/n=2048/usul=qator       	      28	  42563793 ns/op	        10.15 ns/el
+BenchmarkTranspose/n=2048/usul=ustun       	      27	  37462138 ns/op	         8.932 ns/el
+BenchmarkTranspose/n=4096/usul=nusxa       	      70	  17497245 ns/op	         1.043 ns/el
+BenchmarkTranspose/n=4096/usul=qator       	       5	 215770396 ns/op	        12.86 ns/el
+BenchmarkTranspose/n=4096/usul=ustun       	       6	 201302866 ns/op	        12.00 ns/el
+PASS
+ok  	dsa	25.174s
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkTranspose/n=64/usul=nusxa         	  344131	      3343 ns/op	         0.8162 ns/el
+BenchmarkTranspose/n=64/usul=qator         	  319460	      3634 ns/op	         0.8873 ns/el
+BenchmarkTranspose/n=64/usul=ustun         	  328431	      3594 ns/op	         0.8775 ns/el
+BenchmarkTranspose/n=128/usul=nusxa        	   98175	     12233 ns/op	         0.7467 ns/el
+BenchmarkTranspose/n=128/usul=qator        	   29098	     40960 ns/op	         2.500 ns/el
+BenchmarkTranspose/n=128/usul=ustun        	   86604	     14987 ns/op	         0.9147 ns/el
+BenchmarkTranspose/n=256/usul=nusxa        	   27300	     44852 ns/op	         0.6844 ns/el
+BenchmarkTranspose/n=256/usul=qator        	    5499	    206901 ns/op	         3.157 ns/el
+BenchmarkTranspose/n=256/usul=ustun        	   17799	     67766 ns/op	         1.034 ns/el
+BenchmarkTranspose/n=512/usul=nusxa        	    6439	    181639 ns/op	         0.6929 ns/el
+BenchmarkTranspose/n=512/usul=qator        	    1124	   1060828 ns/op	         4.047 ns/el
+BenchmarkTranspose/n=512/usul=ustun        	    1429	    833159 ns/op	         3.178 ns/el
+BenchmarkTranspose/n=1024/usul=nusxa       	    1290	    960862 ns/op	         0.9163 ns/el
+BenchmarkTranspose/n=1024/usul=qator       	     177	   6783295 ns/op	         6.469 ns/el
+BenchmarkTranspose/n=1024/usul=ustun       	     199	   5692350 ns/op	         5.429 ns/el
+BenchmarkTranspose/n=2048/usul=nusxa       	     291	   4109309 ns/op	         0.9797 ns/el
+BenchmarkTranspose/n=2048/usul=qator       	      30	  39316361 ns/op	         9.374 ns/el
+BenchmarkTranspose/n=2048/usul=ustun       	      30	  39964219 ns/op	         9.528 ns/el
+BenchmarkTranspose/n=4096/usul=nusxa       	      72	  16555908 ns/op	         0.9868 ns/el
+BenchmarkTranspose/n=4096/usul=qator       	       5	 224150984 ns/op	        13.36 ns/el
+BenchmarkTranspose/n=4096/usul=ustun       	       6	 194111981 ns/op	        11.57 ns/el
+PASS
+ok  	dsa	25.079s
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkTranspose/n=64/usul=nusxa         	  279727	      4372 ns/op	         1.067 ns/el
+BenchmarkTranspose/n=64/usul=qator         	  358720	      3475 ns/op	         0.8484 ns/el
+BenchmarkTranspose/n=64/usul=ustun         	  372526	      3431 ns/op	         0.8378 ns/el
+BenchmarkTranspose/n=128/usul=nusxa        	  102082	     11724 ns/op	         0.7156 ns/el
+BenchmarkTranspose/n=128/usul=qator        	   29517	     42081 ns/op	         2.568 ns/el
+BenchmarkTranspose/n=128/usul=ustun        	   79426	     14426 ns/op	         0.8805 ns/el
+BenchmarkTranspose/n=256/usul=nusxa        	   26653	     44719 ns/op	         0.6824 ns/el
+BenchmarkTranspose/n=256/usul=qator        	    5918	    194534 ns/op	         2.968 ns/el
+BenchmarkTranspose/n=256/usul=ustun        	   18398	     65427 ns/op	         0.9983 ns/el
+BenchmarkTranspose/n=512/usul=nusxa        	    6892	    179414 ns/op	         0.6844 ns/el
+BenchmarkTranspose/n=512/usul=qator        	    1110	   1119710 ns/op	         4.271 ns/el
+BenchmarkTranspose/n=512/usul=ustun        	    1525	    773377 ns/op	         2.950 ns/el
+BenchmarkTranspose/n=1024/usul=nusxa       	    1212	    914303 ns/op	         0.8719 ns/el
+BenchmarkTranspose/n=1024/usul=qator       	     202	   5936990 ns/op	         5.662 ns/el
+BenchmarkTranspose/n=1024/usul=ustun       	     235	   5152381 ns/op	         4.914 ns/el
+BenchmarkTranspose/n=2048/usul=nusxa       	     295	   4065476 ns/op	         0.9693 ns/el
+BenchmarkTranspose/n=2048/usul=qator       	      27	  39731691 ns/op	         9.473 ns/el
+BenchmarkTranspose/n=2048/usul=ustun       	      30	  41189989 ns/op	         9.820 ns/el
+BenchmarkTranspose/n=4096/usul=nusxa       	      57	  19255241 ns/op	         1.148 ns/el
+BenchmarkTranspose/n=4096/usul=qator       	       4	 254205570 ns/op	        15.15 ns/el
+BenchmarkTranspose/n=4096/usul=ustun       	       5	 218160811 ns/op	        13.00 ns/el
+PASS
+ok  	dsa	24.937s
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkTranspose/n=64/usul=nusxa         	  409212	      2918 ns/op	         0.7124 ns/el
+BenchmarkTranspose/n=64/usul=qator         	  401997	      3092 ns/op	         0.7549 ns/el
+BenchmarkTranspose/n=64/usul=ustun         	  411858	      2973 ns/op	         0.7258 ns/el
+BenchmarkTranspose/n=128/usul=nusxa        	  124261	      9685 ns/op	         0.5911 ns/el
+BenchmarkTranspose/n=128/usul=qator        	   35215	     33962 ns/op	         2.073 ns/el
+BenchmarkTranspose/n=128/usul=ustun        	   97425	     12976 ns/op	         0.7920 ns/el
+BenchmarkTranspose/n=256/usul=nusxa        	   32314	     37168 ns/op	         0.5671 ns/el
+BenchmarkTranspose/n=256/usul=qator        	    7477	    160875 ns/op	         2.455 ns/el
+BenchmarkTranspose/n=256/usul=ustun        	   20791	     57020 ns/op	         0.8701 ns/el
+BenchmarkTranspose/n=512/usul=nusxa        	    8332	    148637 ns/op	         0.5670 ns/el
+BenchmarkTranspose/n=512/usul=qator        	    1394	    869347 ns/op	         3.316 ns/el
+BenchmarkTranspose/n=512/usul=ustun        	    1917	    626217 ns/op	         2.389 ns/el
+BenchmarkTranspose/n=1024/usul=nusxa       	    1470	    833029 ns/op	         0.7944 ns/el
+BenchmarkTranspose/n=1024/usul=qator       	     246	   4849903 ns/op	         4.625 ns/el
+BenchmarkTranspose/n=1024/usul=ustun       	     282	   4305031 ns/op	         4.106 ns/el
+BenchmarkTranspose/n=2048/usul=nusxa       	     324	   3719094 ns/op	         0.8867 ns/el
+BenchmarkTranspose/n=2048/usul=qator       	      28	  39418024 ns/op	         9.398 ns/el
+BenchmarkTranspose/n=2048/usul=ustun       	      32	  37684668 ns/op	         8.985 ns/el
+BenchmarkTranspose/n=4096/usul=nusxa       	      80	  14922609 ns/op	         0.8895 ns/el
+BenchmarkTranspose/n=4096/usul=qator       	       5	 208106249 ns/op	        12.40 ns/el
+BenchmarkTranspose/n=4096/usul=ustun       	       6	 191686576 ns/op	        11.43 ns/el
+PASS
+ok  	dsa	25.218s

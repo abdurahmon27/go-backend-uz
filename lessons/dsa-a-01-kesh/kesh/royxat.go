@@ -33,16 +33,21 @@ func RoyxatYangi(n int) *Tugun {
 	return bosh
 }
 
-// RoyxatSochilgan: o'sha ro'yxat, lekin tugunlar xotirada aralash joylarda turadi
-// (uzoq ishlagan dasturda qo'shish/o'chirishlardan keyin shunday bo'ladi).
+// RoyxatSochilgan: n tugun, har biri RoyxatYangi'dagidek &Tugun{} bilan alohida yaratiladi
+// (allocator ularni yonma-yon qo'yadi), lekin aralash tartibda bog'lanadi: ro'yxatdagi keyingi
+// tugun xotirada uzoqda. Uzoq ishlagan dasturda qo'shish va o'chirishlardan keyin ro'yxat
+// shunday bo'ladi; garbage collector tugunlarni ko'chirmaydi, ular shu joylarida qoladi.
 func RoyxatSochilgan(n int, r *rand.Rand) *Tugun {
-	joy := make([]Tugun, n)
+	tugunlar := make([]*Tugun, n)
+	for i := range tugunlar {
+		tugunlar[i] = &Tugun{}
+	}
 	t := Tartib(n, r)
 	for k := range n {
-		joy[t[k]].Qiymat = int64(k)
+		tugunlar[t[k]].Qiymat = int64(k)
 		if k+1 < n {
-			joy[t[k]].Keyingi = &joy[t[k+1]]
+			tugunlar[t[k]].Keyingi = tugunlar[t[k+1]]
 		}
 	}
-	return &joy[t[0]]
+	return tugunlar[t[0]]
 }

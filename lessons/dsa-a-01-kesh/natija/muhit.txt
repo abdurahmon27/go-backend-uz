@@ -1,0 +1,38 @@
+go version go1.27.4 linux/amd64
+Model name:                              12th Gen Intel(R) Core(TM) i5-12450H
+pin: taskset -c 2
+== boshi 2026-12-01T11:00:50+05:00
+loadavg: 12.97 12.52 7.91 4/1512 135773
+yt-queue: active
+== 1-aylana 2026-12-01T11:03:18+05:00
+loadavg: 9.50 11.30 8.12 5/1562 155667
+yt-queue: active
+== 2-aylana 2026-12-01T11:05:37+05:00
+loadavg: 7.33 9.71 7.96 4/1595 159654
+yt-queue: active
+== 3-aylana 2026-12-01T11:07:52+05:00
+loadavg: 5.54 8.13 7.61 8/1595 163466
+yt-queue: active
+== 4-aylana 2026-12-01T11:10:09+05:00
+loadavg: 4.86 7.00 7.26 3/1566 166837
+yt-queue: active
+== 5-aylana 2026-12-01T11:12:26+05:00
+loadavg: 6.28 6.64 7.07 3/1590 171444
+yt-queue: active
+== 6-aylana 2026-12-01T11:14:43+05:00
+loadavg: 4.20 5.77 6.69 2/1566 174927
+yt-queue: active
+== 7-aylana 2026-12-01T11:16:58+05:00
+loadavg: 3.84 5.05 6.30 3/1594 178651
+yt-queue: active
+== 8-aylana 2026-12-01T11:19:18+05:00
+loadavg: 5.09 5.07 6.12 3/1585 182208
+yt-queue: active
+== 9-aylana 2026-12-01T11:21:36+05:00
+loadavg: 5.13 5.07 5.97 4/1541 186586
+yt-queue: active
+== 10-aylana 2026-12-01T11:23:52+05:00
+loadavg: 3.71 4.60 5.68 2/1548 189576
+yt-queue: active
+== royxat 2026-12-01T12:11:34+05:00 loadavg: 2.77 5.11 6.29 2/1617 291575 yt-queue: active
+== royxat tugadi 2026-12-01T12:12:11+05:00 loadavg: 3.06 4.89 6.17 2/1574 292598
