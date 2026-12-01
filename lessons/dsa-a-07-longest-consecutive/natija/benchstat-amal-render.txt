@@ -1,0 +1,15 @@
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+     │ natija/amal-render.txt │
+     │         sec/op         │
+Amal             578.6µ ± 50%
+
+     │ natija/amal-render.txt │
+     │          B/op          │
+Amal               0.000 ± 0%
+
+     │ natija/amal-render.txt │
+     │       allocs/op        │
+Amal               0.000 ± 0%

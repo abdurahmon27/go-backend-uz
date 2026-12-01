@@ -1,0 +1,8 @@
+# Umumiy jurnal: bench2 (13:58, bench2.txt) va olchov2.sh (yuklama*.txt, bench3*.txt) shu yerga yozadi.
+# Doubling sweep'lari: muhit-render.txt (13:52, render ishlayotgan) va muhit-tinch.txt (14:05, render yoʻq).
+bench2: 2026-12-01T13:58:33+05:00 taskset -c 4, 20 aylanish × -count 1, loadavg oldin 15.09 15.95 11.25 6/1617 465342, yt-queue active
+bench2: loadavg keyin 10.99 14.38 11.04 11/1601 481799
+olchov2: 2026-12-01T14:00:22+05:00 taskset -c 4, 30 aylanish, yt-queue active, loadavg 9.31 13.58 10.91 4/1612 483016
+olchov2: tugadi 2026-12-01T14:01:35+05:00, loadavg 6.99 11.99 10.55 4/1646 485449
+olchov2 (-b fayllar; render yoʻq edi, ovoz bosqichi): 2026-12-01T14:01:48+05:00 taskset -c 4, 20 aylanish, yt-queue active, loadavg 6.57 11.65 10.46 5/1632 485974
+olchov2: tugadi 2026-12-01T14:02:36+05:00, loadavg 6.63 10.96 10.29 4/1656 487772

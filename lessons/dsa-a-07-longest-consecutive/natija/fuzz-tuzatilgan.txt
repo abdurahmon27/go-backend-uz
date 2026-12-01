@@ -1,0 +1,8 @@
+$ taskset -c 4 go test -run FuzzLongest -fuzz FuzzLongest -fuzztime 30s .   # 2026-12-01T14:53:22+05:00
+fuzz: elapsed: 30s, execs: 1157797 (0/sec), new interesting: 8 (total: 85)
+PASS
+ok  	dsa	30.104s
+$ (cd solution && taskset -c 4 go test -run FuzzMaxOperations -fuzz FuzzMaxOperations -fuzztime 30s .)
+fuzz: elapsed: 30s, execs: 1022393 (0/sec), new interesting: 2 (total: 22)
+PASS
+ok  	dsa	30.014s

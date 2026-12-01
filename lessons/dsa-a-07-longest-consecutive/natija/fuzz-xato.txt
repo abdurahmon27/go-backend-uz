@@ -1,0 +1,53 @@
+# 3 marta, har biri boʻsh GOCACHE bilan (fuzz keshi ham boʻsh), taskset -c 4, kunlar ≤ 32 bayt. Fuzzer mutatsiyasi tasodifiy: har safar boshqa kirish.
+# Videoda 1-ishga tushirish. Buyruq: GOCACHE=$(mktemp -d) taskset -c 4 go test -run FuzzLongest -fuzz FuzzLongest -fuzztime 60s ./_video/xato
+== run 1 GOCACHE=empty 2026-12-01T14:51:28+05:00
+fuzz: elapsed: 0s, gathering baseline coverage: 0/1 completed
+fuzz: elapsed: 0s, gathering baseline coverage: 1/1 completed, now fuzzing with 1 workers
+fuzz: minimizing 55-byte failing input file
+fuzz: elapsed: 0s, minimizing
+--- FAIL: FuzzLongest (0.01s)
+    --- FAIL: FuzzLongest (0.00s)
+        longest_test.go:45: kirish [5 4 3 4]: javob 2, oracle 3
+    Failing input written to testdata/fuzz/FuzzLongest/38b458c678c40a0b
+    To re-run:
+    go test -run=FuzzLongest/38b458c678c40a0b
+FAIL
+exit status 1
+FAIL	dsa/_video/xato	0.008s
+go test fuzz v1
+[]byte("\x05\x04\x03\x04")
+38b458c678c40a0b
+== run 2 GOCACHE=empty 2026-12-01T14:51:47+05:00
+fuzz: elapsed: 0s, gathering baseline coverage: 0/1 completed
+fuzz: elapsed: 0s, gathering baseline coverage: 1/1 completed, now fuzzing with 1 workers
+fuzz: elapsed: 0s, execs: 762 (48498/sec), new interesting: 5 (total: 6)
+--- FAIL: FuzzLongest (0.02s)
+    --- FAIL: FuzzLongest (0.00s)
+        longest_test.go:45: kirish [48 48 48 50 48 48 48 48 49 48 49]: javob 2, oracle 3
+    Failing input written to testdata/fuzz/FuzzLongest/9607764f10286e5e
+    To re-run:
+    go test -run=FuzzLongest/9607764f10286e5e
+FAIL
+exit status 1
+FAIL	dsa/_video/xato	0.017s
+go test fuzz v1
+[]byte("00020000101")
+9607764f10286e5e
+== run 3 GOCACHE=empty 2026-12-01T14:52:06+05:00
+fuzz: elapsed: 0s, gathering baseline coverage: 0/1 completed
+fuzz: elapsed: 0s, gathering baseline coverage: 1/1 completed, now fuzzing with 1 workers
+fuzz: elapsed: 0s, execs: 272 (39295/sec), new interesting: 1 (total: 2)
+--- FAIL: FuzzLongest (0.01s)
+    --- FAIL: FuzzLongest (0.00s)
+        longest_test.go:45: kirish [33 1 48 49 50 49]: javob 2, oracle 3
+    Failing input written to testdata/fuzz/FuzzLongest/a328e81e1ac78ec3
+    To re-run:
+    go test -run=FuzzLongest/a328e81e1ac78ec3
+FAIL
+exit status 1
+FAIL	dsa/_video/xato	0.008s
+go test fuzz v1
+[]byte("!\x010121")
+a328e81e1ac78ec3
+
+# Avvalgi yozuv (kunlar cheklovisiz, iliq kesh, 13:50): [1 3 2 2], 0.03 s, 51 → 4 bayt, fayl 9de51d998815ac0a

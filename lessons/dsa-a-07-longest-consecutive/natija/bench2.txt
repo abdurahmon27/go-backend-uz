@@ -1,0 +1,160 @@
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkAmal    	    2528	    502413 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/impl=sort         	     159	   7450891 ns/op	  802816 B/op	       1 allocs/op
+BenchmarkLongest/impl=set          	     139	   8423969 ns/op	 2364544 B/op	     257 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkAmal    	    2697	    399945 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/impl=sort         	     158	   7923025 ns/op	  802816 B/op	       1 allocs/op
+BenchmarkLongest/impl=set          	     153	   7161034 ns/op	 2364544 B/op	     257 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkAmal    	    3348	    308379 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/impl=sort         	     175	   6858402 ns/op	  802816 B/op	       1 allocs/op
+BenchmarkLongest/impl=set          	     222	   5462434 ns/op	 2364544 B/op	     257 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkAmal    	    3699	    294182 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/impl=sort         	     174	   6931896 ns/op	  802816 B/op	       1 allocs/op
+BenchmarkLongest/impl=set          	     124	   9565583 ns/op	 2364544 B/op	     257 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkAmal    	    1620	    728778 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/impl=sort         	     132	   8356816 ns/op	  802816 B/op	       1 allocs/op
+BenchmarkLongest/impl=set          	     226	   5532024 ns/op	 2364544 B/op	     257 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkAmal    	    4377	    276192 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/impl=sort         	     187	   6357489 ns/op	  802816 B/op	       1 allocs/op
+BenchmarkLongest/impl=set          	     229	   6056405 ns/op	 2364544 B/op	     257 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkAmal    	    3033	    401966 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/impl=sort         	     157	   7879188 ns/op	  802816 B/op	       1 allocs/op
+BenchmarkLongest/impl=set          	     152	   7679403 ns/op	 2364544 B/op	     257 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkAmal    	    2701	    413997 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/impl=sort         	     184	   6414610 ns/op	  802816 B/op	       1 allocs/op
+BenchmarkLongest/impl=set          	     157	   6647554 ns/op	 2364793 B/op	     257 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkAmal    	    4245	    307456 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/impl=sort         	     186	   6357445 ns/op	  802816 B/op	       1 allocs/op
+BenchmarkLongest/impl=set          	     234	   5269918 ns/op	 2365046 B/op	     257 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkAmal    	    3838	    287638 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/impl=sort         	     183	   6475535 ns/op	  802816 B/op	       1 allocs/op
+BenchmarkLongest/impl=set          	     235	   5290264 ns/op	 2365044 B/op	     257 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkAmal    	    3820	    297840 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/impl=sort         	     166	   7188967 ns/op	  802816 B/op	       1 allocs/op
+BenchmarkLongest/impl=set          	     224	   5088803 ns/op	 2364719 B/op	     257 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkAmal    	    3960	    291116 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/impl=sort         	     168	   7134919 ns/op	  802816 B/op	       1 allocs/op
+BenchmarkLongest/impl=set          	     231	   5277276 ns/op	 2364544 B/op	     257 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkAmal    	    3703	    302852 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/impl=sort         	     181	   6594879 ns/op	  802816 B/op	       1 allocs/op
+BenchmarkLongest/impl=set          	     237	   5157281 ns/op	 2364875 B/op	     257 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkAmal    	    3970	    282033 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/impl=sort         	     171	   6903978 ns/op	  802816 B/op	       1 allocs/op
+BenchmarkLongest/impl=set          	     230	   5675991 ns/op	 2364885 B/op	     257 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkAmal    	    3908	    334573 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/impl=sort         	     124	   9399409 ns/op	  802816 B/op	       1 allocs/op
+BenchmarkLongest/impl=set          	      39	  30761129 ns/op	 2364544 B/op	     257 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkAmal    	    2240	    531075 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/impl=sort         	     100	  10444343 ns/op	  802816 B/op	       1 allocs/op
+BenchmarkLongest/impl=set          	     100	  23702929 ns/op	 2364544 B/op	     257 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkAmal    	    2121	    498461 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/impl=sort         	     100	  10782277 ns/op	  802816 B/op	       1 allocs/op
+BenchmarkLongest/impl=set          	      63	  23158442 ns/op	 2364544 B/op	     257 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkAmal    	    2133	    553252 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/impl=sort         	     100	  10237995 ns/op	  802816 B/op	       1 allocs/op
+BenchmarkLongest/impl=set          	      46	  22970029 ns/op	 2364544 B/op	     257 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkAmal    	    2538	    496042 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/impl=sort         	     100	  10429059 ns/op	  802816 B/op	       1 allocs/op
+BenchmarkLongest/impl=set          	      50	  22434631 ns/op	 2364544 B/op	     257 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkAmal    	    2370	    493764 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/impl=sort         	     100	  10472315 ns/op	  802816 B/op	       1 allocs/op
+BenchmarkLongest/impl=set          	      86	  13928497 ns/op	 2365000 B/op	     257 allocs/op
+PASS

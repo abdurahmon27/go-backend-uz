@@ -1,0 +1,15 @@
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+     │ natija/amal-tinch.txt │
+     │        sec/op         │
+Amal             352.6µ ± 8%
+
+     │ natija/amal-tinch.txt │
+     │         B/op          │
+Amal              0.000 ± 0%
+
+     │ natija/amal-tinch.txt │
+     │       allocs/op       │
+Amal              0.000 ± 0%
