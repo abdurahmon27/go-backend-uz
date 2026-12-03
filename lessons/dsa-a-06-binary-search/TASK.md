@@ -5,8 +5,8 @@ oʻzgartirmang.
 
 ## 1. `firstTrue(n int, f func(int) bool) int`
 
-Videodagi `sort.Search`ni oʻzingiz yozing: `[0, n)` oraligʻida `f(i)` rost boʻladigan **eng kichik** `i`; hech qayerda
-rost boʻlmasa, `n`. `f` oraliq boshida `false`, keyin `true`: `false … false true … true`.
+`n` manfiy emas. Videodagi `sort.Search`ni oʻzingiz yozing: `[0, n)` oraligʻida `f(i)` rost boʻladigan **eng kichik**
+`i`; hech qayerda rost boʻlmasa, `n`. `f` oraliq boshida `false`, keyin `true`: `false … false true … true`.
 
 | `n` | `f(x)` | javob |
 |---|---|---|
@@ -15,7 +15,8 @@ rost boʻlmasa, `n`. `f` oraliq boshida `false`, keyin `true`: `false … false 
 | `0` | — | `0` (`f` umuman chaqirilmaydi) |
 | `math.MaxInt` | `x >= 7·10¹⁸` | `7000000000000000000` |
 
-Talablar (test tekshiradi): `f` faqat `0 ≤ i < n` uchun chaqiriladi; `f` koʻpi bilan `⌊log₂ n⌋ + 1` marta chaqiriladi
+Talablar (test tekshiradi): `f` faqat `0 ≤ i < n` uchun chaqiriladi; `n > 0` da koʻpi bilan `⌊log₂ n⌋ + 1` marta,
+`n = 0` da umuman chaqirilmaydi
 (`n = 2²⁰` da 21, `n = math.MaxInt` da 63). Bu vaqt emas, sanoq: test har chaqiruvni sanaydi. Chiziqli sikl ham,
 oʻrtani `(i+j)/2` bilan hisoblash ham (videodagi `toshish`) shu yerda yiqiladi.
 

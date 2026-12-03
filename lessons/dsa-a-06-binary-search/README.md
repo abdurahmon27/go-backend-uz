@@ -108,12 +108,12 @@ exit status 2
 - `int32`: `1 500 000 000 + 2 000 000 000 = 3 500 000 000` `int32`ga sigʻmaydi (eng kattasi 2 147 483 647):
   `3 500 000 000 − 2³² = −794 967 296`, ikkiga boʻlinsa `−397 483 648`. Oʻsha 32 bit `uint32` sifatida aynan
   3 500 000 000; `>> 1` bitlarni bitta oʻngga suradi (= ikkiga boʻlish, qoldiq tashlanadi) va natija `int32`ga sigʻadi.
-- **64 bitda nima real.** `[]int` (va har qanday nol boʻlmagan oʻlchamli element) slice'ida `i+j` toshmaydi:
+- **64 bitda nima real.** `make` bilan olingan `[]int` slice'ida `i+j` toshmaydi:
   linux/amd64'da `make` slice xotirasini `maxAlloc = 2⁴⁸` bayt bilan cheklaydi (`runtime/slice.go` L104,
   `malloc.go` L213–L220; foydalanuvchi adres maydoni esa 47 bit, `malloc.go` L180), `[]int` da `len ≤ 2⁴⁵`, demak
   `i + j < 2⁴⁶`, `int` esa `2⁶³ − 1` gacha. Istisno: nol oʻlchamli element (`make([]struct{}, math.MaxInt)` — 0 bayt,
   tekshiruvdan oʻtadi) yoki `unsafe.Slice`; u yerda `(i+j)/2` haqiqatan manfiy chiqadi. Lekin
-  `sort.Search(n, f)`ning `n`i slice uzunligi emas, istalgan `int`: «javob boʻyicha» qidiruvda (keyingi dars, DSA-B.03)
+  `sort.Search(n, f)`ning `n`i slice uzunligi emas, istalgan manfiy boʻlmagan `int`: «javob boʻyicha» qidiruvda (keyingi dars, DSA-B.03)
   oraliq `0 … math.MaxInt` boʻlishi mumkin. `toshish` shuni koʻrsatadi: `(i+j)/2` bilan ikkinchi qadamda `h` manfiy
   boʻladi, `i` orqaga qaytadi va sikl hech qachon tugamaydi (biz million qadamda toʻxtatamiz); `sort.Search` 63 qadamda
   toʻgʻri javob beradi. Boshqa toʻgʻri yozuv: `h := i + (j-i)/2` (`0 ≤ j−i`, ayirma toshmaydi).
@@ -136,17 +136,22 @@ Render navbati (`yt-queue`) ikkalasida `active` edi.
 
 | daʼvo | fayl | 1-oʻlchov (mediana ± medianing aniqligi) | 2-oʻlchov |
 |---|---|---|---|
-| n = 2²⁰, tasodifiy target: chiziqli vs binary | `benchstat-million.txt` | 166,7 µs ± 11 % vs 252,6 ns ± 12 % (p = 0,000), ~660×; juft nisbatlar 626 … 683× | 184,3 µs ± 69 % vs 244,2 ns ± 43 %; juft 697 … 1416× (mediana ~720) |
-| bitta qadam narxi, n = 1024 (L1 ichida) | `benchstat-doubling.txt` (1-qator) | binary 50,5 ns / 11 qadam ≈ 4,6 ns; chiziqli 148 ns / 512 element ≈ 0,29 ns | binary 51,1 / 11 ≈ 4,6; chiziqli 160 / 512 ≈ 0,31 |
+| n = 2²⁰, tasodifiy target: chiziqli vs binary | `benchstat-million.txt` | 166,7 µs ± 11 % vs 252,6 ns ± 12 % (p = 0,000), ~660×; juft nisbatlar 626 … 683× | 184,3 µs ± 69 % vs 244,2 ns ± 43 %; juft 697 … 1416× (juft nisbatlar medianasi ~755; medianalar nisbati ~755) |
+| toʻliq qidiruv, n = 1024 | `benchstat-doubling.txt` (1-qator) | binary 50,5 ns, 10–11 shart chaqiruvi; chiziqli 148 ns, oʻrtacha 512,5 tekshiruv | binary 51,1 ns; chiziqli 160 ns |
 | chiziqli: n×2 → ×2 (O(n)) | `doubling.txt` (`bash natija/median.sh`) | 1,90 … 2,28 (2,28 — n = 2²⁰ da) | 1,88 … 2,36 |
-| binary: n×2 → +1 qadam (O(log n)), n = 2¹⁰ … 2¹⁶ | `bash natija/qiyalik.sh` | +7,6 ns har ikki barobarda | +8,5 ns |
+| binary: n×2 → eng koʻp qadam chegarasi +1 (O(log n)), n = 2¹⁰ … 2¹⁶ | `bash natija/qiyalik.sh` | +7,6 ns har ikki barobarda | +8,5 ns |
 | binary: n ≥ 2¹⁸ (slice L2 dan katta) | `doubling.txt` | +25 … +138 ns har ikki barobarda | +21 … +130 ns |
-| qadamlar soni = ⌊log₂ n⌋ + 1 | `_video/sanoq` (deterministik) | 10³ → 10, 3·10⁴ → 15, 10⁶ → 20, 10⁹ → 30 | — |
+| n > 0: qadamlar soni ≤ ⌊log₂ n⌋ + 1; n = 0: 0 | `_video/sanoq` (deterministik) | 10³ → 10, 3·10⁴ → 15, 10⁶ → 20, 10⁹ → 30 | — |
 
-Solishtirishlar nisbati n = 2²⁰ da ~524 288 / 20 ≈ 26 000, vaqt nisbati ~660–720: binary search'ning bitta qadami
-qimmat — L1 ichida ham ~4,6 ns, chiziqli qidiruv esa bitta elementga ~0,3 ns sarflaydi. Slice L2 dan kattalashganda
-har yangi qadamga qoʻshiladigan vaqt ~8 ns dan 20–140 ns ga oʻsadi: qadam xotirani kutadi (kesh, TLB; alohida
-oʻlchanmadi). Chiziqli nisbatning n = 2²⁰ da 2 dan kattaligi ikkala oʻlchovda bor, sababi oʻlchanmadi.
+Mavjud target teng ehtimolda tanlansa, n = 2²⁰ da chiziqli oʻrtacha 524 288,5 tekshiruv, binary 20–21 shart
+chaqiruvi (~20 oʻrtacha) talab qiladi; `search` oxirida yana tenglik tekshiruvi bor. Sanoq nisbati taxminan 26 000,
+vaqt medianalari nisbati ~660 va ~755. Juft nisbatlar medianasi mos ravishda 657,2 va 755,2; medianalar nisbati
+660,1 va 754,9 — bular boshqa statistikalar. n = 1024 da binary vaqtini ~10 chaqiruvga boʻlish ~5 ns beradi,
+lekin bu wrapper va benchmark xarajatlarini ham oʻz ichiga oladi; alohida qadam narxi oʻlchanmagan.
+Kichik n uchun qiyalik ~8 ns, n ≥ 2¹⁸ da qoʻshilish +21…138 ns: maksimum 7,6 ns qiyalikdan ~18 barobar katta.
+L2/L3 belgisi faqat narx slice'i baytlarini hisoblaydi; target pool yana 8 MiB. Xotira taʼsiri mumkin, lekin kesh,
+TLB, tarmoqlanish va boshqa jarayonlar taʼsiri ajratilmadi. Chiziqli nisbatning n = 2²⁰ da 2 dan kattaligi ikkala
+oʻlchovda bor, sababi oʻlchanmadi.
 
 **Eski oʻlchovlar** (`natija/eski-1024/`, 09:38–12:22): oʻsha benchmark, lekin 1024 ta qidiruv qiymati aylanib
 takrorlangan. Expert tanqidchi koʻrsatdi: bunday sikl protsessorga yoʻllarni qisman yodlab olishga imkon beradi va
