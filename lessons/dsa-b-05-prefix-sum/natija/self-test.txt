@@ -1,0 +1,45 @@
+gofmt + vet
+starter
+--- FAIL: TestFirstOverQuota (0.00s)
+    tekshiruv_test.go:149: TASK.md: n=1, updates=[{0 0 7}], limit=6: birinchi oshgan kun 0 kutilgan, -1 qaytdi
+FAIL
+FAIL	dsa	0.007s
+FAIL
+starter exit 1
+solution
+ok  	dsa	(cached)
+?   	dsa/stress	[no test files]
+overlay
+ok  	dsa	0.009s
+?   	dsa/bigo	[no test files]
+?   	dsa/cmd/counts	[no test files]
+?   	dsa/cmd/doubling	[no test files]
+?   	dsa/stress	[no test files]
+benchmark smoke
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkRange/n=64/impl=brute-12         	     100	      1206 ns/op
+BenchmarkRange/n=64/impl=prefix-12        	     100	       481.1 ns/op
+BenchmarkRange/n=128/impl=brute-12        	     100	      6334 ns/op
+BenchmarkRange/n=128/impl=prefix-12       	     100	       660.1 ns/op
+BenchmarkRange/n=256/impl=brute-12        	     100	     46490 ns/op
+BenchmarkRange/n=256/impl=prefix-12       	     100	       984.0 ns/op
+BenchmarkRange/n=512/impl=brute-12        	     100	     72209 ns/op
+BenchmarkRange/n=512/impl=prefix-12       	     100	      2466 ns/op
+BenchmarkRange/n=1024/impl=brute-12       	     100	    267771 ns/op
+BenchmarkRange/n=1024/impl=prefix-12      	     100	      5337 ns/op
+BenchmarkRange/n=2048/impl=brute-12       	     100	   1034318 ns/op
+BenchmarkRange/n=2048/impl=prefix-12      	     100	      8593 ns/op
+BenchmarkRange/n=4096/impl=brute-12       	     100	   4147719 ns/op
+BenchmarkRange/n=4096/impl=prefix-12      	     100	     20231 ns/op
+BenchmarkRange/n=10000/impl=brute-12      	     100	  25176136 ns/op
+BenchmarkRange/n=10000/impl=prefix-12     	     100	     36472 ns/op
+PASS
+ok  	dsa	3.091s
+?   	dsa/bigo	[no test files]
+?   	dsa/cmd/counts	[no test files]
+?   	dsa/cmd/doubling	[no test files]
+?   	dsa/stress	[no test files]
+histogram vet

@@ -1,0 +1,8 @@
+https://github.com/prometheus/client_golang/blob/v1.23.2/prometheus/histogram.go#L809-L815
+809: 	var cumCount uint64
+810: 	for i, upperBound := range h.upperBounds {
+811: 		cumCount += atomic.LoadUint64(&coldCounts.buckets[i])
+812: 		his.Bucket[i] = &dto.Bucket{
+813: 			CumulativeCount: proto.Uint64(cumCount),
+814: 			UpperBound:      proto.Float64(upperBound),
+815: 		}

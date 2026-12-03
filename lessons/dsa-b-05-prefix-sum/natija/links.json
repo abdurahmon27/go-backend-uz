@@ -1,0 +1,44 @@
+[
+  {
+    "slug": "range-sum-query-immutable",
+    "status": 200,
+    "data": {
+      "data": {
+        "question": {
+          "questionId": "303",
+          "title": "Range Sum Query - Immutable",
+          "titleSlug": "range-sum-query-immutable",
+          "isPaidOnly": false
+        }
+      }
+    }
+  },
+  {
+    "slug": "subarray-sum-equals-k",
+    "status": 200,
+    "data": {
+      "data": {
+        "question": {
+          "questionId": "560",
+          "title": "Subarray Sum Equals K",
+          "titleSlug": "subarray-sum-equals-k",
+          "isPaidOnly": false
+        }
+      }
+    }
+  },
+  {
+    "slug": "product-of-array-except-self",
+    "status": 200,
+    "data": {
+      "data": {
+        "question": {
+          "questionId": "238",
+          "title": "Product of Array Except Self",
+          "titleSlug": "product-of-array-except-self",
+          "isPaidOnly": false
+        }
+      }
+    }
+  }
+]

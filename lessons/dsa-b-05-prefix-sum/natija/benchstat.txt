@@ -1,0 +1,41 @@
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+              │     brute      │               prefix                │
+              │     sec/op     │   sec/op     vs base                │
+Range/n=64        1542.5n ± 4%   199.0n ± 1%  -87.10% (p=0.000 n=10)
+Range/n=128       5076.0n ± 2%   371.5n ± 2%  -92.68% (p=0.000 n=10)
+Range/n=256      17805.0n ± 9%   723.8n ± 5%  -95.93% (p=0.000 n=10)
+Range/n=512       68.603µ ± 4%   1.385µ ± 2%  -97.98% (p=0.000 n=10)
+Range/n=1024     256.414µ ± 2%   2.640µ ± 4%  -98.97% (p=0.000 n=10)
+Range/n=2048    1029.962µ ± 2%   5.524µ ± 7%  -99.46% (p=0.000 n=10)
+Range/n=4096     4104.87µ ± 6%   11.64µ ± 3%  -99.72% (p=0.000 n=10)
+Range/n=10000   24034.69µ ± 5%   28.08µ ± 8%  -99.88% (p=0.000 n=10)
+geomean            149.5µ        2.082µ       -98.61%
+
+              │     brute      │             prefix             │
+              │      B/op      │     B/op      vs base          │
+Range/n=64          0.0 ± 0%       576.0 ± 0%  ? (p=0.000 n=10)
+Range/n=128     0.000Ki ± 0%     1.125Ki ± 0%  ? (p=0.000 n=10)
+Range/n=256     0.000Ki ± 0%     2.250Ki ± 0%  ? (p=0.000 n=10)
+Range/n=512     0.000Ki ± 0%     4.750Ki ± 0%  ? (p=0.000 n=10)
+Range/n=1024    0.000Ki ± 0%     9.250Ki ± 0%  ? (p=0.000 n=10)
+Range/n=2048     0.00Ki ± 0%     18.00Ki ± 0%  ? (p=0.000 n=10)
+Range/n=4096     0.00Ki ± 0%     40.00Ki ± 0%  ? (p=0.000 n=10)
+Range/n=10000    0.00Ki ± 0%     80.00Ki ± 0%  ? (p=0.000 n=10)
+geomean                      ¹   6.601Ki       ?
+¹ summaries must be >0 to compute geomean
+
+              │    brute     │            prefix            │
+              │  allocs/op   │ allocs/op   vs base          │
+Range/n=64      0.000 ± 0%     1.000 ± 0%  ? (p=0.000 n=10)
+Range/n=128     0.000 ± 0%     1.000 ± 0%  ? (p=0.000 n=10)
+Range/n=256     0.000 ± 0%     1.000 ± 0%  ? (p=0.000 n=10)
+Range/n=512     0.000 ± 0%     1.000 ± 0%  ? (p=0.000 n=10)
+Range/n=1024    0.000 ± 0%     1.000 ± 0%  ? (p=0.000 n=10)
+Range/n=2048    0.000 ± 0%     1.000 ± 0%  ? (p=0.000 n=10)
+Range/n=4096    0.000 ± 0%     1.000 ± 0%  ? (p=0.000 n=10)
+Range/n=10000   0.000 ± 0%     1.000 ± 0%  ? (p=0.000 n=10)
+geomean                    ¹   1.000       ?
+¹ summaries must be >0 to compute geomean

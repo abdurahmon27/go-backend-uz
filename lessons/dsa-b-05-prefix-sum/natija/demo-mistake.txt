@@ -1,0 +1,2 @@
+avval yozish: 5
+avval qidirish: 3

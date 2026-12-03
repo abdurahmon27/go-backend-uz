@@ -1,0 +1,38 @@
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+             │      brute      │                prefix                │
+             │     sec/op      │    sec/op     vs base                │
+Range/n=64       1858.0n ± 10%   251.0n ± 11%  -86.49% (p=0.000 n=10)
+Range/n=128      6147.0n ± 11%   449.6n ± 11%  -92.69% (p=0.000 n=10)
+Range/n=256     22204.5n ±  9%   863.4n ±  8%  -96.11% (p=0.000 n=10)
+Range/n=512      78.873µ ±  8%   1.628µ ± 13%  -97.94% (p=0.000 n=10)
+Range/n=1024    304.456µ ± 11%   3.038µ ± 14%  -99.00% (p=0.000 n=10)
+Range/n=2048   1228.595µ ± 10%   6.276µ ± 10%  -99.49% (p=0.000 n=10)
+Range/n=4096    4686.36µ ±  5%   13.49µ ±  9%  -99.71% (p=0.000 n=10)
+geomean           86.09µ         1.698µ        -98.03%
+
+             │     brute      │             prefix             │
+             │      B/op      │     B/op      vs base          │
+Range/n=64         0.0 ± 0%       576.0 ± 0%  ? (p=0.000 n=10)
+Range/n=128    0.000Ki ± 0%     1.125Ki ± 0%  ? (p=0.000 n=10)
+Range/n=256    0.000Ki ± 0%     2.250Ki ± 0%  ? (p=0.000 n=10)
+Range/n=512    0.000Ki ± 0%     4.750Ki ± 0%  ? (p=0.000 n=10)
+Range/n=1024   0.000Ki ± 0%     9.250Ki ± 0%  ? (p=0.000 n=10)
+Range/n=2048    0.00Ki ± 0%     18.00Ki ± 0%  ? (p=0.000 n=10)
+Range/n=4096    0.00Ki ± 0%     40.00Ki ± 0%  ? (p=0.000 n=10)
+geomean                     ¹   4.622Ki       ?
+¹ summaries must be >0 to compute geomean
+
+             │    brute     │            prefix            │
+             │  allocs/op   │ allocs/op   vs base          │
+Range/n=64     0.000 ± 0%     1.000 ± 0%  ? (p=0.000 n=10)
+Range/n=128    0.000 ± 0%     1.000 ± 0%  ? (p=0.000 n=10)
+Range/n=256    0.000 ± 0%     1.000 ± 0%  ? (p=0.000 n=10)
+Range/n=512    0.000 ± 0%     1.000 ± 0%  ? (p=0.000 n=10)
+Range/n=1024   0.000 ± 0%     1.000 ± 0%  ? (p=0.000 n=10)
+Range/n=2048   0.000 ± 0%     1.000 ± 0%  ? (p=0.000 n=10)
+Range/n=4096   0.000 ± 0%     1.000 ± 0%  ? (p=0.000 n=10)
+geomean                   ¹   1.000       ?
+¹ summaries must be >0 to compute geomean

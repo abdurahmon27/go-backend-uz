@@ -1,0 +1,11 @@
+=== RUN   TestProductStorage
+    storage_test.go:15: n=64: 1 ajratish (chiqish sliceʼi)
+    storage_test.go:15: n=128: 1 ajratish (chiqish sliceʼi)
+    storage_test.go:15: n=256: 1 ajratish (chiqish sliceʼi)
+    storage_test.go:15: n=512: 1 ajratish (chiqish sliceʼi)
+    storage_test.go:15: n=1024: 1 ajratish (chiqish sliceʼi)
+    storage_test.go:15: n=2048: 1 ajratish (chiqish sliceʼi)
+    storage_test.go:15: n=4096: 1 ajratish (chiqish sliceʼi)
+--- PASS: TestProductStorage (0.00s)
+PASS
+ok  	dsa	0.003s

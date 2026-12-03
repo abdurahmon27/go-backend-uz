@@ -1,0 +1,93 @@
+Thu Dec  3 07:35:33 UTC 2026
+go version go1.27.4 linux/amd64
+Architecture:                            x86_64
+CPU op-mode(s):                          32-bit, 64-bit
+Address sizes:                           39 bits physical, 48 bits virtual
+Byte Order:                              Little Endian
+CPU(s):                                  12
+On-line CPU(s) list:                     0-11
+Vendor ID:                               GenuineIntel
+Model name:                              12th Gen Intel(R) Core(TM) i5-12450H
+CPU family:                              6
+Model:                                   154
+Thread(s) per core:                      2
+Core(s) per socket:                      8
+Socket(s):                               1
+Stepping:                                3
+Microcode version:                       0x43b
+CPU(s) scaling MHz:                      88%
+CPU max MHz:                             4400.0000
+CPU min MHz:                             400.0000
+BogoMIPS:                                4992.00
+Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault epb ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid rdseed adx smap clflushopt clwb intel_pt sha_ni xsaveopt xsavec xgetbv1 xsaves split_lock_detect user_shstk avx_vnni dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp hwp_pkg_req hfi vnmi umip pku ospke waitpkg gfni vaes vpclmulqdq rdpid movdiri movdir64b fsrm md_clear serialize arch_lbr ibt flush_l1d arch_capabilities
+Virtualization:                          VT-x
+L1d cache:                               320 KiB (8 instances)
+L1i cache:                               384 KiB (8 instances)
+L2 cache:                                7 MiB (5 instances)
+L3 cache:                                12 MiB (1 instance)
+NUMA node(s):                            1
+NUMA node0 CPU(s):                       0-11
+Vulnerability Gather data sampling:      Not affected
+Vulnerability Ghostwrite:                Not affected
+Vulnerability Indirect target selection: Not affected
+Vulnerability Itlb multihit:             Not affected
+Vulnerability L1tf:                      Not affected
+Vulnerability Mds:                       Not affected
+Vulnerability Meltdown:                  Not affected
+Vulnerability Mmio stale data:           Not affected
+Vulnerability Old microcode:             Not affected
+Vulnerability Reg file data sampling:    Mitigation; Clear Register File
+Vulnerability Retbleed:                  Not affected
+Vulnerability Spec rstack overflow:      Not affected
+Vulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl
+Vulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization
+Vulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; PBRSB-eIBRS SW sequence; BHI BHI_DIS_S
+Vulnerability Srbds:                     Not affected
+Vulnerability Tsa:                       Not affected
+Vulnerability Tsx async abort:           Not affected
+Vulnerability Vmscape:                   Mitigation; IBPB before exit to userspace
+3.58 5.23 8.88 6/1272 129574
+active
+    PID PSR %CPU COMMAND
+ 115045   3  145 /home/haywan/Developer/haywan-yt/tts/.venv-anadil/bin/python engine_anadil.py dsa-a-07 --reference ../voice/shaxzod/ref.wav --prompt-text Tayyor formula berish yana endi man shu formulani ishlatgan holda endi mana vizualizatsam bu maʼqul shuni uchun diff degan narsa qilamiz
+ 128244   6 99.0 /home/haywan/Developer/haywan-yt/tts/.venv/bin/python /home/haywan/Developer/haywan-yt/site/lab/gen.py --site /home/haywan/.cache/haywan-lab-sync/2005
+    116   9  5.1 [kswapd0]
+   8413   0  2.9 /home/haywan/.cache/appimage-run/bf536ef6267736810c66ff283485dcd2461803bef7e3e9bc965478e4d1e9bf4e/t3code --type=renderer --enable-crash-reporter=cc8b75e7-3665-4d12-9823-5404a4b70ced,no_channel --user-data-dir=/home/haywan/.config/t3code-v2 --standard-schemes=t3code,t3code-dev,t3code --secure-schemes=t3code --cors-schemes=t3code --fetch-schemes=t3code --streaming-schemes=t3code,t3code-dev,t3code --code-cache-schemes=t3code --app-path=/home/haywan/.cache/appimage-run/bf536ef6267736810c66ff283485dcd2461803bef7e3e9bc965478e4d1e9bf4e/resources/app.asar --enable-sandbox --no-sandbox --ozone-platform=x11 --lang=en-US --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=4 --launch-time-ticks=217459615 --shared-files=v8_context_snapshot_data:100 --field-trial-handle=3,i,227317227190579230,16461584646715196391,262144 --enable-features=PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=7,i,2883823567326993080,4597180267149101760,4 --trace-process-track-uuid=3190708990060038890
+   3750  11  2.8 /nix/store/jnyfsf2mp08d1xyz2m72ic2vz2kcx0sd-bash-5.3p9/bin/bash /nix/store/f2vl81wf5fnvps5944hixl85wjpnzisb-waybar-cava/bin/waybar-cava /nix/store/6d1xh3qi5ykw38mlk96zmpr5nppjjzgr-cava.conf /nix/store/hjja83ygvmy7wymk99qqml26s9x8zqgz-cava-mic.conf
+   8423  11  2.5 /home/haywan/.cache/appimage-run/bf536ef6267736810c66ff283485dcd2461803bef7e3e9bc965478e4d1e9bf4e/t3code --require /home/haywan/.cache/appimage-run/bf536ef6267736810c66ff283485dcd2461803bef7e3e9bc965478e4d1e9bf4e/resources/app.asar/apps/desktop/dist-electron/compileCache.cjs /home/haywan/.cache/appimage-run/bf536ef6267736810c66ff283485dcd2461803bef7e3e9bc965478e4d1e9bf4e/resources/app.asar/apps/server/dist/bin.mjs --bootstrap-fd 3
+  41463   0  2.4 /home/haywan/.local/bin/claude --output-format stream-json --verbose --input-format stream-json --thinking=adaptive --thinking-display=summarized --effort=high --model=claude-opus-5-5 --permission-prompt-tool=stdio --resume=eb69892b-3b78-4494-882e-418599003f32 --allowedTools=mcp__t3-code__* --tools=default --permission-mode=bypassPermissions --allow-dangerously-skip-permissions --include-partial-messages --add-dir=/home/haywan/Developer --add-dir=/home/haywan/.t3/userdata/attachments --thinking-display summarized --settings {"fastMode":true,"showThinkingSummaries":true}
+   2714  11  1.7 waybar
+ 121381  11  1.6 tts/.venv/bin/python tools/lab_sync.py
+   8393   0  1.6 /home/haywan/.cache/appimage-run/bf536ef6267736810c66ff283485dcd2461803bef7e3e9bc965478e4d1e9bf4e/t3code --type=gpu-process --no-sandbox --ozone-platform=x11 --enable-crash-reporter=cc8b75e7-3665-4d12-9823-5404a4b70ced,no_channel --user-data-dir=/home/haywan/.config/t3code-v2 --gpu-preferences=YAAAAAAAAAAgAQAEAAAAAAAAAAAAAGAASAAAAAAAAAABAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAwAAAAAAAAAAEAAAAAAAAACAAAAAAAAAAMAAAAAQAAAAAAAAAAAAAACAAAAAAAAAAIAAAAAAAAAA== --shared-files --field-trial-handle=3,i,227317227190579230,16461584646715196391,262144 --enable-features=PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=7,i,2883823567326993080,4597180267149101760,4 --trace-process-track-uuid=3190708988185955192
+   1752   5  1.3 /nix/store/m22jsszgg4y25aj2sl3lw13q95v75yig-moby-29.8.1/libexec/docker/dockerd --config-file=/nix/store/xsmjnr78x237pybfixysbj6s36cxm7h1-daemon.json
+ 121577  11  1.3 /etc/profiles/per-user/haywan/bin/codex app-server -c thread_unload_delay_secs=0
+   1910   4  1.2 /nix/store/87iqyrvxwra2iw9ldw5ssijn10y9y3aw-hyprland-0.55.4/bin/Hyprland
+  28984   7  1.1 /home/haywan/.local/bin/claude --output-format stream-json --verbose --input-format stream-json --thinking=adaptive --thinking-display=summarized --effort=high --model=claude-opus-5-5 --permission-prompt-tool=stdio --resume=8d6569d3-c85a-4aa7-b4bb-cafd37700298 --allowedTools=mcp__t3-code__* --tools=default --permission-mode=bypassPermissions --allow-dangerously-skip-permissions --include-partial-messages --add-dir=/home/haywan/Developer --add-dir=/home/haywan/.t3/userdata/attachments --thinking-display summarized --settings {"fastMode":true,"showThinkingSummaries":true}
+   3818  10  1.1 cava -p /nix/store/6d1xh3qi5ykw38mlk96zmpr5nppjjzgr-cava.conf
+   3819   9  1.1 cava -p /run/user/1000/waybar-cava/mic.conf
+  28691   0  0.9 /home/haywan/.local/bin/claude --output-format stream-json --verbose --input-format stream-json --thinking=adaptive --thinking-display=summarized --effort=high --model=claude-opus-5-5 --permission-prompt-tool=stdio --resume=13468fd0-698c-4869-94c0-5718d1a94432 --allowedTools=mcp__t3-code__* --tools=default --permission-mode=bypassPermissions --allow-dangerously-skip-permissions --include-partial-messages --add-dir=/home/haywan/Developer/ozb --add-dir=/home/haywan/.t3/userdata/attachments --thinking-display summarized --settings {"fastMode":true,"showThinkingSummaries":true}
+   6839   4  0.9 /home/haywan/Developer/ozb/.local-run/ozb-server-main
+   3581   8  0.6 /nix/store/x91n5aq2cybs35pa79zx5kwd9k1hk4kk-pipewire-1.6.6/bin/pipewire
+round 1 3.58 5.23 8.88 3/1272 129658
+active
+round 2 3.62 5.21 8.85 3/1273 129745
+active
+round 3 3.62 5.21 8.85 6/1272 129814
+active
+round 4 3.73 5.20 8.83 3/1264 129898
+active
+round 5 3.75 5.18 8.81 3/1259 129976
+active
+round 6 3.75 5.18 8.81 3/1259 130042
+active
+round 7 3.69 5.15 8.78 5/1278 130155
+active
+round 8 3.63 5.11 8.74 19/1306 130513
+active
+round 9 3.82 5.13 8.73 3/1267 130791
+active
+round 10 3.82 5.13 8.73 4/1272 130895
+active
+Thu Dec  3 07:36:09 UTC 2026
+3.76 5.09 8.70 7/1261 131040
+active

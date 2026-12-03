@@ -1,0 +1,47 @@
+input-corruption: exit 1
+--- FAIL: TestQuota (0.00s)
+    tekshiruv_test.go:88: TASK.md: updates oʻzgarmasligi kerak: oldin [{0 0 7}], keyin [{0 0 0}]
+--- FAIL: TestFirstOverQuota (0.00s)
+    tekshiruv_test.go:146: TASK.md: updates oʻzgarmasin: oldin [{0 0 7}], keyin [{0 0 0}]
+FAIL
+FAIL	dsa	0.005s
+?   	dsa/stress	[no test files]
+FAIL
+
+off-by-one: exit 1
+--- FAIL: TestQuota (0.00s)
+    tekshiruv_test.go:91: TASK.md: kvota n=1, oʻzgarishlar=[{0 0 7}]: [7] kutilgan, [0] qaytdi
+--- FAIL: TestFirstOverQuota (0.00s)
+    tekshiruv_test.go:149: TASK.md: n=1, updates=[{0 0 7}], limit=6: birinchi oshgan kun 0 kutilgan, -1 qaytdi
+FAIL
+FAIL	dsa	0.005s
+?   	dsa/stress	[no test files]
+FAIL
+
+first-over-always-zero: exit 1
+--- FAIL: TestFirstOverQuota (0.00s)
+    tekshiruv_test.go:149: TASK.md: n=0, updates=[], limit=0: birinchi oshgan kun -1 kutilgan, 0 qaytdi
+FAIL
+FAIL	dsa	0.007s
+?   	dsa/stress	[no test files]
+FAIL
+
+first-over-equality-bug: exit 1
+--- FAIL: TestFirstOverQuota (0.00s)
+    tekshiruv_test.go:149: TASK.md: n=4, updates=[], limit=0: birinchi oshgan kun -1 kutilgan, 0 qaytdi
+FAIL
+FAIL	dsa	0.007s
+?   	dsa/stress	[no test files]
+FAIL
+
+first-over-last-day-bug: exit 1
+--- FAIL: TestFirstOverQuota (0.00s)
+    tekshiruv_test.go:157: seed 3505, 2-urinish: kirish {23 [{11 12 5}] 2}: javob false, oracle true
+FAIL
+FAIL	dsa	0.006s
+?   	dsa/stress	[no test files]
+FAIL
+
+reference: exit 0
+ok  	dsa	0.010s
+?   	dsa/stress	[no test files]
