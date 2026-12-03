@@ -1,0 +1,9 @@
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+                 │ natija/hook-k/hook.txt │
+                 │         sec/op         │
+Hook/impl=binary              906.0µ ± 8%
+Hook/impl=one                 31.30µ ± 9%
+geomean                       168.4µ

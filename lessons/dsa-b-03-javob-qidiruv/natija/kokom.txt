@@ -1,0 +1,400 @@
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkKokoM/impl=linear/m=1024         	     519	   1109703 ns/op
+BenchmarkKokoM/impl=linear/m=2048         	     302	   1950606 ns/op
+BenchmarkKokoM/impl=linear/m=4096         	     156	   3870955 ns/op
+BenchmarkKokoM/impl=linear/m=8192         	      79	   8218866 ns/op
+BenchmarkKokoM/impl=linear/m=16384        	      32	  17328164 ns/op
+BenchmarkKokoM/impl=linear/m=32768        	      16	  32588525 ns/op
+BenchmarkKokoM/impl=linear/m=65536        	       8	  66616779 ns/op
+BenchmarkKokoM/impl=binary/m=1024         	   18624	     31454 ns/op
+BenchmarkKokoM/impl=binary/m=2048         	   15868	     37795 ns/op
+BenchmarkKokoM/impl=binary/m=4096         	   15111	     38403 ns/op
+BenchmarkKokoM/impl=binary/m=8192         	   14476	     41089 ns/op
+BenchmarkKokoM/impl=binary/m=16384        	   13396	     45001 ns/op
+BenchmarkKokoM/impl=binary/m=32768        	   12778	     47206 ns/op
+BenchmarkKokoM/impl=binary/m=65536        	   12655	     47137 ns/op
+BenchmarkKokoM/impl=binary/m=131072       	   12627	     47801 ns/op
+BenchmarkKokoM/impl=binary/m=262144       	   10000	     50533 ns/op
+BenchmarkKokoM/impl=binary/m=524288       	   10000	     54027 ns/op
+BenchmarkKokoM/impl=binary/m=1048576      	   10000	     57531 ns/op
+BenchmarkKokoM/impl=binary/m=2097152      	   10000	     64328 ns/op
+BenchmarkKokoM/impl=binary/m=4194304      	    9229	     64367 ns/op
+BenchmarkKokoM/impl=binary/m=8388608      	    9750	     65089 ns/op
+BenchmarkKokoM/impl=binary/m=16777216     	    8648	     68632 ns/op
+BenchmarkKokoM/impl=binary/m=33554432     	    7774	     70246 ns/op
+BenchmarkKokoM/impl=binary/m=67108864     	    7981	     78464 ns/op
+BenchmarkKokoM/impl=binary/m=134217728    	    6472	     83763 ns/op
+BenchmarkKokoM/impl=binary/m=268435456    	    6499	     81755 ns/op
+BenchmarkKokoM/impl=binary/m=536870912    	    7808	     87161 ns/op
+BenchmarkKokoM/impl=binary/m=1073741824   	    6662	     94557 ns/op
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkKokoM/impl=linear/m=1024         	     576	   1020719 ns/op
+BenchmarkKokoM/impl=linear/m=2048         	     312	   1914235 ns/op
+BenchmarkKokoM/impl=linear/m=4096         	     154	   3879698 ns/op
+BenchmarkKokoM/impl=linear/m=8192         	      79	   7819903 ns/op
+BenchmarkKokoM/impl=linear/m=16384        	      37	  15819210 ns/op
+BenchmarkKokoM/impl=linear/m=32768        	      18	  30422811 ns/op
+BenchmarkKokoM/impl=linear/m=65536        	       9	  60890949 ns/op
+BenchmarkKokoM/impl=binary/m=1024         	   20514	     28924 ns/op
+BenchmarkKokoM/impl=binary/m=2048         	   18762	     32091 ns/op
+BenchmarkKokoM/impl=binary/m=4096         	   17335	     34753 ns/op
+BenchmarkKokoM/impl=binary/m=8192         	   16281	     37330 ns/op
+BenchmarkKokoM/impl=binary/m=16384        	   12904	     46742 ns/op
+BenchmarkKokoM/impl=binary/m=32768        	   12524	     46748 ns/op
+BenchmarkKokoM/impl=binary/m=65536        	   13106	     45823 ns/op
+BenchmarkKokoM/impl=binary/m=131072       	   12320	     48579 ns/op
+BenchmarkKokoM/impl=binary/m=262144       	   10000	     51134 ns/op
+BenchmarkKokoM/impl=binary/m=524288       	   10000	     53979 ns/op
+BenchmarkKokoM/impl=binary/m=1048576      	   10000	     57848 ns/op
+BenchmarkKokoM/impl=binary/m=2097152      	   10000	     60357 ns/op
+BenchmarkKokoM/impl=binary/m=4194304      	    9711	     62881 ns/op
+BenchmarkKokoM/impl=binary/m=8388608      	    9451	     66165 ns/op
+BenchmarkKokoM/impl=binary/m=16777216     	    9042	     68151 ns/op
+BenchmarkKokoM/impl=binary/m=33554432     	    8678	     71277 ns/op
+BenchmarkKokoM/impl=binary/m=67108864     	    8484	     76830 ns/op
+BenchmarkKokoM/impl=binary/m=134217728    	    6290	     92085 ns/op
+BenchmarkKokoM/impl=binary/m=268435456    	    7340	     80008 ns/op
+BenchmarkKokoM/impl=binary/m=536870912    	    7264	     83076 ns/op
+BenchmarkKokoM/impl=binary/m=1073741824   	    7028	     84633 ns/op
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkKokoM/impl=linear/m=1024         	     693	    988635 ns/op
+BenchmarkKokoM/impl=linear/m=2048         	     290	   1809194 ns/op
+BenchmarkKokoM/impl=linear/m=4096         	     178	   3387048 ns/op
+BenchmarkKokoM/impl=linear/m=8192         	      84	   7171969 ns/op
+BenchmarkKokoM/impl=linear/m=16384        	      39	  13843579 ns/op
+BenchmarkKokoM/impl=linear/m=32768        	      21	  26624045 ns/op
+BenchmarkKokoM/impl=linear/m=65536        	      10	  54863069 ns/op
+BenchmarkKokoM/impl=binary/m=1024         	   23187	     26211 ns/op
+BenchmarkKokoM/impl=binary/m=2048         	   20892	     28708 ns/op
+BenchmarkKokoM/impl=binary/m=4096         	   20088	     29800 ns/op
+BenchmarkKokoM/impl=binary/m=8192         	   18027	     33330 ns/op
+BenchmarkKokoM/impl=binary/m=16384        	   16602	     35937 ns/op
+BenchmarkKokoM/impl=binary/m=32768        	   12763	     47491 ns/op
+BenchmarkKokoM/impl=binary/m=65536        	   13581	     43070 ns/op
+BenchmarkKokoM/impl=binary/m=131072       	   14136	     42247 ns/op
+BenchmarkKokoM/impl=binary/m=262144       	   13442	     44768 ns/op
+BenchmarkKokoM/impl=binary/m=524288       	   12573	     47581 ns/op
+BenchmarkKokoM/impl=binary/m=1048576      	   12279	     48871 ns/op
+BenchmarkKokoM/impl=binary/m=2097152      	   10000	     51597 ns/op
+BenchmarkKokoM/impl=binary/m=4194304      	   10000	     54138 ns/op
+BenchmarkKokoM/impl=binary/m=8388608      	   10000	     57419 ns/op
+BenchmarkKokoM/impl=binary/m=16777216     	    9650	     60981 ns/op
+BenchmarkKokoM/impl=binary/m=33554432     	    9694	     63943 ns/op
+BenchmarkKokoM/impl=binary/m=67108864     	    8952	     66862 ns/op
+BenchmarkKokoM/impl=binary/m=134217728    	    8866	     68758 ns/op
+BenchmarkKokoM/impl=binary/m=268435456    	    8168	     71357 ns/op
+BenchmarkKokoM/impl=binary/m=536870912    	    8370	     75033 ns/op
+BenchmarkKokoM/impl=binary/m=1073741824   	    7870	     75822 ns/op
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkKokoM/impl=linear/m=1024         	     694	    874977 ns/op
+BenchmarkKokoM/impl=linear/m=2048         	     354	   1718772 ns/op
+BenchmarkKokoM/impl=linear/m=4096         	     170	   3505494 ns/op
+BenchmarkKokoM/impl=linear/m=8192         	      82	   7044369 ns/op
+BenchmarkKokoM/impl=linear/m=16384        	      40	  14097435 ns/op
+BenchmarkKokoM/impl=linear/m=32768        	      22	  27192878 ns/op
+BenchmarkKokoM/impl=linear/m=65536        	      10	  55831156 ns/op
+BenchmarkKokoM/impl=binary/m=1024         	   22101	     27231 ns/op
+BenchmarkKokoM/impl=binary/m=2048         	   20810	     28026 ns/op
+BenchmarkKokoM/impl=binary/m=4096         	   19582	     31174 ns/op
+BenchmarkKokoM/impl=binary/m=8192         	   17383	     34268 ns/op
+BenchmarkKokoM/impl=binary/m=16384        	   16636	     35749 ns/op
+BenchmarkKokoM/impl=binary/m=32768        	   15751	     38220 ns/op
+BenchmarkKokoM/impl=binary/m=65536        	   14808	     40590 ns/op
+BenchmarkKokoM/impl=binary/m=131072       	   13776	     43424 ns/op
+BenchmarkKokoM/impl=binary/m=262144       	   13165	     46296 ns/op
+BenchmarkKokoM/impl=binary/m=524288       	   12024	     49733 ns/op
+BenchmarkKokoM/impl=binary/m=1048576      	   10000	     50232 ns/op
+BenchmarkKokoM/impl=binary/m=2097152      	   10000	     52979 ns/op
+BenchmarkKokoM/impl=binary/m=4194304      	   10000	     58880 ns/op
+BenchmarkKokoM/impl=binary/m=8388608      	    9692	     60037 ns/op
+BenchmarkKokoM/impl=binary/m=16777216     	   10000	     61411 ns/op
+BenchmarkKokoM/impl=binary/m=33554432     	    9318	     64943 ns/op
+BenchmarkKokoM/impl=binary/m=67108864     	    9394	     68824 ns/op
+BenchmarkKokoM/impl=binary/m=134217728    	    8281	     73917 ns/op
+BenchmarkKokoM/impl=binary/m=268435456    	    7956	     80614 ns/op
+BenchmarkKokoM/impl=binary/m=536870912    	    7630	     80617 ns/op
+BenchmarkKokoM/impl=binary/m=1073741824   	    7678	     77512 ns/op
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkKokoM/impl=linear/m=1024         	     649	    924853 ns/op
+BenchmarkKokoM/impl=linear/m=2048         	     338	   1701973 ns/op
+BenchmarkKokoM/impl=linear/m=4096         	     170	   3496409 ns/op
+BenchmarkKokoM/impl=linear/m=8192         	      84	   7039358 ns/op
+BenchmarkKokoM/impl=linear/m=16384        	      43	  14072482 ns/op
+BenchmarkKokoM/impl=linear/m=32768        	      21	  27543890 ns/op
+BenchmarkKokoM/impl=linear/m=65536        	      10	  52312384 ns/op
+BenchmarkKokoM/impl=binary/m=1024         	   24104	     25676 ns/op
+BenchmarkKokoM/impl=binary/m=2048         	   20662	     28696 ns/op
+BenchmarkKokoM/impl=binary/m=4096         	   19806	     31111 ns/op
+BenchmarkKokoM/impl=binary/m=8192         	   16904	     35660 ns/op
+BenchmarkKokoM/impl=binary/m=16384        	   15454	     38610 ns/op
+BenchmarkKokoM/impl=binary/m=32768        	   14530	     40149 ns/op
+BenchmarkKokoM/impl=binary/m=65536        	   14962	     40359 ns/op
+BenchmarkKokoM/impl=binary/m=131072       	   13957	     43453 ns/op
+BenchmarkKokoM/impl=binary/m=262144       	   12714	     46949 ns/op
+BenchmarkKokoM/impl=binary/m=524288       	   12001	     50059 ns/op
+BenchmarkKokoM/impl=binary/m=1048576      	   10000	     51342 ns/op
+BenchmarkKokoM/impl=binary/m=2097152      	   10000	     53638 ns/op
+BenchmarkKokoM/impl=binary/m=4194304      	   10000	     56275 ns/op
+BenchmarkKokoM/impl=binary/m=8388608      	   10000	     58683 ns/op
+BenchmarkKokoM/impl=binary/m=16777216     	    9843	     61583 ns/op
+BenchmarkKokoM/impl=binary/m=33554432     	    8678	     65083 ns/op
+BenchmarkKokoM/impl=binary/m=67108864     	    9102	     69121 ns/op
+BenchmarkKokoM/impl=binary/m=134217728    	    9392	     64938 ns/op
+BenchmarkKokoM/impl=binary/m=268435456    	    9055	     69442 ns/op
+BenchmarkKokoM/impl=binary/m=536870912    	    8348	     73113 ns/op
+BenchmarkKokoM/impl=binary/m=1073741824   	    7941	     74341 ns/op
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkKokoM/impl=linear/m=1024         	     704	    860128 ns/op
+BenchmarkKokoM/impl=linear/m=2048         	     364	   1646275 ns/op
+BenchmarkKokoM/impl=linear/m=4096         	     176	   3425160 ns/op
+BenchmarkKokoM/impl=linear/m=8192         	      80	   7513484 ns/op
+BenchmarkKokoM/impl=linear/m=16384        	      38	  15337166 ns/op
+BenchmarkKokoM/impl=linear/m=32768        	      20	  29246781 ns/op
+BenchmarkKokoM/impl=linear/m=65536        	      10	  53145939 ns/op
+BenchmarkKokoM/impl=binary/m=1024         	   22994	     26429 ns/op
+BenchmarkKokoM/impl=binary/m=2048         	   20575	     29149 ns/op
+BenchmarkKokoM/impl=binary/m=4096         	   19300	     31173 ns/op
+BenchmarkKokoM/impl=binary/m=8192         	   17846	     33508 ns/op
+BenchmarkKokoM/impl=binary/m=16384        	   16674	     35952 ns/op
+BenchmarkKokoM/impl=binary/m=32768        	   15487	     38751 ns/op
+BenchmarkKokoM/impl=binary/m=65536        	   14570	     41383 ns/op
+BenchmarkKokoM/impl=binary/m=131072       	   13777	     43734 ns/op
+BenchmarkKokoM/impl=binary/m=262144       	   13044	     46161 ns/op
+BenchmarkKokoM/impl=binary/m=524288       	   12006	     50095 ns/op
+BenchmarkKokoM/impl=binary/m=1048576      	   10000	     51649 ns/op
+BenchmarkKokoM/impl=binary/m=2097152      	   10000	     53909 ns/op
+BenchmarkKokoM/impl=binary/m=4194304      	   10000	     56757 ns/op
+BenchmarkKokoM/impl=binary/m=8388608      	   10000	     61424 ns/op
+BenchmarkKokoM/impl=binary/m=16777216     	   10000	     65524 ns/op
+BenchmarkKokoM/impl=binary/m=33554432     	    9585	     67358 ns/op
+BenchmarkKokoM/impl=binary/m=67108864     	    8480	     64356 ns/op
+BenchmarkKokoM/impl=binary/m=134217728    	    8986	     70517 ns/op
+BenchmarkKokoM/impl=binary/m=268435456    	    8012	     73479 ns/op
+BenchmarkKokoM/impl=binary/m=536870912    	    7502	     74319 ns/op
+BenchmarkKokoM/impl=binary/m=1073741824   	    7906	     76512 ns/op
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkKokoM/impl=linear/m=1024         	     674	    880043 ns/op
+BenchmarkKokoM/impl=linear/m=2048         	     363	   1641830 ns/op
+BenchmarkKokoM/impl=linear/m=4096         	     176	   3387386 ns/op
+BenchmarkKokoM/impl=linear/m=8192         	      86	   6809437 ns/op
+BenchmarkKokoM/impl=linear/m=16384        	      42	  13698714 ns/op
+BenchmarkKokoM/impl=linear/m=32768        	      21	  26299437 ns/op
+BenchmarkKokoM/impl=linear/m=65536        	      10	  52340202 ns/op
+BenchmarkKokoM/impl=binary/m=1024         	   24259	     24781 ns/op
+BenchmarkKokoM/impl=binary/m=2048         	   21746	     27499 ns/op
+BenchmarkKokoM/impl=binary/m=4096         	   19266	     31364 ns/op
+BenchmarkKokoM/impl=binary/m=8192         	   16071	     38523 ns/op
+BenchmarkKokoM/impl=binary/m=16384        	   14786	     40570 ns/op
+BenchmarkKokoM/impl=binary/m=32768        	   13041	     46085 ns/op
+BenchmarkKokoM/impl=binary/m=65536        	   12037	     49356 ns/op
+BenchmarkKokoM/impl=binary/m=131072       	   12768	     47043 ns/op
+BenchmarkKokoM/impl=binary/m=262144       	   12513	     47417 ns/op
+BenchmarkKokoM/impl=binary/m=524288       	   12385	     48357 ns/op
+BenchmarkKokoM/impl=binary/m=1048576      	   10000	     54946 ns/op
+BenchmarkKokoM/impl=binary/m=2097152      	   10000	     56013 ns/op
+BenchmarkKokoM/impl=binary/m=4194304      	   10000	     58363 ns/op
+BenchmarkKokoM/impl=binary/m=8388608      	   10000	     58846 ns/op
+BenchmarkKokoM/impl=binary/m=16777216     	    9836	     61732 ns/op
+BenchmarkKokoM/impl=binary/m=33554432     	    9330	     63647 ns/op
+BenchmarkKokoM/impl=binary/m=67108864     	    8914	     66478 ns/op
+BenchmarkKokoM/impl=binary/m=134217728    	    8410	     69259 ns/op
+BenchmarkKokoM/impl=binary/m=268435456    	    8427	     71652 ns/op
+BenchmarkKokoM/impl=binary/m=536870912    	    8013	     74114 ns/op
+BenchmarkKokoM/impl=binary/m=1073741824   	    8158	     76910 ns/op
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkKokoM/impl=linear/m=1024         	     699	    884467 ns/op
+BenchmarkKokoM/impl=linear/m=2048         	     355	   1685273 ns/op
+BenchmarkKokoM/impl=linear/m=4096         	     174	   3417901 ns/op
+BenchmarkKokoM/impl=linear/m=8192         	      82	   6825219 ns/op
+BenchmarkKokoM/impl=linear/m=16384        	      43	  13716800 ns/op
+BenchmarkKokoM/impl=linear/m=32768        	      22	  26407001 ns/op
+BenchmarkKokoM/impl=linear/m=65536        	      10	  52722938 ns/op
+BenchmarkKokoM/impl=binary/m=1024         	   24130	     24955 ns/op
+BenchmarkKokoM/impl=binary/m=2048         	   22038	     27128 ns/op
+BenchmarkKokoM/impl=binary/m=4096         	   18841	     32587 ns/op
+BenchmarkKokoM/impl=binary/m=8192         	   16490	     36194 ns/op
+BenchmarkKokoM/impl=binary/m=16384        	   16405	     36213 ns/op
+BenchmarkKokoM/impl=binary/m=32768        	   14876	     40587 ns/op
+BenchmarkKokoM/impl=binary/m=65536        	   14244	     42031 ns/op
+BenchmarkKokoM/impl=binary/m=131072       	   13820	     43473 ns/op
+BenchmarkKokoM/impl=binary/m=262144       	   13003	     46077 ns/op
+BenchmarkKokoM/impl=binary/m=524288       	   12229	     49000 ns/op
+BenchmarkKokoM/impl=binary/m=1048576      	   10000	     51519 ns/op
+BenchmarkKokoM/impl=binary/m=2097152      	   10000	     53761 ns/op
+BenchmarkKokoM/impl=binary/m=4194304      	   10000	     56105 ns/op
+BenchmarkKokoM/impl=binary/m=8388608      	   10000	     58841 ns/op
+BenchmarkKokoM/impl=binary/m=16777216     	    9542	     61308 ns/op
+BenchmarkKokoM/impl=binary/m=33554432     	    9454	     64245 ns/op
+BenchmarkKokoM/impl=binary/m=67108864     	    8781	     73287 ns/op
+BenchmarkKokoM/impl=binary/m=134217728    	    8656	     73008 ns/op
+BenchmarkKokoM/impl=binary/m=268435456    	    7921	     72376 ns/op
+BenchmarkKokoM/impl=binary/m=536870912    	    8467	     73690 ns/op
+BenchmarkKokoM/impl=binary/m=1073741824   	    7502	     78369 ns/op
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkKokoM/impl=linear/m=1024         	     644	    920322 ns/op
+BenchmarkKokoM/impl=linear/m=2048         	     319	   1777016 ns/op
+BenchmarkKokoM/impl=linear/m=4096         	     157	   3788879 ns/op
+BenchmarkKokoM/impl=linear/m=8192         	      85	   7609445 ns/op
+BenchmarkKokoM/impl=linear/m=16384        	      37	  14651228 ns/op
+BenchmarkKokoM/impl=linear/m=32768        	      22	  25812463 ns/op
+BenchmarkKokoM/impl=linear/m=65536        	      10	  54153240 ns/op
+BenchmarkKokoM/impl=binary/m=1024         	   22376	     26717 ns/op
+BenchmarkKokoM/impl=binary/m=2048         	   21084	     28288 ns/op
+BenchmarkKokoM/impl=binary/m=4096         	   19376	     31049 ns/op
+BenchmarkKokoM/impl=binary/m=8192         	   17983	     33330 ns/op
+BenchmarkKokoM/impl=binary/m=16384        	   16506	     36569 ns/op
+BenchmarkKokoM/impl=binary/m=32768        	   15386	     39033 ns/op
+BenchmarkKokoM/impl=binary/m=65536        	   14428	     41617 ns/op
+BenchmarkKokoM/impl=binary/m=131072       	   13274	     44981 ns/op
+BenchmarkKokoM/impl=binary/m=262144       	   13016	     46083 ns/op
+BenchmarkKokoM/impl=binary/m=524288       	   12003	     49607 ns/op
+BenchmarkKokoM/impl=binary/m=1048576      	   10000	     50958 ns/op
+BenchmarkKokoM/impl=binary/m=2097152      	   10000	     54069 ns/op
+BenchmarkKokoM/impl=binary/m=4194304      	   10000	     56243 ns/op
+BenchmarkKokoM/impl=binary/m=8388608      	    9301	     62825 ns/op
+BenchmarkKokoM/impl=binary/m=16777216     	   10000	     65810 ns/op
+BenchmarkKokoM/impl=binary/m=33554432     	    9033	     65342 ns/op
+BenchmarkKokoM/impl=binary/m=67108864     	    9284	     65026 ns/op
+BenchmarkKokoM/impl=binary/m=134217728    	    8551	     70404 ns/op
+BenchmarkKokoM/impl=binary/m=268435456    	    8341	     72493 ns/op
+BenchmarkKokoM/impl=binary/m=536870912    	    8020	     75570 ns/op
+BenchmarkKokoM/impl=binary/m=1073741824   	    7369	     77237 ns/op
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkKokoM/impl=linear/m=1024         	     615	    927776 ns/op
+BenchmarkKokoM/impl=linear/m=2048         	     349	   1724552 ns/op
+BenchmarkKokoM/impl=linear/m=4096         	     170	   3507778 ns/op
+BenchmarkKokoM/impl=linear/m=8192         	      87	   7090625 ns/op
+BenchmarkKokoM/impl=linear/m=16384        	      40	  14177128 ns/op
+BenchmarkKokoM/impl=linear/m=32768        	      21	  27510385 ns/op
+BenchmarkKokoM/impl=linear/m=65536        	      10	  54675465 ns/op
+BenchmarkKokoM/impl=binary/m=1024         	   23185	     25640 ns/op
+BenchmarkKokoM/impl=binary/m=2048         	   19956	     30143 ns/op
+BenchmarkKokoM/impl=binary/m=4096         	   18480	     32633 ns/op
+BenchmarkKokoM/impl=binary/m=8192         	   17967	     32923 ns/op
+BenchmarkKokoM/impl=binary/m=16384        	   16855	     36490 ns/op
+BenchmarkKokoM/impl=binary/m=32768        	   15339	     38338 ns/op
+BenchmarkKokoM/impl=binary/m=65536        	   15388	     39417 ns/op
+BenchmarkKokoM/impl=binary/m=131072       	   13917	     43307 ns/op
+BenchmarkKokoM/impl=binary/m=262144       	   13470	     44412 ns/op
+BenchmarkKokoM/impl=binary/m=524288       	   12776	     46912 ns/op
+BenchmarkKokoM/impl=binary/m=1048576      	   12056	     49481 ns/op
+BenchmarkKokoM/impl=binary/m=2097152      	   10000	     53705 ns/op
+BenchmarkKokoM/impl=binary/m=4194304      	   10000	     55912 ns/op
+BenchmarkKokoM/impl=binary/m=8388608      	   10000	     55663 ns/op
+BenchmarkKokoM/impl=binary/m=16777216     	   10000	     60250 ns/op
+BenchmarkKokoM/impl=binary/m=33554432     	    9765	     62090 ns/op
+BenchmarkKokoM/impl=binary/m=67108864     	    9682	     63432 ns/op
+BenchmarkKokoM/impl=binary/m=134217728    	    9112	     65980 ns/op
+BenchmarkKokoM/impl=binary/m=268435456    	    9144	     70872 ns/op
+BenchmarkKokoM/impl=binary/m=536870912    	    8098	     73363 ns/op
+BenchmarkKokoM/impl=binary/m=1073741824   	    7855	     76518 ns/op
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H

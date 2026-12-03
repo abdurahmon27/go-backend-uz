@@ -1,0 +1,69 @@
+$ go test -count=1 -run Koko .
+ok  	dsa	0.004s
+(exit 0)
+$ benchstat -col /impl -row /m natija/kokom.txt
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+           │     linear      │                binary                │
+           │     sec/op      │    sec/op     vs base                │
+1024           922.59µ ± 11%   26.32µ ± 10%  -97.15% (p=0.000 n=10)
+2048          1721.66µ ± 11%   28.70µ ± 12%  -98.33% (p=0.000 n=10)
+4096          3500.95µ ± 11%   31.27µ ± 11%  -99.11% (p=0.000 n=10)
+8192          7131.30µ ± 10%   34.96µ ± 10%  -99.51% (p=0.000 n=10)
+16384        14137.28µ ± 12%   36.53µ ± 23%  -99.74% (p=0.000 n=10)
+32768        27351.63µ ± 11%   40.37µ ± 17%  -99.85% (p=0.000 n=10)
+65536        54414.35µ ± 12%   41.82µ ± 13%  -99.92% (p=0.000 n=10)
+131072                         43.60µ ± 10%
+262144                         46.23µ ±  9%
+524288                         49.67µ ±  9%
+1048576                        51.43µ ± 12%
+2097152                        53.84µ ± 12%
+4194304                        56.52µ ± 11%
+8388608                        59.44µ ± 10%
+16777216                       61.66µ ± 11%
+33554432                       65.01µ ±  8%
+67108864                       67.84µ ± 13%
+134217728                      70.46µ ± 19%
+268435456                      72.43µ ± 11%
+536870912                      74.68µ ± 11%
+1073741824                     77.07µ ± 10%
+geomean         7.013m         49.46µ        -99.52%
+(exit 0)
+$ go run ./_video/sanoq
+1000 1000 9
+1000000 1000000 19
+1000000000 1000000000 29
+(exit 0)
+$ grep Hook natija/benchstat-hammasi.txt
+Hook/impl=binary                    741.1µ ±  8%
+Hook/impl=one                       25.09µ ±  7%
+(exit 0)
+$ go run ./_video/shart
+>= : 13500 12000
+>  : 13500 13500
+(exit 0)
+$ go run .
+12 25
+12
+"13500" ""
+""
+(exit 0)
+$ go run ./_video/nol
+12
+panic: runtime error: integer divide by zero
+
+goroutine 1 [running]:
+main.canMove(...)
+	~/Developer/go-backend-uz/lessons/dsa-b-03-javob-qidiruv/_video/nol/main.go:27
+main.minEatingSpeed.func1(...)
+	~/Developer/go-backend-uz/lessons/dsa-b-03-javob-qidiruv/_video/nol/main.go:35
+main.firstTrue(...)
+	~/Developer/go-backend-uz/lessons/dsa-b-03-javob-qidiruv/_video/nol/main.go:15
+main.minEatingSpeed({0x27a6ee5c4e58?, 0x27a6ee4f8030?, 0x27a6ee5c4e98?}, 0x1?)
+	~/Developer/go-backend-uz/lessons/dsa-b-03-javob-qidiruv/_video/nol/main.go:34 +0xb4
+main.main()
+	~/Developer/go-backend-uz/lessons/dsa-b-03-javob-qidiruv/_video/nol/main.go:41 +0xaf
+exit status 2
+(exit 1)

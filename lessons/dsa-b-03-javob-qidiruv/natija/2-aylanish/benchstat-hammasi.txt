@@ -1,0 +1,44 @@
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+                               │ natija/2-aylanish/koko.txt │
+                               │           sec/op           │
+KokoM/impl=linear/m=1024                       1.025m ± 12%
+KokoM/impl=linear/m=2048                       1.926m ± 10%
+KokoM/impl=linear/m=4096                       4.017m ± 16%
+KokoM/impl=linear/m=8192                       7.939m ± 13%
+KokoM/impl=linear/m=16384                      15.96m ± 11%
+KokoM/impl=linear/m=32768                      31.08m ± 14%
+KokoM/impl=linear/m=65536                      63.67m ±  8%
+KokoM/impl=binary/m=1024                       29.50µ ± 14%
+KokoM/impl=binary/m=2048                       31.87µ ± 17%
+KokoM/impl=binary/m=4096                       34.11µ ± 11%
+KokoM/impl=binary/m=8192                       36.65µ ± 11%
+KokoM/impl=binary/m=16384                      39.48µ ± 11%
+KokoM/impl=binary/m=32768                      44.20µ ±  7%
+KokoM/impl=binary/m=65536                      47.05µ ±  6%
+KokoM/impl=binary/m=131072                     50.54µ ±  9%
+KokoM/impl=binary/m=262144                     52.91µ ±  8%
+KokoM/impl=binary/m=524288                     55.07µ ±  7%
+KokoM/impl=binary/m=1048576                    57.57µ ±  8%
+KokoM/impl=binary/m=2097152                    59.08µ ± 12%
+KokoM/impl=binary/m=4194304                    63.25µ ±  9%
+KokoM/impl=binary/m=8388608                    65.79µ ± 17%
+KokoM/impl=binary/m=16777216                   68.44µ ± 16%
+KokoM/impl=binary/m=33554432                   71.50µ ± 16%
+KokoM/impl=binary/m=67108864                   74.33µ ± 17%
+KokoM/impl=binary/m=134217728                  77.03µ ± 16%
+KokoM/impl=binary/m=268435456                  81.45µ ± 18%
+KokoM/impl=binary/m=536870912                  84.39µ ± 19%
+KokoM/impl=binary/m=1073741824                 87.25µ ± 18%
+KokoN/n=256                                    15.35µ ± 21%
+KokoN/n=512                                    31.67µ ± 23%
+KokoN/n=1024                                   63.48µ ± 23%
+KokoN/n=2048                                   122.7µ ± 21%
+KokoN/n=4096                                   243.8µ ± 20%
+KokoN/n=8192                                   505.9µ ± 23%
+KokoN/n=16384                                  983.1µ ± 21%
+Hook/impl=binary                               835.3µ ± 10%
+Hook/impl=one                                  29.19µ ± 10%
+geomean                                        173.7µ

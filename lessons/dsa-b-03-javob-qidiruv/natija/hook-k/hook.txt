@@ -1,0 +1,70 @@
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkHook/impl=binary         	     609	   1026316 ns/op
+BenchmarkHook/impl=one            	   17575	     32621 ns/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkHook/impl=binary         	     658	    857408 ns/op
+BenchmarkHook/impl=one            	   21081	     28456 ns/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkHook/impl=binary         	     733	    821300 ns/op
+BenchmarkHook/impl=one            	   21134	     28334 ns/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkHook/impl=binary         	     711	    831948 ns/op
+BenchmarkHook/impl=one            	   21464	     27932 ns/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkHook/impl=binary         	     697	    887395 ns/op
+BenchmarkHook/impl=one            	   19392	     31036 ns/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkHook/impl=binary         	     729	    895638 ns/op
+BenchmarkHook/impl=one            	   19096	     31283 ns/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkHook/impl=binary         	     681	    916264 ns/op
+BenchmarkHook/impl=one            	   19011	     31307 ns/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkHook/impl=binary         	     650	    919402 ns/op
+BenchmarkHook/impl=one            	   18507	     31961 ns/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkHook/impl=binary         	     631	    956877 ns/op
+BenchmarkHook/impl=one            	   18259	     32296 ns/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkHook/impl=binary         	     614	    954748 ns/op
+BenchmarkHook/impl=one            	   18498	     32468 ns/op
+PASS
