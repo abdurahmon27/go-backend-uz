@@ -70,7 +70,7 @@ HeapAlloc delta MiB: full=64.00 after=0.00 len=0 cap=64 clear=true
 - «Keyingi qatʼiy kattaroq» va kunlar tartibi kerak → saralamasdan, javobsiz indekslar monotonic stackʼi.
 - Teng haroratlarda n=100 000 boʻlsa brute n(n−1)/2 = 4 999 950 000 solishtirish (hisoblangan ekstrapolyatsiya, shu kattalikda vaqtni oʻlchamadik). Haroratning 71 xil qiymati boʻlishi bu **aynan sekin kodni** qutqarmaydi. Cheklangan domen uchun boshqa yechimlar ham bor; stack ixtiyoriy taqqoslanadigan qiymatlarda ishlaydi.
 
-`pending` ichidagi indekslar vaqt boʻyicha ortadi; ularning haroratlari pastdan yuqoriga **oʻsmaydi**, tenglar turadi. Issiqroq yangi kun kelganda oxirgi indekslar chiqadi, javobi `i-j`. Har indeks bir marta push va koʻpi bilan bir marta pop boʻladi. Muvaffaqiyatli solishtirish popʼga, muvaffaqiyatsizi bir kunning toʻxtashiga bogʻlanadi, jami <2n. Bu hisob chiziqli narxning sababi, chekli oʻlchov esa uning dalili bilan mosligini tekshiradi.
+`pending` ichidagi indekslar vaqt boʻyicha ortadi; ularning haroratlari pastdan yuqoriga **oʻsmaydi**, tenglar turadi. Issiqroq yangi kun kelganda oxirgi indekslar chiqadi, javobi `i-j`. Har indeks bir marta push va koʻpi bilan bir marta pop boʻladi. Muvaffaqiyatli solishtirish popʼga, muvaffaqiyatsizi bir kunning toʻxtashiga bogʻlanadi: n≥1 uchun harorat solishtirishlari <2n, sikl shartlari kirmaydi. Stack oxiri qayta oʻqilishi mumkin. Bu hisob chiziqli narxning sababi, chekli oʻlchov esa uning dalili bilan mosligini tekshiradi.
 
 `dailyBrute` oracle sifatida qoldirilgan; 2000 qatʼiy seedʼli kirish solishtiriladi. Alohida counter nusxalari ham 1000 kirishda production natijalari bilan tekshiriladi.
 
@@ -137,7 +137,7 @@ stack 4096 0.007804 1.84
 stack 8192 0.014753 1.89
 ```
 
-Takroriy 8192-kun benchmark mediana: brute9.372ms ±46%, stack14.19µs ±13%. Namuna oraligʻi9.046…17.022ms va13.659…17.129µs. Birinchi yurish8.637ms ±22% va14.50µs ±11%. Tezlashishning aniq soni daʼvo qilinmaydi; `benchstat-repeat.txt` p=0.000 n=10. Render active; load va benchstat versiyasi `natija/muhit.txt`.
+Takroriy 8192-kun benchmark mediana: brute9.372ms ±46%, stack14.19µs ±13%; ± mediananing 95% ishonch oraligʻi. Namuna oraligʻi9.046…17.022ms va13.659…17.129µs. Birinchi yurish8.637ms ±22% va14.50µs ±11%. Tezlashishning aniq soni daʼvo qilinmaydi; `benchstat-repeat.txt` p=0.000 n=10. Render active; load va benchstat versiyasi `natija/muhit.txt`.
 
 
 Tajribadan stdlib chaqiruvini ham tekshirish: `go run ./_video/delete` natijasi `len: 1 eski slot nil: true` (`natija/delete.txt`). Bu `slices.Delete`ning oxirgi eski pointer slotini aynan shu toolchainʼda tozalashini tasdiqlaydi.
