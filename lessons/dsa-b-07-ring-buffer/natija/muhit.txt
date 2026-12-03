@@ -1,0 +1,33 @@
+2026-12-03T16:56:26+05:00
+go version go1.27.4 linux/amd64
+Model name:                              12th Gen Intel(R) Core(TM) i5-12450H
+CPU=2 sibling=2-3 GOMAXPROCS=1 CGO_ENABLED=0
+/home/haywan/go/bin/benchstat: go1.27.4
+	path	golang.org/x/perf/cmd/benchstat
+	mod	golang.org/x/perf	v0.0.0-20261117185222-4febdb082b2c	h1:eIwwPvTmcIzTN2qXPzVy5oOvSX7f6C8S4JG9nSRf+pI=
+queue=active
+load before: 3.01 2.69 3.37 2/1345 875365
+    PID PSR %CPU COMMAND
+ 873203   4  163 python
+ 875318   8 27.7 python3
+ 873391   4 14.1 python
+   8423   3  3.4 t3code
+   8413   0  2.6 t3code
+   3750  10  1.9 waybar-cava
+ 847757   7  1.9 claude
+round 1 load 3.01 2.69 3.37 2/1338 875380
+round 2 load 2.93 2.68 3.37 3/1337 875490
+round 3 load 2.93 2.68 3.37 2/1338 875592
+round 4 load 2.85 2.67 3.36 2/1339 875696
+round 5 load 2.86 2.68 3.36 2/1344 875815
+round 6 load 2.86 2.68 3.36 2/1344 875924
+round 7 load 2.88 2.68 3.35 6/1350 876035
+round 8 load 2.81 2.67 3.35 3/1345 876150
+round 9 load 2.81 2.67 3.35 2/1349 876314
+round 10 load 2.82 2.68 3.35 7/1371 876454
+load after: 3.16 2.75 3.37 2/1344 876589
+queue after: active
+repeat start 2026-12-03T16:58:56+05:00 CPU=2 load 2.52 2.62 3.24 2/1345 879426 queue=active
+repeat end 2026-12-03T16:59:32+05:00 load 2.49 2.61 3.21 2/1338 880969 queue=active
+backlog start 2026-12-03T17:24:31+05:00 CPU=2 load 10.38 10.64 9.29 4/1440 959164 queue=active
+backlog end 2026-12-03T17:24:35+05:00 load 10.83 10.73 9.32 3/1440 959309

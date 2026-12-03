@@ -1,0 +1,43 @@
+$ go run ./_video/qoldiq slice
+slice     len=0 tirik=64.03 MiB
+[exit 0]
+$ go run ./_video/qoldiq slice-nol
+slice-nol len=0 tirik=0.02 MiB
+[exit 0]
+$ go run . xato
+head: 1 n: 3
+panic: runtime error: index out of range [3] with length 3
+
+goroutine 1 [running]:
+main.(*RingMod[...]).badBack(...)
+	~/Developer/go-backend-uz/lessons/dsa-b-07-ring-buffer/ringmod.go:33
+main.main()
+	~/Developer/go-backend-uz/lessons/dsa-b-07-ring-buffer/main.go:43 +0xdac
+exit status 2
+[exit 1]
+$ go run . demo
+-1 true
+true true true false
+true true true true
+800 950 true
+oyna: [900 800 800 950]
+[exit 0]
+$ go run ./_video/qoldiq ring
+ring      len=0 tirik=0.01 MiB
+[exit 0]
+$ go run ./_video/qoldiq chan
+chan      len=0 tirik=0.01 MiB
+[exit 0]
+$ go run . counts
+n k brute deque-cmp push pop
+65536 16 982815 122932 65536 65533
+65536 32 2030655 127023 65536 65532
+65536 64 4124799 129028 65536 65532
+65536 128 8306943 130035 65536 65531
+65536 256 16646655 130545 65536 65531
+65536 512 33227775 130813 65536 65530
+65536 1024 65996799 130931 65536 65530
+[exit 0]
+$ go run ./_video/sarlavha
+array slots 1535 bytes 12280 len 0 cap 511 offset slots 1024
+[exit 0]

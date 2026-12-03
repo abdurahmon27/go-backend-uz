@@ -1,0 +1,13 @@
+# 2026-12-03T17:08:56+05:00
+IDENTICAL go1.27.4 src/runtime/chan.go (GitHub raw vs local toolchain)
+IDENTICAL go1.27.4 src/cmd/compile/internal/ssagen/ssa.go (GitHub raw vs local toolchain)
+200 https://github.com/golang/go/blob/go1.27.4/src/runtime/chan.go#L34-L55
+200 https://github.com/golang/go/blob/go1.27.4/src/runtime/chan.go#L612-L626
+200 https://github.com/golang/go/blob/go1.27.4/src/runtime/chan.go#L213-L273
+200 https://github.com/golang/go/blob/go1.27.4/src/runtime/chan.go#L770-L786
+200 https://github.com/golang/go/blob/go1.27.4/src/cmd/compile/internal/ssagen/ssa.go#L5869-L5882
+403 https://leetcode.com/problems/design-circular-queue/
+403 https://leetcode.com/problems/sliding-window-maximum/
+LeetCode pages answer 403 to curl (Cloudflare); GraphQL metadata:
+{"data":{"question":{"questionFrontendId":"622","title":"Design Circular Queue","isPaidOnly":false}}} 200
+{"data":{"question":{"questionFrontendId":"239","title":"Sliding Window Maximum","isPaidOnly":false}}} 200

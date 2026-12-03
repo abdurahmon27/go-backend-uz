@@ -1,0 +1,5 @@
+2026-12-03T17:24:01+05:00
+cpu2 busy 63%
+cpu3 busy 63%
+narrow-affinity processes:
+load 9.75 10.54 9.22 11/1444 958466 queue=active

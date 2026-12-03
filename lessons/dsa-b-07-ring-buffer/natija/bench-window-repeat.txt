@@ -1,0 +1,120 @@
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkWindow/k=1024/impl=brute         	      16	  31765702 ns/op	  524288 B/op	       1 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkWindow/k=1024/impl=deque         	     919	    666655 ns/op	 1048576 B/op	       2 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkWindow/k=1024/impl=deque         	     717	    791290 ns/op	 1048576 B/op	       2 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkWindow/k=1024/impl=brute         	      18	  32068575 ns/op	  524288 B/op	       1 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkWindow/k=1024/impl=brute         	      18	  32796122 ns/op	  524288 B/op	       1 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkWindow/k=1024/impl=deque         	     910	    660785 ns/op	 1048576 B/op	       2 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkWindow/k=1024/impl=deque         	     892	    659570 ns/op	 1048576 B/op	       2 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkWindow/k=1024/impl=brute         	      18	  39267493 ns/op	  524288 B/op	       1 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkWindow/k=1024/impl=brute         	      16	  33144377 ns/op	  524288 B/op	       1 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkWindow/k=1024/impl=deque         	     878	    661440 ns/op	 1048576 B/op	       2 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkWindow/k=1024/impl=deque         	     921	    660439 ns/op	 1048576 B/op	       2 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkWindow/k=1024/impl=brute         	      16	  33153535 ns/op	  524288 B/op	       1 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkWindow/k=1024/impl=brute         	      16	  33084115 ns/op	  524288 B/op	       1 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkWindow/k=1024/impl=deque         	     880	    663766 ns/op	 1048576 B/op	       2 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkWindow/k=1024/impl=deque         	     910	    661863 ns/op	 1048576 B/op	       2 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkWindow/k=1024/impl=brute         	      18	  32612774 ns/op	  524288 B/op	       1 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkWindow/k=1024/impl=brute         	      18	  32292248 ns/op	  524288 B/op	       1 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkWindow/k=1024/impl=deque         	     902	    660991 ns/op	 1048576 B/op	       2 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkWindow/k=1024/impl=deque         	     937	    666637 ns/op	 1048576 B/op	       2 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkWindow/k=1024/impl=brute         	      18	  32740643 ns/op	  524288 B/op	       1 allocs/op
+PASS

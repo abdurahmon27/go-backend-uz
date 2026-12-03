@@ -1,0 +1,15 @@
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+              │     brute     │                deque                │
+              │    sec/op     │   sec/op     vs base                │
+Window/k=1024   32768.4µ ± 2%   661.7µ ± 1%  -97.98% (p=0.000 n=10)
+
+              │    brute     │                 deque                  │
+              │     B/op     │     B/op       vs base                 │
+Window/k=1024   512.0Ki ± 0%   1024.0Ki ± 0%  +100.00% (p=0.000 n=10)
+
+              │   brute    │                deque                │
+              │ allocs/op  │ allocs/op   vs base                 │
+Window/k=1024   1.000 ± 0%   2.000 ± 0%  +100.00% (p=0.000 n=10)

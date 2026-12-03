@@ -1,0 +1,17 @@
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+      │   ring-mod   │               ring-at                │                slice                │                 chan                  │
+      │    sec/op    │    sec/op     vs base                │   sec/op     vs base                │    sec/op     vs base                 │
+Queue   7.653n ± 13%   2.344n ± 11%  -69.38% (p=0.000 n=10)   3.549n ± 7%  -53.63% (p=0.000 n=10)   31.975n ± 3%  +317.84% (p=0.000 n=10)
+
+      │ ring-mod  │            ring-at            │            slice             │             chan              │
+      │   B/op    │   B/op     vs base            │    B/op     vs base          │   B/op     vs base            │
+Queue   0.00 ± 0%   0.00 ± 0%  ~ (p=1.000 n=10) ¹   23.50 ± 2%  ? (p=0.000 n=10)   0.00 ± 0%  ~ (p=1.000 n=10) ¹
+¹ all samples are equal
+
+      │  ring-mod  │            ring-at             │             slice              │              chan              │
+      │ allocs/op  │ allocs/op   vs base            │ allocs/op   vs base            │ allocs/op   vs base            │
+Queue   0.000 ± 0%   0.000 ± 0%  ~ (p=1.000 n=10) ¹   0.000 ± 0%  ~ (p=1.000 n=10) ¹   0.000 ± 0%  ~ (p=1.000 n=10) ¹
+¹ all samples are equal

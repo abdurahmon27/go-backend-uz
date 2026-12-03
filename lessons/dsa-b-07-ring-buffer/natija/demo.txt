@@ -1,0 +1,5 @@
+-1 true
+true true true false
+true true true true
+800 950 true
+oyna: [900 800 800 950]

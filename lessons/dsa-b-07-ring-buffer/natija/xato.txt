@@ -1,0 +1,8 @@
+head: 1 n: 3
+panic: runtime error: index out of range [3] with length 3
+
+goroutine 1 [running]:
+main.(*RingMod[...]).badBack(...)
+	/home/haywan/Developer/go-backend-uz/lessons/dsa-b-07-ring-buffer/ringmod.go:33
+main.main()
+	/home/haywan/Developer/go-backend-uz/lessons/dsa-b-07-ring-buffer/main.go:42 +0xc0c

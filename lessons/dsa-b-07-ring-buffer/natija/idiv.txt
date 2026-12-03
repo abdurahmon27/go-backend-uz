@@ -1,0 +1,8 @@
+# go1.27.4: go test -c -o b07.test . && go tool objdump b07.test — every IDIVQ inside BenchmarkQueue closures (raw lines)
+dsa.BenchmarkQueue.func1(SB)
+  ringmod.go:15		0x54847d		48f7fe				IDIVQ SI				
+dsa.BenchmarkQueue.func1(SB)
+  ringmod.go:15		0x548531		48f7fb				IDIVQ BX				
+dsa.BenchmarkQueue.func1(SB)
+  ringmod.go:27		0x5485ba		48f7fb				IDIVQ BX				
+# func1 = impl=ring-mod (RingMod Push/Pop inlined). ringmod.go:15 appears twice: once in the untimed backlog-fill loop, once in the b.Loop body; ringmod.go:27 = Pop. No IDIVQ in func2 (ring-at).

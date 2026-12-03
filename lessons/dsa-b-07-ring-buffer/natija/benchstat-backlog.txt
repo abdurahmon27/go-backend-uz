@@ -1,0 +1,7 @@
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+            │      16      │              1024              │             65536              │
+            │    sec/op    │    sec/op     vs base          │    sec/op     vs base          │
+RingBacklog   3.619n ± 27%   3.856n ± 12%  ~ (p=0.393 n=10)   4.118n ± 18%  ~ (p=0.247 n=10)
