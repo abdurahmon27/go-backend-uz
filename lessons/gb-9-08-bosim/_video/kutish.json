@@ -1,0 +1,38 @@
+[
+  {
+    "mode": "kutish",
+    "rps": 80,
+    "sent": 240,
+    "accepted": 240,
+    "rejected": 0,
+    "errors": 0,
+    "p99_ms": 82.39618,
+    "goroutine_peak": 17,
+    "rss_mib_peak": 12.41015625,
+    "launch_lag_ms": 1.062492
+  },
+  {
+    "mode": "kutish",
+    "rps": 240,
+    "sent": 720,
+    "accepted": 720,
+    "rejected": 0,
+    "errors": 0,
+    "p99_ms": 4288.622796,
+    "goroutine_peak": 861,
+    "rss_mib_peak": 27.57421875,
+    "launch_lag_ms": 1.372069
+  },
+  {
+    "mode": "kutish",
+    "rps": 480,
+    "sent": 1440,
+    "accepted": 1440,
+    "rejected": 0,
+    "errors": 0,
+    "p99_ms": 11470.588268,
+    "goroutine_peak": 2292,
+    "rss_mib_peak": 51.6640625,
+    "launch_lag_ms": 1.045382
+  }
+]

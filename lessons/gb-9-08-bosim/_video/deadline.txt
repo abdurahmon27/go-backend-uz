@@ -1,0 +1,1 @@
+ok  	github.com/abdurahmon27/bozor/internal/admission	0.007s

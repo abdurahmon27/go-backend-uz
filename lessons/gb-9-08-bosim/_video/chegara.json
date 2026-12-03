@@ -1,0 +1,38 @@
+[
+  {
+    "mode": "chegara",
+    "rps": 80,
+    "sent": 240,
+    "accepted": 240,
+    "rejected": 0,
+    "errors": 0,
+    "p99_ms": 82.355076,
+    "goroutine_peak": 17,
+    "rss_mib_peak": 12.36328125,
+    "launch_lag_ms": 1.0547
+  },
+  {
+    "mode": "chegara",
+    "rps": 240,
+    "sent": 720,
+    "accepted": 288,
+    "rejected": 432,
+    "errors": 0,
+    "p99_ms": 83.326755,
+    "goroutine_peak": 22,
+    "rss_mib_peak": 12.63671875,
+    "launch_lag_ms": 4.172519
+  },
+  {
+    "mode": "chegara",
+    "rps": 480,
+    "sent": 1440,
+    "accepted": 296,
+    "rejected": 1144,
+    "errors": 0,
+    "p99_ms": 82.16429,
+    "goroutine_peak": 22,
+    "rss_mib_peak": 12.859375,
+    "launch_lag_ms": 2.400691
+  }
+]

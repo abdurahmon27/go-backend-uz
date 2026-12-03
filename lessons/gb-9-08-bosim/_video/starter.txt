@@ -1,0 +1,42 @@
+?   	github.com/abdurahmon27/bozor	[no test files]
+--- FAIL: TestPreviewAdmissionTask (0.00s)
+    preview_task_test.go:19: preview ishida context deadline boʻlishi kerak
+    preview_task_test.go:38: preview sigʻimi toʻlsa next chaqirilmasin: 503 kerak, hozir kod=204 chaqiriq=2
+    preview_task_test.go:41: preview rad javobi Retry-After: 1 va application/problem+json bilan boʻlsin: map[X-Request-Id:[lab-test]]
+    preview_task_test.go:45: preview radida 503 problem JSON kerak:
+--- FAIL: TestPreviewDeadlineTask (0.10s)
+    preview_task_test.go:67: preview muddati dependency'ga yetsin: hozir <nil>
+FAIL
+FAIL	github.com/abdurahmon27/bozor/cmd/api	6.516s
+?   	github.com/abdurahmon27/bozor/cmd/bosim	[no test files]
+?   	github.com/abdurahmon27/bozor/cmd/bosimlab	[no test files]
+?   	github.com/abdurahmon27/bozor/cmd/dualwrite	[no test files]
+?   	github.com/abdurahmon27/bozor/cmd/olchov	[no test files]
+?   	github.com/abdurahmon27/bozor/cmd/qaytakod	[no test files]
+?   	github.com/abdurahmon27/bozor/cmd/relay	[no test files]
+?   	github.com/abdurahmon27/bozor/cmd/sms	[no test files]
+ok  	github.com/abdurahmon27/bozor/cmd/tekshir	(cached)
+?   	github.com/abdurahmon27/bozor/cmd/tolov	[no test files]
+ok  	github.com/abdurahmon27/bozor/cmd/worker	(cached)
+?   	github.com/abdurahmon27/bozor/cmd/xatolar	[no test files]
+ok  	github.com/abdurahmon27/bozor/cmd/yetkazish	(cached)
+?   	github.com/abdurahmon27/bozor/cmd/yuk	[no test files]
+ok  	github.com/abdurahmon27/bozor/internal/admission	(cached)
+ok  	github.com/abdurahmon27/bozor/internal/cursor	(cached)
+ok  	github.com/abdurahmon27/bozor/internal/events	(cached)
+ok  	github.com/abdurahmon27/bozor/internal/idem	(cached)
+ok  	github.com/abdurahmon27/bozor/internal/jobs	(cached)
+--- FAIL: TestDeadlineRetryAfter (0.01s)
+    tekshiruv_test.go:21: deadline javobida Retry-After: 1 boʻlishi kerak, hozir ""
+FAIL
+FAIL	github.com/abdurahmon27/bozor/internal/notice	0.020s
+ok  	github.com/abdurahmon27/bozor/internal/outbox	(cached)
+ok  	github.com/abdurahmon27/bozor/internal/password	(cached)
+?   	github.com/abdurahmon27/bozor/internal/pgtest	[no test files]
+ok  	github.com/abdurahmon27/bozor/internal/retry	(cached)
+?   	github.com/abdurahmon27/bozor/internal/sms	[no test files]
+?   	github.com/abdurahmon27/bozor/internal/smsfake	[no test files]
+ok  	github.com/abdurahmon27/bozor/internal/store	(cached)
+ok  	github.com/abdurahmon27/bozor/internal/webhook	(cached)
+FAIL
+starter exit 1

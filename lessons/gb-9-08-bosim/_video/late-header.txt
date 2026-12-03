@@ -1,0 +1,6 @@
+--- FAIL: TestDeadlineRetryAfter (0.01s)
+    tekshiruv_test.go:21: deadline javobida Retry-After: 1 boʻlishi kerak, hozir ""
+FAIL
+FAIL	github.com/abdurahmon27/bozor/internal/notice	0.007s
+FAIL
+late-header exit 1

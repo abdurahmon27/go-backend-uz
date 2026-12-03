@@ -1,0 +1,6 @@
+tezlik=80 jami=240 qabul=240 rad=0 xato=0
+p99=82ms goroutine=17 RSS=12MiB kechikish=1.1ms
+tezlik=240 jami=720 qabul=288 rad=432 xato=0
+p99=83ms goroutine=22 RSS=13MiB kechikish=4.2ms
+tezlik=480 jami=1440 qabul=296 rad=1144 xato=0
+p99=82ms goroutine=22 RSS=13MiB kechikish=2.4ms
