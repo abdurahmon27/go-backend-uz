@@ -21,7 +21,7 @@ func BenchmarkAmal(b *testing.B) {
 	}
 }
 
-// Asl masaladagi eng katta n = 100 000 (LeetCode 128), bitta uzun zanjir (eng yomon holat).
+// Asl masaladagi eng katta n = 100 000 (LeetCode 128), bitta uzun zanjir.
 // brute bu yerda yoʻq: n³/4 ≈ 2,5·10¹⁴ solishtirish (README «Oʻlchovlar»).
 //
 //	go test -run '^$' -bench Longest -count 10 . > natija/longest.txt

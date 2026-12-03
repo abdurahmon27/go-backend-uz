@@ -8,7 +8,7 @@ import "slices"
 // Qiymatlar asl masaladagidek −10⁹ … 10⁹: x+1 va x−1 int'da toʻlib ketmaydi (math.MaxInt atrofida esa
 // uchala yechim ham notoʻgʻri boʻladi — oracle ham, shuning uchun bu chegara shartda aytilgan).
 
-// longestBrute — oracle: har x uchun x+1, x+2, … slice'da bormi deb butun slice'ni qaraydi.
+// longestBrute — oracle: har x uchun x+1, x+2, … ni slice'da topguncha yoki oxirigacha qidiradi.
 // Toʻgʻriligi koʻrinib turadi; tezligi esa yomon: eng yomon holatda O(n³).
 func longestBrute(nums []int) int {
 	best := 0

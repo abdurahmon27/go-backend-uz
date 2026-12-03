@@ -1,5 +1,5 @@
 // Brute force'ning solishtirishlar sonini sanaydi (vaqt emas: natija har safar bir xil).
-// Kirish — main.go'dagi kabi aralash kunlar 0 … n-1 (bitta uzun zanjir, eng yomon holat).
+// Kirish — main.go'dagi kabi aralash kunlar 0 … n-1 (bitta uzun zanjir).
 //
 //	go run ./_video/sanash
 package main

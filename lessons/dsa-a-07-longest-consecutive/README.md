@@ -14,8 +14,8 @@ Kerakli Go darslari: [`gb-1-08-birinchi-test`](../gb-1-08-birinchi-test) (`go te
 [`gb-2-02-map-qidirish`](../gb-2-02-map-qidirish) (map, yoʻq kalit → `false`),
 [`gb-3-04-generics`](../gb-3-04-generics) (generics, `comparable`) — videolari kanaldagi "Go backend" playlist'ida.
 
-**Bu darsdan keyin:** masaladagi n chegarasidan qaysi murakkablik sigʻishini shu mashinada oʻlchangan amal narxi bilan
-hisoblaysiz ([JADVAL.md](JADVAL.md)), birinchi boʻlib sekin, lekin toʻgʻriligi koʻrinib turgan yechimni yozasiz va uni
+**Bu darsdan keyin:** n, vaqt byudjeti va shu mashinada oʻlchangan amal narxidan maqsad murakkablikni taxmin
+qilasiz ([JADVAL.md](JADVAL.md)), birinchi boʻlib sekin, lekin toʻgʻriligi koʻrinib turgan yechimni yozasiz va uni
 **oracle** qilib tez yechimni **stress test** (`stress/` paketi) va **fuzz test** (`testing.F`) bilan tekshirasiz.
 `stress/` va `JADVAL.md`ni keyingi DSA darslari oʻz papkasiga koʻchiradi.
 
@@ -30,8 +30,8 @@ necha kun? `[5 1 9 3 2 4 9]` → `5` (1, 2, 3, 4, 5); `[]` → `0`; `[-2 -1 0 10
 
 ### Qanday taniladi
 
-- n ≤ 10⁵ → har juftlik n²/2 ≈ 5·10⁹ amal: eng arzon amal (bitta solishtirish) bilan ham shu noutbukda 2–3 soniya
-  (DSA-A.03 da xuddi shu 5·10⁹ solishtirish 1,55 s oʻlchangan edi) → **O(n log n) yoki O(n)** kerak ([JADVAL.md](JADVAL.md)).
+- n ≤ 10⁵ → har juftlik n²/2 ≈ 5·10⁹ amal: bitta ketma-ket solishtirish narxida shu noutbukda taxminan 2–3 soniya
+  (DSA-A.03 da xuddi shu 5·10⁹ solishtirish 1,55 s oʻlchangan edi) → taxminiy bir soniyalik byudjetda **O(n log n) yoki O(n)** nomzod ([JADVAL.md](JADVAL.md)); vaqt amal va mashinaga bogʻliq.
 - «ketma-ket», «zanjir», kirish tartibsiz → **saralab yonma-yon qilish** (O(n log n)) yoki **set + faqat zanjir
   boshidan yurish** (O(n)).
 - Takrorlar bor deyilgan → saralangan oʻtishda takror qiymat zanjirni na uzaytiradi, na uzadi (videodagi xato).
@@ -42,10 +42,10 @@ necha kun? `[5 1 9 3 2 4 9]` → `5` (1, 2, 3, 4, 5); `[]` → `0`; `[-2 -1 0 10
 |---|---|
 | `longest.go` | videodagi uch yechim: `longestBrute` (oracle, O(n³)), `longestSort` (O(n log n), tuzatilgan), `longestConsecutive` (set, O(n)) |
 | `longest_test.go` | videodagi testlar: `TestMisollar`, `TestStress` (oracle bilan), `FuzzLongest` |
-| `testdata/fuzz/FuzzLongest/38b458c678c40a0b` | fuzzer topgan kirish `[5 4 3 4]`: endi regressiya testi (oddiy `go test` uni ishga tushiradi) |
+| `testdata/fuzz/FuzzLongest/38b458c678c40a0b` | fuzzer topgan kirish `[5 4 3 4]`: endi regressiya testi (`go test -count=1` keshsiz tekshiradi) |
 | `stress/stress.go` | **yangi**: `Check[In any, Out comparable](t, seed, runs, gen, fast, oracle)` va `Ints(r, n, lo, hi)` |
 | `bigo/bigo.go` | DSA-A.03 dagi doubling asbobi, oʻzgarishsiz koʻchirilgan |
-| `main.go` | `go run . brute|sort|set <n0>` → doubling jadvali; kirish `shuffledDays(n)`: 0 … n−1 aralash (bitta uzun zanjir, eng yomon holat) |
+| `main.go` | `go run . brute|sort|set <n0>` → doubling jadvali; kirish `shuffledDays(n)`: 0 … n−1 aralash (bitta uzun zanjir) |
 | `bench_test.go` | `BenchmarkAmal` (bitta solishtirish narxi), `BenchmarkLongest` (n = 10⁵, sort va set) |
 | `JADVAL.md` | **yangi**: cheklov → yondashuv jadvali, amal narxlari shu mashinada |
 | `pairs.go` | **vazifa** (LeetCode 1679): `maxOperations` — hozir `0` qaytaradi |
@@ -108,12 +108,12 @@ $ go test -v -run Stress ./_video/xato
 FAIL	dsa/_video/xato	0.002s
 ```
 
-(`=== RUN` qatorlari qisqartirilgan.) Kunlar 0 … 10 boʻlsa takror va qoʻshni kunlar har kirishda bor; 0 … 10⁹ da
+(`=== RUN` qatorlari qisqartirilgan.) Kunlar 0 … 10 boʻlsa takror va qoʻshni kunlar koʻp; 0 … 10⁹ da
 11 ta son orasida ular deyarli chiqmaydi, xato esa aynan ularda. Seed qatʼiy: bu urinish har safar aynan shu kirish
 bilan yiqiladi.
 
 **5. Fuzzer ham topadi** (`-run` qolgan testlarni oʻchiradi — aks holda yiqilayotgan `TestStress` fuzz'dan oldin
-ishlaydi; `-fuzztime`siz fuzzer toʻxtatilguncha ishlaydi; bitta yadroga bogʻlangani uchun `1 workers`). Videodagi
+ishlaydi; `-fuzztime`siz xato topilguncha yoki toʻxtatilguncha ishlaydi; `-fuzztime` faqat fuzz bosqichini chegaralaydi; bitta yadroga bogʻlangani uchun `1 workers`). Videodagi
 ishga tushirish boʻsh `GOCACHE` bilan (fuzz keshi ham boʻsh) — iliq keshda fuzzer avval saqlangan «qiziq» kirishlardan
 boshlaydi:
 
@@ -137,7 +137,8 @@ FAIL	dsa/_video/xato	0.008s
 
 Fuzzer mutatsiyasi tasodifiy: uch marta boʻsh kesh bilan ishga tushirganda uch xil kirish topildi (`[5 4 3 4]`,
 `[48 48 48 50 48 48 48 48 49 48 49]`, `[33 1 48 49 50 49]`), har safar 0,01–0,02 s ichida (`natija/fuzz-xato.txt`).
-`kunlar` kirishni 32 kunga cheklaydi: oracle O(n³), uzun kirishda fuzz target sekinlashadi (`go doc testing.F.Fuzz`:
+Bu vaqt va kirish kafolatlanmagan. `55-byte` — korpus faylining serializatsiya hajmi; kichraytirish eng kichik
+qarshi misolni kafolatlamaydi. `kunlar` kirishni 32 kunga cheklaydi: oracle O(n³), uzun kirishda fuzz target sekinlashadi (`go doc testing.F.Fuzz`:
 «should be fast»); cheklovsiz birinchi yozuvda bajarilish soniyasiga ~90 ta edi, cheklov bilan ~34 000.
 
 Fayl (asosiy papkaga koʻchirilgan):
@@ -148,16 +149,23 @@ go test fuzz v1
 []byte("\x05\x04\x03\x04")
 ```
 
+Oddiy test keshdan javob qaytarishi mumkin; `-count=1` saqlangan kirishni qayta bajaradi:
+
+```
+$ go test -count=1 -run FuzzLongest .
+ok  	dsa	0.002s
+```
+
 **6. Tuzatish** (`longest.go`): `if i > 0 && s[i] == s[i-1] { continue }` — takror kun oʻtkaziladi. Set yechimi ham
 qoʻshildi; ikkalasi stress va fuzz'dan oʻtadi, topilgan fayl ham:
 
 ```
-$ go test -v -run 'TestStress|FuzzLongest' .
+$ go test -count=1 -v -run 'TestStress|FuzzLongest' .
     --- PASS: TestStress/10 (0.00s)
     --- PASS: TestStress/1000000000 (0.00s)
     --- PASS: FuzzLongest/seed#0 (0.00s)
     --- PASS: FuzzLongest/38b458c678c40a0b (0.00s)
-ok  	dsa	0.004s
+ok  	dsa	0.005s
 ```
 
 (`=== RUN` va ota test qatorlari qisqartirilgan.) Tuzatilgan versiyada ham fuzzer'ni ishga tushirib koʻring:
@@ -188,8 +196,9 @@ $ benchstat -col /impl natija/longest-render.txt
 Longest   10.44m ± 15%   11.84m ± 17%  +13.37% (p=0.023 n=10)
 ```
 
-**Xulosa:** n = 10⁵ da gʻolib mashina holatiga bogʻliq. Render paytida set koʻproq sekinlashadi (+89 %, sort +30 %).
-Sabab ajratib oʻlchanmagan; ikki ehtimol: render protsessorning umumiy L3 keshini band qiladi, set'ning map'i esa
+**Xulosa:** n = 10⁵ da gʻolib mashina holatiga bogʻliq. Ikki yozuv orasida set vaqti +89 %, sort +30 %.
+Bogʻlangan CPU ham boshqa (render: 4, tinch: 6), shuning uchun renderning taʼsiri ajratilmagan.
+Sabab ajratib oʻlchanmagan; ikki ehtimol: render umumiy L3 kesh uchun raqobatni oshirishi mumkin, set'ning map'i esa
 xotirani aralash oʻqiydi (DSA-A.01); set yana koʻproq xotira ajratadi (2,25 MiB va 257 ajratish, sort'da 784 KiB va 1;
 GC bosimi). Render paytidagi ± 15 % dan katta, shuning uchun u son taxminiy. Sinab koʻring: `map[int]struct{}`.
 

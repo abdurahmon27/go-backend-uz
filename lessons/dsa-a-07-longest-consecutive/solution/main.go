@@ -10,7 +10,7 @@ import (
 )
 
 // shuffledDays 0 … n-1 kunlarni aralash tartibda beradi: bitta uzun zanjir (javob n).
-// Bu uchala yechim uchun eng yomon holat: hech biri erta toʻxtamaydi, brute har qadamda butun slice'ni qaraydi.
+// Brute kubik oʻsishini tekshiradi; Contains mos qiymatni topganda qidirishni toʻxtatadi.
 // Seed qatʼiy (DSA-A.03): bir xil n uchun har safar aynan bir xil kirish.
 func shuffledDays(n int) []int {
 	r := rand.New(rand.NewPCG(7, uint64(n)))
