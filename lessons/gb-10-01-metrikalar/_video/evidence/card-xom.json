@@ -1,0 +1,8 @@
+{
+  "mode": "xom",
+  "paths": 10000,
+  "series": 110000.0,
+  "rss_before_mib": 9.85546875,
+  "rss_after_mib": 63.09765625,
+  "series_query": "count({__name__=~\"bozor_http_.*\",route=~\".*products.*\"})"
+}

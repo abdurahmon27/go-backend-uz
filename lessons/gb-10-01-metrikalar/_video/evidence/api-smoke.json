@@ -1,0 +1,8 @@
+{
+  "full_api": true,
+  "healthy_error_rate": 0.0,
+  "products_requests": 10.0,
+  "preview_requests": 80.0,
+  "preview_503": 72,
+  "errors": 72.0
+}

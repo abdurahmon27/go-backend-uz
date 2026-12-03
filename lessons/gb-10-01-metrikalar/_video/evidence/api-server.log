@@ -1,0 +1,105 @@
+{"time":"2026-12-03T15:32:49.473928778+05:00","level":"INFO","msg":"config","config":{"addr":":18874","db":"127.0.0.1:15741/bozor","tolov_secrets":0}}
+{"time":"2026-12-03T15:32:49.480205732+05:00","level":"INFO","msg":"bozor API ishga tushdi","addr":":18874"}
+{"time":"2026-12-03T15:32:49.53892475+05:00","level":"INFO","msg":"soʻrov","request_id":"46LCZVLTRFD72RY5VFKGWHJNP4","method":"GET","path":"/health","status":200,"dur":9726,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.597579332+05:00","level":"WARN","msg":"mijoz xatosi","request_id":"QU3SH7UPJXY4X4YRDX2NEXWJXI","status":404,"detail":"bunday ID'li mahsulot yoʻq"}
+{"time":"2026-12-03T15:32:55.597738395+05:00","level":"INFO","msg":"soʻrov","request_id":"QU3SH7UPJXY4X4YRDX2NEXWJXI","method":"GET","path":"/products/1","status":404,"dur":2784910,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.598501143+05:00","level":"WARN","msg":"mijoz xatosi","request_id":"NENNJQA6YH3R2GLLUZDXAMN3Y3","status":404,"detail":"bunday ID'li mahsulot yoʻq"}
+{"time":"2026-12-03T15:32:55.598539067+05:00","level":"INFO","msg":"soʻrov","request_id":"NENNJQA6YH3R2GLLUZDXAMN3Y3","method":"GET","path":"/products/1","status":404,"dur":292539,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.599122939+05:00","level":"WARN","msg":"mijoz xatosi","request_id":"RCS2TEYLLTUDLQPUJXTOAGRKPQ","status":404,"detail":"bunday ID'li mahsulot yoʻq"}
+{"time":"2026-12-03T15:32:55.59915203+05:00","level":"INFO","msg":"soʻrov","request_id":"RCS2TEYLLTUDLQPUJXTOAGRKPQ","method":"GET","path":"/products/1","status":404,"dur":254786,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.599709224+05:00","level":"WARN","msg":"mijoz xatosi","request_id":"CT2PSIOYWA4TIXKXEJBFCNV4ZQ","status":404,"detail":"bunday ID'li mahsulot yoʻq"}
+{"time":"2026-12-03T15:32:55.599732645+05:00","level":"INFO","msg":"soʻrov","request_id":"CT2PSIOYWA4TIXKXEJBFCNV4ZQ","method":"GET","path":"/products/1","status":404,"dur":215986,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.600264887+05:00","level":"WARN","msg":"mijoz xatosi","request_id":"67YD4F5QIGTGHD74LYQVVUBYMX","status":404,"detail":"bunday ID'li mahsulot yoʻq"}
+{"time":"2026-12-03T15:32:55.600284384+05:00","level":"INFO","msg":"soʻrov","request_id":"67YD4F5QIGTGHD74LYQVVUBYMX","method":"GET","path":"/products/1","status":404,"dur":222396,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.60084636+05:00","level":"WARN","msg":"mijoz xatosi","request_id":"NXLHTHGAPS7R37KQN5PA3L7IK6","status":404,"detail":"bunday ID'li mahsulot yoʻq"}
+{"time":"2026-12-03T15:32:55.600876555+05:00","level":"INFO","msg":"soʻrov","request_id":"NXLHTHGAPS7R37KQN5PA3L7IK6","method":"GET","path":"/products/1","status":404,"dur":264117,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.601332802+05:00","level":"WARN","msg":"mijoz xatosi","request_id":"77VYDKCJT4KBQ3FUYX2I57BOMU","status":404,"detail":"bunday ID'li mahsulot yoʻq"}
+{"time":"2026-12-03T15:32:55.601359629+05:00","level":"INFO","msg":"soʻrov","request_id":"77VYDKCJT4KBQ3FUYX2I57BOMU","method":"GET","path":"/products/1","status":404,"dur":172231,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.601924943+05:00","level":"WARN","msg":"mijoz xatosi","request_id":"7HJ5L7JGGLIBIHVEZVYZJSRFXI","status":404,"detail":"bunday ID'li mahsulot yoʻq"}
+{"time":"2026-12-03T15:32:55.601945456+05:00","level":"INFO","msg":"soʻrov","request_id":"7HJ5L7JGGLIBIHVEZVYZJSRFXI","method":"GET","path":"/products/1","status":404,"dur":184078,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.602453222+05:00","level":"WARN","msg":"mijoz xatosi","request_id":"XNHVLLGQ3W27THX4WIYACUPZ3V","status":404,"detail":"bunday ID'li mahsulot yoʻq"}
+{"time":"2026-12-03T15:32:55.602484555+05:00","level":"INFO","msg":"soʻrov","request_id":"XNHVLLGQ3W27THX4WIYACUPZ3V","method":"GET","path":"/products/1","status":404,"dur":188853,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.602949096+05:00","level":"WARN","msg":"mijoz xatosi","request_id":"O7YJBCS4MSF3P6WAYEOGG5Y6V5","status":404,"detail":"bunday ID'li mahsulot yoʻq"}
+{"time":"2026-12-03T15:32:55.602974559+05:00","level":"INFO","msg":"soʻrov","request_id":"O7YJBCS4MSF3P6WAYEOGG5Y6V5","method":"GET","path":"/products/1","status":404,"dur":184336,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.608432463+05:00","level":"INFO","msg":"soʻrov","request_id":"OANTNUBLYJNMNMFHUGRBZH56CT","method":"GET","path":"/notification-preview","status":503,"dur":13515,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.608651032+05:00","level":"INFO","msg":"soʻrov","request_id":"KQVYLTC5SWNF43NUKTOJX7LNKE","method":"GET","path":"/notification-preview","status":503,"dur":13491,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.608797938+05:00","level":"INFO","msg":"soʻrov","request_id":"XBUITO7MTODWKTKB6ZNGYPIPF2","method":"GET","path":"/notification-preview","status":503,"dur":4546,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.609582972+05:00","level":"INFO","msg":"soʻrov","request_id":"3UNGA3C6QRWA77DGPFT65XLHYL","method":"GET","path":"/notification-preview","status":503,"dur":6971,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.609650022+05:00","level":"INFO","msg":"soʻrov","request_id":"J3QG4EJ44OX2VWFE3C5WUGIAOH","method":"GET","path":"/notification-preview","status":503,"dur":11632,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.609658949+05:00","level":"INFO","msg":"soʻrov","request_id":"QWUU3GBUNBOIBK7V7VZ5VHIHHI","method":"GET","path":"/notification-preview","status":503,"dur":5433,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.609664262+05:00","level":"INFO","msg":"soʻrov","request_id":"6JLK5KZZR6RHPWBL3SNNQIFYMP","method":"GET","path":"/notification-preview","status":503,"dur":7143,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.610504959+05:00","level":"INFO","msg":"soʻrov","request_id":"UL36HYZAXCTS3HJZNEALQCOENB","method":"GET","path":"/notification-preview","status":503,"dur":10124,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.610559225+05:00","level":"INFO","msg":"soʻrov","request_id":"6OLSAKXDTLJYG7VS5JHU4CLVXE","method":"GET","path":"/notification-preview","status":503,"dur":9036,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.610584434+05:00","level":"INFO","msg":"soʻrov","request_id":"L6ATGIMXKR75JZIPU4H6DFMJAH","method":"GET","path":"/notification-preview","status":503,"dur":8116,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.611132515+05:00","level":"INFO","msg":"soʻrov","request_id":"EUR5BK5EO57XNBCJIZIDHFXV3P","method":"GET","path":"/notification-preview","status":503,"dur":7014,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.611876707+05:00","level":"INFO","msg":"soʻrov","request_id":"SQTWMEOHIBDN6DQHVUKKKO6OZL","method":"GET","path":"/notification-preview","status":503,"dur":10662,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.611908754+05:00","level":"INFO","msg":"soʻrov","request_id":"F52TCC257B5PBYYVOKUCSDZAWX","method":"GET","path":"/notification-preview","status":503,"dur":7974,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.611954077+05:00","level":"INFO","msg":"soʻrov","request_id":"MWTR676E2N3ZE3JVQIQDWIV7BB","method":"GET","path":"/notification-preview","status":503,"dur":9280,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.611977867+05:00","level":"INFO","msg":"soʻrov","request_id":"TAJV4WN2WGLM6UKMGFPT3UFUY2","method":"GET","path":"/notification-preview","status":503,"dur":9971,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.612153625+05:00","level":"INFO","msg":"soʻrov","request_id":"HLBNSJEARUV7KEHHJJMXW5GRCP","method":"GET","path":"/notification-preview","status":503,"dur":8207,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.612596663+05:00","level":"INFO","msg":"soʻrov","request_id":"WKK4Y6LQ4VAU3VYURDJUJUSRA7","method":"GET","path":"/notification-preview","status":503,"dur":9361,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.613402835+05:00","level":"INFO","msg":"soʻrov","request_id":"TQCAHYWDRC233QEFIZNUW6DITC","method":"GET","path":"/notification-preview","status":503,"dur":9519,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.613580151+05:00","level":"INFO","msg":"soʻrov","request_id":"SIKW2X2ALAW2WNUB7K3QAQDEIN","method":"GET","path":"/notification-preview","status":503,"dur":9815,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.61377764+05:00","level":"INFO","msg":"soʻrov","request_id":"FHXR2FY7X4PSHKOJIX4TYGKB6G","method":"GET","path":"/notification-preview","status":503,"dur":8026,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.614423712+05:00","level":"INFO","msg":"soʻrov","request_id":"NZHATZ2HVDT77D4XGMXEQG65LJ","method":"GET","path":"/notification-preview","status":503,"dur":9853,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.614441019+05:00","level":"INFO","msg":"soʻrov","request_id":"ER43BYINPLENU3CDDFUHGOHF2P","method":"GET","path":"/notification-preview","status":503,"dur":27212,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.614524208+05:00","level":"INFO","msg":"soʻrov","request_id":"LVMTVEUZKMVZL6EG5VCVCBQDZI","method":"GET","path":"/notification-preview","status":503,"dur":7021,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.614903761+05:00","level":"INFO","msg":"soʻrov","request_id":"KMIB2G5U65447HGRMKFRVNO4TF","method":"GET","path":"/notification-preview","status":503,"dur":16804,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.615105086+05:00","level":"INFO","msg":"soʻrov","request_id":"IBCUV5DRFV4QK7SBDRGCX6LPJL","method":"GET","path":"/notification-preview","status":503,"dur":9072,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.615727313+05:00","level":"INFO","msg":"soʻrov","request_id":"YTYEGNMBPKR7YYXDPFF4ATEPSK","method":"GET","path":"/notification-preview","status":503,"dur":8779,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.615845016+05:00","level":"INFO","msg":"soʻrov","request_id":"3GXZG5SPLRUMU6RFOVQCQQZW5A","method":"GET","path":"/notification-preview","status":503,"dur":7118,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.616018131+05:00","level":"INFO","msg":"soʻrov","request_id":"EINDCSN22JUCH6VGI4S3OAAQ3A","method":"GET","path":"/notification-preview","status":503,"dur":9973,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.616341202+05:00","level":"INFO","msg":"soʻrov","request_id":"DBQBKD372ML5VVJB2FXJTXWCII","method":"GET","path":"/notification-preview","status":503,"dur":11061,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.616369733+05:00","level":"INFO","msg":"soʻrov","request_id":"VLNBPWFEIK5G5QFBSUAH4MQMG6","method":"GET","path":"/notification-preview","status":503,"dur":9113,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.616383785+05:00","level":"INFO","msg":"soʻrov","request_id":"PRDS6WTSX43UBLCSXJBSMXIRRI","method":"GET","path":"/notification-preview","status":503,"dur":9806,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.616425608+05:00","level":"INFO","msg":"soʻrov","request_id":"M5VX7YXJFD5J4GZOB4WMAGPCYE","method":"GET","path":"/notification-preview","status":503,"dur":6169,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.616469362+05:00","level":"INFO","msg":"soʻrov","request_id":"O6US3J2AZACC6YBIILT5MCUFER","method":"GET","path":"/notification-preview","status":503,"dur":8101,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.617200588+05:00","level":"INFO","msg":"soʻrov","request_id":"M5YX2BKOQUC563P7IVQUGWLAKM","method":"GET","path":"/notification-preview","status":503,"dur":9708,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.617824277+05:00","level":"INFO","msg":"soʻrov","request_id":"LQRGXBHNK6ULAIE3JTLMLROKTG","method":"GET","path":"/notification-preview","status":503,"dur":11040,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.618038429+05:00","level":"INFO","msg":"soʻrov","request_id":"FGRLDSYDG2WZ2V26QPN53YIWKT","method":"GET","path":"/notification-preview","status":503,"dur":26043,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.618297479+05:00","level":"INFO","msg":"soʻrov","request_id":"X6IB224TSWGJYLSCGAGF4AZJOI","method":"GET","path":"/notification-preview","status":503,"dur":7193,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.618356154+05:00","level":"INFO","msg":"soʻrov","request_id":"KNKEPBYGEUV6VTEDE7WQEZ7EXK","method":"GET","path":"/notification-preview","status":503,"dur":4624,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.618363214+05:00","level":"INFO","msg":"soʻrov","request_id":"CPNHFZI6IKODCFMRWNLZTGBTYW","method":"GET","path":"/notification-preview","status":503,"dur":15271,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.618611866+05:00","level":"INFO","msg":"soʻrov","request_id":"374CKH4WWWACNBQU2LPS4QCJIM","method":"GET","path":"/notification-preview","status":503,"dur":5712,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.619464684+05:00","level":"INFO","msg":"soʻrov","request_id":"NG3MIRIFCIZQHMLUPHRZWCJUKH","method":"GET","path":"/notification-preview","status":503,"dur":7016,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.620527889+05:00","level":"INFO","msg":"soʻrov","request_id":"WDTJ7SJRHV2MFN7SUFDFFHUX44","method":"GET","path":"/notification-preview","status":503,"dur":11149,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.620539595+05:00","level":"INFO","msg":"soʻrov","request_id":"XXRGDWBEYXPYBKZUXU5TSSI3DC","method":"GET","path":"/notification-preview","status":503,"dur":8592,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.620875301+05:00","level":"INFO","msg":"soʻrov","request_id":"X5B5TVDZKRLRY6OXZDOGN3534S","method":"GET","path":"/notification-preview","status":503,"dur":8840,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.620909987+05:00","level":"INFO","msg":"soʻrov","request_id":"YPXHWM5CVN45T6IPPA6E7ZMI43","method":"GET","path":"/notification-preview","status":503,"dur":5680,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.620920928+05:00","level":"INFO","msg":"soʻrov","request_id":"4EEZ33NFHBSMMOSXXMMVMRAHEG","method":"GET","path":"/notification-preview","status":503,"dur":9790,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.621072542+05:00","level":"INFO","msg":"soʻrov","request_id":"CEW3IWC7GN3VVFZDERSCEIZ77H","method":"GET","path":"/notification-preview","status":503,"dur":7156,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.621096093+05:00","level":"INFO","msg":"soʻrov","request_id":"XAZ7EGMWUNJVDQKKQDTD4OGDRU","method":"GET","path":"/notification-preview","status":503,"dur":9071,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.621495225+05:00","level":"INFO","msg":"soʻrov","request_id":"5IJHIJ7JRNDXYMJ6BKH27O4KVC","method":"GET","path":"/notification-preview","status":503,"dur":8394,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.621825056+05:00","level":"INFO","msg":"soʻrov","request_id":"X6FLKO6IR5X4H5OV5E7KBUSQBN","method":"GET","path":"/notification-preview","status":503,"dur":4440,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.621847043+05:00","level":"INFO","msg":"soʻrov","request_id":"HZOL4SF3HT3GPIHX2KLFNOZKO4","method":"GET","path":"/notification-preview","status":503,"dur":15992,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.622129006+05:00","level":"INFO","msg":"soʻrov","request_id":"53ZOTOVXNMZ3VFXZJ5B7DSNTZC","method":"GET","path":"/notification-preview","status":503,"dur":6921,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.622161452+05:00","level":"INFO","msg":"soʻrov","request_id":"VR6PEF2AKWVJ6GXHW27FXXY3MV","method":"GET","path":"/notification-preview","status":503,"dur":9306,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.622270234+05:00","level":"INFO","msg":"soʻrov","request_id":"GS7FRQZ2MAS5PD3Y37NAGV72US","method":"GET","path":"/notification-preview","status":503,"dur":4463,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.622669616+05:00","level":"INFO","msg":"soʻrov","request_id":"CC3EVUNZ753AVZCVLCY6RLQENE","method":"GET","path":"/notification-preview","status":503,"dur":9402,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.622999522+05:00","level":"INFO","msg":"soʻrov","request_id":"NUK2VFTB2EMS6UCHWURGYTH7O3","method":"GET","path":"/notification-preview","status":503,"dur":9499,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.623658365+05:00","level":"INFO","msg":"soʻrov","request_id":"KIXHPTW3EBBQTIIFME5ZPFNWJ3","method":"GET","path":"/notification-preview","status":503,"dur":9026,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.624002971+05:00","level":"INFO","msg":"soʻrov","request_id":"KLMZPG2FKGHOCRVGEX6TIAPHAU","method":"GET","path":"/notification-preview","status":503,"dur":6538,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.624099572+05:00","level":"INFO","msg":"soʻrov","request_id":"HT2L73H7V6JRCLSOUG4TCVSIPT","method":"GET","path":"/notification-preview","status":503,"dur":9902,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.624646655+05:00","level":"INFO","msg":"soʻrov","request_id":"2OETX437PHRFW63WAJBOIDTIAR","method":"GET","path":"/notification-preview","status":503,"dur":12644,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.624943821+05:00","level":"INFO","msg":"soʻrov","request_id":"CCF3AQTNJC6IDLBQBFLF36PDPB","method":"GET","path":"/notification-preview","status":503,"dur":10650,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.624979148+05:00","level":"INFO","msg":"soʻrov","request_id":"CVB5SZYU5VHZVQTJZJ2DZQPQ5E","method":"GET","path":"/notification-preview","status":503,"dur":8857,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.625143769+05:00","level":"INFO","msg":"soʻrov","request_id":"L4BDKGXVKT747WOOUBNRUA36JQ","method":"GET","path":"/notification-preview","status":503,"dur":5049,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.625308189+05:00","level":"INFO","msg":"soʻrov","request_id":"65CU4EODJMHRIOIHJPLPU3NCDC","method":"GET","path":"/notification-preview","status":503,"dur":7973,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.625326492+05:00","level":"INFO","msg":"soʻrov","request_id":"G4S6XDT7YLINUXYVBU5UFTLZUG","method":"GET","path":"/notification-preview","status":503,"dur":9984,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.625356628+05:00","level":"INFO","msg":"soʻrov","request_id":"XEVQVXFIEE4UIQZSEWPTOHORJ7","method":"GET","path":"/notification-preview","status":503,"dur":10448,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.625375651+05:00","level":"INFO","msg":"soʻrov","request_id":"KLCTJA5PY3SZDJOYQEITLGOPQI","method":"GET","path":"/notification-preview","status":503,"dur":9412,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.625636321+05:00","level":"INFO","msg":"soʻrov","request_id":"Q2GKAIKI4QT7AKZHZHNIDGZWRL","method":"GET","path":"/notification-preview","status":503,"dur":9639,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.62591217+05:00","level":"INFO","msg":"soʻrov","request_id":"4KOTQCP6QUPN3BQLI2XVLKV2Q6","method":"GET","path":"/notification-preview","status":503,"dur":9005,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.625945486+05:00","level":"INFO","msg":"soʻrov","request_id":"T452ZRBO5TM7MZ3UQSVJ4P2WNF","method":"GET","path":"/notification-preview","status":503,"dur":7869,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.626003475+05:00","level":"INFO","msg":"soʻrov","request_id":"O54CD7U3RPBSN5WB77AP6ELLWF","method":"GET","path":"/notification-preview","status":503,"dur":11526,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.626810227+05:00","level":"INFO","msg":"soʻrov","request_id":"A3E4T5VOHZHJH3WTFIYUMGPOQY","method":"GET","path":"/notification-preview","status":503,"dur":10184,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.687444273+05:00","level":"INFO","msg":"soʻrov","request_id":"K273BS2DB6XGKKMZBDQGVU4EQI","method":"GET","path":"/notification-preview","status":204,"dur":81210934,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.687446068+05:00","level":"INFO","msg":"soʻrov","request_id":"XUDG3YW2IPHI2E3RSY6KYII5AQ","method":"GET","path":"/notification-preview","status":204,"dur":80425094,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.687448786+05:00","level":"INFO","msg":"soʻrov","request_id":"4W5SMSXTQ3EENCCVBXJ7Y7O4BA","method":"GET","path":"/notification-preview","status":204,"dur":80179542,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.687438314+05:00","level":"INFO","msg":"soʻrov","request_id":"BQKVENLVMG7PLMNWMIT4RGWNCP","method":"GET","path":"/notification-preview","status":204,"dur":80197642,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.687468581+05:00","level":"INFO","msg":"soʻrov","request_id":"5NH4GUM3BSLG54KRF2OA4R7LC3","method":"GET","path":"/notification-preview","status":204,"dur":80200915,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.687930325+05:00","level":"INFO","msg":"soʻrov","request_id":"A44JY3HRUHM37FCH44Q3AZVO2B","method":"GET","path":"/notification-preview","status":204,"dur":80309982,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.68800816+05:00","level":"INFO","msg":"soʻrov","request_id":"QYCIOF6QUILSZFRSPKZDUB6BGJ","method":"GET","path":"/notification-preview","status":204,"dur":80112361,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:32:55.688272748+05:00","level":"INFO","msg":"soʻrov","request_id":"PAPQWOQ4FTXJCVUYNY64HP2ULG","method":"GET","path":"/notification-preview","status":204,"dur":80216496,"ip":"127.0.0.1"}
+{"time":"2026-12-03T15:33:00.694383831+05:00","level":"INFO","msg":"toʻxtash boshlandi"}
+{"time":"2026-12-03T15:33:00.694474022+05:00","level":"INFO","msg":"toʻxtadi"}

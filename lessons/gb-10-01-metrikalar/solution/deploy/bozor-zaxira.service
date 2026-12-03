@@ -1,0 +1,9 @@
+# /etc/systemd/system/bozor-zaxira.service — bitta zaxira (GB-8.07). Uni timer ishga tushiradi.
+# Qoʻlda sinash: sudo systemctl start bozor-zaxira.service && journalctl -u bozor-zaxira.service
+[Unit]
+Description=bozor: Postgres zaxirasi
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/bozor
+ExecStart=/opt/bozor/zaxira.sh

@@ -1,0 +1,8 @@
+{
+  "mode": "yaxshi",
+  "paths": 10000,
+  "series": 11.0,
+  "rss_before_mib": 9.85546875,
+  "rss_after_mib": 14.61328125,
+  "series_query": "count({__name__=~\"bozor_http_.*\",route=~\".*products.*\"})"
+}

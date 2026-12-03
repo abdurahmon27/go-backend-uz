@@ -1,0 +1,7 @@
+sum(rate(bozor_http_requests_total[1m]))
+sum(rate(bozor_http_errors_total[1m]))
+(sum(rate(bozor_http_errors_total[1m])) or vector(0)) / sum(rate(bozor_http_requests_total[1m]))
+histogram_quantile(0.50, sum by (le) (rate(bozor_http_request_duration_seconds_bucket{route="GET /delay",status="204"}[1m])))
+histogram_quantile(0.99, sum by (le) (rate(bozor_http_request_duration_seconds_bucket{route="GET /delay",status="204"}[1m])))
+count({__name__=~"bozor_http_.*",route=~".*products.*"})
+process_resident_memory_bytes

@@ -1,0 +1,67 @@
+# HELP bozor_http_errors_total Completed HTTP requests with a 5xx status.
+# TYPE bozor_http_errors_total counter
+bozor_http_errors_total{route="GET /notification-preview"} 72
+# HELP bozor_http_request_duration_seconds Completed HTTP request duration in seconds.
+# TYPE bozor_http_request_duration_seconds histogram
+bozor_http_request_duration_seconds_bucket{route="GET /delay",status="204",le="0.015"} 0
+bozor_http_request_duration_seconds_bucket{route="GET /delay",status="204",le="0.025"} 2340
+bozor_http_request_duration_seconds_bucket{route="GET /delay",status="204",le="0.075"} 2340
+bozor_http_request_duration_seconds_bucket{route="GET /delay",status="204",le="0.085"} 2600
+bozor_http_request_duration_seconds_bucket{route="GET /delay",status="204",le="0.1"} 2600
+bozor_http_request_duration_seconds_bucket{route="GET /delay",status="204",le="0.25"} 2600
+bozor_http_request_duration_seconds_bucket{route="GET /delay",status="204",le="1"} 2600
+bozor_http_request_duration_seconds_bucket{route="GET /delay",status="204",le="+Inf"} 2600
+bozor_http_request_duration_seconds_sum{route="GET /delay",status="204"} 68.13058395600021
+bozor_http_request_duration_seconds_count{route="GET /delay",status="204"} 2600
+bozor_http_request_duration_seconds_bucket{route="GET /notification-preview",status="204",le="0.015"} 0
+bozor_http_request_duration_seconds_bucket{route="GET /notification-preview",status="204",le="0.025"} 0
+bozor_http_request_duration_seconds_bucket{route="GET /notification-preview",status="204",le="0.075"} 0
+bozor_http_request_duration_seconds_bucket{route="GET /notification-preview",status="204",le="0.085"} 8
+bozor_http_request_duration_seconds_bucket{route="GET /notification-preview",status="204",le="0.1"} 8
+bozor_http_request_duration_seconds_bucket{route="GET /notification-preview",status="204",le="0.25"} 8
+bozor_http_request_duration_seconds_bucket{route="GET /notification-preview",status="204",le="1"} 8
+bozor_http_request_duration_seconds_bucket{route="GET /notification-preview",status="204",le="+Inf"} 8
+bozor_http_request_duration_seconds_sum{route="GET /notification-preview",status="204"} 0.642524628
+bozor_http_request_duration_seconds_count{route="GET /notification-preview",status="204"} 8
+bozor_http_request_duration_seconds_bucket{route="GET /notification-preview",status="503",le="0.015"} 72
+bozor_http_request_duration_seconds_bucket{route="GET /notification-preview",status="503",le="0.025"} 72
+bozor_http_request_duration_seconds_bucket{route="GET /notification-preview",status="503",le="0.075"} 72
+bozor_http_request_duration_seconds_bucket{route="GET /notification-preview",status="503",le="0.085"} 72
+bozor_http_request_duration_seconds_bucket{route="GET /notification-preview",status="503",le="0.1"} 72
+bozor_http_request_duration_seconds_bucket{route="GET /notification-preview",status="503",le="0.25"} 72
+bozor_http_request_duration_seconds_bucket{route="GET /notification-preview",status="503",le="1"} 72
+bozor_http_request_duration_seconds_bucket{route="GET /notification-preview",status="503",le="+Inf"} 72
+bozor_http_request_duration_seconds_sum{route="GET /notification-preview",status="503"} 0.00044123000000000014
+bozor_http_request_duration_seconds_count{route="GET /notification-preview",status="503"} 72
+# HELP bozor_http_requests_total Completed HTTP requests.
+# TYPE bozor_http_requests_total counter
+bozor_http_requests_total{route="GET /delay",status="204"} 2600
+bozor_http_requests_total{route="GET /notification-preview",status="204"} 8
+bozor_http_requests_total{route="GET /notification-preview",status="503"} 72
+# HELP process_cpu_seconds_total Total user and system CPU time spent in seconds.
+# TYPE process_cpu_seconds_total counter
+process_cpu_seconds_total 1.21
+# HELP process_max_fds Maximum number of open file descriptors.
+# TYPE process_max_fds gauge
+process_max_fds 524288
+# HELP process_network_receive_bytes_total Number of bytes received by the process over the network.
+# TYPE process_network_receive_bytes_total counter
+process_network_receive_bytes_total 1.587489905e+09
+# HELP process_network_transmit_bytes_total Number of bytes sent by the process over the network.
+# TYPE process_network_transmit_bytes_total counter
+process_network_transmit_bytes_total 1.822164286e+09
+# HELP process_open_fds Number of open file descriptors.
+# TYPE process_open_fds gauge
+process_open_fds 9
+# HELP process_resident_memory_bytes Resident memory size in bytes.
+# TYPE process_resident_memory_bytes gauge
+process_resident_memory_bytes 1.7833984e+07
+# HELP process_start_time_seconds Start time of the process since unix epoch in seconds.
+# TYPE process_start_time_seconds gauge
+process_start_time_seconds 1.79629363783e+09
+# HELP process_virtual_memory_bytes Virtual memory size in bytes.
+# TYPE process_virtual_memory_bytes gauge
+process_virtual_memory_bytes 1.367945216e+09
+# HELP process_virtual_memory_max_bytes Maximum amount of virtual memory available in bytes.
+# TYPE process_virtual_memory_max_bytes gauge
+process_virtual_memory_max_bytes 1.8446744073709552e+19

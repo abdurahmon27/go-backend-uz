@@ -1,0 +1,37 @@
+?   	github.com/abdurahmon27/bozor	[no test files]
+ok  	github.com/abdurahmon27/bozor/cmd/api	8.519s
+?   	github.com/abdurahmon27/bozor/cmd/bosim	[no test files]
+?   	github.com/abdurahmon27/bozor/cmd/bosimlab	[no test files]
+?   	github.com/abdurahmon27/bozor/cmd/dualwrite	[no test files]
+?   	github.com/abdurahmon27/bozor/cmd/metrikalab	[no test files]
+?   	github.com/abdurahmon27/bozor/cmd/olchov	[no test files]
+?   	github.com/abdurahmon27/bozor/cmd/qaytakod	[no test files]
+?   	github.com/abdurahmon27/bozor/cmd/relay	[no test files]
+?   	github.com/abdurahmon27/bozor/cmd/sms	[no test files]
+ok  	github.com/abdurahmon27/bozor/cmd/tekshir	0.402s
+?   	github.com/abdurahmon27/bozor/cmd/tolov	[no test files]
+ok  	github.com/abdurahmon27/bozor/cmd/worker	0.303s
+?   	github.com/abdurahmon27/bozor/cmd/xatolar	[no test files]
+ok  	github.com/abdurahmon27/bozor/cmd/yetkazish	0.374s
+?   	github.com/abdurahmon27/bozor/cmd/yuk	[no test files]
+ok  	github.com/abdurahmon27/bozor/internal/admission	0.013s
+ok  	github.com/abdurahmon27/bozor/internal/cursor	0.005s
+ok  	github.com/abdurahmon27/bozor/internal/events	0.005s
+ok  	github.com/abdurahmon27/bozor/internal/idem	0.546s
+ok  	github.com/abdurahmon27/bozor/internal/jobs	1.756s
+--- FAIL: TestUnmatchedRouteTask (0.00s)
+    metrics_test.go:16: topilmagan yoʻllar route=unmatched boʻlishi kerak; /yoq/1 uchun "/yoq/1" chiqdi
+    metrics_test.go:16: topilmagan yoʻllar route=unmatched boʻlishi kerak; /yoq/2 uchun "/yoq/2" chiqdi
+    metrics_test.go:16: topilmagan yoʻllar route=unmatched boʻlishi kerak; /yoq/user-99 uchun "/yoq/user-99" chiqdi
+FAIL
+FAIL	github.com/abdurahmon27/bozor/internal/metrics	0.011s
+ok  	github.com/abdurahmon27/bozor/internal/notice	0.028s
+ok  	github.com/abdurahmon27/bozor/internal/outbox	1.187s
+ok  	github.com/abdurahmon27/bozor/internal/password	0.298s
+?   	github.com/abdurahmon27/bozor/internal/pgtest	[no test files]
+ok  	github.com/abdurahmon27/bozor/internal/retry	0.397s
+?   	github.com/abdurahmon27/bozor/internal/sms	[no test files]
+?   	github.com/abdurahmon27/bozor/internal/smsfake	[no test files]
+ok  	github.com/abdurahmon27/bozor/internal/store	1.701s
+ok  	github.com/abdurahmon27/bozor/internal/webhook	0.004s
+FAIL

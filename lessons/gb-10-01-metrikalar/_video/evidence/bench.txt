@@ -1,0 +1,26 @@
+goos: linux
+goarch: amd64
+pkg: github.com/abdurahmon27/bozor/internal/metrics
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkRequest/plain         	 3843333	       107.1 ns/op	       0 B/op	       0 allocs/op
+BenchmarkRequest/plain         	 3316435	       110.9 ns/op	       0 B/op	       0 allocs/op
+BenchmarkRequest/plain         	 2957692	       128.3 ns/op	       0 B/op	       0 allocs/op
+BenchmarkRequest/plain         	 2736448	       130.6 ns/op	       0 B/op	       0 allocs/op
+BenchmarkRequest/plain         	 2735823	       134.1 ns/op	       0 B/op	       0 allocs/op
+BenchmarkRequest/plain         	 2636760	       139.5 ns/op	       0 B/op	       0 allocs/op
+BenchmarkRequest/plain         	 2612086	       140.6 ns/op	       0 B/op	       0 allocs/op
+BenchmarkRequest/plain         	 2592613	       140.0 ns/op	       0 B/op	       0 allocs/op
+BenchmarkRequest/plain         	 2576456	       140.4 ns/op	       0 B/op	       0 allocs/op
+BenchmarkRequest/plain         	 2582814	       139.6 ns/op	       0 B/op	       0 allocs/op
+BenchmarkRequest/metrics       	  453566	       778.3 ns/op	      27 B/op	       2 allocs/op
+BenchmarkRequest/metrics       	  842720	       406.7 ns/op	      27 B/op	       2 allocs/op
+BenchmarkRequest/metrics       	  965704	       391.0 ns/op	      27 B/op	       2 allocs/op
+BenchmarkRequest/metrics       	  938883	       387.5 ns/op	      27 B/op	       2 allocs/op
+BenchmarkRequest/metrics       	  937856	       401.4 ns/op	      27 B/op	       2 allocs/op
+BenchmarkRequest/metrics       	  922053	       411.3 ns/op	      27 B/op	       2 allocs/op
+BenchmarkRequest/metrics       	  946333	       407.7 ns/op	      27 B/op	       2 allocs/op
+BenchmarkRequest/metrics       	  907189	       430.4 ns/op	      27 B/op	       2 allocs/op
+BenchmarkRequest/metrics       	  914702	       419.7 ns/op	      27 B/op	       2 allocs/op
+BenchmarkRequest/metrics       	  893556	       422.2 ns/op	      27 B/op	       2 allocs/op
+PASS
+ok  	github.com/abdurahmon27/bozor/internal/metrics	7.448s

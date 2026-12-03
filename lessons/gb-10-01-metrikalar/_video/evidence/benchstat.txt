@@ -1,0 +1,23 @@
+goos: linux
+goarch: amd64
+pkg: github.com/abdurahmon27/bozor/internal/metrics
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+                │ _video/evidence/bench.txt │
+                │          sec/op           │
+Request/plain                  136.8n ± 19%
+Request/metrics                409.5n ±  5%
+geomean                        236.7n
+
+                │ _video/evidence/bench.txt │
+                │           B/op            │
+Request/plain                  0.000 ± 0%
+Request/metrics                27.00 ± 0%
+geomean                                   ¹
+¹ summaries must be >0 to compute geomean
+
+                │ _video/evidence/bench.txt │
+                │         allocs/op         │
+Request/plain                  0.000 ± 0%
+Request/metrics                2.000 ± 0%
+geomean                                   ¹
+¹ summaries must be >0 to compute geomean

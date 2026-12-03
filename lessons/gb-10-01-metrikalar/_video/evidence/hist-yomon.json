@@ -1,0 +1,18 @@
+{
+  "mode": "yomon",
+  "requests": 2600,
+  "load_rps": 40,
+  "load_seconds": 65,
+  "client_p50_ms": 20.72323399988818,
+  "client_p99_ms": 81.60514199880708,
+  "p50_ms": 500.49999999999994,
+  "p99_ms": 990.01,
+  "queries": {
+    "p50": "histogram_quantile(0.5, sum by (le) (rate(bozor_http_request_duration_seconds_bucket{route=\"GET /delay\",status=\"204\"}[1m])))",
+    "p99": "histogram_quantile(0.99, sum by (le) (rate(bozor_http_request_duration_seconds_bucket{route=\"GET /delay\",status=\"204\"}[1m])))"
+  },
+  "preview_503": 72,
+  "errors": 72.0,
+  "preview_requests": 80.0,
+  "requests_per_second": 37.35593220338983
+}

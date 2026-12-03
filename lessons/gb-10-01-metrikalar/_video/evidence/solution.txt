@@ -1,0 +1,31 @@
+?   	github.com/abdurahmon27/bozor	[no test files]
+ok  	github.com/abdurahmon27/bozor/cmd/api	7.557s
+?   	github.com/abdurahmon27/bozor/cmd/bosim	[no test files]
+?   	github.com/abdurahmon27/bozor/cmd/bosimlab	[no test files]
+?   	github.com/abdurahmon27/bozor/cmd/dualwrite	[no test files]
+?   	github.com/abdurahmon27/bozor/cmd/metrikalab	[no test files]
+?   	github.com/abdurahmon27/bozor/cmd/olchov	[no test files]
+?   	github.com/abdurahmon27/bozor/cmd/qaytakod	[no test files]
+?   	github.com/abdurahmon27/bozor/cmd/relay	[no test files]
+?   	github.com/abdurahmon27/bozor/cmd/sms	[no test files]
+ok  	github.com/abdurahmon27/bozor/cmd/tekshir	0.613s
+?   	github.com/abdurahmon27/bozor/cmd/tolov	[no test files]
+ok  	github.com/abdurahmon27/bozor/cmd/worker	0.225s
+?   	github.com/abdurahmon27/bozor/cmd/xatolar	[no test files]
+ok  	github.com/abdurahmon27/bozor/cmd/yetkazish	0.598s
+?   	github.com/abdurahmon27/bozor/cmd/yuk	[no test files]
+ok  	github.com/abdurahmon27/bozor/internal/admission	0.013s
+ok  	github.com/abdurahmon27/bozor/internal/cursor	0.007s
+ok  	github.com/abdurahmon27/bozor/internal/events	0.009s
+ok  	github.com/abdurahmon27/bozor/internal/idem	0.888s
+ok  	github.com/abdurahmon27/bozor/internal/jobs	2.916s
+ok  	github.com/abdurahmon27/bozor/internal/metrics	0.011s
+ok  	github.com/abdurahmon27/bozor/internal/notice	0.028s
+ok  	github.com/abdurahmon27/bozor/internal/outbox	2.125s
+ok  	github.com/abdurahmon27/bozor/internal/password	0.411s
+?   	github.com/abdurahmon27/bozor/internal/pgtest	[no test files]
+ok  	github.com/abdurahmon27/bozor/internal/retry	0.404s
+?   	github.com/abdurahmon27/bozor/internal/sms	[no test files]
+?   	github.com/abdurahmon27/bozor/internal/smsfake	[no test files]
+ok  	github.com/abdurahmon27/bozor/internal/store	3.089s
+ok  	github.com/abdurahmon27/bozor/internal/webhook	0.004s
