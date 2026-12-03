@@ -248,7 +248,7 @@ func TestVazifaRemoveDuplicatesStress(t *testing.T) {
 		func(s []int) string { return fmt.Sprint(removeDuplicatesOracle(s)) })
 }
 
-// Joyida: yangi slice ochilmasin. testing.AllocsPerRun ajratishlar sonini sanaydi — vaqt emas,
+// Joyida: yangi slice ochilmasin. testing.AllocsPerRun bir chaqiruvga oʻrtacha ajratishlarni sanaydi — vaqt emas,
 // sanoq, shuning uchun deterministik.
 func TestVazifaRemoveDuplicatesJoyida(t *testing.T) {
 	nums := make([]int, 1000)

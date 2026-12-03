@@ -20,7 +20,7 @@ pointer (`*T`) emas.
 
 **Bitta gʻoya:** saralangan slice'da ikki uchdagi qiymatlarni solishtirish qaysi uch javobda **boʻla olmasligini**
 aytadi: yigʻindi kichik boʻlsa, chapdagi son eng katta qolgan son bilan ham yetmaydi; katta boʻlsa, oʻngdagi son eng
-kichik qolgan son bilan ham oshadi. Har qadam bitta elementni tashlaydi — koʻpi bilan n − 1 qadam.
+kichik qolgan son bilan ham oshadi. Teng boʻlmasa, bitta elementni tashlaydi; tenglikda javob qaytadi — koʻpi bilan n − 1 qadam.
 
 ## Masalalar (oʻz soʻzlarimiz bilan)
 
@@ -42,7 +42,8 @@ kichik qolgan son bilan ham oshadi. Har qadam bitta elementni tashlaydi — koʻ
 (`o` + `ʻ`, U+02BB, GB-2.10). `unicode.IsLetter('ʻ')` — `true` (U+02BB Unicode'da «modifier letter», toifa Lm), shuning
 uchun rune darajasidagi `isPalindrome("koʻk")` — `false`: oynada `o` `ʻ` bilan solishtiriladi. `isPalindromeUz` avval
 `cleanLetters` bilan `oʻ` → `ў`, `gʻ` → `ғ` (oʻzbek kirill yozuvidagi bittadan rune'li harflar, U+045E va U+0493)
-qiladi; ikki indeksli `mirror` oʻzgarmaydi. **Chegara:** `sh`, `ch`, `ng` ham alifboda bitta harf, bu kengaytma ularni
+qiladi; ikki indeksli `mirror` oʻzgarmaydi. Yigʻish faqat U+02BB bilan, tozalangan oxirgi element ustida ishlaydi:
+probel yoki tinish belgisi olib tashlansa, avval ajratilgan belgilar ham tutashishi mumkin. **Chegara:** `sh`, `ch`, `ng` ham alifboda bitta harf, bu kengaytma ularni
 hal qilmaydi: harflar sifatida `sh·o·sh` palindrom boʻlardi, kod esa `false` beradi. `oʻ` ni `o'` (ASCII apostrof) yoki
 `o‘` (U+2018) bilan yozilsa, `cleanRunes` bu belgini **tashlab yuboradi** (u harf ham, raqam ham emas): `"o'o"` → `oo` →
 `true`, `"oʻo"` → `false` — bir soʻz apostrofga qarab ikki xil javob oladi (testda shu xatti-harakat yozib qoʻyilgan).
@@ -74,7 +75,7 @@ Shu qatorlar [`JADVAL.md`](JADVAL.md)'da: DSA-A.07 dan boshlangan umumiy jadvaln
 | `palindrome.go` | 125: `cleanRunes` (`unicode.IsLetter/IsDigit/ToLower`), `mirror` (ikki indeks), `isPalindrome`; kengaytma: `joined`, `cleanLetters`, `isPalindromeUz`; oracle'lar `isPalindromeRev`, `isPalindromeUzRev` (teskari nusxa) |
 | `twosum.go` | 167: `twoSum` (ikki indeks, javob 1 dan); `twoSumMap` (DSA-A.02 dagi map versiyasi, oʻlchov uchun) |
 | `threesum.go` | 15: `threeSumBrute` (oracle, uchta `for`, `[3]int` kalitli map), `threeSum` (saralash + ikki indeks, takrorsiz) |
-| `kirish.go` | oʻlchov kirishlari: `oddNums` (toq sonlar — javobsiz, eng yomon holat), `pairAtEnd` (juft eng oxirida) |
+| `kirish.go` | oʻlchov kirishlari: `oddNums` (toq sonlar — javobsiz, natija yozish xarajatisiz), `pairAtEnd` (juft eng oxirida) |
 | `main.go` | `go run . brute\|pointers <n0>` — 3Sum doubling jadvali (`bigo.Doubling`) |
 | `bigo/`, `stress/` | DSA-A.03 dagi harness va DSA-A.07 dagi `stress.Check` (nusxa) |
 | `dedup.go` | **vazifa** (LeetCode 26): hozir `len(nums)` qaytaradi |
@@ -145,6 +146,8 @@ $ taskset -c 6 go run . pointers 256
 Videodagi grafik va jadval esa `olchov.sh` dan: u shu `main.go`ni bir marta `go build` qilib, binary'ni 10 aylanishda
 `taskset -c 6` bilan ishga tushiradi (`-count 1` × 10, navbat bilan — bir martada `-count 10` emas, chunki fon yuklamasi
 hamma variantga teng tushsin); grafikdagi har nuqta — 10 ta oʻlchov medianasi (`bash natija/median.sh`).
+n = 4096 … 16 384 asl 3Sum chegarasidan tashqarida, faqat oʻlchov uchun. Javobsiz kirish eng koʻp ishni
+isbotlamaydi: takrorlarni oʻtkazish ishni kamaytirishi mumkin.
 
 Postgres (Chuqurroq; `cd _video/pg && docker compose up -d --wait && docker compose exec -T db psql -q -f /lab/bozor.sql`):
 
@@ -163,10 +166,11 @@ SET
 (6 rows)
 ```
 
-`merge.sql` shu sessiyada Hash Join va Nested Loop'ni oʻchiradi (`SET enable_hashjoin = off`, `SET enable_nestloop =
-off`) — faqat uchinchi usulni koʻrish uchun; ishda bunday qilinmaydi. Oddiy holatda shu soʻrovga reja tuzuvchi Hash
+`merge.sql` shu sessiyada Hash Join'ni oʻchiradi, Nested Loop tanlashni cheklaydi (`SET enable_hashjoin = off`,
+`SET enable_nestloop = off`) — faqat uchinchi usulni koʻrish uchun; ishda bunday qilinmaydi. Oddiy holatda shu soʻrovga reja tuzuvchi Hash
 Join tanlaydi (DSA-A.02). Merge Join ikki tomonni kalit boʻyicha saralangan tartibda oladi (`orders` — birlamchi kalit
-indeksidan, `order_items` — `Sort`) va ikkalasini parallel yurib, mos qatorlarni birlashtiradi. `EXPLAIN` va indekslar —
+indeksidan, `order_items` — `Sort`) va ikkalasini parallel yurib, barcha mos juftlarni chiqaradi, takror kalitlarda ham.
+Oddiy `EXPLAIN` JOINʼni bajarmay, rejasini koʻrsatadi. `EXPLAIN` va indekslar —
 GB-11.06. Toʻxtatish: `docker compose down -v`.
 
 ## Oʻlchovlar
@@ -174,7 +178,7 @@ GB-11.06. Toʻxtatish: `docker compose down -v`.
 Hammasi `bash olchov.sh 6` (10 aylanish; har aylanishda doubling × 2, `TwoSum`, `Chegara` bir martadan),
 2026-12-01 14:49–14:56, `natija/muhit.txt`: loadavg oldin 5,4, aylanishlarda 4,1–5,0, keyin 4,9; render navbati `active`.
 
-| daʼvo | fayl | natija (10 oʻlchov medianasi ± benchstat tarqalishi) |
+| daʼvo | fayl | natija (10 oʻlchov medianasi ± 95% ishonch oraligʻi) |
 |---|---|---|
 | 3Sum, n = 3000, javobsiz: uchta for vs saralash + 2 indeks | `benchstat-chegara.txt` | 8832,8 ms ± 4 % vs 12,71 ms ± 7 % (p = 0,000); juft nisbat 678 … 729× |
 | brute: n×2 → ×8 (n³) | `doubling.txt` (`bash natija/median.sh`) | nisbatlar 7,57 (n = 64) … 8,22; n = 128 … 2048 da 8,00 … 8,22 |

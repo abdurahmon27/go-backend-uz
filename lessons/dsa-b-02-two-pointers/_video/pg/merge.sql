@@ -1,6 +1,6 @@
 -- DSA-B.02, Chuqurroq: Postgres JOIN'ni uch usulda bajara oladi: Nested Loop, Hash Join (DSA-A.02) va Merge Join.
--- Uchinchisini koʻrish uchun shu sessiyada qolgan ikkitasini oʻchiramiz (faqat laboratoriya uchun; ishda bunday qilinmaydi).
--- EXPLAIN — GB-11.06.
+-- Shu sessiyada Hash Join oʻchadi, Nested Loop tanlash cheklanadi (faqat laboratoriya uchun).
+-- EXPLAIN JOINʼni bajarmay, rejasini koʻrsatadi — GB-11.06.
 SET enable_hashjoin = off;
 SET enable_nestloop = off;
 EXPLAIN (COSTS OFF)

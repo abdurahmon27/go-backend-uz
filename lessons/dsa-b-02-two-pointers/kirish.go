@@ -8,8 +8,8 @@ import (
 // Oʻlchov kirishlari (bench_test.go va go run . uchun). Seed qatʼiy: bir xil n — bir xil kirish.
 
 // oddNums n ta toq son beradi, −99 999 … 99 999 oraligʻida (asl masala: |x| ≤ 10⁵).
-// Uchta toq sonning yigʻindisi toq, demak hech qachon 0 emas: javob yoʻq, lekin ikkala
-// yechim ham oxirigacha ishlaydi — qidiruvning eng yomon holati, javob yozish vaqti aralashmaydi.
+// Uchta toq sonning yigʻindisi toq, demak 0 emas: javob yozish vaqti aralashmaydi.
+// Bu eng koʻp ish degani emas: takrorlarni oʻtkazish ishni kamaytirishi mumkin.
 func oddNums(n int) []int {
 	r := rand.New(rand.NewPCG(15, uint64(n)))
 	s := make([]int, n)

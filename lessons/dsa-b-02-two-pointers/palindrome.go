@@ -23,7 +23,7 @@ func cleanRunes(s string) []rune {
 	return r
 }
 
-// mirror — ikki koʻrsatkich: i chapdan, j oʻngdan, uchrashguncha ichkariga yuradi.
+// mirror — ikki koʻrsatkich: i chapdan, j oʻngdan, uchrashguncha yoki oʻtishguncha yuradi.
 func mirror(r []rune) bool {
 	for i, j := 0, len(r)-1; i < j; i, j = i+1, j-1 {
 		if r[i] != r[j] {

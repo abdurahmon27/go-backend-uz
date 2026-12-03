@@ -14,7 +14,7 @@ var versions = map[string]func([]int) [][]int{
 }
 
 // go run . brute 32 → n = 32 … 2048 uchun vaqt va nisbat jadvali (doubling, DSA-A.03).
-// Kirish: oddNums — javobsiz kirish, qidiruvning eng yomon holati.
+// Kirish: oddNums — javobsiz kirish, natija yozish xarajatisiz oʻlchov.
 func main() {
 	if len(os.Args) == 3 {
 		f, ok := versions[os.Args[1]]

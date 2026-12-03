@@ -39,7 +39,7 @@ go test .
 2. `stress.Check` (DSA-A.07) qatʼiy seed'li 2000 ta tasodifiy saralangan kirishda (`−3 … 3`, takrorlar koʻp) sizning
    javobingizni oracle bilan solishtiradi (oracle har yangi qiymatni yangi slice'ga qoʻshadi: toʻgʻriligi koʻrinib
    turadi, lekin joyida emas);
-3. **joyida**: `testing.AllocsPerRun` 1000 elementli slice'da `removeDuplicates` necha marta xotira ajratganini sanaydi,
+3. **joyida**: `testing.AllocsPerRun` 1000 elementli slice'da `removeDuplicates` bir chaqiruvga oʻrtacha nechta xotira ajratganini sanaydi,
    `0` boʻlishi kerak. Bu vaqt emas, sanoq: natija har safar bir xil.
 
 Vaqt oʻlchanmaydi. Hozir shunday yiqiladi:
