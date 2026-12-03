@@ -1,0 +1,39 @@
+closed-stall-1
+closed n=4613 503=0 errors=0
+p50=5.551 p99=7.077 ms
+p99.9=9.493 max=1503.855 ms
+open-stall-1
+open n=3200 503=0 errors=0
+p50=6.181 p99=1728.973 ms
+p99.9=1895.542 max=1988.429 ms
+closed-stall-2
+closed n=4622 503=0 errors=0
+p50=5.572 p99=6.554 ms
+p99.9=10.155 max=1506.353 ms
+open-stall-2
+open n=3200 503=0 errors=0
+p50=6.166 p99=1654.719 ms
+p99.9=1811.035 max=1837.091 ms
+closed-stall-3
+closed n=4618 503=0 errors=0
+p50=5.572 p99=6.379 ms
+p99.9=10.024 max=1505.844 ms
+open-stall-3
+open n=3200 503=0 errors=0
+p50=6.411 p99=1690.745 ms
+p99.9=1899.089 max=1936.515 ms
+baseline-a-1: n=3200 p99=8.841 ms 503=0
+baseline-a-2: n=3200 p99=7.103 ms 503=0
+baseline-a-3: n=3200 p99=7.066 ms 503=0
+baseline-b-1: n=3200 p99=7.366 ms 503=0
+baseline-b-2: n=3200 p99=7.341 ms 503=0
+baseline-b-3: n=3200 p99=7.608 ms 503=0
+closed-stall-1: n=4613 p99=7.077 ms 503=0
+closed-stall-2: n=4622 p99=6.554 ms 503=0
+closed-stall-3: n=4618 p99=6.379 ms 503=0
+open-shed-1: n=3200 p99=7.462 ms 503=605
+open-stall-1: n=3200 p99=1728.973 ms 503=0
+open-stall-2: n=3200 p99=1654.719 ms 503=0
+open-stall-3: n=3200 p99=1690.745 ms 503=0
+A p99: 7.066..8.841 ms
+B p99: 7.341..7.608 ms
