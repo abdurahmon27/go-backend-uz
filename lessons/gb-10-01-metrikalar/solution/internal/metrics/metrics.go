@@ -26,7 +26,7 @@ func New(buckets []float64) *Metrics {
 		Name: "bozor_http_requests_total", Help: "Completed HTTP requests.",
 	}, []string{"route", "status"})
 	m.Errors = prometheus.NewCounterVec(prometheus.CounterOpts{
-		Name: "bozor_http_errors_total", Help: "Completed HTTP requests with a 5xx status.",
+		Name: "bozor_http_errors_total", Help: "Completed HTTP requests with status 500 or above.",
 	}, []string{"route"})
 	m.Duration = prometheus.NewHistogramVec(prometheus.HistogramOpts{
 		Name: "bozor_http_request_duration_seconds", Help: "Completed HTTP request duration in seconds.",
@@ -59,7 +59,7 @@ func (m *Metrics) Wrap(mux *http.ServeMux, next http.Handler) http.Handler {
 }
 
 // WrapRoute is used by the isolated lab to demonstrate the deliberately unsafe raw-path label.
-// Production calls Wrap. The metric covers handler time until return, not network delivery time.
+// Production calls Wrap. Duration includes handler and counter updates, excluding route lookup and client delivery.
 func (m *Metrics) WrapRoute(route func(*http.Request) string, next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		label := route(r)

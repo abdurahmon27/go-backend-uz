@@ -59,8 +59,8 @@ Bu dars tashqi serverga hech narsa joylamaydi.
 ## Aynan nima sanaladi?
 
 - `bozor_http_requests_total{route,status}`: tugagan handlerlar, muvaffaqiyat va xatolar birga.
-- `bozor_http_errors_total{route}`: tugagan handlerning `5xx` javobi, shu jumladan admission qaytargan `503`.
-- `bozor_http_request_duration_seconds{route,status}`: tashqi middleware boshlanganidan handler qaytgach yozib olinguncha vaqt (hisoblagichni yangilashning kichik qismi ham kiradi); tarmoq orqali mijozga yetib borish vaqti kirmaydi.
+- `bozor_http_errors_total{route}`: tugagan handlerning `500` va undan yuqori javobi, shu jumladan admission qaytargan `503`.
+- `bozor_http_request_duration_seconds{route,status}`: route qidiruvidan keyingi taymerdan handler va keyingi sanagich yangilanishlarigacha vaqt; tarmoq orqali mijozga yetib borish vaqti kirmaydi.
 
 `CounterVec` label birikmasi uchun alohida `Counter` yaratadi; `HistogramVec` ham shu usulda histogramlarni ajratadi.
 `WithLabelValues(...).Inc()` bittaga oshiradi, `Observe(seconds)` vaqtni yozadi. `promhttp.HandlerFor` —
@@ -205,8 +205,8 @@ Skript ichida `GOMAXPROCS=1 taskset -c 2 go test ./internal/metrics -run '^$' -b
 `-benchmem -count=10 -benchtime=300ms` ishlatiladi. `-run '^$'` vazifa testini benchmarkdan ajratadi;
 yakuniy vazifa tekshiruvi esa uni oʻtkazib yubormaydi. Ikkala handler bir xil oldindan yaratilgan request/writer bilan,
 yadro 2 da; metrika children qizdiriladi, `b.Loop` setup vaqtini hisoblamaydi. Routing lookup va writer xarajati ham instrumentatsiyaga kiradi.
-Benchstat medianlari 136.8 va 409.5 ns/op, farq 272.70 ns/soʻrov, 27 B va 2 allocation.
-Plain'dagi ±19%, metrics'dagi ±5% interval: bu shared mashina; undan universal overhead foizi yoki throughput vaʼdasi chiqarmang.
+Benchstat medianlari 136.8 va 409.5 ns/op, medianlar ayirmasi — taxminan 272.70 ns/soʻrov, 27 B va 2 allocation.
+Plain'dagi ±19%, metrics'dagi ±5% — mediananing 95% ishonch oraligʻi: bu shared mashina; undan universal overhead foizi yoki throughput vaʼdasi chiqarmang.
 Tarmoq, DB, parallel contention va scrape yoʻq. Xom takrorlar evidence/bench.txt ichida.
 
 ## Tozalash
@@ -233,7 +233,7 @@ Skriptlar boshqalar konteyneri, volume'i yoki jarayonini oʻchirmaydi. Port band
 
 ## Sogʻlom servis va davomiylik populyatsiyasi
 
-Errors child birinchi `5xx`gacha yoʻq boʻlishi mumkin. Shuning uchun umumiy xato tezligi:
+Errors child birinchi `500+`gacha yoʻq boʻlishi mumkin. Shuning uchun umumiy xato tezligi:
 
 ```promql
 sum(rate(bozor_http_errors_total[1m])) or vector(0)
