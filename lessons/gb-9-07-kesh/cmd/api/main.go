@@ -108,7 +108,7 @@ func run(args []string) error {
 	st := store.New(pool)
 	var cache catalog.Backend = catalog.NewMemory()
 	if addr := os.Getenv("REDIS_ADDR"); addr != "" {
-		client := redis.NewClient(&redis.Options{Addr: addr, MaxRetries: -1, DialTimeout: 100 * time.Millisecond, ReadTimeout: 100 * time.Millisecond, WriteTimeout: 100 * time.Millisecond})
+		client := redis.NewClient(&redis.Options{Addr: addr, ContextTimeoutEnabled: true, MaxRetries: -1, DialTimeout: 100 * time.Millisecond, ReadTimeout: 100 * time.Millisecond, WriteTimeout: 100 * time.Millisecond})
 		defer client.Close()
 		cache = catalog.Redis{Client: client, Prefix: "bozor:public:"}
 	}

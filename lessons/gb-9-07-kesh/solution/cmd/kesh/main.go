@@ -94,7 +94,7 @@ func run() error {
 		return err
 	}
 	st := store.New(pool)
-	client := redis.NewClient(&redis.Options{Addr: "127.0.0.1:6397", MaxRetries: -1, DialTimeout: 100 * time.Millisecond, ReadTimeout: 100 * time.Millisecond, WriteTimeout: 100 * time.Millisecond})
+	client := redis.NewClient(&redis.Options{Addr: "127.0.0.1:6397", ContextTimeoutEnabled: true, MaxRetries: -1, DialTimeout: 100 * time.Millisecond, ReadTimeout: 100 * time.Millisecond, WriteTimeout: 100 * time.Millisecond})
 	defer client.Close()
 	backend := catalog.Redis{Client: client, Prefix: schema + ":"}
 	defer backend.Del(context.Background(), catalog.Key(1))
@@ -219,7 +219,7 @@ func run() error {
 		m.Put(ctx, fmt.Sprintf("catalog:1:v%d", version), old, time.Now().Add(catalog.MaxAge))
 		check(pool.QueryRow(ctx, "SELECT cache_version FROM products WHERE id=$1", 1).Scan(&version))
 		_, hit := m.Get(ctx, fmt.Sprintf("catalog:1:v%d", version))
-		fmt.Printf("joriy versiya=%d eski kalit hit=%t\n", version, hit)
+		fmt.Printf("joriy versiya=%d joriy kalit hit=%t\n", version, hit)
 	default:
 		return fmt.Errorf("tajriba nomi notoʻgʻri")
 	}

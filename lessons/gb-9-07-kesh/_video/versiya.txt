@@ -1,1 +1,1 @@
-joriy versiya=2 eski kalit hit=false
+joriy versiya=2 joriy kalit hit=false

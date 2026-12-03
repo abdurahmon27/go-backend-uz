@@ -21,12 +21,13 @@ stock, buyurtma va shaxsiy maʼlumot keshlanmaydi. Xarid narxi va qoldiq tekshir
 Postgres transactionida. `Card{ID,Name,Price}`da `Stock` ham, session/egalik maydonlari ham yoʻq.
 Yangi `GET /catalog/{id}` Card qaytaradi. `GET /products` va `/products/{id}` yangi qoldiqni DBdan oladi.
 Admin himoyasi ichidagi `PATCH /admin/products/{id}/price` (`{"price":1200100}`) narxni yangilaydi;
+starterda uning invalidation chaqiruvi yoʻq — bu TASK.md vazifasi.
 `DELETE /admin/products/{id}` ham commitdan keyin invalidation qiladi. Yangi ID oldindan keshlanmaydi,
 miss va 404 keshlanmaydi. Checkout uchun keshlangan narx yuborilmaydi.
 
-`Memory` mutex ostidagi map, eng koʻpi 128 karta, har biri deadline bilan. Toʻlsa bittasini
-chiqaradi (LRU emas), fon goroutine yoʻq. U faqat bitta API jarayoni uchun: boshqa jarayonning
-mapini DEL qilolmaydi. `REDIS_ADDR` berilsa uning **oʻrniga** umumiy Redis backend ishlatiladi.
+`Memory` mutex ostidagi map, eng koʻpi 128 karta, har biri deadline bilan. Toʻlsa yangi kalitga joy
+ochadi; mavjud kalitni yangilash boshqasini chiqarmaydi (LRU emas), fon goroutine yoʻq.
+U faqat bitta API jarayoni uchun: boshqa jarayonning mapini DEL qilolmaydi. `REDIS_ADDR` berilsa uning **oʻrniga** umumiy Redis backend ishlatiladi.
 Ikki qatlam birga ishlatilmaydi. Compose APIga `redis:6379`, host binaryga `.env.example`dagi
 `127.0.0.1:6397` kerak. Redis 16 MB va `allkeys-lru` bilan cheklangan; u majburiy ombor emas.
 
@@ -65,14 +66,15 @@ DB=1200100 cache=1200000
 Kanal barrieri tartibni qatʼiy belgilaydi: reader eski SELECTni tugatadi → writer UPDATE commit va
 DEL qiladi → reader eski kartani PUT qiladi. Bu data race emas, amallar orasidagi consistency xatosi.
 Commitdan keyin DEL zarur, lekin barcha poygani yopmaydi. `until` yuklash **boshlangan** paytdan
-hisoblanadi, sekin fill muddatni yangidan boshlamaydi. Redis EX uchun qolgan soniyalar pastga yaxlitlanadi;
-1 soniyadan kam qolsa PUT yoʻq. TTL faqat keshlangan nusxa umrini cheklaydi, allaqachon ketayotgan javobni,
+hisoblanadi. Redis EX uchun qolgan soniyalar pastga yaxlitlanadi; 1 soniyadan kam qolsa PUT yoʻq.
+EX Redis SETni bajarganda boshlanadi: yuborish kechikishi tufayli bu 5 soniyalik byudjet,
+qatʼiy mutlaq chegara emas. TTL faqat keshlangan nusxa umrini cheklaydi, allaqachon ketayotgan javobni,
 network delay yoki jarayonning uzoq suspend boʻlishini cheklamaydi; mutlaq freshness kafolati emas.
 
 `go run ./cmd/kesh -tajriba versiya`:
 
 ```
-joriy versiya=2 eski kalit hit=false
+joriy versiya=2 joriy kalit hit=false
 ```
 
 Alternativ tajribada `cache_version` ustuni qoʻshiladi, `price` va versiya bitta UPDATE/commitda oshadi.
@@ -104,14 +106,15 @@ Ilovada `Redis.Get` baytni JSON Unmarshal bilan Cardga ochadi; `Redis.Put` Marsh
 `Invalidate` esa DEL. `Prefix` xizmat namespace'i, `catalog:v1:<id>` javob formatining versiyasi va ID.
 Bu yerda `v1` mahsulot yangilanish versiyasi emas; versiya tajribasidagi `v2` bilan aralashtirmang.
 Xato yoki buzilgan JSON miss: DBga fallback. Har Redis ishida 100 ms deadline va socket timeout bor,
-retry oʻchirilgan. DEL xatosi logga tushadi, allaqachon commit boʻlgan narx qaytarib olinmaydi.
+`ContextTimeoutEnabled: true` context deadlineni socket I/Oga ham qoʻllaydi; retry oʻchirilgan.
+DEL xatosi logga tushadi, allaqachon commit boʻlgan narx qaytarib olinmaydi.
 
 `go run ./cmd/kesh -tajriba olchov`:
 
 ```
-DB p50=0.422ms p99=21.183ms DB=800 xato=0
-map p50=0.084ms p99=1.247ms DB=1 xato=0
-Redis p50=0.253ms p99=10.417ms DB=1 xato=0
+DB p50=0.397ms p99=18.013ms DB=800 xato=0
+map p50=0.068ms p99=1.084ms DB=1 xato=0
+Redis p50=0.273ms p99=4.490ms DB=1 xato=0
 ```
 
 800 bir xil karta oʻqishi, 16 parallel closed-loop ishchi, sovuq application keshidan;
@@ -123,6 +126,7 @@ Timings client tomonda; p50/p99 nearest-rank percentillar, ms. DB ustuni aynan C
 chaqiruvlari, SQL migration/seed yoki boshqa paket soʻrovlari emas. 800 query → 1 query:
 shu workload isboti, universal latency va throughput vaʼdasi emas. Har variant davomida TTL tugamagan.
 Qayta yugurishda vaqtlar oʻzgaradi; `_video/olchov.txt` videodagi muzlatilgan haqiqiy natija.
+Bu vaqtlar ContextTimeoutEnabled yoqilgach qayta oʻlchandi (2026-12-03).
 
 `go run ./cmd/kesh -tajriba tolp`:
 

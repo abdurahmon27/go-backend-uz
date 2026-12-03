@@ -58,7 +58,7 @@ func TestChangePriceInvalidates(t *testing.T) {
 }
 func TestRedisBackend(t *testing.T) {
 	ctx := context.Background()
-	c := redis.NewClient(&redis.Options{Addr: "127.0.0.1:6397", MaxRetries: -1})
+	c := redis.NewClient(&redis.Options{Addr: "127.0.0.1:6397", ContextTimeoutEnabled: true, MaxRetries: -1})
 	defer c.Close()
 	if err := c.Ping(ctx).Err(); err != nil {
 		t.Fatalf("Redis yoʻq: avval docker compose up -d --wait db redis: %v", err)

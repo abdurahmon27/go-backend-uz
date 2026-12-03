@@ -93,7 +93,7 @@ func (r Redis) Put(ctx context.Context, key string, card store.Card, until time.
 	if err != nil {
 		return
 	}
-	// EX butun soniya oladi. Pastga yaxlitlash stale chegarani uzaytirmaydi.
+	// EX butun soniya oladi; muddat Redis SETni bajarganda boshlanadi.
 	seconds := int64(time.Until(until) / time.Second)
 	if seconds < 1 {
 		return

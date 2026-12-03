@@ -1,5 +1,5 @@
 ?   	github.com/abdurahmon27/bozor	[no test files]
-ok  	github.com/abdurahmon27/bozor/cmd/api	(cached)
+ok  	github.com/abdurahmon27/bozor/cmd/api	6.627s
 ?   	github.com/abdurahmon27/bozor/cmd/bosim	[no test files]
 ?   	github.com/abdurahmon27/bozor/cmd/dualwrite	[no test files]
 ?   	github.com/abdurahmon27/bozor/cmd/kesh	[no test files]
@@ -7,21 +7,21 @@ ok  	github.com/abdurahmon27/bozor/cmd/api	(cached)
 ?   	github.com/abdurahmon27/bozor/cmd/qaytakod	[no test files]
 ?   	github.com/abdurahmon27/bozor/cmd/relay	[no test files]
 ?   	github.com/abdurahmon27/bozor/cmd/sms	[no test files]
-ok  	github.com/abdurahmon27/bozor/cmd/tekshir	0.427s
+ok  	github.com/abdurahmon27/bozor/cmd/tekshir	0.604s
 ?   	github.com/abdurahmon27/bozor/cmd/tolov	[no test files]
-ok  	github.com/abdurahmon27/bozor/cmd/worker	0.258s
+ok  	github.com/abdurahmon27/bozor/cmd/worker	0.250s
 ?   	github.com/abdurahmon27/bozor/cmd/xatolar	[no test files]
-ok  	github.com/abdurahmon27/bozor/cmd/yetkazish	0.448s
-ok  	github.com/abdurahmon27/bozor/internal/catalog	(cached)
-ok  	github.com/abdurahmon27/bozor/internal/cursor	0.003s
-ok  	github.com/abdurahmon27/bozor/internal/events	0.004s
-ok  	github.com/abdurahmon27/bozor/internal/idem	0.630s
-ok  	github.com/abdurahmon27/bozor/internal/jobs	2.123s
-ok  	github.com/abdurahmon27/bozor/internal/outbox	1.438s
-ok  	github.com/abdurahmon27/bozor/internal/password	0.390s
+ok  	github.com/abdurahmon27/bozor/cmd/yetkazish	0.611s
+ok  	github.com/abdurahmon27/bozor/internal/catalog	0.609s
+ok  	github.com/abdurahmon27/bozor/internal/cursor	0.010s
+ok  	github.com/abdurahmon27/bozor/internal/events	0.008s
+ok  	github.com/abdurahmon27/bozor/internal/idem	0.948s
+ok  	github.com/abdurahmon27/bozor/internal/jobs	2.571s
+ok  	github.com/abdurahmon27/bozor/internal/outbox	1.939s
+ok  	github.com/abdurahmon27/bozor/internal/password	0.526s
 ?   	github.com/abdurahmon27/bozor/internal/pgtest	[no test files]
-ok  	github.com/abdurahmon27/bozor/internal/retry	0.408s
+ok  	github.com/abdurahmon27/bozor/internal/retry	0.417s
 ?   	github.com/abdurahmon27/bozor/internal/sms	[no test files]
 ?   	github.com/abdurahmon27/bozor/internal/smsfake	[no test files]
-ok  	github.com/abdurahmon27/bozor/internal/store	2.089s
-ok  	github.com/abdurahmon27/bozor/internal/webhook	0.005s
+ok  	github.com/abdurahmon27/bozor/internal/store	2.686s
+ok  	github.com/abdurahmon27/bozor/internal/webhook	0.004s
