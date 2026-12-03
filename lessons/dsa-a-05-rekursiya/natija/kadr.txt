@@ -1,0 +1,7 @@
+TEXT	main.fib(SB), ABIInternal, $24-8
+TEXT	main.powRec(SB), ABIInternal, $24-16
+TEXT	main.myPow(SB), ABIInternal, $24-16
+  pow.go:25		0x4c6600		493b6610		CMPQ SP, 0x10(R14)			
+  pow.go:25		0x4c660a		4883ec10		SUBQ $0x10, SP				
+  pow.go:29		0x4c6629		4883c0fe		ADDQ $-0x2, AX				
+  pow.go:29		0x4c662d		e8ceffffff		CALL main.powRec(SB)			

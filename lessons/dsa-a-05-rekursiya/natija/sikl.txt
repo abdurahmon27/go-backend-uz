@@ -1,0 +1,6 @@
+powLoop(x, 2147483647): 2147483647 koʻpaytirish, 4.355s
+hisoblagichsiz sikl: 2.492s (natija 1.84e+93)
+powLoop(x, 2147483647): 2147483647 koʻpaytirish, 4.318s
+hisoblagichsiz sikl: 2.349s (natija 1.84e+93)
+powLoop(x, 2147483647): 2147483647 koʻpaytirish, 4.339s
+hisoblagichsiz sikl: 2.318s (natija 1.84e+93)

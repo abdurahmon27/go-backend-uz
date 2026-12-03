@@ -1,0 +1,6 @@
+yangi goroutine: 2032 bayt (1000 tasining oʻrtachasi)
+ chuqurlik      stack   bayt/qavat
+     10000    256 KiB         26.2
+    100000      2 MiB         21.0
+   1000000     16 MiB         16.8
+  10000000    256 MiB         26.8

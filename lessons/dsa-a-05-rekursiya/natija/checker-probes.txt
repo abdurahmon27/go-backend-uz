@@ -1,0 +1,10 @@
+almashgan: tekshiruv_test.go:134: countGoodNumbers(3) = 80, 100 kutilgan
+ikki-marta: tekshiruv_test.go:145: n = 1000000: mulMod 84 martadan koʻp chaqirildi — yechim O(n). Daraja har qadamda yarmiga boʻlinsin: O(log n) koʻpaytirish (TASK.md)
+mulmodsiz: tekshiruv_test.go:150: n = 1000000: mulMod 0 marta chaqirildi, kamida 18 kutilgan — har koʻpaytirish mulMod orqali boʻlsin (TASK.md)
+off-by-one: tekshiruv_test.go:134: countGoodNumbers(2) = 100, 20 kutilgan
+raw-sikl-bitta: tekshiruv_test.go:150: n = 1000000: mulMod 1 marta chaqirildi, kamida 18 kutilgan — har koʻpaytirish mulMod orqali boʻlsin (TASK.md)
+raw-tez-bitta: tekshiruv_test.go:150: n = 1000000: mulMod 1 marta chaqirildi, kamida 18 kutilgan — har koʻpaytirish mulMod orqali boʻlsin (TASK.md)
+rek-n: tekshiruv_test.go:145: n = 1000000: mulMod 84 martadan koʻp chaqirildi — yechim O(n). Daraja har qadamda yarmiga boʻlinsin: O(log n) koʻpaytirish (TASK.md)
+sikl-starter: tekshiruv_test.go:145: n = 1000000: mulMod 84 martadan koʻp chaqirildi — yechim O(n). Daraja har qadamda yarmiga boʻlinsin: O(log n) koʻpaytirish (TASK.md)
+sikl-tez: ok  	dsa	0.015s
+toq-yoq: tekshiruv_test.go:134: countGoodNumbers(2) = 1, 20 kutilgan

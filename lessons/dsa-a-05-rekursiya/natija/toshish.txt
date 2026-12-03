@@ -1,0 +1,12 @@
+$ go run ./_video/toshish 
+runtime: goroutine stack exceeds 1000000000-byte limit
+runtime: sp=0x35e697d60390 stack=[0x35e697d60000, 0x35e6b7d60000]
+fatal error: stack overflow
+… (278 qator; 'recover:' qatorlari: 0)
+exit status 2
+$ go run ./_video/toshish kichik
+runtime: goroutine stack exceeds 1048576-byte limit
+runtime: sp=0x62b54ce0390 stack=[0x62b54ce0000, 0x62b54de0000]
+fatal error: stack overflow
+… (272 qator; 'recover:' qatorlari: 0)
+exit status 2

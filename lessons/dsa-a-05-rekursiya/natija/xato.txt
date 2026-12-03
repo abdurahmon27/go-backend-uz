@@ -1,0 +1,2 @@
+# dsa/_video/xato
+_video/xato/main.go:13:14: undefined: dfs

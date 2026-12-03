@@ -1,0 +1,17 @@
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+    │       sikl        │                  tez                  │
+    │      sec/op       │    sec/op     vs base                 │
+Pow   1908751.00n ± 10%   77.49n ± 41%  -100.00% (p=0.000 n=10)
+
+    │    sikl    │              tez               │
+    │    B/op    │    B/op     vs base            │
+Pow   0.000 ± 0%   0.000 ± 0%  ~ (p=1.000 n=10) ¹
+¹ all samples are equal
+
+    │    sikl    │              tez               │
+    │ allocs/op  │ allocs/op   vs base            │
+Pow   0.000 ± 0%   0.000 ± 0%  ~ (p=1.000 n=10) ¹
+¹ all samples are equal

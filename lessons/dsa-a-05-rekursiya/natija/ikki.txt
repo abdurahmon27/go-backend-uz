@@ -1,0 +1,2 @@
+n = 1000: 2023 koʻpaytirish
+n = 1000000: 2048575 koʻpaytirish

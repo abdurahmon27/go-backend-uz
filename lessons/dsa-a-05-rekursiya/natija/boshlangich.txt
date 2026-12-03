@@ -1,0 +1,3 @@
+boshida:                 starting-size     2048 bayt, yangi goroutine ~1966 bayt
+GC chuqur stack koʻrdi:  starting-size  4194304 bayt, yangi goroutine ~4192665 bayt
+yana bitta GC'dan keyin: starting-size     2048 bayt

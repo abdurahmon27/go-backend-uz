@@ -1,0 +1,15 @@
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+    │      oddiy       │                 memo                 │
+    │      sec/op      │    sec/op     vs base                │
+Fib   5376581.0n ± 16%   292.8n ± 56%  -99.99% (p=0.000 n=10)
+
+    │  oddiy   │             memo             │
+    │   B/op   │    B/op     vs base          │
+Fib   0.0 ± 0%   256.0 ± 0%  ? (p=0.000 n=10)
+
+    │   oddiy    │             memo             │
+    │ allocs/op  │ allocs/op   vs base          │
+Fib   0.000 ± 0%   1.000 ± 0%  ? (p=0.000 n=10)

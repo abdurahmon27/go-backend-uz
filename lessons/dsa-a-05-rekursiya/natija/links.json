@@ -1,0 +1,23 @@
+{
+ "fibonacci-number": {
+  "questionFrontendId": "509",
+  "title": "Fibonacci Number",
+  "isPaidOnly": false,
+  "golang": "func fib(n int) int {\n    \n}",
+  "checked": "2026-12-03, https://leetcode.com/graphql question(titleSlug), HTTP 200"
+ },
+ "powx-n": {
+  "questionFrontendId": "50",
+  "title": "Pow(x, n)",
+  "isPaidOnly": false,
+  "golang": "func myPow(x float64, n int) float64 {\n    \n}",
+  "checked": "2026-12-03, https://leetcode.com/graphql question(titleSlug), HTTP 200"
+ },
+ "count-good-numbers": {
+  "questionFrontendId": "1922",
+  "title": "Count Good Numbers",
+  "isPaidOnly": false,
+  "golang": "func countGoodNumbers(n int64) int {\n    \n}",
+  "checked": "2026-12-03, https://leetcode.com/graphql question(titleSlug), HTTP 200"
+ }
+}
