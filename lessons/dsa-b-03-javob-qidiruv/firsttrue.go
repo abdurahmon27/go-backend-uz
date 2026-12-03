@@ -10,7 +10,7 @@ var firstTrueCalls int
 // f oraliq boshida false, keyin true: false … false true … true.
 //
 // Invariant: f(i-1) == false, f(j) == true (f(-1) = false, f(n) = true deb olinadi).
-// Bu darsda n'ni shunday tanlaymiz: f(n) haqiqatan ham rost.
+// Javob qidirishda f(n) haqiqatan rost; TimeMap'da n — xayoliy chegara.
 func firstTrue(n int, f func(int) bool) int {
 	i, j := 0, n
 	for i < j {

@@ -48,8 +48,8 @@ Imzolar asl masaladagidek, parametr va receiver nomlari bizniki. Masala matni nu
 
 - Savol «**eng kichik** X, shunday ki … **ulguradi / yetadi**» (yoki «eng katta X, shunday ki … sigʻadi») va
   **monotonlik**: X yetsa, X+1 ham yetadi. Javob oraligʻi katta (875: `10⁹`, 2187: `10¹⁴`): birma-bir sinash
-  `javob × n` amal, binary search `log₂(javob) × n`.
-- Shart O(n) boʻlsa, butun yechim O(n log javob): 875 da `10⁴ × 30 ≈ 3·10⁵` amal.
+  `javob × n` partiyani koʻrish, binary search `log₂(javob) × n`.
+- Shart O(n) boʻlsa, butun yechim O(n log javob): 875 da `10⁴ × 30 ≈ 3·10⁵` partiyani koʻrish.
 - «t paytdagi qiymat», «oxirgi `≤ t`» → birinchi `> t` ni toping, javob `i-1` da.
 - Jadval: [`JADVAL.md`](JADVAL.md) (DSA-A.07 dan; bu dars qatorlari qoʻshildi).
 
@@ -87,7 +87,7 @@ Index boʻyicha qidiruvda (981 `Get`) `n = len(hist)`: bu yerda `f(n) = true` �
 | `koko.go` | 875: `canMove` (shart), `minEatingSpeed` |
 | `ship.go` | 1011: `canShip` (ochkoʻz yuklash), `shipWithinDays` |
 | `timemap.go` | 981: `TimeMap`, `Constructor`, `Set`, `Get` |
-| `oracle.go` | sekin versiyalar: `minEatingSpeedLinear`, `shipWithinDaysLinear`, `getLinear`, `minimumTimeLinear` (vazifa oracle'i) |
+| `oracle.go` | sekin versiyalar: `minEatingSpeedLinear`, `getLinear`, `minimumTimeLinear` (vazifa oracle'i) |
 | `vazifa.go` | **vazifa**: LeetCode 2187 `minimumTime`, hozir `0` qaytaradi ([`TASK.md`](TASK.md)) |
 | `main.go` | `go run .` — videodagi misollar |
 | `tekshiruv_test.go` | tekshiruv: misollar, chekka holatlar, `stress.Check` oracle bilan; vaqt yoʻq |
@@ -145,8 +145,8 @@ main.canMove(...)
 exit status 2
 ```
 
-- `_video/sanoq`: shart hamma joyda false (javob = `n`), shuning uchun `⌊log₂ n⌋` chaqiruv — DSA-A.06 dagi
-  `sanoq`dan (oxirgi son rost: `⌊log₂ n⌋ + 1`) bitta kam.
+- `_video/sanoq`: tekshirilgan barcha qiymatlarda shart false (javob = `n`): `⌊log₂(n+1)⌋` chaqiruv.
+  Koʻrsatilgan uch n uchun 9/19/29; umumiy yuqori chegara (`n > 0`) `⌊log₂ n⌋ + 1`.
 - `_video/nol`: javob 12 boʻlganda `firstTrue` `f(0)`ni soʻramaydi; `[3 2]`, 10 soatda javob 1, `firstTrue` `h = 0`ni
   ham soʻraydi va `canMove` `(p + 0 - 1) / 0` ni hisoblaydi.
 - `_video/shart`: narx aynan 20-daqiqada oʻzgargan. `>=` bilan birinchi rost — 20 ning oʻzi, `i-1` esa eski yozuv:
@@ -165,9 +165,9 @@ Kirish: `n` ta partiya, har birida `1 … m` quti (qatʼiy seed), eng kattasi ay
 
 Render navbati (`yt-queue`) ikkalasida `active` edi.
 
-| daʼvo | fayl | 1-oʻlchov (mediana ± medianing aniqligi) | 2-oʻlchov |
+| daʼvo | fayl | 1-oʻlchov (mediana ± 95% ishonch oraligʻi) | 2-oʻlchov |
 |---|---|---|---|
-| m×2 → birma-bir ×2 (O(n·javob); bu kirishda javob m bilan oʻsadi, hours = 2n), n = 1000 (8 KiB, L1) | `benchstat-kokom.txt`, `median.sh` | 1,87 … 2,04 | 1,88 … 2,09 |
+| m×2 → birma-bir ×2 (O(n·javob); bu kirishda javob m bilan oʻsadi, hours = 2n), n = 1000 (8000 bayt, L1) | `benchstat-kokom.txt`, `median.sh` | 1,87 … 2,04 | 1,88 … 2,09 |
 | m×2 → binary + bitta shart (O(n log m)), m = 2¹⁰ … 2³⁰ | `median.sh` + eng kichik kvadratlar (oʻrtacha; alohida qadamlar +1,5 … +3,8 µs) | +2,55 µs har ikki barobarda | +2,87 µs |
 | bitta `canMove`, n = 1000 (≈ `Hook/one` ÷ 10) | `benchstat-hammasi.txt` | 2,5 µs | 2,9 µs |
 | n×2 → binary ×2, m = 2²⁰ | `KokoN` | 1,98 … 2,02 | 1,93 … 2,07 |

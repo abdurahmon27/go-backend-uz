@@ -28,7 +28,7 @@ Asl masalada `1 ≤ len(time) ≤ 10⁵`, `1 ≤ time[i], totalTrips ≤ 10⁷` 
 ## Talab
 
 Videodagi qolip bilan: **javob boʻyicha binary search**, `minimumTime` ichida `firstTrue(n, f)` chaqirilsin
-(`firsttrue.go`dagi, DSA-A.06 vazifasining javobi; `sort.Search` ham boʻladi).
+(`firsttrue.go`dagi berilgan funksiya, DSA-A.06 vazifasining javobi).
 
 ## Tekshirish (shu papkada)
 
