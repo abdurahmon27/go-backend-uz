@@ -1,0 +1,44 @@
+2026-12-03 precision rerun: CGO_ENABLED=0 GOTOOLCHAIN=go1.27.4
+Compose project: gb907-precision-sol, free ports 15597/6397
+PostgreSQL 18.7, Redis 8.4.8
+12 logical CPUs; load 1/5/15 min: before 2.02/3.46/4.47; after 3.40/3.21/3.93
+
+go vet ./... (starter and solution): exit 0, no output
+gofmt -l .: exit 0, no output
+go test -count=1 ./... (starter): exit 1, only two intended invalidation failures
+go test -count=1 ./... (solution and solution-overlaid starter): exit 0
+
+All experiments, first complete run after ContextTimeoutEnabled fix:
+DEL yoq: DB=1200100 cache=1200000
+DEL bor: DB=1200100 cache=1200100
+SELECT eski -> COMMIT -> DEL -> SET eski
+DB=1200100 cache=1200000
+joriy versiya=2 joriy kalit hit=false
+singleflight=false DB=32
+singleflight=true DB=1
+DB p50=0.397ms p99=18.013ms DB=800 xato=0
+map p50=0.068ms p99=1.084ms DB=1 xato=0
+Redis p50=0.273ms p99=4.490ms DB=1 xato=0
+
+Preconnected deadline probe; CLIENT PAUSE 300 ALL on own Redis:
+ContextTimeoutEnabled=false context=20ms socket=100ms elapsed=100ms error=read tcp 127.0.0.1:44124->127.0.0.1:6397: i/o timeout
+ContextTimeoutEnabled=true context=20ms socket=100ms elapsed=20ms error=read tcp 127.0.0.1:44128->127.0.0.1:6397: i/o timeout
+
+Rapid bash _video/redis.sh:
+OK
+1200000
+1
+
+Own-project docker compose down -v:
+ Container gb907-precision-sol-redis-1 Stopping 
+ Container gb907-precision-sol-db-1 Stopping 
+ Container gb907-precision-sol-redis-1 Stopped 
+ Container gb907-precision-sol-redis-1 Removing 
+ Container gb907-precision-sol-redis-1 Removed 
+ Container gb907-precision-sol-db-1 Stopped 
+ Container gb907-precision-sol-db-1 Removing 
+ Container gb907-precision-sol-db-1 Removed 
+ Volume gb907-precision-sol_pgdata Removing 
+ Network gb907-precision-sol_default Removing 
+ Volume gb907-precision-sol_pgdata Removed 
+ Network gb907-precision-sol_default Removed 
