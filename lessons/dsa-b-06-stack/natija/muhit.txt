@@ -1,0 +1,43 @@
+2026-12-03T15:53:17+05:00
+go version go1.27.4 linux/amd64
+Model name:                              12th Gen Intel(R) Core(TM) i5-12450H
+CPU=0 sibling=0-1 GOMAXPROCS=1 CGO_ENABLED=0
+/home/haywan/go/bin/benchstat: go1.27.4
+	path	golang.org/x/perf/cmd/benchstat
+	mod	golang.org/x/perf	v0.0.0-20261117185222-4febdb082b2c	h1:eIwwPvTmcIzTN2qXPzVy5oOvSX7f6C8S4JG9nSRf+pI=
+	dep	github.com/aclements/go-moremath	v0.0.0-20210112150236-f10218a38794	h1:xlwdaKcTNVW4PtpQb8aKA4Pjy0CdJHEqvFbAnvR5m2g=
+	build	-buildmode=exe
+	build	-compiler=gc
+	build	DefaultGODEBUG=tracebacklabels=0,x509sslcertoverrideplatform=0
+	build	CGO_ENABLED=0
+	build	GOARCH=amd64
+	build	GOOS=linux
+	build	GOAMD64=v1
+queue=active
+load before: 4.43 3.56 4.08 2/1353 715369
+    PID PSR %CPU COMMAND
+ 680400   0  133 /home/haywan/Developer/haywan-yt/tts/.venv-anadil/bin/python /home/haywan/Developer/haywan-yt/tts/engine_anadil.py dsa-b-01 --scenes reja,masala,masala-49,tanish,guruh-run,arr-kod,arr242-kod,bench242-run,massiv-qachon,bashorat-49,bench49-run,swiss-kod,swiss-qidiruv,chuqur,chuqur-run,takror,takror-javob,vazifa-kod --seed 1987 --reference voice/shaxzod/ref.wav --prompt-text Tayyor formula berish yana endi man shu formulani ishlatgan holda endi mana vizualizatsam bu maʼqul shuni uchun diff degan narsa qilamiz
+   8423   9  3.4 /home/haywan/.cache/appimage-run/bf536ef6267736810c66ff283485dcd2461803bef7e3e9bc965478e4d1e9bf4e/t3code --require /home/haywan/.cache/appimage-run/bf536ef6267736810c66ff283485dcd2461803bef7e3e9bc965478e4d1e9bf4e/resources/app.asar/apps/desktop/dist-electron/compileCache.cjs /home/haywan/.cache/appimage-run/bf536ef6267736810c66ff283485dcd2461803bef7e3e9bc965478e4d1e9bf4e/resources/app.asar/apps/server/dist/bin.mjs --bootstrap-fd 3
+   8413   1  2.6 /home/haywan/.cache/appimage-run/bf536ef6267736810c66ff283485dcd2461803bef7e3e9bc965478e4d1e9bf4e/t3code --type=renderer --enable-crash-reporter=cc8b75e7-3665-4d12-9823-5404a4b70ced,no_channel --user-data-dir=/home/haywan/.config/t3code-v2 --standard-schemes=t3code,t3code-dev,t3code --secure-schemes=t3code --cors-schemes=t3code --fetch-schemes=t3code --streaming-schemes=t3code,t3code-dev,t3code --code-cache-schemes=t3code --app-path=/home/haywan/.cache/appimage-run/bf536ef6267736810c66ff283485dcd2461803bef7e3e9bc965478e4d1e9bf4e/resources/app.asar --enable-sandbox --no-sandbox --ozone-platform=x11 --lang=en-US --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=4 --launch-time-ticks=217459615 --shared-files=v8_context_snapshot_data:100 --field-trial-handle=3,i,227317227190579230,16461584646715196391,262144 --enable-features=PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=7,i,2883823567326993080,4597180267149101760,4 --trace-process-track-uuid=3190708990060038890
+   3750   4  2.0 /nix/store/jnyfsf2mp08d1xyz2m72ic2vz2kcx0sd-bash-5.3p9/bin/bash /nix/store/f2vl81wf5fnvps5944hixl85wjpnzisb-waybar-cava/bin/waybar-cava /nix/store/6d1xh3qi5ykw38mlk96zmpr5nppjjzgr-cava.conf /nix/store/hjja83ygvmy7wymk99qqml26s9x8zqgz-cava-mic.conf
+ 592637   3  1.9 /home/haywan/.local/bin/claude --output-format stream-json --verbose --input-format stream-json --thinking=adaptive --thinking-display=summarized --effort=high --model=claude-opus-5-5 --permission-prompt-tool=stdio --allowedTools=mcp__t3-code__* --tools=default --permission-mode=bypassPermissions --allow-dangerously-skip-permissions --include-partial-messages --add-dir=/home/haywan/Developer --add-dir=/home/haywan/.t3/userdata/attachments --session-id=0986b3d2-6b12-448d-9bc3-070fc5d05a40 --thinking-display summarized --settings {"fastMode":true,"showThinkingSummaries":true}
+    116   0  1.8 [kswapd0]
+   2714   8  1.6 waybar
+   8393   8  1.6 /home/haywan/.cache/appimage-run/bf536ef6267736810c66ff283485dcd2461803bef7e3e9bc965478e4d1e9bf4e/t3code --type=gpu-process --no-sandbox --ozone-platform=x11 --enable-crash-reporter=cc8b75e7-3665-4d12-9823-5404a4b70ced,no_channel --user-data-dir=/home/haywan/.config/t3code-v2 --gpu-preferences=YAAAAAAAAAAgAQAEAAAAAAAAAAAAAGAASAAAAAAAAAABAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAwAAAAAAAAAAEAAAAAAAAACAAAAAAAAAAMAAAAAQAAAAAAAAAAAAAACAAAAAAAAAAIAAAAAAAAAA== --shared-files --field-trial-handle=3,i,227317227190579230,16461584646715196391,262144 --enable-features=PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=7,i,2883823567326993080,4597180267149101760,4 --trace-process-track-uuid=3190708988185955192
+   1752   5  1.3 /nix/store/m22jsszgg4y25aj2sl3lw13q95v75yig-moby-29.8.1/libexec/docker/dockerd --config-file=/nix/store/xsmjnr78x237pybfixysbj6s36cxm7h1-daemon.json
+ 121577   5  1.3 /etc/profiles/per-user/haywan/bin/codex app-server -c thread_unload_delay_secs=0
+ 686909  10  1.0 /cmd/jaeger/jaeger-linux --config /etc/jaeger/config.yaml
+round 1 load 4.43 3.56 4.08 2/1353 715385
+round 2 load 4.48 3.58 4.09 2/1345 715531
+round 3 load 4.48 3.58 4.09 3/1359 715707
+round 4 load 4.28 3.55 4.08 2/1360 715875
+round 5 load 4.09 3.53 4.07 3/1358 716029
+round 6 load 4.09 3.53 4.07 2/1350 716212
+round 7 load 3.93 3.50 4.05 8/1363 716457
+round 8 load 3.77 3.48 4.04 2/1351 716671
+round 9 load 3.63 3.45 4.03 3/1355 716868
+round 10 load 3.63 3.45 4.03 5/1360 717067
+load after: 3.50 3.43 4.02 5/1346 717197
+queue after: active
+repeat before 2.85 2.80 3.61 3/1289 726799
+repeat after 3.91 3.10 3.67 4/1287 730715 queue active

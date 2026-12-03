@@ -1,0 +1,4 @@
+nil Push len: 0
+spare Push len: 0
+yashirin slot: 9
+pointer Push len: 1

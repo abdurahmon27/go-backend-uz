@@ -1,0 +1,47 @@
+$ gofmt -l .
+
+exit 0
+$ go vet ./...
+
+exit 0
+$ go test -run ^TestPriceSpan$ .
+--- FAIL: TestPriceSpan (0.00s)
+    tekshiruv_test.go:147: TASK.md: narxlar [700] uchun span [1] kutilgan, [0] qaytdi
+FAIL
+FAIL	dsa	0.002s
+FAIL
+exit 1
+$ go test ./...
+ok  	dsa	(cached)
+?   	dsa/bigo	[no test files]
+?   	dsa/stress	[no test files]
+exit 0
+$ go test ./...
+ok  	dsa	0.041s
+?   	dsa/bigo	[no test files]
+?   	dsa/stress	[no test files]
+exit 0
+$ go test -run ^$ -bench . -benchtime 100x ./...
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkDaily/n=128/impl=brute         	     100	      5811 ns/op	    1024 B/op	       1 allocs/op
+BenchmarkDaily/n=128/impl=stack         	     100	      1050 ns/op	    2048 B/op	       2 allocs/op
+BenchmarkDaily/n=256/impl=brute         	     100	     22166 ns/op	    2048 B/op	       1 allocs/op
+BenchmarkDaily/n=256/impl=stack         	     100	      1108 ns/op	    4096 B/op	       2 allocs/op
+BenchmarkDaily/n=512/impl=brute         	     100	     56931 ns/op	    4096 B/op	       1 allocs/op
+BenchmarkDaily/n=512/impl=stack         	     100	      1771 ns/op	    8192 B/op	       2 allocs/op
+BenchmarkDaily/n=1024/impl=brute        	     100	    140854 ns/op	    8192 B/op	       1 allocs/op
+BenchmarkDaily/n=1024/impl=stack        	     100	      2285 ns/op	   16384 B/op	       2 allocs/op
+BenchmarkDaily/n=2048/impl=brute        	     100	    537852 ns/op	   16384 B/op	       1 allocs/op
+BenchmarkDaily/n=2048/impl=stack        	     100	      5889 ns/op	   32768 B/op	       2 allocs/op
+BenchmarkDaily/n=4096/impl=brute        	     100	   2246027 ns/op	   32768 B/op	       1 allocs/op
+BenchmarkDaily/n=4096/impl=stack        	     100	      9972 ns/op	   65536 B/op	       2 allocs/op
+BenchmarkDaily/n=8192/impl=brute        	     100	   9507708 ns/op	   65536 B/op	       1 allocs/op
+BenchmarkDaily/n=8192/impl=stack        	     100	     19559 ns/op	  131072 B/op	       2 allocs/op
+PASS
+ok  	dsa	1.262s
+?   	dsa/bigo	[no test files]
+?   	dsa/stress	[no test files]
+exit 0

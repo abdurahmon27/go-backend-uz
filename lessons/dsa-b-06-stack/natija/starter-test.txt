@@ -1,0 +1,9 @@
+--- FAIL: TestPriceSpan (0.00s)
+    tekshiruv_test.go:147: TASK.md: narxlar [700] uchun span [1] kutilgan, [0] qaytdi
+--- FAIL: TestPriceSpanStress (0.00s)
+    tekshiruv_test.go:158: TASK.md: n=51 uchun span oracle bilan teng bo'lishi kerak
+--- FAIL: TestPriceSpanWork (0.00s)
+    tekshiruv_test.go:174: TASK.md: n=2048 uchun span oracle bilan teng bo'lishi kerak
+FAIL
+FAIL	dsa	0.026s
+FAIL

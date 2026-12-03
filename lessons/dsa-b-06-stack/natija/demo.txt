@@ -1,0 +1,4 @@
+qavs: true false
+min: 2
+min: 7
+kun: [1 2 1 0]

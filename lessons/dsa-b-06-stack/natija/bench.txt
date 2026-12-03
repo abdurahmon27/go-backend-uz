@@ -1,0 +1,240 @@
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkDaily/n=128/impl=brute         	   38864	      3114 ns/op	    1024 B/op	       1 allocs/op
+BenchmarkDaily/n=256/impl=brute         	   10000	     11372 ns/op	    2048 B/op	       1 allocs/op
+BenchmarkDaily/n=512/impl=brute         	    2904	     41662 ns/op	    4096 B/op	       1 allocs/op
+BenchmarkDaily/n=1024/impl=brute        	     763	    160981 ns/op	    8192 B/op	       1 allocs/op
+BenchmarkDaily/n=2048/impl=brute        	     190	    609155 ns/op	   16384 B/op	       1 allocs/op
+BenchmarkDaily/n=4096/impl=brute        	      55	   2160061 ns/op	   32768 B/op	       1 allocs/op
+BenchmarkDaily/n=8192/impl=brute        	      13	   8665814 ns/op	   65536 B/op	       1 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkDaily/n=128/impl=stack         	  331742	       351.9 ns/op	    2048 B/op	       2 allocs/op
+BenchmarkDaily/n=256/impl=stack         	  187075	       685.3 ns/op	    4096 B/op	       2 allocs/op
+BenchmarkDaily/n=512/impl=stack         	   93156	      1334 ns/op	    8192 B/op	       2 allocs/op
+BenchmarkDaily/n=1024/impl=stack        	   44061	      2742 ns/op	   16384 B/op	       2 allocs/op
+BenchmarkDaily/n=2048/impl=stack        	   27448	      4441 ns/op	   32768 B/op	       2 allocs/op
+BenchmarkDaily/n=4096/impl=stack        	   14053	      8502 ns/op	   65536 B/op	       2 allocs/op
+BenchmarkDaily/n=8192/impl=stack        	    7627	     15897 ns/op	  131072 B/op	       2 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkDaily/n=128/impl=stack         	  369333	       322.5 ns/op	    2048 B/op	       2 allocs/op
+BenchmarkDaily/n=256/impl=stack         	  198392	       609.6 ns/op	    4096 B/op	       2 allocs/op
+BenchmarkDaily/n=512/impl=stack         	  101121	      1207 ns/op	    8192 B/op	       2 allocs/op
+BenchmarkDaily/n=1024/impl=stack        	   51358	      2393 ns/op	   16384 B/op	       2 allocs/op
+BenchmarkDaily/n=2048/impl=stack        	   28054	      4207 ns/op	   32768 B/op	       2 allocs/op
+BenchmarkDaily/n=4096/impl=stack        	   15451	      7812 ns/op	   65536 B/op	       2 allocs/op
+BenchmarkDaily/n=8192/impl=stack        	    7704	     14912 ns/op	  131072 B/op	       2 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkDaily/n=128/impl=brute         	   36529	      3226 ns/op	    1024 B/op	       1 allocs/op
+BenchmarkDaily/n=256/impl=brute         	   10000	     11662 ns/op	    2048 B/op	       1 allocs/op
+BenchmarkDaily/n=512/impl=brute         	    2880	     42817 ns/op	    4096 B/op	       1 allocs/op
+BenchmarkDaily/n=1024/impl=brute        	     723	    162194 ns/op	    8192 B/op	       1 allocs/op
+BenchmarkDaily/n=2048/impl=brute        	     207	    560440 ns/op	   16384 B/op	       1 allocs/op
+BenchmarkDaily/n=4096/impl=brute        	      55	   2261553 ns/op	   32768 B/op	       1 allocs/op
+BenchmarkDaily/n=8192/impl=brute        	      13	   8712336 ns/op	   65536 B/op	       1 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkDaily/n=128/impl=brute         	   42324	      2824 ns/op	    1024 B/op	       1 allocs/op
+BenchmarkDaily/n=256/impl=brute         	   10000	     10632 ns/op	    2048 B/op	       1 allocs/op
+BenchmarkDaily/n=512/impl=brute         	    3229	     36998 ns/op	    4096 B/op	       1 allocs/op
+BenchmarkDaily/n=1024/impl=brute        	     890	    139469 ns/op	    8192 B/op	       1 allocs/op
+BenchmarkDaily/n=2048/impl=brute        	     218	    613743 ns/op	   16384 B/op	       1 allocs/op
+BenchmarkDaily/n=4096/impl=brute        	      52	   2205677 ns/op	   32768 B/op	       1 allocs/op
+BenchmarkDaily/n=8192/impl=brute        	      13	   8571473 ns/op	   65536 B/op	       1 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkDaily/n=128/impl=stack         	  420496	       304.9 ns/op	    2048 B/op	       2 allocs/op
+BenchmarkDaily/n=256/impl=stack         	  190045	       562.6 ns/op	    4096 B/op	       2 allocs/op
+BenchmarkDaily/n=512/impl=stack         	  113748	      1053 ns/op	    8192 B/op	       2 allocs/op
+BenchmarkDaily/n=1024/impl=stack        	   56000	      2151 ns/op	   16384 B/op	       2 allocs/op
+BenchmarkDaily/n=2048/impl=stack        	   31696	      3997 ns/op	   32768 B/op	       2 allocs/op
+BenchmarkDaily/n=4096/impl=stack        	   13482	      8741 ns/op	   65536 B/op	       2 allocs/op
+BenchmarkDaily/n=8192/impl=stack        	    7383	     15695 ns/op	  131072 B/op	       2 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkDaily/n=128/impl=stack         	  404877	       292.6 ns/op	    2048 B/op	       2 allocs/op
+BenchmarkDaily/n=256/impl=stack         	  215989	       575.6 ns/op	    4096 B/op	       2 allocs/op
+BenchmarkDaily/n=512/impl=stack         	  100149	      1209 ns/op	    8192 B/op	       2 allocs/op
+BenchmarkDaily/n=1024/impl=stack        	   55240	      2152 ns/op	   16384 B/op	       2 allocs/op
+BenchmarkDaily/n=2048/impl=stack        	   32509	      3630 ns/op	   32768 B/op	       2 allocs/op
+BenchmarkDaily/n=4096/impl=stack        	   17432	      6795 ns/op	   65536 B/op	       2 allocs/op
+BenchmarkDaily/n=8192/impl=stack        	    8466	     12949 ns/op	  131072 B/op	       2 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkDaily/n=128/impl=brute         	   39712	      2867 ns/op	    1024 B/op	       1 allocs/op
+BenchmarkDaily/n=256/impl=brute         	   10000	     10263 ns/op	    2048 B/op	       1 allocs/op
+BenchmarkDaily/n=512/impl=brute         	    3304	     36980 ns/op	    4096 B/op	       1 allocs/op
+BenchmarkDaily/n=1024/impl=brute        	     828	    144682 ns/op	    8192 B/op	       1 allocs/op
+BenchmarkDaily/n=2048/impl=brute        	     219	    544392 ns/op	   16384 B/op	       1 allocs/op
+BenchmarkDaily/n=4096/impl=brute        	      54	   2208573 ns/op	   32768 B/op	       1 allocs/op
+BenchmarkDaily/n=8192/impl=brute        	      13	   8608539 ns/op	   65536 B/op	       1 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkDaily/n=128/impl=brute         	   40480	      2839 ns/op	    1024 B/op	       1 allocs/op
+BenchmarkDaily/n=256/impl=brute         	   10000	     10129 ns/op	    2048 B/op	       1 allocs/op
+BenchmarkDaily/n=512/impl=brute         	    3318	     38473 ns/op	    4096 B/op	       1 allocs/op
+BenchmarkDaily/n=1024/impl=brute        	     864	    139134 ns/op	    8192 B/op	       1 allocs/op
+BenchmarkDaily/n=2048/impl=brute        	     217	    540781 ns/op	   16384 B/op	       1 allocs/op
+BenchmarkDaily/n=4096/impl=brute        	      56	   2127748 ns/op	   32768 B/op	       1 allocs/op
+BenchmarkDaily/n=8192/impl=brute        	      13	   8589639 ns/op	   65536 B/op	       1 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkDaily/n=128/impl=stack         	  423475	       282.4 ns/op	    2048 B/op	       2 allocs/op
+BenchmarkDaily/n=256/impl=stack         	  186921	       579.9 ns/op	    4096 B/op	       2 allocs/op
+BenchmarkDaily/n=512/impl=stack         	  109495	      1071 ns/op	    8192 B/op	       2 allocs/op
+BenchmarkDaily/n=1024/impl=stack        	   59176	      2134 ns/op	   16384 B/op	       2 allocs/op
+BenchmarkDaily/n=2048/impl=stack        	   33030	      3640 ns/op	   32768 B/op	       2 allocs/op
+BenchmarkDaily/n=4096/impl=stack        	   17641	      6746 ns/op	   65536 B/op	       2 allocs/op
+BenchmarkDaily/n=8192/impl=stack        	    9205	     12818 ns/op	  131072 B/op	       2 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkDaily/n=128/impl=stack         	  409894	       290.7 ns/op	    2048 B/op	       2 allocs/op
+BenchmarkDaily/n=256/impl=stack         	  221935	       550.1 ns/op	    4096 B/op	       2 allocs/op
+BenchmarkDaily/n=512/impl=stack         	  114248	      1040 ns/op	    8192 B/op	       2 allocs/op
+BenchmarkDaily/n=1024/impl=stack        	   57178	      2055 ns/op	   16384 B/op	       2 allocs/op
+BenchmarkDaily/n=2048/impl=stack        	   31936	      3744 ns/op	   32768 B/op	       2 allocs/op
+BenchmarkDaily/n=4096/impl=stack        	   16884	      7052 ns/op	   65536 B/op	       2 allocs/op
+BenchmarkDaily/n=8192/impl=stack        	    9104	     13291 ns/op	  131072 B/op	       2 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkDaily/n=128/impl=brute         	   36409	      3215 ns/op	    1024 B/op	       1 allocs/op
+BenchmarkDaily/n=256/impl=brute         	   10000	     11702 ns/op	    2048 B/op	       1 allocs/op
+BenchmarkDaily/n=512/impl=brute         	    2659	     50385 ns/op	    4096 B/op	       1 allocs/op
+BenchmarkDaily/n=1024/impl=brute        	     649	    183005 ns/op	    8192 B/op	       1 allocs/op
+BenchmarkDaily/n=2048/impl=brute        	     170	    700414 ns/op	   16384 B/op	       1 allocs/op
+BenchmarkDaily/n=4096/impl=brute        	      43	   2738755 ns/op	   32768 B/op	       1 allocs/op
+BenchmarkDaily/n=8192/impl=brute        	      10	  11217199 ns/op	   65536 B/op	       1 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkDaily/n=128/impl=brute         	   21452	      5542 ns/op	    1024 B/op	       1 allocs/op
+BenchmarkDaily/n=256/impl=brute         	    7987	     19361 ns/op	    2048 B/op	       1 allocs/op
+BenchmarkDaily/n=512/impl=brute         	    1645	     72490 ns/op	    4096 B/op	       1 allocs/op
+BenchmarkDaily/n=1024/impl=brute        	     523	    218608 ns/op	    8192 B/op	       1 allocs/op
+BenchmarkDaily/n=2048/impl=brute        	     166	    718170 ns/op	   16384 B/op	       1 allocs/op
+BenchmarkDaily/n=4096/impl=brute        	      42	   2790243 ns/op	   32768 B/op	       1 allocs/op
+BenchmarkDaily/n=8192/impl=brute        	      10	  10549620 ns/op	   65536 B/op	       1 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkDaily/n=128/impl=stack         	  389584	       303.1 ns/op	    2048 B/op	       2 allocs/op
+BenchmarkDaily/n=256/impl=stack         	  215109	       633.5 ns/op	    4096 B/op	       2 allocs/op
+BenchmarkDaily/n=512/impl=stack         	   98542	      1225 ns/op	    8192 B/op	       2 allocs/op
+BenchmarkDaily/n=1024/impl=stack        	   46825	      2449 ns/op	   16384 B/op	       2 allocs/op
+BenchmarkDaily/n=2048/impl=stack        	   31048	      3792 ns/op	   32768 B/op	       2 allocs/op
+BenchmarkDaily/n=4096/impl=stack        	   16219	      7255 ns/op	   65536 B/op	       2 allocs/op
+BenchmarkDaily/n=8192/impl=stack        	    7491	     13557 ns/op	  131072 B/op	       2 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkDaily/n=128/impl=stack         	  357211	       338.6 ns/op	    2048 B/op	       2 allocs/op
+BenchmarkDaily/n=256/impl=stack         	  185828	       625.9 ns/op	    4096 B/op	       2 allocs/op
+BenchmarkDaily/n=512/impl=stack         	  101076	      1206 ns/op	    8192 B/op	       2 allocs/op
+BenchmarkDaily/n=1024/impl=stack        	   37233	      2956 ns/op	   16384 B/op	       2 allocs/op
+BenchmarkDaily/n=2048/impl=stack        	   28225	      4272 ns/op	   32768 B/op	       2 allocs/op
+BenchmarkDaily/n=4096/impl=stack        	   15697	      7711 ns/op	   65536 B/op	       2 allocs/op
+BenchmarkDaily/n=8192/impl=stack        	    8252	     14630 ns/op	  131072 B/op	       2 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkDaily/n=128/impl=brute         	   40824	      2893 ns/op	    1024 B/op	       1 allocs/op
+BenchmarkDaily/n=256/impl=brute         	   10000	     10290 ns/op	    2048 B/op	       1 allocs/op
+BenchmarkDaily/n=512/impl=brute         	    3181	     41653 ns/op	    4096 B/op	       1 allocs/op
+BenchmarkDaily/n=1024/impl=brute        	     769	    150113 ns/op	    8192 B/op	       1 allocs/op
+BenchmarkDaily/n=2048/impl=brute        	     204	    578573 ns/op	   16384 B/op	       1 allocs/op
+BenchmarkDaily/n=4096/impl=brute        	      55	   2154899 ns/op	   32768 B/op	       1 allocs/op
+BenchmarkDaily/n=8192/impl=brute        	      13	   8598680 ns/op	   65536 B/op	       1 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkDaily/n=128/impl=brute         	   41394	      2865 ns/op	    1024 B/op	       1 allocs/op
+BenchmarkDaily/n=256/impl=brute         	   10000	     10285 ns/op	    2048 B/op	       1 allocs/op
+BenchmarkDaily/n=512/impl=brute         	    3309	     37469 ns/op	    4096 B/op	       1 allocs/op
+BenchmarkDaily/n=1024/impl=brute        	     871	    141098 ns/op	    8192 B/op	       1 allocs/op
+BenchmarkDaily/n=2048/impl=brute        	     216	    553541 ns/op	   16384 B/op	       1 allocs/op
+BenchmarkDaily/n=4096/impl=brute        	      55	   2132620 ns/op	   32768 B/op	       1 allocs/op
+BenchmarkDaily/n=8192/impl=brute        	      13	   8706305 ns/op	   65536 B/op	       1 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkDaily/n=128/impl=stack         	  407192	       293.9 ns/op	    2048 B/op	       2 allocs/op
+BenchmarkDaily/n=256/impl=stack         	  216517	       550.7 ns/op	    4096 B/op	       2 allocs/op
+BenchmarkDaily/n=512/impl=stack         	   96190	      1130 ns/op	    8192 B/op	       2 allocs/op
+BenchmarkDaily/n=1024/impl=stack        	   40633	      3297 ns/op	   16384 B/op	       2 allocs/op
+BenchmarkDaily/n=2048/impl=stack        	   30267	      4028 ns/op	   32768 B/op	       2 allocs/op
+BenchmarkDaily/n=4096/impl=stack        	   16051	      7510 ns/op	   65536 B/op	       2 allocs/op
+BenchmarkDaily/n=8192/impl=stack        	    7162	     14368 ns/op	  131072 B/op	       2 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkDaily/n=128/impl=stack         	  345030	       347.5 ns/op	    2048 B/op	       2 allocs/op
+BenchmarkDaily/n=256/impl=stack         	  180590	       665.5 ns/op	    4096 B/op	       2 allocs/op
+BenchmarkDaily/n=512/impl=stack         	   92781	      1311 ns/op	    8192 B/op	       2 allocs/op
+BenchmarkDaily/n=1024/impl=stack        	   46527	      2560 ns/op	   16384 B/op	       2 allocs/op
+BenchmarkDaily/n=2048/impl=stack        	   28053	      4270 ns/op	   32768 B/op	       2 allocs/op
+BenchmarkDaily/n=4096/impl=stack        	   14659	      8111 ns/op	   65536 B/op	       2 allocs/op
+BenchmarkDaily/n=8192/impl=stack        	    8078	     15007 ns/op	  131072 B/op	       2 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkDaily/n=128/impl=brute         	   38295	      2921 ns/op	    1024 B/op	       1 allocs/op
+BenchmarkDaily/n=256/impl=brute         	   10000	     10244 ns/op	    2048 B/op	       1 allocs/op
+BenchmarkDaily/n=512/impl=brute         	    3318	     37063 ns/op	    4096 B/op	       1 allocs/op
+BenchmarkDaily/n=1024/impl=brute        	     868	    139824 ns/op	    8192 B/op	       1 allocs/op
+BenchmarkDaily/n=2048/impl=brute        	     219	    543853 ns/op	   16384 B/op	       1 allocs/op
+BenchmarkDaily/n=4096/impl=brute        	      56	   2118021 ns/op	   32768 B/op	       1 allocs/op
+BenchmarkDaily/n=8192/impl=brute        	      13	   8510742 ns/op	   65536 B/op	       1 allocs/op
+PASS

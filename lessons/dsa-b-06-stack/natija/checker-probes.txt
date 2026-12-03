@@ -1,0 +1,24 @@
+quadratic exit 1
+--- FAIL: TestPriceSpanWork (0.00s)
+    tekshiruv_test.go:130: TASK.md: 2048 kunda 8193 ta taqqoslash; 4*n chegaradan oshdi, monotonic stack ishlating
+FAIL
+FAIL	dsa	0.005s
+FAIL
+
+off-by-one exit 1
+--- FAIL: TestPriceSpan (0.00s)
+    tekshiruv_test.go:147: TASK.md: narxlar [700] uchun span [1] kutilgan, [0] qaytdi
+--- FAIL: TestPriceSpanWork (0.00s)
+    tekshiruv_test.go:174: TASK.md: n=2048 uchun span oracle bilan teng bo'lishi kerak
+FAIL
+FAIL	dsa	0.006s
+FAIL
+
+wrong-equality exit 1
+--- FAIL: TestPriceSpan (0.00s)
+    tekshiruv_test.go:147: TASK.md: narxlar [700 700] uchun span [1 2] kutilgan, [1 1] qaytdi
+--- FAIL: TestPriceSpanWork (0.01s)
+    tekshiruv_test.go:174: TASK.md: n=2048 uchun span oracle bilan teng bo'lishi kerak
+FAIL
+FAIL	dsa	0.007s
+FAIL
