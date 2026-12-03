@@ -1,0 +1,15 @@
+goos: linux
+goarch: amd64
+pkg: github.com/abdurahmon27/bozor/internal/tracing
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+     │ _video/evidence/noop.txt │          _video/evidence/otlp.txt          │
+     │          sec/op          │     sec/op       vs base                   │
+HTTP                624.5n ± 4%   134219.0n ± 11%  +21390.51% (p=0.000 n=10)
+
+     │ _video/evidence/noop.txt │        _video/evidence/otlp.txt        │
+     │           B/op           │     B/op      vs base                  │
+HTTP                 512.0 ± 0%   10465.0 ± 0%  +1943.95% (p=0.000 n=10)
+
+     │ _video/evidence/noop.txt │        _video/evidence/otlp.txt        │
+     │        allocs/op         │  allocs/op    vs base                  │
+HTTP                 7.000 ± 0%   125.000 ± 0%  +1685.71% (p=0.000 n=10)

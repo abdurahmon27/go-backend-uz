@@ -1,0 +1,5 @@
+{"time":"2026-12-03T16:31:05.81015343+05:00","level":"INFO","msg":"config","config":{"addr":"127.0.0.1:18775","db":"127.0.0.1:15775/bozor","tolov_secrets":0}}
+{"time":"2026-12-03T16:31:05.815377556+05:00","level":"INFO","msg":"bozor API ishga tushdi","addr":"127.0.0.1:18775"}
+{"time":"2026-12-03T16:31:05.987075344+05:00","level":"INFO","msg":"soʻrov","request_id":"L3BFQWGEOJYJLGXRL4URIHUN7S","method":"PATCH","path":"/orders/41","status":204,"dur":61015167,"ip":"127.0.0.1"}
+{"time":"2026-12-03T16:31:06.382548374+05:00","level":"INFO","msg":"toʻxtash boshlandi"}
+{"time":"2026-12-03T16:31:06.382632952+05:00","level":"INFO","msg":"toʻxtadi"}

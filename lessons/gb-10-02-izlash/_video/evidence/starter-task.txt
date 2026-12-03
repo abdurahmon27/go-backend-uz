@@ -1,0 +1,12 @@
+--- FAIL: TestProductLookupIndex (0.10s)
+    tracing_task_test.go:40: productLookup: id ustunini cast qilmang, ID indeksi uchun Index Cond kerak.
+        Seq Scan on products  (cost=0.00..27.50 rows=5 width=52)
+          Disabled: true
+          Filter: ((id)::text = '1'::text)
+FAIL
+FAIL	github.com/abdurahmon27/bozor/internal/store	1.548s
+--- FAIL: TestAttachTask (0.00s)
+    tracing_test.go:29: traceparent HTTP sarlavhasiga yozilsin: hozir ""
+FAIL
+FAIL	github.com/abdurahmon27/bozor/internal/tracing	0.003s
+FAIL

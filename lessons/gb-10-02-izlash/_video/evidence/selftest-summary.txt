@@ -1,0 +1,6 @@
+gofmt.txt: exit 0, 0.03s
+vet.txt: exit 0, 0.80s
+starter-test.txt: exit 1, 8.25s
+solution-test.txt: exit 0, 8.07s
+solution-vet.txt: exit 0, 0.43s
+overlay-test.txt: exit 0, 8.01s

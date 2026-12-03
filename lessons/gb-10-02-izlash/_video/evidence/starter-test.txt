@@ -1,0 +1,42 @@
+?   	github.com/abdurahmon27/bozor	[no test files]
+ok  	github.com/abdurahmon27/bozor/cmd/api	6.289s
+?   	github.com/abdurahmon27/bozor/cmd/bosim	[no test files]
+?   	github.com/abdurahmon27/bozor/cmd/bosimlab	[no test files]
+?   	github.com/abdurahmon27/bozor/cmd/dualwrite	[no test files]
+?   	github.com/abdurahmon27/bozor/cmd/metrikalab	[no test files]
+?   	github.com/abdurahmon27/bozor/cmd/olchov	[no test files]
+?   	github.com/abdurahmon27/bozor/cmd/qaytakod	[no test files]
+?   	github.com/abdurahmon27/bozor/cmd/relay	[no test files]
+?   	github.com/abdurahmon27/bozor/cmd/sms	[no test files]
+ok  	github.com/abdurahmon27/bozor/cmd/tekshir	0.514s
+?   	github.com/abdurahmon27/bozor/cmd/tolov	[no test files]
+ok  	github.com/abdurahmon27/bozor/cmd/worker	0.130s
+?   	github.com/abdurahmon27/bozor/cmd/xatolar	[no test files]
+ok  	github.com/abdurahmon27/bozor/cmd/yetkazish	0.505s
+?   	github.com/abdurahmon27/bozor/cmd/yuk	[no test files]
+ok  	github.com/abdurahmon27/bozor/internal/admission	0.015s
+ok  	github.com/abdurahmon27/bozor/internal/cursor	0.009s
+ok  	github.com/abdurahmon27/bozor/internal/events	0.013s
+ok  	github.com/abdurahmon27/bozor/internal/idem	0.782s
+ok  	github.com/abdurahmon27/bozor/internal/jobs	2.782s
+ok  	github.com/abdurahmon27/bozor/internal/metrics	0.018s
+ok  	github.com/abdurahmon27/bozor/internal/notice	0.025s
+ok  	github.com/abdurahmon27/bozor/internal/outbox	1.999s
+ok  	github.com/abdurahmon27/bozor/internal/password	0.364s
+?   	github.com/abdurahmon27/bozor/internal/pgtest	[no test files]
+ok  	github.com/abdurahmon27/bozor/internal/retry	0.404s
+?   	github.com/abdurahmon27/bozor/internal/sms	[no test files]
+?   	github.com/abdurahmon27/bozor/internal/smsfake	[no test files]
+--- FAIL: TestProductLookupIndex (0.11s)
+    tracing_task_test.go:41: productLookup: id ustunini cast qilmang, ID indeksi uchun Index Cond kerak.
+        Seq Scan on products  (cost=0.00..27.50 rows=5 width=52)
+          Disabled: true
+          Filter: ((id)::text = '1'::text)
+FAIL
+FAIL	github.com/abdurahmon27/bozor/internal/store	2.593s
+--- FAIL: TestAttachTask (0.00s)
+    tracing_test.go:29: traceparent HTTP sarlavhasiga yozilsin: hozir ""
+FAIL
+FAIL	github.com/abdurahmon27/bozor/internal/tracing	0.009s
+ok  	github.com/abdurahmon27/bozor/internal/webhook	0.006s
+FAIL

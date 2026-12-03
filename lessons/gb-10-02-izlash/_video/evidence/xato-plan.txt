@@ -1,0 +1,11 @@
+Update on orders  (cost=0.42..8.45 rows=0 width=0) (actual time=0.336..0.336 rows=0.00 loops=1)
+  Buffers: shared hit=35
+  ->  Index Scan using orders_pkey on orders  (cost=0.42..8.45 rows=1 width=38) (actual time=0.063..0.065 rows=1.00 loops=1)
+        Index Cond: (id = 41)
+        Filter: (user_id = 1)
+        Index Searches: 1
+        Buffers: shared hit=7
+Planning:
+  Buffers: shared hit=121
+Planning Time: 1.032 ms
+Execution Time: 0.463 ms

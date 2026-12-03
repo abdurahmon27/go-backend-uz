@@ -1,0 +1,2 @@
+ok  	github.com/abdurahmon27/bozor/internal/store	1.434s
+ok  	github.com/abdurahmon27/bozor/internal/tracing	(cached)

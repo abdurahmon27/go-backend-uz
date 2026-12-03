@@ -1,0 +1,16 @@
+goos: linux
+goarch: amd64
+pkg: github.com/abdurahmon27/bozor/internal/tracing
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkHTTP 	    2710	    145830 ns/op	   10542 B/op	     125 allocs/op
+BenchmarkHTTP 	    3307	    146798 ns/op	   10465 B/op	     125 allocs/op
+BenchmarkHTTP 	    3441	    135701 ns/op	   10465 B/op	     125 allocs/op
+BenchmarkHTTP 	    3112	    168994 ns/op	   10465 B/op	     125 allocs/op
+BenchmarkHTTP 	    2415	    146439 ns/op	   10465 B/op	     125 allocs/op
+BenchmarkHTTP 	    1887	    180053 ns/op	   10465 B/op	     125 allocs/op
+BenchmarkHTTP 	    2979	    143821 ns/op	   10465 B/op	     125 allocs/op
+BenchmarkHTTP 	    3154	    134380 ns/op	   10465 B/op	     125 allocs/op
+BenchmarkHTTP 	    3279	    130948 ns/op	   10465 B/op	     125 allocs/op
+BenchmarkHTTP 	    2952	    131257 ns/op	   10465 B/op	     125 allocs/op
+PASS
+ok  	github.com/abdurahmon27/bozor/internal/tracing	4.247s

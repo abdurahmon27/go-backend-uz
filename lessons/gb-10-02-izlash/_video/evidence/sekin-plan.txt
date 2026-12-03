@@ -1,0 +1,10 @@
+Update on orders  (cost=0.00..16412.04 rows=0 width=0) (actual time=53.970..53.971 rows=0.00 loops=1)
+  Buffers: shared hit=4440
+  ->  Seq Scan on orders  (cost=0.00..16412.04 rows=3000 width=38) (actual time=0.020..53.753 rows=1.00 loops=1)
+        Filter: ((user_id = 1) AND ((id)::text = '41'::text))
+        Rows Removed by Filter: 600001
+        Buffers: shared hit=4412
+Planning:
+  Buffers: shared hit=123
+Planning Time: 0.703 ms
+Execution Time: 54.056 ms

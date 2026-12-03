@@ -1,0 +1,229 @@
+{
+  "data": [
+    {
+      "traceID": "682eaff72e9891cb581b9936c9513e27",
+      "spans": [
+        {
+          "traceID": "682eaff72e9891cb581b9936c9513e27",
+          "spanID": "51245ffb10e72f5e",
+          "flags": 1,
+          "operationName": "postgres.SELECT",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "682eaff72e9891cb581b9936c9513e27",
+              "spanID": "ca8de968ddaf967a"
+            }
+          ],
+          "startTime": 1796297488314024,
+          "duration": 3468,
+          "tags": [
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "bozor/postgres"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "682eaff72e9891cb581b9936c9513e27",
+          "spanID": "cf89142d251d23da",
+          "flags": 1,
+          "operationName": "postgres.BEGIN",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "682eaff72e9891cb581b9936c9513e27",
+              "spanID": "ca8de968ddaf967a"
+            }
+          ],
+          "startTime": 1796297488317599,
+          "duration": 100,
+          "tags": [
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "bozor/postgres"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "682eaff72e9891cb581b9936c9513e27",
+          "spanID": "75d8a5245485a37d",
+          "flags": 1,
+          "operationName": "postgres.UPDATE",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "682eaff72e9891cb581b9936c9513e27",
+              "spanID": "ca8de968ddaf967a"
+            }
+          ],
+          "startTime": 1796297488317715,
+          "duration": 1231,
+          "tags": [
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "bozor/postgres"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "682eaff72e9891cb581b9936c9513e27",
+          "spanID": "b63a62b45ce5e79b",
+          "flags": 1,
+          "operationName": "postgres.INSERT",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "682eaff72e9891cb581b9936c9513e27",
+              "spanID": "ca8de968ddaf967a"
+            }
+          ],
+          "startTime": 1796297488318967,
+          "duration": 1298,
+          "tags": [
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "bozor/postgres"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "682eaff72e9891cb581b9936c9513e27",
+          "spanID": "b85e0cc7f81d8175",
+          "flags": 1,
+          "operationName": "postgres.NOTIFY",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "682eaff72e9891cb581b9936c9513e27",
+              "spanID": "ca8de968ddaf967a"
+            }
+          ],
+          "startTime": 1796297488320273,
+          "duration": 107,
+          "tags": [
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "bozor/postgres"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "682eaff72e9891cb581b9936c9513e27",
+          "spanID": "95423cead950c258",
+          "flags": 1,
+          "operationName": "postgres.COMMIT",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "682eaff72e9891cb581b9936c9513e27",
+              "spanID": "ca8de968ddaf967a"
+            }
+          ],
+          "startTime": 1796297488320388,
+          "duration": 916,
+          "tags": [
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "bozor/postgres"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "682eaff72e9891cb581b9936c9513e27",
+          "spanID": "ca8de968ddaf967a",
+          "flags": 1,
+          "operationName": "PATCH /orders/{id}",
+          "references": [],
+          "startTime": 1796297488313978,
+          "duration": 7370,
+          "tags": [
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "bozor/http"
+            },
+            {
+              "key": "http.status_code",
+              "type": "int64",
+              "value": 204
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        }
+      ],
+      "processes": {
+        "p1": {
+          "serviceName": "bozor-api",
+          "tags": []
+        }
+      },
+      "warnings": null
+    }
+  ],
+  "total": 0,
+  "limit": 0,
+  "offset": 0,
+  "errors": null
+}

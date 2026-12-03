@@ -1,0 +1,5 @@
+HTTP 204
+postgres.UPDATE 1.231 ms
+PATCH /orders/{id} 7.370 ms
+worker shu trace: yoʻq
+XATO: worker API trace ichida topilmadi

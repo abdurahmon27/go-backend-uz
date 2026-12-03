@@ -1,0 +1,5 @@
+http://127.0.0.1:16695/api/traces/1f104c80c170cb18264dd2384f0ec31d
+PATCH /orders/{id} 61.067 ms
+postgres.UPDATE 53.591 ms
+outbox.deliver 4.177 ms
+postgres.UPDATE 0.654 ms

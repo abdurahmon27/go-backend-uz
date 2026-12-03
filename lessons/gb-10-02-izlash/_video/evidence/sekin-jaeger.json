@@ -1,0 +1,295 @@
+{
+  "data": [
+    {
+      "traceID": "1f104c80c170cb18264dd2384f0ec31d",
+      "spans": [
+        {
+          "traceID": "1f104c80c170cb18264dd2384f0ec31d",
+          "spanID": "9ecfa8531e425811",
+          "flags": 1,
+          "operationName": "postgres.UPDATE",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "1f104c80c170cb18264dd2384f0ec31d",
+              "spanID": "24a5bedfe9052b0b"
+            }
+          ],
+          "startTime": 1796297466193541,
+          "duration": 654,
+          "tags": [
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "bozor/postgres"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "1f104c80c170cb18264dd2384f0ec31d",
+          "spanID": "24a5bedfe9052b0b",
+          "flags": 1,
+          "operationName": "outbox.deliver",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "1f104c80c170cb18264dd2384f0ec31d",
+              "spanID": "b54f9717cd6f4dfc"
+            }
+          ],
+          "startTime": 1796297466190023,
+          "duration": 4177,
+          "tags": [
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "bozor/outbox"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "consumer"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": [
+            "clock skew adjustment disabled; not applying calculated delta of -235.53924ms"
+          ]
+        },
+        {
+          "traceID": "1f104c80c170cb18264dd2384f0ec31d",
+          "spanID": "a60a753ce130b3dc",
+          "flags": 1,
+          "operationName": "postgres.SELECT",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "1f104c80c170cb18264dd2384f0ec31d",
+              "spanID": "b54f9717cd6f4dfc"
+            }
+          ],
+          "startTime": 1796297465926070,
+          "duration": 3428,
+          "tags": [
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "bozor/postgres"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": null
+        },
+        {
+          "traceID": "1f104c80c170cb18264dd2384f0ec31d",
+          "spanID": "b1adab2646832c28",
+          "flags": 1,
+          "operationName": "postgres.BEGIN",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "1f104c80c170cb18264dd2384f0ec31d",
+              "spanID": "b54f9717cd6f4dfc"
+            }
+          ],
+          "startTime": 1796297465929580,
+          "duration": 223,
+          "tags": [
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "bozor/postgres"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": null
+        },
+        {
+          "traceID": "1f104c80c170cb18264dd2384f0ec31d",
+          "spanID": "9067b560e2ebd8e2",
+          "flags": 1,
+          "operationName": "postgres.UPDATE",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "1f104c80c170cb18264dd2384f0ec31d",
+              "spanID": "b54f9717cd6f4dfc"
+            }
+          ],
+          "startTime": 1796297465929813,
+          "duration": 53591,
+          "tags": [
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "bozor/postgres"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": null
+        },
+        {
+          "traceID": "1f104c80c170cb18264dd2384f0ec31d",
+          "spanID": "073ec8e21d161943",
+          "flags": 1,
+          "operationName": "postgres.INSERT",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "1f104c80c170cb18264dd2384f0ec31d",
+              "spanID": "b54f9717cd6f4dfc"
+            }
+          ],
+          "startTime": 1796297465983421,
+          "duration": 1718,
+          "tags": [
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "bozor/postgres"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": null
+        },
+        {
+          "traceID": "1f104c80c170cb18264dd2384f0ec31d",
+          "spanID": "a580d12da709d02b",
+          "flags": 1,
+          "operationName": "postgres.NOTIFY",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "1f104c80c170cb18264dd2384f0ec31d",
+              "spanID": "b54f9717cd6f4dfc"
+            }
+          ],
+          "startTime": 1796297465985148,
+          "duration": 98,
+          "tags": [
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "bozor/postgres"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": null
+        },
+        {
+          "traceID": "1f104c80c170cb18264dd2384f0ec31d",
+          "spanID": "3f933f4cfa8b044d",
+          "flags": 1,
+          "operationName": "postgres.COMMIT",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "1f104c80c170cb18264dd2384f0ec31d",
+              "spanID": "b54f9717cd6f4dfc"
+            }
+          ],
+          "startTime": 1796297465985253,
+          "duration": 1804,
+          "tags": [
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "bozor/postgres"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": null
+        },
+        {
+          "traceID": "1f104c80c170cb18264dd2384f0ec31d",
+          "spanID": "b54f9717cd6f4dfc",
+          "flags": 1,
+          "operationName": "PATCH /orders/{id}",
+          "references": [],
+          "startTime": 1796297465926039,
+          "duration": 61067,
+          "tags": [
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "bozor/http"
+            },
+            {
+              "key": "http.status_code",
+              "type": "int64",
+              "value": 204
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": null
+        }
+      ],
+      "processes": {
+        "p1": {
+          "serviceName": "bozor-relay",
+          "tags": []
+        },
+        "p2": {
+          "serviceName": "bozor-api",
+          "tags": []
+        }
+      },
+      "warnings": null
+    }
+  ],
+  "total": 0,
+  "limit": 0,
+  "offset": 0,
+  "errors": null
+}

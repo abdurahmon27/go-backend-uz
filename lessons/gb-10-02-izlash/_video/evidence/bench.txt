@@ -1,0 +1,3 @@
+noop 624.5 ns/op
+OTLP 134219.0 ns/op
+n=10, sinxron OTLP/HTTP
