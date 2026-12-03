@@ -1,9 +1,9 @@
 # DSA-A.04 · Amortized narx: `append` va hash jadval qanday oʻsadi
 
 Oʻsadigan hash jadvalda bitta `Put` baʼzan butun jadvalni koʻchiradi, lekin har qanday n ta `Put` jami
-**n bilan 2n orasida** koʻchirish qiladi (aniq: `Moved < 2n + log₂n`): bu koʻchirishlar uchun **amortized O(1)** —
+**O(n)** koʻchirish qiladi (n > 0 da `Moved < 2n + log₂n`): bu koʻchirishlar uchun **amortized O(1)** —
 ehtimolsiz kafolat. Bitta savatga hamma kalit tushmasligi esa
-hash'ga bogʻliq: **expected O(1)** — tasodifiy seed boʻyicha oʻrtacha. Go'ning `append`i va map'i aynan shu ikki gʻoya
+hash'ga bogʻliq: **expected O(1)** — hash yaxshi tarqaladi degan farazda seed boʻyicha oʻrtacha. Go'ning `append`i va map'i aynan shu ikki gʻoya
 ustida qurilgan. `Put` — ikkalasi birga: **expected amortized O(1)**.
 
 [Video / yozma dars](https://haywan.uz/lab/youtube/dsa#dsa-a-04) ·
@@ -13,7 +13,7 @@ ustida qurilgan. `Put` — ikkalasi birga: **expected amortized O(1)**.
 [DSA-A.03: doubling](../dsa-a-03-contains-duplicate) ·
 [GB-2.01: slice va append](../gb-2-01-slice) ·
 [GB-2.02: map](../gb-2-02-map-qidirish).
-Keyingi DSA darsi papkasi chiqqanda shu yerga havola qoʻshiladi.
+Keyingi: DSA-B.06 — Stack va monotonic stack.
 
 ## Masala, oʻz soʻzlarimiz bilan
 
@@ -98,9 +98,9 @@ $ go run . osish
 ```
 
 `bittada` — bitta `Put` ichida koʻchirilgan eng koʻp yozuv. 2²⁰ dan bitta ortiq kalit: shu bitta `Put` 1 048 577
-yozuvni koʻchiradi, `Moved/n` 2 ga yetadi. Aniq chegara: oʻsish `n = L+1` da boshlanib L+1 yozuvni koʻchiradi,
-L = 8, 16, …; ularning yigʻindisi `2·L_oxirgi + oʻsishlar soni` dan kichik, `L_oxirgi < n` — demak
-`Moved < 2n + log₂n` (`TestOsish` n = 9, 1000, 16384, 100 000 da `Moved < 2n` ni tekshiradi).
+yozuvni koʻchiradi, `Moved/n` ikkidan sal oshadi (`2.00` — yaxlitlangan). Aniq chegara: oʻsish `n = L+1` da boshlanib L+1 yozuvni koʻchiradi,
+L = 8, 16, …; koʻchirishlar 9, 17, 33, …; ularning yigʻindisi `2·L_oxirgi + oʻsishlar soni` dan kichik, `L_oxirgi < n` — demak
+`Moved < 2n + log₂n`. `TestOsish` aniq yigʻindini, jumladan n = 2²⁰+1 ni tekshiradi. Oʻsishsiz `Moved=0`.
 
 **Xato: copy bilan oʻsish** — savatlar eski indeksida qoladi:
 
@@ -138,14 +138,15 @@ $ go run ./_video/append 1000000 | tail -2
 jami koʻchdi 4154012, n 1000000, nisbat 4.15
 ```
 
-`runtime/slice.go` `nextslicecap` (go1.27.4 L326–L357): eski cap < 256 → ×2; aks holda
+`runtime/slice.go` `nextslicecap` (go1.27.4 L326–L357): bittadan qoʻshishda eski cap < 256 → ×2; aks holda
 `newcap += (newcap + 3*256) >> 2` (×2 dan ×1.25 ga silliq oʻtish). 512 → 832, keyin `growslice` baytlarni size
 class'ga yaxlitlaydi (`[]int64` uchun `et.Size_ == goarch.PtrSize` tarmogʻi, L217–L222, `roundupsize` L220): 832·8 = 6656 → 6784 bayt (`internal/runtime/gc/sizeclasses.go` class 49) → **848**.
-`nextslicecap` faqat *taklif*: `growslice` har doim baytlarni size class'ga yaxlitlaydi, shuning uchun 256 dan kichik
+`newLen > 2*oldCap` boʻlsa `nextslicecap` darhol `newLen`ni tanlaydi. Nol oʻlchamli elementlar alohida yoʻldan oʻtadi.
+`nextslicecap` faqat *taklif*: `growslice` kichik ajratmalarni size class'ga, kattalarini sahifaga yaxlitlaydi; 256 dan kichik
 cap ham har doim aniq ×2 emas (`make([]int64, 17)` + append → cap 36; 3 baytli struct'lar 3 → 8). `[]int64` da
 256 gacha size class'lar aniq ikkining darajasi boʻlgani uchun jadvalda ×2 koʻrinadi (GB-2.01: «odatda, kafolat emas»).
 
-Koʻchirish/n: ×2 oʻsishda ≤ 2, ×1.25 dan katta oʻsishda ≤ 5 (har qadam oldingisidan kamida 1.25 marta katta:
+Shu bittadan, oʻzgarmas oʻlchamli `int64` qoʻshish misolida koʻchirish/n: ×2 oʻsishda ≤ 2, ×1.25 dan katta oʻsishda ≤ 5 (har qadam oldingisidan kamida 1.25 marta katta:
 oldingi koʻchirishlar geometrik qator 1 + 0.8 + 0.8² + … = 5 dan oshmaydi). Oʻlchangan (`natija/append-nisbat.txt`):
 
 | n | 10³ | 10⁴ | 10⁵ | 843 777 | 10⁶ | 1 055 745 | 10⁷ |
@@ -155,11 +156,11 @@ oldingi koʻchirishlar geometrik qator 1 + 0.8 + 0.8² + … = 5 dan oshmaydi). 
 Nisbat arra tishli: oʻsishdan keyin eng katta (≈ 4.9), keyingi oʻsishgacha kamayadi; 5 ga yaqinlashadi, oshmaydi.
 Birinchi qator `1 4` haqida: Chuqurroq.
 
-**Hujum kalitlari** (0, 2²⁰, 2·2²⁰, …; savatlar soni 2 ning darajasi va 2²⁰ dan kichik ekan, `key % len` = 0).
+**Hujum kalitlari** (0, 2²⁰, 2·2²⁰, …; savatlar soni 2 ning darajasi va 2²⁰ dan oshmasa, `key % len` = 0).
 Ikkala variant ham bitta kod (`countMap`, ×2 oʻsish), farqi faqat indeks:
 
 ```text
-$ go run . hujum-sanoq            # bitta Put'ga kalit solishtirishlari (deterministik)
+$ go run . hujum-sanoq            # solishtirishlar: key%len deterministik, seed ustuni oʻzgaradi
      n  key%len/Put     seed/Put
   1024       511.50         0.78
   2048      1023.50         0.79
@@ -207,7 +208,7 @@ yangi boʻsh map:    0.3 MiB, len 0
 
 ## Oʻlchovlar
 
-`bash olchov.sh 6`: sanoqlar bir marta (deterministik); vaqtlar 10 aylanishda navbat bilan (interleaved), variantlar
+`bash olchov.sh 6`: sanoqlar bir marta (seed'li solishtirishlar oʻzgaradi); vaqtlar 10 aylanishda navbat bilan (interleaved), variantlar
 tartibi har aylanishda almashadi (toq: ours/mod oldin, juft: gomap/seed oldin): `BenchmarkPut`, `BenchmarkHujum`
 (`-benchtime 3x -benchmem`), `BenchmarkMaxPut` (`-benchtime 1x`: bitta namuna = bitta qurish), keyin `hujum` va `seed`
 doubling. `b.Loop`, kalitlar oldindan tayyor (vaqtga kirmaydi). benchstat `golang.org/x/perf
@@ -224,11 +225,11 @@ yuklama ostida (loadavg 15–17) va hujum A/B'da ikki xil kod bilan oʻlchangan;
 | tebranish (yarmida kichrayish) | 4000 amalda 2 048 000 koʻchirish; toʻrtdan birida — 0 | `checker-probes.txt` |
 
 Eng sekin `Put`: MyHashMap har ×4 n da ×4 atrofida (6.5, 3.8, 4.5, 4.9) — bitta `Put` butun jadvalni koʻchiradi,
-O(n). Go map n ×256 boʻlganda ×2.5: bitta oʻsish ≤ 1024 slotli bitta jadval (896 yozuv), qolgani — directory'ning
-ikki barobar boʻlishi (jadval koʻrsatkichlari, n/896 ta), kesh va sahifa xatolari. Bitta qurishning max'i
+O(n). Go map n ×256 boʻlganda ×2.5: bitta oʻsish ≤ 1024 slotli bitta jadval (896 yozuv), directory'ning
+ikki barobar boʻlishi (jadval koʻrsatkichlari massivi), kesh va sahifa xatolari ham vaqtga taʼsir qilishi mumkin. Bitta qurishning max'i
 shovqinli (Go map 2²⁰ da ±176 %: 10 namunadan ikkitasi 155 va 229 µs) — shuning uchun mediana va «taxminan».
 GC: `taskset` bitta yadro = `GOMAXPROCS=1`, GC ishi Put bilan bitta yadroda; prototipda GC yoqiq holda Go map'ning
-max'i 8 ms gacha yetdi (GC bosqichi), shuning uchun oʻlchov paytida `debug.SetGCPercent(-1)`.
+max'i 8 ms gacha yetdi (GC bosqichi), shuning uchun faqat `BenchmarkMaxPut` qurishida `debug.SetGCPercent(-1)`; oʻrtacha Put va hujumda GC yoqiq.
 
 **Mashina** (`natija/muhit.txt`): go1.27.4 linux/amd64, i5-12450H, `taskset -c 6` (P-yadro, HT qoʻshnisi cpu7; boshqa
 benchmark bu yadroga bogʻlanmagan, `ps` + `taskset -cp` bilan tekshirildi), `GOMAXPROCS=1`. Render navbati
@@ -242,11 +243,11 @@ Navbat toʻxtatilmadi.
   https://github.com/golang/go/blob/go1.27.4/src/runtime/slice.go#L326-L357
 - **Go map oʻsishi:** go1.27.4 `src/internal/runtime/maps/table.go` L20 `const maxTableCapacity = 1024`;
   `rehash` L1208–L1231: `newCapacity := 2 * t.capacity`, ≤ 1024 boʻlsa `t.grow`, aks holda `t.split` (ikki yangi
-  1024 slotli jadval). `group.go` L20 `maxAvgGroupLoad = 7` (yuklama 7/8: 1024 slotda 896 yozuv).
+  1024 slotli jadval). `group.go` L20 `maxAvgGroupLoad = 7` (7/8 byudjetga oʻchirilgan slot belgilari ham kiradi; 1024 slotda ≤ 896 tirik yozuv).
   `map.go` L86–L123 «Growth»: «In order to support incremental growth, the map splits its contents across multiple
   tables … The maximum size of a single grow is limited by limiting the maximum size of a table». Shuning uchun
   bitta oʻsish ≤ 896 yozuvni koʻchiradi (split paytida yana directory ikki barobar boʻlishi mumkin —
-  `installTableSplit` map.go L382–L404 — bu faqat jadval koʻrsatkichlari massivi).
+  `installTableSplit` map.go L382–L404 — bu oʻsadigan jadval koʻrsatkichlari massivi, toʻliq Put vaqti chegarasi emas).
   https://github.com/golang/go/blob/go1.27.4/src/internal/runtime/maps/table.go#L1208-L1231
 - **Go map kichraymaydi:** `table.Delete` (table.go L478) slotni boʻsh yoki «deleted» (tombstone) qiladi, jadvalni
   kichraytirmaydi; `clear` ham directory'ni qisqartirmaydi (`map.go` L780 `// TODO: shrink directory?`).
@@ -266,7 +267,7 @@ oʻzgaruvchiga yozilgan slice bilan oʻlchaganimizda cap 1, 2, 3, 4, 8, 16 … c
 
 ## Chuqurroq: Put va Remove aralash boʻlsa nega baribir amortized O(1)
 
-Faqat `Put` boʻlsa yigʻindi yetadi (8 + 16 + … < 2n). `Remove` ham kichraytirsa, potensial usul kerak (CLRS 4-nashr
+Faqat `Put` boʻlsa yigʻindi yetadi (9 + 17 + 33 + … < 2n + log₂n, n > 0). `Remove` ham kichraytirsa, potensial usul kerak (CLRS 4-nashr
 §16.4): yuklama α = n / savatlar. Φ = 2n − savatlar (α ≥ ½ da) va Φ = savatlar/2 − n (α < ½ da) deb olinsa, har oddiy
 `Put`/`Remove` Φ ni koʻpi bilan bir necha birlikka oʻzgartiradi, oʻsish (α ≈ 1 → ½) va toʻrtdan birda kichrayish
 (α < ¼ → ½) esa Φ dan oʻz koʻchirishiga yetadigan birlikni oladi: har amalning amortized narxi O(1) (koʻchirishlar
@@ -274,7 +275,7 @@ uchun). Yarmida kichraytirilsa, kichrayish α ≈ ½ da keladi, u yerda Φ ≈ 0
 yigʻilmagan, kichrayishdan keyin esa α ≈ 1 — keyingi `Put` darhol yana oʻstiradi. Shuning uchun tebranish (`TestVazifaTebranish`: 4000 amalda 2 048 000 koʻchirish) yuz beradi. Savatlar soni doim
 ≤ 4n + 8 (xotira ham O(n)).
 
-Kalit solishtirishlari esa hash'ga bogʻliq: tasodifiy seed'da har savatda oʻrtacha ≤ 1 + α ≤ 2 yozuv (seed
+Kalit solishtirishlari esa hash'ga bogʻliq: hash yaxshi tarqaladi degan farazda qidirilayotgan kalit savatida oʻrtacha ≤ 1 + α ≤ 2 yozuv (seed
 boʻyicha kutiladi, kalitlar seed'ni bilmasdan tanlangan boʻlsa). Shuning uchun `Put`/`Remove` — **expected
 amortized O(1)**, `Get` — expected O(1). Go'ning `maphash`i isbotlangan universal oila emas, lekin hujjati aynan shu
 maqsadni aytadi (`src/hash/maphash/hasher.go` L108–L117: «hash flooding … an unpredictable Seed that varies from
@@ -301,13 +302,13 @@ GOTOOLCHAIN=go1.27.4 CGO_ENABLED=0 go test .           # starter: FAIL — TestV
 (cd solution && GOTOOLCHAIN=go1.27.4 CGO_ENABLED=0 go test ./...)   # ok
 ```
 
-Tekshiruv (`tekshiruv_test.go`) deterministik, vaqt oʻlchamaydi:
+Tekshiruv (`tekshiruv_test.go`) vaqt oʻlchamaydi; hash taqsimoti testlari ehtimolli:
 
 - `TestMasala706` — bizning misol; `TestOracle` — `stress.Check` 2 × 1000 tasodifiy amallar ketma-ketligi
   (kalitlar 0 … 19 va 0 … 499: takror, yangilash, yoʻq kalitni oʻchirish, oʻsish va kichrayish) `pairMap` oracle bilan;
-- `TestOsish` — n kalitdan keyin savatlar aynan ≥ n boʻlgan eng kichik 8·2ᵏ, `Moved < 2n` (birinchi xatoda toʻxtaydi);
+- `TestOsish` — n kalitdan keyin savatlar aynan ≥ n boʻlgan eng kichik 8·2ᵏ, `Moved = Σ(8·2ᵏ+1)` (0, 1, 8 va oʻsish chegaralari ham tekshiriladi);
 - `TestHujum` — 2²⁰ ga karrali 8192 kalitda eng uzun savat ≤ 32 (`key % len` da 8192 boʻladi; seed tasodifiy, lekin
-  8192 kalit 8192 savatda: bitta savatda ≥ 33 kalit boʻlish ehtimoli ≤ 8192 · C(8192, 33) / 8192³³ < 10⁻³³ — amalda nol)
+  ideal bir tekis mustaqil hash modelida, 8192 kalit 8192 savatda: bitta savatda ≥ 33 kalit boʻlish ehtimoli ≤ 8192 · C(8192, 33) / 8192³³ < 10⁻³³ — amalda nol)
   va ikki yangi jadval 64 kalitni bir xil joylashtirmasligi (seed'siz qatʼiy hash shu yerda yiqiladi; tasodifan bir
   xil chiqish ehtimoli (1/8)⁶⁴);
 - `TestVazifaKichrayish` — 16 384 kalit birma-bir oʻchirilganda **har `Remove`dan keyin** savatlar soni aynan

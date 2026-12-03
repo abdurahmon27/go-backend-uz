@@ -16,7 +16,7 @@ type MyHashMap struct {
 	buckets [][]entry    // savatlar
 	n       int          // yozuvlar soni
 	seed    maphash.Seed // shu jadvalning tasodifiy seed'i
-	Moved   int          // oʻsishlarda jami koʻchirilgan yozuvlar
+	Moved   int          // oʻsish va kichrayishda jami koʻchirilgan yozuvlar
 }
 
 // Constructor 8 ta boʻsh savatli jadval qaytaradi (LeetCode imzosi).

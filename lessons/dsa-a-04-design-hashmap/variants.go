@@ -9,7 +9,7 @@ import "hash/maphash"
 //   - indeks: seeded=false → key % len (videoning birinchi varianti), true → maphash seed bilan.
 //
 // Cmp — Put va Get'dagi kalit solishtirishlari, Moved — oʻsishda koʻchirilgan yozuvlar,
-// MaxMoved — bitta Put ichidagi eng koʻp koʻchirish. Sanoqlar deterministik (vaqt emas).
+// MaxMoved — bitta Put ichidagi eng koʻp koʻchirish. Moved va MaxMoved deterministik; Cmp seed'li indeksda oʻzgaradi (vaqt emas).
 type countMap struct {
 	buckets  [][]entry
 	n        int

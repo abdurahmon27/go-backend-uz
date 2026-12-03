@@ -10,7 +10,7 @@ import (
 )
 
 // Bu fayl videodagi MyHashMap'ni va TASK.md vazifasini tekshiradi. Uni oʻzgartirmang.
-// Hamma tekshiruv deterministik: misollar, sanoqlar (Moved, Buckets) va qatʼiy seed'li
+// Misollar, Moved/Buckets sanoqlari va amal generatori deterministik; hash seed'lari tasodifiy. Qatʼiy seed'li
 // tasodifiy amallarda sekin oracle (pairMap) bilan solishtirish. Vaqt hech qayerda oʻlchanmaydi.
 
 // --- Video: LeetCode 706 ---
@@ -92,22 +92,23 @@ func TestOracle(t *testing.T) {
 // --- Video: oʻsish va hujum ---
 
 // TestOsish: n ta har xil kalitdan keyin savatlar — n dan katta yoki teng eng kichik 8·2ᵏ (yuklama ≤ 1),
-// jami koʻchirishlar 2n dan kam (amortized O(1)).
+// jami koʻchirishlar Σ(8·2ᵏ+1), yaʼni n > 0 da < 2n + log₂n (amortized O(1)).
 func TestOsish(t *testing.T) {
-	for _, n := range []int{9, 1000, 1 << 14, 100_000} {
+	for _, n := range []int{0, 1, 8, 9, 17, 33, 1000, 1 << 14, 100_000, 1<<20 + 1} {
 		m := Constructor()
 		for i, k := range randomKeys(n) {
 			m.Put(k, i)
 		}
-		wantBuckets := 8
+		wantBuckets, wantMoved := 8, 0
 		for wantBuckets < n {
+			wantMoved += wantBuckets + 1
 			wantBuckets *= 2
 		}
 		if m.Buckets() != wantBuckets {
 			t.Fatalf("n = %d: savatlar %d, %d kutilgan (yozuvlar savatlardan koʻp boʻlganda ×2)", n, m.Buckets(), wantBuckets)
 		}
-		if m.Moved >= 2*n {
-			t.Fatalf("n = %d: Moved = %d, 2n = %d dan kam kutilgan", n, m.Moved, 2*n)
+		if m.Moved != wantMoved {
+			t.Fatalf("n = %d: Moved = %d, Σ(8·2ᵏ+1) = %d kutilgan", n, m.Moved, wantMoved)
 		}
 	}
 }
@@ -135,7 +136,7 @@ func TestHujum(t *testing.T) {
 		}
 	}
 	// Seed har jadvalda boshqa: ikki yangi jadval 64 kalitni bir xil joylashtirmasligi kerak
-	// (tasodifiy seed'larda hammasi mos kelish ehtimoli (1/8)⁶⁴ — amalda nol). Qatʼiy hash'li indeks
+	// (ideal mustaqil bir tekis hash modelida mos kelish ehtimoli (1/8)⁶⁴). Qatʼiy hash'li indeks
 	// (seed'siz) bu yerda yiqiladi.
 	a, b := Constructor(), Constructor()
 	same := true

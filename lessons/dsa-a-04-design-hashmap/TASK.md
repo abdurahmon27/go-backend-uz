@@ -38,13 +38,13 @@ go test .
 - endi oʻsgan chegarada (1025 kalit, 2048 savat) `Remove, Remove, Put, Put` × 1000: jami ≤ 4000 koʻchirish;
 - 2 × 1000 tasodifiy amallar ketma-ketligi (har biri 600 tagacha amal, qatʼiy seed) sekin `pairMap` oracle bilan
   (`stress.Check`, DSA-A.07);
-- videodagi qoidalar: oʻsish ×2, `Moved < 2n`, hujum kalitlarida qisqa savatlar, indeks har jadvalning seed'iga bogʻliq.
+- videodagi qoidalar: oʻsish ×2, `Moved = Σ(8·2ᵏ+1)`, hujum kalitlarida qisqa savatlar, indeks har jadvalning seed'iga bogʻliq.
 
 Hozir shunday yiqiladi:
 
 ```
 --- FAIL: TestVazifaKichrayish (0.00s)
-    tekshiruv_test.go:171: 16384 kalitdan 4095 tasi qolganda savatlar 16384 ta, 8192 kutilgan: Remove'dan keyin yozuvlar savatlarning toʻrtdan biridan kam boʻlsa (va savatlar 8 dan koʻp), savatlar ikki barobar kamayadi (TASK.md)
+    tekshiruv_test.go:172: 16384 kalitdan 4095 tasi qolganda savatlar 16384 ta, 8192 kutilgan: Remove'dan keyin yozuvlar savatlarning toʻrtdan biridan kam boʻlsa (va savatlar 8 dan koʻp), savatlar ikki barobar kamayadi (TASK.md)
 FAIL
 ```
 
