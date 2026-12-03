@@ -5,7 +5,7 @@ Oʻzgarmas kunlik tushumdan oraliq hisobotini ikki chegara yordamida oling. Koʻ
 Go versiyasi: `GOTOOLCHAIN=go1.27.4`, `CGO_ENABLED=0`; modul `dsa`, `go 1.27`. C kompilyatori talab qilinmaydi.
 
 Video: [DSA playlist](https://haywan.uz/lab/youtube/dsa#dsa-b-05). Yozma dars: [haywan.uz/lab](https://haywan.uz/lab/youtube/dsa#dsa-b-05).
-Oldingi: [DSA-B.04 Sliding window](https://haywan.uz/lab/youtube/dsa#dsa-b-04). Keyingi: [DSA-B.06 Stack](https://haywan.uz/lab/youtube/dsa#dsa-b-06).
+Oldingi: [DSA-B.04 Sliding window](https://haywan.uz/lab/youtube/dsa#dsa-b-04). Keyingi: [DSA-A.04 Amortized narx: `append` va hash jadval qanday oʻsadi](https://haywan.uz/lab/youtube/dsa#dsa-a-04).
 Avvalgi yakunlangan papkalar: [benchmark](../dsa-a-02-two-sum), [doubling va bigo](../dsa-a-03-contains-duplicate), [cache](../dsa-a-01-kesh), [oracle va stress](../dsa-a-07-longest-consecutive), [frequency map](../dsa-b-01-group-anagrams), [ikki indeks](../dsa-b-02-two-pointers).
 Go tayanchi: GB-1.03 tiyin/int64, GB-1.06–1.08 sikl/funksiya/test, GB-2.01–2.05 slice/map/struct/pointer/metod, GB-5.04 GROUP BY, GB-7.05 atomic. [Go backend kursi](https://haywan.uz/lab/youtube/gb).
 
