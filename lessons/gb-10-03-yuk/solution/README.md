@@ -22,14 +22,14 @@ GB-10.02 trace kodi toʻliq API snapshotida bor.
 
 ## Nima ishlaydi
 
-- **Closed-loop:** N worker; har biri javob tanasi tugagach keyingisini boshlaydi. Server kutdirsa, kelish tezligi kamayadi.
+- **Closed-loop:** N worker; har biri tanani oʻqib yopish tugagach keyingisini boshlaydi. Server kutdirsa, kelish tezligi kamayadi.
 - **Open-loop / constant-arrival-rate:** `epoch + i/rate` mustaqil jadvali; har muddatga alohida goroutine.
-  `time.Sleep(time.Until(planned))` taymerga tayangan kutishdir, oldingi javobni kutmaydi. `time.Ticker` sekin qabul qiluvchida
+  `time.Sleep(time.Until(planned))` kech uygʻonishi mumkin; jadval rejalangan, oldingi javobni kutmaydi. `time.Ticker` sekin qabul qiluvchida
   tick tashlashi mumkin, shu sabab indeksdan muddat hisoblanadi. Generator kechiksa ham hech bir indeks yoʻqolmaydi.
 - `LatencyNS = response-end − planned`; `WireNS = response-end − actual-start`; `LagNS = actual-start − planned`.
   Bu yerda wire — Go HTTP mijozining toʻliq almashinuvi (transport ichidagi kutish ham bor), sof tarmoq vaqti emas.
   Body oxirigacha oʻqiladi, yopiladi, read/close xatolari ham qayd qilinadi. Application/503 retry va redirect yoʻq. Oddiy `http.Transport` ishlagan reused connectionda idempotent GETni avtomatik qayta urinishi mumkin; `Sample` sanogʻi past darajadagi HTTP attempt sanogʻi emas.
-- Har **tugagan yoki xato bilan tugagan** soʻrov `Sample` boʻlib qoladi. 2xx, 503, transport xatosi va boshqa status
+- Har **tugagan yoki xato bilan tugagan** soʻrov `Sample` boʻlib qoladi. 2xx, 503, soʻrov/oʻqish/yopish xatosi va boshqa status
   alohida sanaladi. `all` taqsimoti xato/timeoutlarni ham ularning tugashigacha oʻlchangan vaqti bilan saqlaydi;
   `ok` faqat 2xx. Timeout haqiqiy cheksiz kutish emas: natija timeout chegarasida kesiladi, xato sonini oʻqing.
 - Exact sorted nearest-rank: `ceil(p*n)`-chi namuna; `p50`, `p99`, `p99.9`, max va n.
@@ -48,9 +48,9 @@ CPU affinity resursni eksklyuziv bermaydi. **Render navbati va boshqa servislar 
 Boshqa Linux mashinada `SERVER_CORE` / `CLIENT_CORE`ni `lscpu` boʻyicha ikki alohida fizik yadroga belgilang.
 Python 3, taskset (util-linux), Go talab qilinadi; yangi Go dependency qoʻshilmadi.
 
-Har run: yangi server processi → 2 s server warmup (hisobotga kirmaydi; oʻlchov client processi/transporti yangidan ochiladi) → metrics reset → 8 s oʻlchov → oxirgi javobni kutish.
+Har run: yangi server processi → 2 s server warmup (hisobotga kirmaydi; oʻlchov client processi/transporti yangidan ochiladi) → metrics reset → 8 s boshlash oynasi → oxirgi javobni kutish.
 Open: 400/s, 3200 muddat. Closed: 4 worker. Bu **teng throughput** solishtiruvi emas;
-kelish modelini qasddan almashtiramiz. Stall: `/arm` POSTdan 2 s keyin yangi preview soʻrovlari 1.5 s toʻxtaydi.
+kelish modelini qasddan almashtiramiz. Stall: `/arm` POSTdan 2 s keyin 1.5 s umumiy toʻsiq boshlanadi; shu oraliqdagi preview soʻrovlari uning oxirigacha kutadi.
 Bu Linux processini toʻliq muzlatish emas: handler ichidagi boshqariladigan toʻsiq; keyin noticeʼning 8 joyli navbati ham boʻshaydi.
 Warmupdan keyingi hech bir sample dropped emas. Max lag katta boʻlsa generator/muhit ham tekshiriladi.
 Runlar faqat oʻzimiz yaratgan `127.0.0.1:0` tasodifiy listenerga boradi. Skript faqat oʻz child PIDlarini kutib yopadi.
@@ -67,7 +67,7 @@ cat natija/open-stall-1.txt
 ```
 
 `baseline`: bir xil kodning A/B guruhlarini A1, B1, A2, B2, A3, B3 tartibida ishlatadi.
-`omission`: closed/open uch juft; `shed`: aynan GB-9.08 admission bilan open run.
+`omission`: closed/open uch juft; `shed`: aynan GB-9.08 admission bilan open run; admission faqat `-shed` bilan yoqiladi.
 `summary` barcha yakuniy JSONdan CSVni qayta hisoblaydi. Har run stdouti `.txt`, har namuna `.json`,
 serverning xom expositioni `*-metrics.txt`da. `baseline.csv` keyingi darsning boshlangʻich dalili;
 `summary.json` filtrlangan, qulay mashina oʻqiydigan jadval. P50/P99/P99.9/maxni aralashtirib oʻrtachalamaymiz.
