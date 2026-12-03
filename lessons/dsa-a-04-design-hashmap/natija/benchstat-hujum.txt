@@ -1,0 +1,15 @@
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+             │      mod       │                seed                 │
+             │     sec/op     │   sec/op     vs base                │
+Hujum/n=8192   12307.5µ ± 10%   767.5µ ± 9%  -93.76% (p=0.000 n=10)
+
+             │      mod      │                 seed                 │
+             │     B/op      │     B/op      vs base                │
+Hujum/n=8192   1362.2Ki ± 0%   775.6Ki ± 0%  -43.06% (p=0.000 n=10)
+
+             │    mod     │                  seed                   │
+             │ allocs/op  │  allocs/op    vs base                   │
+Hujum/n=8192   128.0 ± 0%   16079.0 ± 0%  +12461.72% (p=0.000 n=10)

@@ -1,0 +1,19 @@
+sana: 2026-12-03T14:16:03+05:00
+go version go1.27.4 linux/amd64
+Model name:                              12th Gen Intel(R) Core(TM) i5-12450H
+bogʻlash: taskset -c 6 (P-yadro; sibling 6-7)
+benchstat: golang.org/x/perf v0.0.0-20261117185222-4febdb082b2c
+yt-queue: active
+loadavg oldin: 15.14 12.88 7.81 9/1499 353261
+aylanish 1: loadavg 16.20 13.73 8.43 16/1524 356236 yt-queue active
+aylanish 2: loadavg 20.93 14.96 8.95 21/1575 358545 yt-queue active
+aylanish 3: loadavg 17.21 14.60 8.99 18/1509 359548 yt-queue active
+aylanish 4: loadavg 17.17 14.78 9.20 16/1494 360218 yt-queue active
+aylanish 5: loadavg 16.78 14.85 9.34 17/1500 360874 yt-queue active
+aylanish 6: loadavg 16.91 15.02 9.54 5/1500 361543 yt-queue active
+aylanish 7: loadavg 16.57 15.06 9.68 13/1502 362168 yt-queue active
+aylanish 8: loadavg 17.23 15.33 9.91 17/1504 362795 yt-queue active
+aylanish 9: loadavg 16.71 15.37 10.07 18/1504 363594 yt-queue active
+aylanish 10: loadavg 14.97 15.10 10.09 2/1420 365245 yt-queue active
+loadavg keyin: 11.43 14.28 9.93 2/1275 365933
+yt-queue keyin: active

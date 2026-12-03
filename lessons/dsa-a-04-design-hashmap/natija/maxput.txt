@@ -1,0 +1,200 @@
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkMaxPut/impl=ours/n=4096         	       1	    540753 ns/op	       109.7 max-µs
+BenchmarkMaxPut/impl=ours/n=16384        	       1	   2257181 ns/op	       435.4 max-µs
+BenchmarkMaxPut/impl=ours/n=65536        	       1	  10494796 ns/op	      1944 max-µs
+BenchmarkMaxPut/impl=ours/n=262144       	       1	  54691435 ns/op	      8381 max-µs
+BenchmarkMaxPut/impl=ours/n=1048576      	       1	 255455565 ns/op	     37309 max-µs
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkMaxPut/impl=gomap/n=4096         	       1	    459364 ns/op	        25.49 max-µs
+BenchmarkMaxPut/impl=gomap/n=16384        	       1	   1736163 ns/op	        27.22 max-µs
+BenchmarkMaxPut/impl=gomap/n=65536        	       1	   7240206 ns/op	        39.77 max-µs
+BenchmarkMaxPut/impl=gomap/n=262144       	       1	  33938553 ns/op	        47.79 max-µs
+BenchmarkMaxPut/impl=gomap/n=1048576      	       1	 170779739 ns/op	        64.09 max-µs
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkMaxPut/impl=gomap/n=4096         	       1	    447774 ns/op	        23.92 max-µs
+BenchmarkMaxPut/impl=gomap/n=16384        	       1	   1895867 ns/op	        37.43 max-µs
+BenchmarkMaxPut/impl=gomap/n=65536        	       1	   7376816 ns/op	        31.20 max-µs
+BenchmarkMaxPut/impl=gomap/n=262144       	       1	  28920419 ns/op	        42.40 max-µs
+BenchmarkMaxPut/impl=gomap/n=1048576      	       1	 182457834 ns/op	       229.2 max-µs
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkMaxPut/impl=ours/n=4096         	       1	    560780 ns/op	        99.00 max-µs
+BenchmarkMaxPut/impl=ours/n=16384        	       1	   2426422 ns/op	       490.0 max-µs
+BenchmarkMaxPut/impl=ours/n=65536        	       1	  10108015 ns/op	      1897 max-µs
+BenchmarkMaxPut/impl=ours/n=262144       	       1	  51109070 ns/op	      7630 max-µs
+BenchmarkMaxPut/impl=ours/n=1048576      	       1	 254968592 ns/op	     39303 max-µs
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkMaxPut/impl=ours/n=4096         	       1	    518063 ns/op	        69.39 max-µs
+BenchmarkMaxPut/impl=ours/n=16384        	       1	   2278995 ns/op	       461.0 max-µs
+BenchmarkMaxPut/impl=ours/n=65536        	       1	  10292160 ns/op	      1804 max-µs
+BenchmarkMaxPut/impl=ours/n=262144       	       1	  48006239 ns/op	      7582 max-µs
+BenchmarkMaxPut/impl=ours/n=1048576      	       1	 255205699 ns/op	     37923 max-µs
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkMaxPut/impl=gomap/n=4096         	       1	    441100 ns/op	        23.10 max-µs
+BenchmarkMaxPut/impl=gomap/n=16384        	       1	   1788611 ns/op	        38.13 max-µs
+BenchmarkMaxPut/impl=gomap/n=65536        	       1	   7156168 ns/op	        38.95 max-µs
+BenchmarkMaxPut/impl=gomap/n=262144       	       1	  32450055 ns/op	        48.15 max-µs
+BenchmarkMaxPut/impl=gomap/n=1048576      	       1	 163080703 ns/op	       154.9 max-µs
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkMaxPut/impl=gomap/n=4096         	       1	    419949 ns/op	        21.55 max-µs
+BenchmarkMaxPut/impl=gomap/n=16384        	       1	   1674821 ns/op	        31.44 max-µs
+BenchmarkMaxPut/impl=gomap/n=65536        	       1	   6887044 ns/op	        24.73 max-µs
+BenchmarkMaxPut/impl=gomap/n=262144       	       1	  29180214 ns/op	        62.17 max-µs
+BenchmarkMaxPut/impl=gomap/n=1048576      	       1	 158896876 ns/op	        52.74 max-µs
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkMaxPut/impl=ours/n=4096         	       1	    524978 ns/op	        58.74 max-µs
+BenchmarkMaxPut/impl=ours/n=16384        	       1	   2210838 ns/op	       433.3 max-µs
+BenchmarkMaxPut/impl=ours/n=65536        	       1	   9442375 ns/op	      1657 max-µs
+BenchmarkMaxPut/impl=ours/n=262144       	       1	  45447167 ns/op	      7205 max-µs
+BenchmarkMaxPut/impl=ours/n=1048576      	       1	 261456769 ns/op	     35686 max-µs
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkMaxPut/impl=ours/n=4096         	       1	    536881 ns/op	        69.47 max-µs
+BenchmarkMaxPut/impl=ours/n=16384        	       1	   2302934 ns/op	       463.4 max-µs
+BenchmarkMaxPut/impl=ours/n=65536        	       1	   9698963 ns/op	      1708 max-µs
+BenchmarkMaxPut/impl=ours/n=262144       	       1	  46609942 ns/op	      7339 max-µs
+BenchmarkMaxPut/impl=ours/n=1048576      	       1	 237539680 ns/op	     33147 max-µs
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkMaxPut/impl=gomap/n=4096         	       1	    420351 ns/op	        22.66 max-µs
+BenchmarkMaxPut/impl=gomap/n=16384        	       1	   1759392 ns/op	        35.53 max-µs
+BenchmarkMaxPut/impl=gomap/n=65536        	       1	   7138043 ns/op	        39.74 max-µs
+BenchmarkMaxPut/impl=gomap/n=262144       	       1	  30992176 ns/op	        49.41 max-µs
+BenchmarkMaxPut/impl=gomap/n=1048576      	       1	 155510935 ns/op	        66.11 max-µs
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkMaxPut/impl=gomap/n=4096         	       1	    432056 ns/op	        23.10 max-µs
+BenchmarkMaxPut/impl=gomap/n=16384        	       1	   1713596 ns/op	        29.60 max-µs
+BenchmarkMaxPut/impl=gomap/n=65536        	       1	   6810368 ns/op	        52.24 max-µs
+BenchmarkMaxPut/impl=gomap/n=262144       	       1	  29353296 ns/op	        36.90 max-µs
+BenchmarkMaxPut/impl=gomap/n=1048576      	       1	 162223750 ns/op	        48.33 max-µs
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkMaxPut/impl=ours/n=4096         	       1	    516184 ns/op	        67.39 max-µs
+BenchmarkMaxPut/impl=ours/n=16384        	       1	   2158616 ns/op	       431.0 max-µs
+BenchmarkMaxPut/impl=ours/n=65536        	       1	   9446529 ns/op	      1642 max-µs
+BenchmarkMaxPut/impl=ours/n=262144       	       1	  43400909 ns/op	      7104 max-µs
+BenchmarkMaxPut/impl=ours/n=1048576      	       1	 240092425 ns/op	     33114 max-µs
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkMaxPut/impl=ours/n=4096         	       1	    516553 ns/op	        64.80 max-µs
+BenchmarkMaxPut/impl=ours/n=16384        	       1	   2178332 ns/op	       464.2 max-µs
+BenchmarkMaxPut/impl=ours/n=65536        	       1	   9389644 ns/op	      1631 max-µs
+BenchmarkMaxPut/impl=ours/n=262144       	       1	  51447198 ns/op	      7713 max-µs
+BenchmarkMaxPut/impl=ours/n=1048576      	       1	 275704703 ns/op	     40433 max-µs
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkMaxPut/impl=gomap/n=4096         	       1	    430501 ns/op	        22.69 max-µs
+BenchmarkMaxPut/impl=gomap/n=16384        	       1	   1611707 ns/op	        23.61 max-µs
+BenchmarkMaxPut/impl=gomap/n=65536        	       1	   6815882 ns/op	        70.64 max-µs
+BenchmarkMaxPut/impl=gomap/n=262144       	       1	  35122895 ns/op	        42.61 max-µs
+BenchmarkMaxPut/impl=gomap/n=1048576      	       1	 187512813 ns/op	        57.26 max-µs
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkMaxPut/impl=gomap/n=4096         	       1	    434708 ns/op	        22.29 max-µs
+BenchmarkMaxPut/impl=gomap/n=16384        	       1	   1735165 ns/op	        44.42 max-µs
+BenchmarkMaxPut/impl=gomap/n=65536        	       1	   6884147 ns/op	        36.41 max-µs
+BenchmarkMaxPut/impl=gomap/n=262144       	       1	  32501407 ns/op	        49.12 max-µs
+BenchmarkMaxPut/impl=gomap/n=1048576      	       1	 184145821 ns/op	        54.83 max-µs
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkMaxPut/impl=ours/n=4096         	       1	    518433 ns/op	        83.97 max-µs
+BenchmarkMaxPut/impl=ours/n=16384        	       1	   2211656 ns/op	       471.9 max-µs
+BenchmarkMaxPut/impl=ours/n=65536        	       1	   9505909 ns/op	      1653 max-µs
+BenchmarkMaxPut/impl=ours/n=262144       	       1	  48474431 ns/op	      7693 max-µs
+BenchmarkMaxPut/impl=ours/n=1048576      	       1	 289521127 ns/op	     40351 max-µs
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkMaxPut/impl=ours/n=4096         	       1	    523987 ns/op	       106.2 max-µs
+BenchmarkMaxPut/impl=ours/n=16384        	       1	   2126049 ns/op	       420.4 max-µs
+BenchmarkMaxPut/impl=ours/n=65536        	       1	   9385539 ns/op	      1603 max-µs
+BenchmarkMaxPut/impl=ours/n=262144       	       1	  45114749 ns/op	      6993 max-µs
+BenchmarkMaxPut/impl=ours/n=1048576      	       1	 243156382 ns/op	     35228 max-µs
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkMaxPut/impl=gomap/n=4096         	       1	    386617 ns/op	        18.82 max-µs
+BenchmarkMaxPut/impl=gomap/n=16384        	       1	   1487947 ns/op	        20.80 max-µs
+BenchmarkMaxPut/impl=gomap/n=65536        	       1	   6327692 ns/op	        52.65 max-µs
+BenchmarkMaxPut/impl=gomap/n=262144       	       1	  29343703 ns/op	        37.98 max-µs
+BenchmarkMaxPut/impl=gomap/n=1048576      	       1	 152768057 ns/op	        54.32 max-µs
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkMaxPut/impl=gomap/n=4096         	       1	    404044 ns/op	        21.30 max-µs
+BenchmarkMaxPut/impl=gomap/n=16384        	       1	   1619175 ns/op	        25.93 max-µs
+BenchmarkMaxPut/impl=gomap/n=65536        	       1	   6777605 ns/op	        54.31 max-µs
+BenchmarkMaxPut/impl=gomap/n=262144       	       1	  34397482 ns/op	        44.53 max-µs
+BenchmarkMaxPut/impl=gomap/n=1048576      	       1	 191851405 ns/op	        50.77 max-µs
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkMaxPut/impl=ours/n=4096         	       1	    504767 ns/op	        68.25 max-µs
+BenchmarkMaxPut/impl=ours/n=16384        	       1	   2116002 ns/op	       398.8 max-µs
+BenchmarkMaxPut/impl=ours/n=65536        	       1	  10915724 ns/op	      1772 max-µs
+BenchmarkMaxPut/impl=ours/n=262144       	       1	  59081991 ns/op	      8617 max-µs
+BenchmarkMaxPut/impl=ours/n=1048576      	       1	 281928844 ns/op	     39779 max-µs
+PASS

@@ -1,0 +1,240 @@
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkPut/impl=ours/n=1048576         	       3	 189875133 ns/op	       181.1 ns/put	101041914 B/op	 2056122 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkPut/impl=gomap/n=1048576         	       3	  83147031 ns/op	        79.30 ns/put	75666173 B/op	    8214 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkHujum/impl=mod/n=8192         	       3	  13927231 ns/op	 1394928 B/op	     128 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkHujum/impl=seed/n=8192         	       3	    856051 ns/op	  793781 B/op	   16075 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkPut/impl=gomap/n=1048576         	       3	  76925346 ns/op	        73.36 ns/put	75666173 B/op	    8214 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkPut/impl=ours/n=1048576         	       3	 185850390 ns/op	       177.2 ns/put	101051077 B/op	 2055879 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkHujum/impl=seed/n=8192         	       3	    814299 ns/op	  795232 B/op	   16080 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkHujum/impl=mod/n=8192         	       3	  13506651 ns/op	 1394928 B/op	     128 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkPut/impl=ours/n=1048576         	       3	 190398324 ns/op	       181.6 ns/put	101041930 B/op	 2055933 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkPut/impl=gomap/n=1048576         	       3	  82332636 ns/op	        78.52 ns/put	75666173 B/op	    8214 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkHujum/impl=mod/n=8192         	       3	  13412832 ns/op	 1394928 B/op	     128 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkHujum/impl=seed/n=8192         	       3	    833959 ns/op	  794005 B/op	   16060 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkPut/impl=gomap/n=1048576         	       3	  75517245 ns/op	        72.02 ns/put	75666173 B/op	    8214 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkPut/impl=ours/n=1048576         	       3	 179981537 ns/op	       171.6 ns/put	101051770 B/op	 2055883 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkHujum/impl=seed/n=8192         	       3	    747597 ns/op	  793194 B/op	   16094 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkHujum/impl=mod/n=8192         	       3	  11968450 ns/op	 1394928 B/op	     128 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkPut/impl=ours/n=1048576         	       3	 186532262 ns/op	       177.9 ns/put	101054320 B/op	 2055970 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkPut/impl=gomap/n=1048576         	       3	  75579656 ns/op	        72.08 ns/put	75666173 B/op	    8214 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkHujum/impl=mod/n=8192         	       3	  12427938 ns/op	 1394928 B/op	     128 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkHujum/impl=seed/n=8192         	       3	    749164 ns/op	  794533 B/op	   16086 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkPut/impl=gomap/n=1048576         	       3	  75832351 ns/op	        72.32 ns/put	75666173 B/op	    8214 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkPut/impl=ours/n=1048576         	       3	 167755261 ns/op	       160.0 ns/put	101044826 B/op	 2055859 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkHujum/impl=seed/n=8192         	       3	    766839 ns/op	  793024 B/op	   16083 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkHujum/impl=mod/n=8192         	       3	  12342700 ns/op	 1394928 B/op	     128 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkPut/impl=ours/n=1048576         	       3	 205569605 ns/op	       196.0 ns/put	101025045 B/op	 2056042 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkPut/impl=gomap/n=1048576         	       3	  87332315 ns/op	        83.29 ns/put	75653864 B/op	    8213 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkHujum/impl=mod/n=8192         	       3	  12272324 ns/op	 1394928 B/op	     128 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkHujum/impl=seed/n=8192         	       3	    757805 ns/op	  794405 B/op	   16076 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkPut/impl=gomap/n=1048576         	       3	  87694255 ns/op	        83.63 ns/put	75653864 B/op	    8213 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkPut/impl=ours/n=1048576         	       3	 197672254 ns/op	       188.5 ns/put	101044714 B/op	 2055897 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkHujum/impl=seed/n=8192         	       3	    768646 ns/op	  794453 B/op	   16078 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkHujum/impl=mod/n=8192         	       3	  12012771 ns/op	 1394928 B/op	     128 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkPut/impl=ours/n=1048576         	       3	 182137421 ns/op	       173.7 ns/put	101018645 B/op	 2055971 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkPut/impl=gomap/n=1048576         	       3	  76588270 ns/op	        73.04 ns/put	75666173 B/op	    8214 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkHujum/impl=mod/n=8192         	       3	  12246338 ns/op	 1394928 B/op	     128 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkHujum/impl=seed/n=8192         	       3	    768061 ns/op	  793861 B/op	   16096 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkPut/impl=gomap/n=1048576         	       3	  92512688 ns/op	        88.23 ns/put	75666173 B/op	    8214 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkPut/impl=ours/n=1048576         	       3	 205188288 ns/op	       195.7 ns/put	101049376 B/op	 2055588 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkHujum/impl=seed/n=8192         	       3	    740304 ns/op	  794469 B/op	   16067 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkHujum/impl=mod/n=8192         	       3	  11981858 ns/op	 1394928 B/op	     128 allocs/op
+PASS

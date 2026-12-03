@@ -1,0 +1,3 @@
+savatlar: 16
+Get(3) = 300
+Get(9) = -1

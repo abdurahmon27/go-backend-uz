@@ -1,0 +1,1 @@
+Eslatma: bench.txt ichidagi BenchmarkMaxPut qatorlari (-benchtime 3x) regex xatosi bilan qoʻshimcha yozilgan; maxput.txt (1x) asosiy. put.txt/hujum.txt ularni chiqarib tashlaydi.

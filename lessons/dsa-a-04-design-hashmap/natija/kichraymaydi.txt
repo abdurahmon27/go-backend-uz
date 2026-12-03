@@ -1,0 +1,4 @@
+boshida:            0.0 MiB
+1 mln kalit:       36.0 MiB, len 1000000
+hammasi oʻchdi:    36.0 MiB, len 0
+yangi boʻsh map:    0.0 MiB, len 0

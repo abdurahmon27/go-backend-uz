@@ -1,0 +1,19 @@
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+              │     ours     │                gomap                │
+              │    sec/op    │   sec/op     vs base                │
+Put/n=1048576   365.2m ± 11%   158.3m ± 9%  -56.64% (p=0.000 n=10)
+
+              │     ours     │                gomap                │
+              │   sec/put    │   sec/put    vs base                │
+Put/n=1048576   348.2n ± 11%   151.0n ± 9%  -56.64% (p=0.000 n=10)
+
+              │     ours     │                gomap                 │
+              │     B/op     │     B/op      vs base                │
+Put/n=1048576   96.36Mi ± 0%   72.16Mi ± 0%  -25.11% (p=0.000 n=10)
+
+              │      ours      │                gomap                │
+              │   allocs/op    │  allocs/op   vs base                │
+Put/n=1048576   2055.945k ± 0%   8.214k ± 0%  -99.60% (p=0.000 n=10)

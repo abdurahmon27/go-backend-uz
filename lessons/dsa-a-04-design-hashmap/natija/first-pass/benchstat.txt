@@ -1,0 +1,55 @@
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+                 │     ours     │                gomap                 │          mod          │        seed         │
+                 │    sec/op    │    sec/op     vs base                │     sec/op      vs base   │    sec/op     vs base   │
+Put/n=1048576      358.4m ±  5%   154.7m ±  4%  -56.83% (p=0.000 n=10)
+MaxPut/n=4096      764.7µ ± 22%   662.8µ ± 16%        ~ (p=0.063 n=10)
+MaxPut/n=16384     3.830m ± 11%   3.085m ± 21%  -19.45% (p=0.000 n=10)
+MaxPut/n=65536     19.15m ±  4%   11.60m ±  7%  -39.44% (p=0.000 n=10)
+MaxPut/n=262144    95.95m ±  5%   57.54m ±  3%  -40.04% (p=0.000 n=10)
+MaxPut/n=1048576   435.7m ±  2%   283.1m ±  3%  -35.04% (p=0.000 n=10)
+Hujum/n=8192                                                             23404.4µ ± 10%          904.8µ ± 19%
+geomean            30.72m         19.77m        -35.64%                    23.40m        ? ¹ ²   904.8µ        ? ¹ ²
+¹ benchmark set differs from baseline; geomeans may not be comparable
+² ratios must be >0 to compute geomean
+
+              │    ours     │                gomap                │
+              │   sec/put   │   sec/put    vs base                │
+Put/n=1048576   341.8n ± 5%   147.6n ± 3%  -56.83% (p=0.000 n=10)
+
+                 │     ours     │                gomap                 │         mod          │        seed         │
+                 │     B/op     │     B/op      vs base                │     B/op       vs base   │     B/op      vs base   │
+Put/n=1048576      96.37Mi ± 0%   72.16Mi ± 0%  -25.12% (p=0.000 n=10)
+MaxPut/n=4096      390.1Ki ± 0%   289.2Ki ± 0%  -25.87% (p=0.000 n=10)
+MaxPut/n=16384     1.510Mi ± 0%   1.128Mi ± 0%  -25.29% (p=0.000 n=10)
+MaxPut/n=65536     6.027Mi ± 0%   4.510Mi ± 0%  -25.16% (p=0.000 n=10)
+MaxPut/n=262144    24.09Mi ± 0%   18.04Mi ± 0%  -25.13% (p=0.000 n=10)
+MaxPut/n=1048576   96.36Mi ± 0%   72.16Mi ± 0%  -25.11% (p=0.000 n=10)
+Hujum/n=8192                                                             1362.2Ki ± 0%          775.0Ki ± 0%
+geomean            9.585Mi        7.162Mi       -25.28%                   1.330Mi       ? ¹ ²   775.0Ki       ? ¹ ²
+¹ benchmark set differs from baseline; geomeans may not be comparable
+² ratios must be >0 to compute geomean
+
+                 │      ours      │                gomap                │        mod        │        seed         │
+                 │   allocs/op    │  allocs/op   vs base                │ allocs/op   vs base   │  allocs/op    vs base   │
+Put/n=1048576      2055.903k ± 0%   8.214k ± 0%  -99.60% (p=0.000 n=10)
+MaxPut/n=4096        8044.50 ± 0%    49.00 ± 0%  -99.39% (p=0.000 n=10)
+MaxPut/n=16384       32152.0 ± 0%    147.0 ± 0%  -99.54% (p=0.000 n=10)
+MaxPut/n=65536      128510.5 ± 0%    533.0 ± 0%  -99.59% (p=0.000 n=10)
+MaxPut/n=262144     513.997k ± 0%   2.071k ± 0%  -99.60% (p=0.000 n=10)
+MaxPut/n=1048576   2055.972k ± 0%   8.217k ± 0%  -99.60% (p=0.000 n=10)
+Hujum/n=8192                                                              128.0 ± 0%          16075.5 ± 0%
+geomean               204.1k         901.5       -99.56%                  128.0       ? ¹ ²    16.08k       ? ¹ ²
+¹ benchmark set differs from baseline; geomeans may not be comparable
+² ratios must be >0 to compute geomean
+
+                 │      ours      │                gomap                │
+                 │     max-µs     │   max-µs     vs base                │
+MaxPut/n=4096        125.40 ± 26%   47.48 ± 13%  -62.14% (p=0.000 n=10)
+MaxPut/n=16384       793.80 ± 10%   57.06 ± 32%  -92.81% (p=0.000 n=10)
+MaxPut/n=65536      3475.00 ±  5%   71.02 ± 37%  -97.96% (p=0.000 n=10)
+MaxPut/n=262144    16438.00 ± 12%   68.72 ± 20%  -99.58% (p=0.000 n=10)
+MaxPut/n=1048576   70884.00 ±  7%   83.00 ± 28%  -99.88% (p=0.000 n=10)
+geomean              3.319k         64.28        -98.06%

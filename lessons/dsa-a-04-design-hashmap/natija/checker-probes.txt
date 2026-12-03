@@ -1,0 +1,13 @@
+# tekshiruv_test.go qaysi notoʻgʻri yechimlarni rad etadi (solution/hashmap.go ga bitta oʻzgarish, go1.27.4, 2026-12-03)
+shrink at half (n < len/2)          --- FAIL: TestVazifaKichrayish (TestVazifaTebranish: 2 048 000 koʻchirish / 4000 amal)
+n <= len/4                          --- FAIL: TestVazifaKichrayish
+n < len/3                           --- FAIL: TestVazifaKichrayish
+n < len/8                           --- FAIL: TestVazifaKichrayish
+shrink ÷4                           --- FAIL: TestVazifaKichrayish
+truncate buckets[:len/2] (rehashsiz) --- FAIL: TestOracle
+kichrayishda Moved++ yoʻq           --- FAIL: TestVazifaKichrayish
+indeks key % len                    --- FAIL: TestHujum (eng uzun savat 8192)
+qatʼiy multiplikativ hash (seed'siz) --- FAIL: TestHujum (ikki jadvalda joylashuv bir xil)
+oʻsish +8                           --- FAIL: TestOsish (birinchi n da toʻxtaydi)
+n-- yoʻq                            --- FAIL: TestVazifaKichrayish
+8 savatdan pastga kichrayish        --- FAIL: TestVazifaKichrayish

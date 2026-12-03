@@ -1,0 +1,7 @@
+1000 jami koʻchdi 1868, n 1000, nisbat 1.87
+10000 jami koʻchdi 32412, n 10000, nisbat 3.24
+100000 jami koʻchdi 402076, n 100000, nisbat 4.02
+843777 jami koʻchdi 4154012, n 843777, nisbat 4.92
+1000000 jami koʻchdi 4154012, n 1000000, nisbat 4.15
+1055745 jami koʻchdi 5209756, n 1055745, nisbat 4.93
+10000000 jami koʻchdi 49180316, n 10000000, nisbat 4.92

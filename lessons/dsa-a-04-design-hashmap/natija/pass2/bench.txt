@@ -1,0 +1,190 @@
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkPut/impl=ours/n=1048576         	       3	 390688743 ns/op	       372.6 ns/put	101041840 B/op	 2055875 allocs/op
+BenchmarkPut/impl=gomap/n=1048576        	       3	 159120346 ns/op	       151.7 ns/put	75666168 B/op	    8214 allocs/op
+BenchmarkMaxPut/impl=ours/n=4096         	       3	    793860 ns/op	       123.1 max-µs	  398586 B/op	    8036 allocs/op
+BenchmarkMaxPut/impl=gomap/n=4096        	       3	    502423 ns/op	        41.56 max-µs	  296136 B/op	      49 allocs/op
+BenchmarkMaxPut/impl=ours/n=16384        	       3	   3407729 ns/op	       618.5 max-µs	 1587514 B/op	   32153 allocs/op
+BenchmarkMaxPut/impl=gomap/n=16384       	       3	   3267964 ns/op	        60.68 max-µs	 1182792 B/op	     147 allocs/op
+BenchmarkMaxPut/impl=ours/n=65536        	       3	  21112229 ns/op	      3385 max-µs	 6325189 B/op	  128504 allocs/op
+BenchmarkMaxPut/impl=gomap/n=65536       	       3	  12354081 ns/op	        62.05 max-µs	 4729544 B/op	     533 allocs/op
+BenchmarkMaxPut/impl=ours/n=262144       	       3	  96089798 ns/op	     15642 max-µs	25259397 B/op	  514059 allocs/op
+BenchmarkMaxPut/impl=gomap/n=262144      	       3	  59056273 ns/op	       103.4 max-µs	18917064 B/op	    2071 allocs/op
+BenchmarkMaxPut/impl=ours/n=1048576      	       3	 459459362 ns/op	     72823 max-µs	101042021 B/op	 2055869 allocs/op
+BenchmarkMaxPut/impl=gomap/n=1048576     	       3	 297531258 ns/op	      2519 max-µs	75666376 B/op	    8217 allocs/op
+BenchmarkHujum/impl=mod/n=8192           	       3	  26769367 ns/op	 1394928 B/op	     128 allocs/op
+BenchmarkHujum/impl=seed/n=8192          	       3	   1019958 ns/op	  793669 B/op	   16076 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkPut/impl=ours/n=1048576         	       3	 408749696 ns/op	       389.8 ns/put	101041616 B/op	 2055830 allocs/op
+BenchmarkPut/impl=gomap/n=1048576        	       3	 171055264 ns/op	       163.1 ns/put	75666168 B/op	    8214 allocs/op
+BenchmarkMaxPut/impl=ours/n=4096         	       3	    783982 ns/op	       127.8 max-µs	  399994 B/op	    8034 allocs/op
+BenchmarkMaxPut/impl=gomap/n=4096        	       3	    644900 ns/op	        45.24 max-µs	  296136 B/op	      49 allocs/op
+BenchmarkMaxPut/impl=ours/n=16384        	       3	   4240353 ns/op	       812.8 max-µs	 1585168 B/op	   32126 allocs/op
+BenchmarkMaxPut/impl=gomap/n=16384       	       3	   2782968 ns/op	        71.48 max-µs	 1182792 B/op	     147 allocs/op
+BenchmarkMaxPut/impl=ours/n=65536        	       3	  22302563 ns/op	      3755 max-µs	 6322080 B/op	  128485 allocs/op
+BenchmarkMaxPut/impl=gomap/n=65536       	       3	  13665743 ns/op	        73.26 max-µs	 4729544 B/op	     533 allocs/op
+BenchmarkMaxPut/impl=ours/n=262144       	       3	 102116529 ns/op	     17030 max-µs	25258730 B/op	  513866 allocs/op
+BenchmarkMaxPut/impl=gomap/n=262144      	       3	  60716172 ns/op	        79.68 max-µs	18917064 B/op	    2071 allocs/op
+BenchmarkMaxPut/impl=ours/n=1048576      	       3	 447161768 ns/op	     72474 max-µs	101034250 B/op	 2055535 allocs/op
+BenchmarkMaxPut/impl=gomap/n=1048576     	       3	 276726631 ns/op	        72.35 max-µs	75666376 B/op	    8217 allocs/op
+BenchmarkHujum/impl=mod/n=8192           	       3	  28366704 ns/op	 1394928 B/op	     128 allocs/op
+BenchmarkHujum/impl=seed/n=8192          	       3	    750417 ns/op	  793722 B/op	   16081 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkPut/impl=ours/n=1048576         	       3	 354256890 ns/op	       337.8 ns/put	101049338 B/op	 2056023 allocs/op
+BenchmarkPut/impl=gomap/n=1048576        	       3	 162102470 ns/op	       154.6 ns/put	75666168 B/op	    8214 allocs/op
+BenchmarkMaxPut/impl=ours/n=4096         	       3	    772712 ns/op	       163.0 max-µs	  398218 B/op	    8044 allocs/op
+BenchmarkMaxPut/impl=gomap/n=4096        	       3	    563828 ns/op	        36.33 max-µs	  296136 B/op	      49 allocs/op
+BenchmarkMaxPut/impl=ours/n=16384        	       3	   4416957 ns/op	       844.4 max-µs	 1581834 B/op	   32138 allocs/op
+BenchmarkMaxPut/impl=gomap/n=16384       	       3	   3226172 ns/op	        73.29 max-µs	 1182792 B/op	     147 allocs/op
+BenchmarkMaxPut/impl=ours/n=65536        	       3	  16549192 ns/op	      3154 max-µs	 6313802 B/op	  128602 allocs/op
+BenchmarkMaxPut/impl=gomap/n=65536       	       3	  11727972 ns/op	        88.03 max-µs	 4729544 B/op	     533 allocs/op
+BenchmarkMaxPut/impl=ours/n=262144       	       3	  93602586 ns/op	     15228 max-µs	25262949 B/op	  513995 allocs/op
+BenchmarkMaxPut/impl=gomap/n=262144      	       3	  54513852 ns/op	        92.56 max-µs	18917064 B/op	    2071 allocs/op
+BenchmarkMaxPut/impl=ours/n=1048576      	       3	 430647072 ns/op	     67285 max-µs	101044181 B/op	 2056183 allocs/op
+BenchmarkMaxPut/impl=gomap/n=1048576     	       3	 282390581 ns/op	        78.62 max-µs	75666376 B/op	    8217 allocs/op
+BenchmarkHujum/impl=mod/n=8192           	       3	  25680895 ns/op	 1394928 B/op	     128 allocs/op
+BenchmarkHujum/impl=seed/n=8192          	       3	    721924 ns/op	  794917 B/op	   16054 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkPut/impl=ours/n=1048576         	       3	 348065078 ns/op	       331.9 ns/put	101053834 B/op	 2055925 allocs/op
+BenchmarkPut/impl=gomap/n=1048576        	       3	 143774958 ns/op	       137.1 ns/put	75666168 B/op	    8214 allocs/op
+BenchmarkMaxPut/impl=ours/n=4096         	       3	    785885 ns/op	       113.7 max-µs	  399792 B/op	    8039 allocs/op
+BenchmarkMaxPut/impl=gomap/n=4096        	       3	    669909 ns/op	        53.11 max-µs	  296136 B/op	      49 allocs/op
+BenchmarkMaxPut/impl=ours/n=16384        	       3	   4282929 ns/op	       814.4 max-µs	 1582282 B/op	   32150 allocs/op
+BenchmarkMaxPut/impl=gomap/n=16384       	       3	   3334482 ns/op	        81.73 max-µs	 1182792 B/op	     147 allocs/op
+BenchmarkMaxPut/impl=ours/n=65536        	       3	  20989282 ns/op	      3687 max-µs	 6319616 B/op	  128507 allocs/op
+BenchmarkMaxPut/impl=gomap/n=65536       	       3	  13330159 ns/op	        67.62 max-µs	 4729544 B/op	     533 allocs/op
+BenchmarkMaxPut/impl=ours/n=262144       	       3	 101159989 ns/op	     18033 max-µs	25264517 B/op	  514018 allocs/op
+BenchmarkMaxPut/impl=gomap/n=262144      	       3	  58579763 ns/op	        68.08 max-µs	18917064 B/op	    2071 allocs/op
+BenchmarkMaxPut/impl=ours/n=1048576      	       3	 436723449 ns/op	     69820 max-µs	101036666 B/op	 2055847 allocs/op
+BenchmarkMaxPut/impl=gomap/n=1048576     	       3	 282294667 ns/op	      2451 max-µs	75666376 B/op	    8217 allocs/op
+BenchmarkHujum/impl=mod/n=8192           	       3	  22380612 ns/op	 1394928 B/op	     128 allocs/op
+BenchmarkHujum/impl=seed/n=8192          	       3	    678945 ns/op	  793509 B/op	   16095 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkPut/impl=ours/n=1048576         	       3	 405693858 ns/op	       386.9 ns/put	101044496 B/op	 2056017 allocs/op
+BenchmarkPut/impl=gomap/n=1048576        	       3	 170470820 ns/op	       162.6 ns/put	75666168 B/op	    8214 allocs/op
+BenchmarkMaxPut/impl=ours/n=4096         	       3	    802668 ns/op	       121.9 max-µs	  399690 B/op	    8042 allocs/op
+BenchmarkMaxPut/impl=gomap/n=4096        	       3	    662280 ns/op	        46.50 max-µs	  296136 B/op	      49 allocs/op
+BenchmarkMaxPut/impl=ours/n=16384        	       3	   4072158 ns/op	       836.1 max-µs	 1582085 B/op	   32130 allocs/op
+BenchmarkMaxPut/impl=gomap/n=16384       	       3	   3257548 ns/op	        64.32 max-µs	 1182792 B/op	     147 allocs/op
+BenchmarkMaxPut/impl=ours/n=65536        	       3	  20015545 ns/op	      3424 max-µs	 6318752 B/op	  128527 allocs/op
+BenchmarkMaxPut/impl=gomap/n=65536       	       3	  13811323 ns/op	        68.59 max-µs	 4729544 B/op	     533 allocs/op
+BenchmarkMaxPut/impl=ours/n=262144       	       3	 110297051 ns/op	     18129 max-µs	25263360 B/op	  513948 allocs/op
+BenchmarkMaxPut/impl=gomap/n=262144      	       3	  61719678 ns/op	        64.49 max-µs	18917064 B/op	    2071 allocs/op
+BenchmarkMaxPut/impl=ours/n=1048576      	       3	 458449744 ns/op	     72898 max-µs	101042234 B/op	 2056006 allocs/op
+BenchmarkMaxPut/impl=gomap/n=1048576     	       3	 268375591 ns/op	        77.15 max-µs	75666376 B/op	    8217 allocs/op
+BenchmarkHujum/impl=mod/n=8192           	       3	  25205657 ns/op	 1394928 B/op	     128 allocs/op
+BenchmarkHujum/impl=seed/n=8192          	       3	    637628 ns/op	  793386 B/op	   16086 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkPut/impl=ours/n=1048576         	       3	 369704924 ns/op	       352.6 ns/put	101037098 B/op	 2055813 allocs/op
+BenchmarkPut/impl=gomap/n=1048576        	       3	 157575640 ns/op	       150.3 ns/put	75666168 B/op	    8214 allocs/op
+BenchmarkMaxPut/impl=ours/n=4096         	       3	    578990 ns/op	        95.08 max-µs	  398805 B/op	    8057 allocs/op
+BenchmarkMaxPut/impl=gomap/n=4096        	       3	    534470 ns/op	        39.26 max-µs	  296136 B/op	      49 allocs/op
+BenchmarkMaxPut/impl=ours/n=16384        	       3	   2976976 ns/op	       596.7 max-µs	 1583472 B/op	   32142 allocs/op
+BenchmarkMaxPut/impl=gomap/n=16384       	       3	   3136132 ns/op	        48.77 max-µs	 1182792 B/op	     147 allocs/op
+BenchmarkMaxPut/impl=ours/n=65536        	       3	  18255255 ns/op	      3940 max-µs	 6316352 B/op	  128578 allocs/op
+BenchmarkMaxPut/impl=gomap/n=65536       	       3	  12649329 ns/op	       122.6 max-µs	 4729544 B/op	     533 allocs/op
+BenchmarkMaxPut/impl=ours/n=262144       	       3	  89159173 ns/op	     15782 max-µs	25260176 B/op	  513986 allocs/op
+BenchmarkMaxPut/impl=gomap/n=262144      	       3	  58686542 ns/op	        74.01 max-µs	18917064 B/op	    2071 allocs/op
+BenchmarkMaxPut/impl=ours/n=1048576      	       3	 427946346 ns/op	     70003 max-µs	101060266 B/op	 2055782 allocs/op
+BenchmarkMaxPut/impl=gomap/n=1048576     	       3	 267232659 ns/op	        79.69 max-µs	75666376 B/op	    8217 allocs/op
+BenchmarkHujum/impl=mod/n=8192           	       3	  20908588 ns/op	 1394928 B/op	     128 allocs/op
+BenchmarkHujum/impl=seed/n=8192          	       3	    906306 ns/op	  795152 B/op	   16052 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkPut/impl=ours/n=1048576         	       3	 359436697 ns/op	       342.8 ns/put	101024373 B/op	 2055860 allocs/op
+BenchmarkPut/impl=gomap/n=1048576        	       3	 150233626 ns/op	       143.3 ns/put	75666168 B/op	    8214 allocs/op
+BenchmarkMaxPut/impl=ours/n=4096         	       3	    801238 ns/op	       132.6 max-µs	  398485 B/op	    8060 allocs/op
+BenchmarkMaxPut/impl=gomap/n=4096        	       3	    572474 ns/op	        43.73 max-µs	  296136 B/op	      49 allocs/op
+BenchmarkMaxPut/impl=ours/n=16384        	       3	   4056876 ns/op	       839.5 max-µs	 1584464 B/op	   32157 allocs/op
+BenchmarkMaxPut/impl=gomap/n=16384       	       3	   2686399 ns/op	        90.17 max-µs	 1182792 B/op	     147 allocs/op
+BenchmarkMaxPut/impl=ours/n=65536        	       3	  17124337 ns/op	      3147 max-µs	 6315584 B/op	  128515 allocs/op
+BenchmarkMaxPut/impl=gomap/n=65536       	       3	  12347494 ns/op	        63.98 max-µs	 4729544 B/op	     533 allocs/op
+BenchmarkMaxPut/impl=ours/n=262144       	       3	  96318479 ns/op	     14655 max-µs	25263360 B/op	  513948 allocs/op
+BenchmarkMaxPut/impl=gomap/n=262144      	       3	  56714570 ns/op	        52.13 max-µs	18917064 B/op	    2071 allocs/op
+BenchmarkMaxPut/impl=ours/n=1048576      	       3	 436981022 ns/op	     67821 max-µs	101048410 B/op	 2056025 allocs/op
+BenchmarkMaxPut/impl=gomap/n=1048576     	       3	 273112290 ns/op	        71.01 max-µs	75666376 B/op	    8217 allocs/op
+BenchmarkHujum/impl=mod/n=8192           	       3	  21846191 ns/op	 1394928 B/op	     128 allocs/op
+BenchmarkHujum/impl=seed/n=8192          	       3	    823089 ns/op	  794197 B/op	   16075 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkPut/impl=ours/n=1048576         	       3	 387718626 ns/op	       369.8 ns/put	101033109 B/op	 2056107 allocs/op
+BenchmarkPut/impl=gomap/n=1048576        	       3	 163487216 ns/op	       155.9 ns/put	75666168 B/op	    8214 allocs/op
+BenchmarkMaxPut/impl=ours/n=4096         	       3	    782787 ns/op	       129.0 max-µs	  399237 B/op	    8044 allocs/op
+BenchmarkMaxPut/impl=gomap/n=4096        	       3	    587727 ns/op	        31.84 max-µs	  296136 B/op	      49 allocs/op
+BenchmarkMaxPut/impl=ours/n=16384        	       3	   4291168 ns/op	       903.2 max-µs	 1581525 B/op	   32148 allocs/op
+BenchmarkMaxPut/impl=gomap/n=16384       	       3	   3329699 ns/op	        65.38 max-µs	 1182792 B/op	     147 allocs/op
+BenchmarkMaxPut/impl=ours/n=65536        	       3	  16743142 ns/op	      3097 max-µs	 6317653 B/op	  128569 allocs/op
+BenchmarkMaxPut/impl=gomap/n=65536       	       3	  17750602 ns/op	      4011 max-µs	 4729544 B/op	     533 allocs/op
+BenchmarkMaxPut/impl=ours/n=262144       	       3	 110767645 ns/op	     16238 max-µs	25269136 B/op	  514021 allocs/op
+BenchmarkMaxPut/impl=gomap/n=262144      	       3	  66055776 ns/op	      2601 max-µs	18917064 B/op	    2071 allocs/op
+BenchmarkMaxPut/impl=ours/n=1048576      	       3	 432379791 ns/op	     65253 max-µs	101032714 B/op	 2055835 allocs/op
+BenchmarkMaxPut/impl=gomap/n=1048576     	       3	 279748819 ns/op	      4829 max-µs	75666376 B/op	    8217 allocs/op
+BenchmarkHujum/impl=mod/n=8192           	       3	  23655562 ns/op	 1394928 B/op	     128 allocs/op
+BenchmarkHujum/impl=seed/n=8192          	       3	   1047724 ns/op	  794714 B/op	   16076 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkPut/impl=ours/n=1048576         	       3	 360625374 ns/op	       343.9 ns/put	101029968 B/op	 2055964 allocs/op
+BenchmarkPut/impl=gomap/n=1048576        	       3	 152050693 ns/op	       145.0 ns/put	75666168 B/op	    8214 allocs/op
+BenchmarkMaxPut/impl=ours/n=4096         	       3	    560428 ns/op	        81.22 max-µs	  399786 B/op	    8042 allocs/op
+BenchmarkMaxPut/impl=gomap/n=4096        	       3	    508700 ns/op	        31.75 max-µs	  296136 B/op	      49 allocs/op
+BenchmarkMaxPut/impl=ours/n=16384        	       3	   3557300 ns/op	       777.9 max-µs	 1585472 B/op	   32145 allocs/op
+BenchmarkMaxPut/impl=gomap/n=16384       	       3	   3201457 ns/op	        75.29 max-µs	 1182792 B/op	     147 allocs/op
+BenchmarkMaxPut/impl=ours/n=65536        	       3	  18099633 ns/op	      3511 max-µs	 6321872 B/op	  128496 allocs/op
+BenchmarkMaxPut/impl=gomap/n=65536       	       3	  12579789 ns/op	       124.2 max-µs	 4729544 B/op	     533 allocs/op
+BenchmarkMaxPut/impl=ours/n=262144       	       3	  94433941 ns/op	     16547 max-µs	25264901 B/op	  514000 allocs/op
+BenchmarkMaxPut/impl=gomap/n=262144      	       3	  59674467 ns/op	        67.94 max-µs	18917064 B/op	    2071 allocs/op
+BenchmarkMaxPut/impl=ours/n=1048576      	       3	 426299603 ns/op	     70624 max-µs	101021306 B/op	 2056148 allocs/op
+BenchmarkMaxPut/impl=gomap/n=1048576     	       3	 270780404 ns/op	        77.05 max-µs	75666376 B/op	    8217 allocs/op
+BenchmarkHujum/impl=mod/n=8192           	       3	  23231058 ns/op	 1394928 B/op	     128 allocs/op
+BenchmarkHujum/impl=seed/n=8192          	       3	    958579 ns/op	  793621 B/op	   16075 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkPut/impl=ours/n=1048576         	       3	 197965167 ns/op	       188.8 ns/put	101039866 B/op	 2055972 allocs/op
+BenchmarkPut/impl=gomap/n=1048576        	       3	  93826426 ns/op	        89.48 ns/put	75653858 B/op	    8212 allocs/op
+BenchmarkMaxPut/impl=ours/n=4096         	       3	    454965 ns/op	        85.33 max-µs	  400341 B/op	    8055 allocs/op
+BenchmarkMaxPut/impl=gomap/n=4096        	       3	    420268 ns/op	        30.48 max-µs	  296136 B/op	      49 allocs/op
+BenchmarkMaxPut/impl=ours/n=16384        	       3	   2403964 ns/op	       459.9 max-µs	 1583701 B/op	   32113 allocs/op
+BenchmarkMaxPut/impl=gomap/n=16384       	       3	   1756261 ns/op	        37.49 max-µs	 1182792 B/op	     147 allocs/op
+BenchmarkMaxPut/impl=ours/n=65536        	       3	  11538525 ns/op	      1903 max-µs	 6320506 B/op	  128527 allocs/op
+BenchmarkMaxPut/impl=gomap/n=65536       	       3	   7746679 ns/op	        45.35 max-µs	 4729544 B/op	     533 allocs/op
+BenchmarkMaxPut/impl=ours/n=262144       	       3	  61189994 ns/op	      8791 max-µs	25251909 B/op	  514002 allocs/op
+BenchmarkMaxPut/impl=gomap/n=262144      	       3	  34552767 ns/op	        34.87 max-µs	18917064 B/op	    2071 allocs/op
+BenchmarkMaxPut/impl=ours/n=1048576      	       3	 298222385 ns/op	     42008 max-µs	101033013 B/op	 2056171 allocs/op
+BenchmarkMaxPut/impl=gomap/n=1048576     	       3	 184988246 ns/op	        54.18 max-µs	75666376 B/op	    8217 allocs/op
+BenchmarkHujum/impl=mod/n=8192           	       3	  13052391 ns/op	 1394928 B/op	     128 allocs/op
+BenchmarkHujum/impl=seed/n=8192          	       3	    535949 ns/op	  793434 B/op	   16088 allocs/op
+PASS
