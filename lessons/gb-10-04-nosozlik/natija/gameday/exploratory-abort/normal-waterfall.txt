@@ -1,0 +1,2 @@
+GET /products 0.379 ms
+postgres.SELECT 0.320 ms

@@ -1,0 +1,7 @@
+{
+  "go": "go version go1.27.4 linux/amd64",
+  "load_before": "2.11 2.55 4.42 2/1194 1020978",
+  "render_queue": "fonda ishlaydi",
+  "affinity": "server CPU 8 / client CPU 9; GOMAXPROCS=1",
+  "machine": "Linux nixos 6.18.56 #1-NixOS SMP PREEMPT_DYNAMIC Sun Oct 11 13:26:12 UTC 2026 x86_64 GNU/Linux"
+}

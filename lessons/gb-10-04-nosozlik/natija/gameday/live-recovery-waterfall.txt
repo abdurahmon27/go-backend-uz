@@ -1,0 +1,3 @@
+trace_id a4138c04b1317ce21a4f97bffa37c9ac
+GET /products 0.361 ms
+postgres.SELECT 0.299 ms

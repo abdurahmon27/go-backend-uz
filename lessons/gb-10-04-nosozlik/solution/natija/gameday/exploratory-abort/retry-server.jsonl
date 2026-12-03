@@ -1,0 +1,179 @@
+{"time":"2026-12-03T17:45:42.341137627+05:00","level":"INFO","msg":"katalog","trace_id":"72332d4d3ca84ce5db0ea9c195524fca","status":200,"dur_ms":1,"err":null}
+{"time":"2026-12-03T17:45:42.390195468+05:00","level":"INFO","msg":"katalog","trace_id":"73c64ec771690d600b46d880d1a256b5","status":200,"dur_ms":0,"err":null}
+{"time":"2026-12-03T17:45:42.440214858+05:00","level":"INFO","msg":"katalog","trace_id":"ec0c141ce3fc36408564efd660e50d22","status":200,"dur_ms":0,"err":null}
+{"time":"2026-12-03T17:45:42.490513377+05:00","level":"INFO","msg":"katalog","trace_id":"f30c0c021f083671b7843c230f36c847","status":200,"dur_ms":0,"err":null}
+{"time":"2026-12-03T17:45:42.540725687+05:00","level":"INFO","msg":"katalog","trace_id":"a2c627884c5164cfd227197e5e53084b","status":200,"dur_ms":0,"err":null}
+{"time":"2026-12-03T17:45:42.589717287+05:00","level":"INFO","msg":"katalog","trace_id":"860113595505b9866a859f69c93d7908","status":200,"dur_ms":0,"err":null}
+{"time":"2026-12-03T17:45:42.639778646+05:00","level":"INFO","msg":"katalog","trace_id":"97471a311b6fae91cdc5b90ff1232eec","status":200,"dur_ms":0,"err":null}
+{"time":"2026-12-03T17:45:42.690604207+05:00","level":"INFO","msg":"katalog","trace_id":"5f10615c1fdecfddd421d9a996a255a9","status":200,"dur_ms":0,"err":null}
+{"time":"2026-12-03T17:45:42.740501806+05:00","level":"INFO","msg":"katalog","trace_id":"bb9cdb0dbdbe6e68e334fc19de1929df","status":200,"dur_ms":0,"err":null}
+{"time":"2026-12-03T17:45:42.79046608+05:00","level":"INFO","msg":"katalog","trace_id":"d9e382ffe4fcf9cb48a294dde8536410","status":200,"dur_ms":0,"err":null}
+{"time":"2026-12-03T17:45:42.840377668+05:00","level":"INFO","msg":"katalog","trace_id":"1949d3536bf7c86bff0e2714d55be152","status":200,"dur_ms":0,"err":null}
+{"time":"2026-12-03T17:45:42.890537536+05:00","level":"INFO","msg":"katalog","trace_id":"d1d4d9feb404ad365fd8b589d27e6151","status":200,"dur_ms":0,"err":null}
+{"time":"2026-12-03T17:45:42.940325571+05:00","level":"INFO","msg":"katalog","trace_id":"1629be10c6d34fb5ff76edad3456ded9","status":200,"dur_ms":0,"err":null}
+{"time":"2026-12-03T17:45:42.990448323+05:00","level":"INFO","msg":"katalog","trace_id":"0c236cd18213a90b693092aa54f2a1be","status":200,"dur_ms":0,"err":null}
+{"time":"2026-12-03T17:45:43.040425226+05:00","level":"INFO","msg":"katalog","trace_id":"5576a909ba3fd8d580bc9f2227d17f74","status":200,"dur_ms":0,"err":null}
+{"time":"2026-12-03T17:45:43.090215463+05:00","level":"INFO","msg":"katalog","trace_id":"de9197289f2dc1859cda41aa8c0a2d50","status":200,"dur_ms":0,"err":null}
+{"time":"2026-12-03T17:45:43.140155057+05:00","level":"INFO","msg":"katalog","trace_id":"af46269b551b1b91e2a18e9eaea588c2","status":200,"dur_ms":0,"err":null}
+{"time":"2026-12-03T17:45:43.190377687+05:00","level":"INFO","msg":"katalog","trace_id":"320bed7b3b4648bdddbc5044dc7e40df","status":200,"dur_ms":0,"err":null}
+{"time":"2026-12-03T17:45:43.240613038+05:00","level":"INFO","msg":"katalog","trace_id":"85fc036530ea37d214e314276d75a7cf","status":200,"dur_ms":0,"err":null}
+{"time":"2026-12-03T17:45:43.290887224+05:00","level":"INFO","msg":"katalog","trace_id":"229a0269133d70f887eea88cf23346aa","status":200,"dur_ms":0,"err":null}
+{"time":"2026-12-03T17:45:43.340196375+05:00","level":"INFO","msg":"katalog","trace_id":"5b4e30716364f32dfc03ad2fe274f19c","status":200,"dur_ms":0,"err":null}
+{"time":"2026-12-03T17:45:43.39030594+05:00","level":"INFO","msg":"katalog","trace_id":"e80a1b2bd2baa5acfa8b469cab9bd34d","status":200,"dur_ms":0,"err":null}
+{"time":"2026-12-03T17:45:43.440464751+05:00","level":"INFO","msg":"katalog","trace_id":"845784d0d4a2cce5b908a0f91ac8cc4c","status":200,"dur_ms":0,"err":null}
+{"time":"2026-12-03T17:45:43.490470616+05:00","level":"INFO","msg":"katalog","trace_id":"dfa5e6fd2cecf3517a8444864fda90b1","status":200,"dur_ms":0,"err":null}
+{"time":"2026-12-03T17:45:43.540437373+05:00","level":"INFO","msg":"katalog","trace_id":"f51ae73fc3dfb30279c0ad69e24ab275","status":200,"dur_ms":0,"err":null}
+{"time":"2026-12-03T17:45:43.590657363+05:00","level":"INFO","msg":"katalog","trace_id":"978a49d340767b1c672f21ed2de9391e","status":200,"dur_ms":0,"err":null}
+{"time":"2026-12-03T17:45:43.639770099+05:00","level":"INFO","msg":"katalog","trace_id":"d4276796a89a7543b0008ac9be1e4020","status":200,"dur_ms":0,"err":null}
+{"time":"2026-12-03T17:45:43.68991931+05:00","level":"INFO","msg":"katalog","trace_id":"a621ac66a0b08753e62043a75849cd89","status":200,"dur_ms":0,"err":null}
+{"time":"2026-12-03T17:45:43.740007524+05:00","level":"INFO","msg":"katalog","trace_id":"29fb254d8979e24210d63ce0a0a8c7c7","status":200,"dur_ms":0,"err":null}
+{"time":"2026-12-03T17:45:43.790231249+05:00","level":"INFO","msg":"katalog","trace_id":"c44ff2230ce2239f9bc53dac60355066","status":200,"dur_ms":0,"err":null}
+{"time":"2026-12-03T17:45:43.840678969+05:00","level":"INFO","msg":"katalog","trace_id":"939b4cee244b3079c9bdd3375e39b71e","status":200,"dur_ms":0,"err":null}
+{"time":"2026-12-03T17:45:43.890684316+05:00","level":"INFO","msg":"katalog","trace_id":"17c2c043f43e3291779a47285418f415","status":200,"dur_ms":0,"err":null}
+{"time":"2026-12-03T17:45:43.939762758+05:00","level":"INFO","msg":"katalog","trace_id":"f2cb22fc8b6e08bacc561ef090feeeb1","status":200,"dur_ms":0,"err":null}
+{"time":"2026-12-03T17:45:43.990737466+05:00","level":"INFO","msg":"katalog","trace_id":"15f1604a134a27860aba8ec10a3a809e","status":200,"dur_ms":0,"err":null}
+{"time":"2026-12-03T17:45:44.039757199+05:00","level":"INFO","msg":"katalog","trace_id":"325a9a4cf628c92c93eafe163a0ae984","status":200,"dur_ms":0,"err":null}
+{"time":"2026-12-03T17:45:44.090793262+05:00","level":"INFO","msg":"katalog","trace_id":"7258710216d29063877cb98822d37845","status":200,"dur_ms":0,"err":null}
+{"time":"2026-12-03T17:45:44.139850609+05:00","level":"INFO","msg":"katalog","trace_id":"ca4e4a8626c3306926dca2bb11f2f86b","status":200,"dur_ms":0,"err":null}
+{"time":"2026-12-03T17:45:44.189825545+05:00","level":"INFO","msg":"katalog","trace_id":"ee1d8da88e882000b49c3b7afe88de4e","status":200,"dur_ms":0,"err":null}
+{"time":"2026-12-03T17:45:44.24002451+05:00","level":"INFO","msg":"katalog","trace_id":"5afddc1a0fe71f79980a5d250c95a961","status":200,"dur_ms":0,"err":null}
+{"time":"2026-12-03T17:45:44.290312037+05:00","level":"INFO","msg":"katalog","trace_id":"f53107deada97fb951cb2ada469d960d","status":200,"dur_ms":0,"err":null}
+{"time":"2026-12-03T17:45:44.81775198+05:00","level":"INFO","msg":"katalog","trace_id":"f87955f3b3c1962ed096c4e0f98497ed","status":504,"dur_ms":521,"err":"context deadline exceeded"}
+{"time":"2026-12-03T17:45:44.827437991+05:00","level":"INFO","msg":"katalog","trace_id":"60d56b125d2fda6ab28a6df0b67fdfbc","status":504,"dur_ms":517,"err":"context deadline exceeded"}
+{"time":"2026-12-03T17:45:44.829442994+05:00","level":"INFO","msg":"katalog","trace_id":"9aba063f4f9c8c4b4e4888e93d099eca","status":504,"dur_ms":507,"err":"context deadline exceeded"}
+{"time":"2026-12-03T17:45:44.845115483+05:00","level":"INFO","msg":"katalog","trace_id":"3dfc4047d7e346dddf9b519232162048","status":504,"dur_ms":510,"err":"context deadline exceeded"}
+{"time":"2026-12-03T17:45:44.850428585+05:00","level":"INFO","msg":"katalog","trace_id":"276ce2d88eedd7936fca0d08920d9cbd","status":504,"dur_ms":503,"err":"context deadline exceeded"}
+{"time":"2026-12-03T17:45:44.879243919+05:00","level":"INFO","msg":"katalog","trace_id":"16c54a2838505876a588f1c0282bb820","status":504,"dur_ms":519,"err":"context deadline exceeded"}
+{"time":"2026-12-03T17:45:44.882386947+05:00","level":"INFO","msg":"katalog","trace_id":"4b80bcbcb1a6d8d58e19ce95f04c12b3","status":504,"dur_ms":510,"err":"context deadline exceeded"}
+{"time":"2026-12-03T17:45:44.888931097+05:00","level":"INFO","msg":"katalog","trace_id":"5afc4f40f5cd71da97cf2ace5d5b93f4","status":504,"dur_ms":504,"err":"context deadline exceeded"}
+{"time":"2026-12-03T17:45:45.334380918+05:00","level":"INFO","msg":"katalog","trace_id":"8b2027e4c38f08ed3987aa51a4b89671","status":504,"dur_ms":512,"err":"context deadline exceeded"}
+{"time":"2026-12-03T17:45:45.334614545+05:00","level":"INFO","msg":"katalog","trace_id":"cc196533356a2e32bf9efd2b10e29028","status":504,"dur_ms":500,"err":"context deadline exceeded"}
+{"time":"2026-12-03T17:45:45.350293483+05:00","level":"INFO","msg":"katalog","trace_id":"ce8e60dd1dcb4104ad5580dd314f393b","status":504,"dur_ms":503,"err":"context deadline exceeded"}
+{"time":"2026-12-03T17:45:45.365821972+05:00","level":"INFO","msg":"katalog","trace_id":"c706ac694dc1c4b4307460bffc500911","status":504,"dur_ms":506,"err":"context deadline exceeded"}
+{"time":"2026-12-03T17:45:45.376567+05:00","level":"INFO","msg":"katalog","trace_id":"ffe3ad417bdb7c39813f1206e87067fb","status":504,"dur_ms":504,"err":"context deadline exceeded"}
+{"time":"2026-12-03T17:45:45.403469896+05:00","level":"INFO","msg":"katalog","trace_id":"fd8cf42fa67f8656d3420f5d6cf43ba6","status":504,"dur_ms":507,"err":"context deadline exceeded"}
+{"time":"2026-12-03T17:45:45.403496987+05:00","level":"INFO","msg":"katalog","trace_id":"4f87c6ac0fa784677781b65530852d19","status":504,"dur_ms":518,"err":"context deadline exceeded"}
+{"time":"2026-12-03T17:45:45.423163071+05:00","level":"INFO","msg":"katalog","trace_id":"45a8183bab0d4f143b942859a711c5ee","status":504,"dur_ms":513,"err":"context deadline exceeded"}
+{"time":"2026-12-03T17:45:45.585372006+05:00","level":"INFO","msg":"katalog","trace_id":"f594b12c370e0bc4a8e883c30fec1ed6","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:45.597793526+05:00","level":"INFO","msg":"katalog","trace_id":"67f755a2c22d7f7c0337f1a8f86cd391","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:45.610306315+05:00","level":"INFO","msg":"katalog","trace_id":"9cf92fd39a0a9aa3404cffde2e5025a0","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:45.621567016+05:00","level":"INFO","msg":"katalog","trace_id":"e08d5b399eb5fb5b14312b3d99e628fb","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:45.634166788+05:00","level":"INFO","msg":"katalog","trace_id":"7eaed731001ea83598dd57e1200dce01","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:45.659821662+05:00","level":"INFO","msg":"katalog","trace_id":"b1d6d64f4deacbcc0a2ffce44ab9eaeb","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:45.673150553+05:00","level":"INFO","msg":"katalog","trace_id":"244464cad432e297081878d605aa2382","status":504,"dur_ms":251,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:45.685568236+05:00","level":"INFO","msg":"katalog","trace_id":"63667449cd36c1aa895e2b73f5f7f244","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:45.846748456+05:00","level":"INFO","msg":"katalog","trace_id":"01407b2f9768de483b3c9744e4ac7900","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:45.860220358+05:00","level":"INFO","msg":"katalog","trace_id":"20f565d68b25714fffceed19cc6b8b46","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:45.872674974+05:00","level":"INFO","msg":"katalog","trace_id":"eb1d22f1ee12495aec8203e4b5d60190","status":504,"dur_ms":251,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:45.885061572+05:00","level":"INFO","msg":"katalog","trace_id":"11961c432e23e1c7a3ccb40071c30a80","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:45.897429242+05:00","level":"INFO","msg":"katalog","trace_id":"d5a2bec53d5ebecdea8f7b117da5a1a3","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:45.922825864+05:00","level":"INFO","msg":"katalog","trace_id":"40bf1700ea0626b14cc134882abc72a1","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:45.935175744+05:00","level":"INFO","msg":"katalog","trace_id":"60445b6a01003c07952ce694ef8f3ea4","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:45.94751238+05:00","level":"INFO","msg":"katalog","trace_id":"66fb567ea7dfbabe016b5324f04d9dc3","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:46.097120186+05:00","level":"INFO","msg":"katalog","trace_id":"0d8fd01dfefc33123142d4f491cafc57","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:46.12254937+05:00","level":"INFO","msg":"katalog","trace_id":"27e4798f70cd432a5cefab93bd5efa7b","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:46.13417031+05:00","level":"INFO","msg":"katalog","trace_id":"eca70c47132e185cd5e7f82961f07e1b","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:46.146520915+05:00","level":"INFO","msg":"katalog","trace_id":"534225ddae26bd3203a944ecf993ae1f","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:46.15883165+05:00","level":"INFO","msg":"katalog","trace_id":"01bd2d0dbf0aadf810abf19488a960e2","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:46.184287033+05:00","level":"INFO","msg":"katalog","trace_id":"1b87fdd2c26b6b289891edc3c3ca83e6","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:46.196620804+05:00","level":"INFO","msg":"katalog","trace_id":"b529c70820b84672521ccf5626e34db0","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:46.209091973+05:00","level":"INFO","msg":"katalog","trace_id":"0d622c54a2f689206973fa4af155d213","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:46.360090521+05:00","level":"INFO","msg":"katalog","trace_id":"1b33f164e78fa527bbd9c967eef61adc","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:46.384415555+05:00","level":"INFO","msg":"katalog","trace_id":"c4891455bd176dc8221349f361cb3142","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:46.397441247+05:00","level":"INFO","msg":"katalog","trace_id":"ef171b82d29ef49cadb7fe5573c59693","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:46.409740539+05:00","level":"INFO","msg":"katalog","trace_id":"5485bead056c2349e705316ecb633717","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:46.423413357+05:00","level":"INFO","msg":"katalog","trace_id":"60579889a04b6fa8ad9fb36bffa7bbd3","status":504,"dur_ms":251,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:46.447504516+05:00","level":"INFO","msg":"katalog","trace_id":"5d34f8da76232549e0ad16809cbdb9d9","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:46.459604878+05:00","level":"INFO","msg":"katalog","trace_id":"5ff00fb8bc0499c85400c3670be7fce6","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:46.471651527+05:00","level":"INFO","msg":"katalog","trace_id":"2f37cbfd48fe9a869d318938269ac00b","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:46.621508984+05:00","level":"INFO","msg":"katalog","trace_id":"717598c1c0ca4abfa54c90f74361c7be","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:46.635756364+05:00","level":"INFO","msg":"katalog","trace_id":"afd337740bb949714231be7fc593fe2f","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:46.652068752+05:00","level":"INFO","msg":"katalog","trace_id":"e909246fab0a787d89d0e59e3bd6520b","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:46.794503963+05:00","level":"INFO","msg":"katalog","trace_id":"d00e19e40d15be481ef049dad113a7fd","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:46.797734818+05:00","level":"INFO","msg":"katalog","trace_id":"af30e51e93a388ed73c518094438a758","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:46.799761818+05:00","level":"INFO","msg":"katalog","trace_id":"9d0da34a596b066fe9b367c1f5d91dc2","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:46.799768216+05:00","level":"INFO","msg":"katalog","trace_id":"7192c8d37b4dd13ac23bad49f94019d6","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:46.801846255+05:00","level":"INFO","msg":"katalog","trace_id":"69889e0be8782d5b082b18374074da94","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:46.88453191+05:00","level":"INFO","msg":"katalog","trace_id":"106f472ebf05b4b3657cf7ba45f892ed","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:46.897824713+05:00","level":"INFO","msg":"katalog","trace_id":"db82c18be913b6c78c538fddea9166a7","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:46.910159949+05:00","level":"INFO","msg":"katalog","trace_id":"64a1bf534e18b294fcc1fb1e412d7d18","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:47.046866743+05:00","level":"INFO","msg":"katalog","trace_id":"8f1d25ccc1ed41d08e4fbfed46d18b59","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:47.059128279+05:00","level":"INFO","msg":"katalog","trace_id":"e952899fc065d104fdac9c14f9a8f222","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:47.072450909+05:00","level":"INFO","msg":"katalog","trace_id":"7b8235fe91631a371b440647d06b83fc","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:47.084516246+05:00","level":"INFO","msg":"katalog","trace_id":"c849b1725fd6eb6962e7bb8ab21890d9","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:47.096775448+05:00","level":"INFO","msg":"katalog","trace_id":"6d645900f8bcb4f1950f8a5bb7ef7144","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:47.135486841+05:00","level":"INFO","msg":"katalog","trace_id":"3bbc343623cc0cd38dee335770e549b0","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:47.159798807+05:00","level":"INFO","msg":"katalog","trace_id":"06e3aeb06d59b1f358dad550eb5e00e5","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:47.172242527+05:00","level":"INFO","msg":"katalog","trace_id":"8eb0bbbd84f9ed978c633006d14db9c1","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:47.297233037+05:00","level":"INFO","msg":"katalog","trace_id":"d9d337d4bbf3b353f6ed46584cf391de","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:47.32169357+05:00","level":"INFO","msg":"katalog","trace_id":"074a7965bc8f8d3dacb1a79e972038ed","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:47.335080491+05:00","level":"INFO","msg":"katalog","trace_id":"5891bf2f56e32822fa30684b2042541c","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:47.347530033+05:00","level":"INFO","msg":"katalog","trace_id":"db8bbd0f8555aea73ae2c459b5d743c3","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:47.360078718+05:00","level":"INFO","msg":"katalog","trace_id":"340c2c0a613f71419bf1ab0c0ac64757","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:47.396863516+05:00","level":"INFO","msg":"katalog","trace_id":"9893f2964332d33c668cad68879ac839","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:47.421485009+05:00","level":"INFO","msg":"katalog","trace_id":"60fa1dcc8284109faa0213938df3c0e6","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:47.43508+05:00","level":"INFO","msg":"katalog","trace_id":"8b8fccc24d3736222d98a01ed03e795f","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:47.559767872+05:00","level":"INFO","msg":"katalog","trace_id":"cb077075bebb2474bc6ed1f1d1a24ad6","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:47.584128881+05:00","level":"INFO","msg":"katalog","trace_id":"75e18c187daca2c560471be5579022c3","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:47.597406283+05:00","level":"INFO","msg":"katalog","trace_id":"369dd974930e81fe14e16ac8cac181f7","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:47.609389388+05:00","level":"INFO","msg":"katalog","trace_id":"974b02d29e3370547ca08e40e9a22f14","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:47.621860337+05:00","level":"INFO","msg":"katalog","trace_id":"a83a66b4321f31d4151be099c51a4837","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:47.647386099+05:00","level":"INFO","msg":"katalog","trace_id":"f04d9152d1caa3f65ced414d3a84bcd7","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:47.671827212+05:00","level":"INFO","msg":"katalog","trace_id":"3f6a26a5d982ab166e26ec23b84c7a9b","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:47.697481169+05:00","level":"INFO","msg":"katalog","trace_id":"dd1b9a568fbb47fdd197c88fc0443147","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:47.822645627+05:00","level":"INFO","msg":"katalog","trace_id":"b887bb072af5b70e84979b3ad02d1a33","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:47.84711429+05:00","level":"INFO","msg":"katalog","trace_id":"e159f6134c2f0c9d6ecf9838ba6c408b","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:47.860527751+05:00","level":"INFO","msg":"katalog","trace_id":"992b68f7c3dd046f7368ff24515ba80d","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:47.871880795+05:00","level":"INFO","msg":"katalog","trace_id":"69260a76d69174e986772e5caae0de0f","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:47.884333711+05:00","level":"INFO","msg":"katalog","trace_id":"8d3b7e79cfc6aaa26d9a79944c7d0000","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:47.909985717+05:00","level":"INFO","msg":"katalog","trace_id":"8e9fddf056c894ac1e9ef9e49fc4661f","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:47.934494701+05:00","level":"INFO","msg":"katalog","trace_id":"b5ffdf4a06c166ccb4e0ea74ed2e4185","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:47.95886373+05:00","level":"INFO","msg":"katalog","trace_id":"c8fc4ccd3c8e720b5823904e080947f1","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:48.084922452+05:00","level":"INFO","msg":"katalog","trace_id":"8de2013cef8232fe069f8f87ce40f3c0","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:48.110342305+05:00","level":"INFO","msg":"katalog","trace_id":"4f59c4ca5edf4d63eb47a54118846ed2","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:48.122718024+05:00","level":"INFO","msg":"katalog","trace_id":"423141bcdb8e0db78d14bf9bde200217","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:48.135277134+05:00","level":"INFO","msg":"katalog","trace_id":"326f59138b5e1e28136477fdaf010632","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:48.147810816+05:00","level":"INFO","msg":"katalog","trace_id":"58bb8aa6a6062865f29bab730559cf29","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:48.17162761+05:00","level":"INFO","msg":"katalog","trace_id":"f53f3467506a8505670734b21364a18a","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:48.197031265+05:00","level":"INFO","msg":"katalog","trace_id":"cb4033bcfadec16c79b64c32fbe9ad51","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:48.221633169+05:00","level":"INFO","msg":"katalog","trace_id":"b719b319b07fa42e8bc1f4e2b23f1a3f","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:48.347976241+05:00","level":"INFO","msg":"katalog","trace_id":"490548eab218e3826400be60369534f4","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:48.371706961+05:00","level":"INFO","msg":"katalog","trace_id":"f0109039dc3e109f5b90476ed7d417a4","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:48.385073706+05:00","level":"INFO","msg":"katalog","trace_id":"92c46bc43e378ac1fb00c6587b6ec7aa","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:48.397597979+05:00","level":"INFO","msg":"katalog","trace_id":"97381efc0aa17f23dee32900717168af","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:48.410158364+05:00","level":"INFO","msg":"katalog","trace_id":"b8471c8f6ac0e0c8748863a7a79872d0","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:48.434820695+05:00","level":"INFO","msg":"katalog","trace_id":"a22ed28c32d7e62d2faf9fec6dba6e31","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:48.459686684+05:00","level":"INFO","msg":"katalog","trace_id":"4aaf82553d1010cee6d1519f7f273f60","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:48.47183944+05:00","level":"INFO","msg":"katalog","trace_id":"a19f8844606a2d7e87528767b1b6303f","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:48.609675674+05:00","level":"INFO","msg":"katalog","trace_id":"82c7ccf953ffbfcd04a5de54d859bc60","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:48.634094905+05:00","level":"INFO","msg":"katalog","trace_id":"315724e44e0dbf078c945e0f0c1f00e4","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:48.646753378+05:00","level":"INFO","msg":"katalog","trace_id":"2f034f95c283c3e1acf2a540aca53932","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:48.659255293+05:00","level":"INFO","msg":"katalog","trace_id":"805f26bff160e80068cdd434a4937d0b","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:48.672087592+05:00","level":"INFO","msg":"katalog","trace_id":"cd0fc37219d9f041a48586797a08f09a","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:48.696603331+05:00","level":"INFO","msg":"katalog","trace_id":"c630ca1693e9902f7ef6985377fb60e5","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:48.722549955+05:00","level":"INFO","msg":"katalog","trace_id":"5568790a45c196f622f324992c036b7e","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:48.734883831+05:00","level":"INFO","msg":"katalog","trace_id":"19b33c0bff9e618fb32ef2ecac054350","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:48.872241784+05:00","level":"INFO","msg":"katalog","trace_id":"819def93fd740f0dda185642fc140dfe","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:48.884284132+05:00","level":"INFO","msg":"katalog","trace_id":"403995efab8fe62f238164d1a948e754","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:48.909900844+05:00","level":"INFO","msg":"katalog","trace_id":"5777de651b0c6142b8ca273f55d9f465","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:48.922347459+05:00","level":"INFO","msg":"katalog","trace_id":"af308ccec52b7400fe448beb5442cab6","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:48.934786439+05:00","level":"INFO","msg":"katalog","trace_id":"faeaba91e57d9174dfeec5ecaa0ff24f","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:48.946925683+05:00","level":"INFO","msg":"katalog","trace_id":"b0f8c2cb39bdb1ddb4ab9b852bf1eccf","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:48.983933307+05:00","level":"INFO","msg":"katalog","trace_id":"d73b4ed2cbc29c1f9296ee9288c7e437","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:48.997391738+05:00","level":"INFO","msg":"katalog","trace_id":"203212aa01f5752fcdcc51722d4c1fea","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:49.134976956+05:00","level":"INFO","msg":"katalog","trace_id":"99ee62041ceb04df3273920d5ee7d9e0","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:49.147467386+05:00","level":"INFO","msg":"katalog","trace_id":"c1997ec25acc797cbcc624d6c8b2d03c","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:49.171879798+05:00","level":"INFO","msg":"katalog","trace_id":"3bf751668ee08c45062f52719845730d","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:49.1840554+05:00","level":"INFO","msg":"katalog","trace_id":"dfbcce4b2425c00b91d9980407d8b66a","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:49.197435679+05:00","level":"INFO","msg":"katalog","trace_id":"1e9ce21d36340a70c0f89c3cf83087f1","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:49.209813289+05:00","level":"INFO","msg":"katalog","trace_id":"0f2d1a7acabd55bc79cb37b692a69305","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:49.246653847+05:00","level":"INFO","msg":"katalog","trace_id":"471330fc3743c28eda7ebcd285756174","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:49.260108688+05:00","level":"INFO","msg":"katalog","trace_id":"92361e3a7312222d90bb1f9e618de398","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:49.397288392+05:00","level":"INFO","msg":"katalog","trace_id":"320771448fe4b8e5b624b84bb4a95eb6","status":504,"dur_ms":251,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:49.409318557+05:00","level":"INFO","msg":"katalog","trace_id":"6116273d2e475fe4a238da4bc6eef055","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:49.434618103+05:00","level":"INFO","msg":"katalog","trace_id":"a991166f16bfb1709ca6529ab26018bc","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:49.446625539+05:00","level":"INFO","msg":"katalog","trace_id":"d280c85698e2c192767e6c9c591cf16b","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:49.459708699+05:00","level":"INFO","msg":"katalog","trace_id":"865445879c791d57f1f2d2d64f1e5669","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:49.472913052+05:00","level":"INFO","msg":"katalog","trace_id":"eea794c844837921cc758e7e3ff267fd","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:49.497136882+05:00","level":"INFO","msg":"katalog","trace_id":"575ade9230f8ab83c69aa174160564d7","status":504,"dur_ms":250,"err":"retry budget tugadi: context deadline exceeded"}
+{"time":"2026-12-03T17:45:49.522498636+05:00","level":"INFO","msg":"katalog","trace_id":"32238e5bab3c83bed4e24e91590c89d5","status":504,"dur_ms":251,"err":"retry budget tugadi: context deadline exceeded"}

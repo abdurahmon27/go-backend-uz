@@ -1,0 +1,79 @@
+{
+  "data": [
+    {
+      "traceID": "e8212c9d6b0789b4f43aac469643099b",
+      "spans": [
+        {
+          "traceID": "e8212c9d6b0789b4f43aac469643099b",
+          "spanID": "f2de1b8f5c82b22b",
+          "flags": 1,
+          "operationName": "postgres.SELECT",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "e8212c9d6b0789b4f43aac469643099b",
+              "spanID": "1e2c76a639f52f70"
+            }
+          ],
+          "startTime": 1796302072230159,
+          "duration": 202738,
+          "tags": [
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "bozor/postgres"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "e8212c9d6b0789b4f43aac469643099b",
+          "spanID": "1e2c76a639f52f70",
+          "flags": 1,
+          "operationName": "GET /products",
+          "references": [],
+          "startTime": 1796302072207252,
+          "duration": 225681,
+          "tags": [
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "bozor/http"
+            },
+            {
+              "key": "http.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        }
+      ],
+      "processes": {
+        "p1": {
+          "serviceName": "bozor-gameday",
+          "tags": []
+        }
+      },
+      "warnings": null
+    }
+  ],
+  "total": 0,
+  "limit": 0,
+  "offset": 0,
+  "errors": null
+}
