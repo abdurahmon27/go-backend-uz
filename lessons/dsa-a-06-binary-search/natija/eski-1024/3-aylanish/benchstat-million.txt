@@ -1,0 +1,7 @@
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+        │     linear     │               binary                │
+        │     sec/op     │   sec/op     vs base                │
+Million   334343.5n ± 6%   272.7n ± 5%  -99.92% (p=0.000 n=10)

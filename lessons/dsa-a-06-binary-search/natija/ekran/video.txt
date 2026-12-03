@@ -1,0 +1,35 @@
+$ go run .
+4 -1
+4 7
+
+$ go test -run TestSearch .
+ok  	dsa	0.003s
+
+$ go run ./_video/stdlib
+4 true
+4 false
+4
+
+$ go run ./_video/sanoq
+1000 10
+30000 15
+1000000 20
+1000000000 30
+
+$ go run ./_video/int32
+-397483648
+1750000000
+
+$ go run ./_video/toshish
+0 9223372036854775807 4611686018427387903
+4611686018427387904 9223372036854775807 -2305843009213693952
+million qadam: tugamadi
+7000000000000000000
+
+$ go run ./_video/osilish
+ming qadam: tugamadi, i = 4 j = 4
+panic: runtime error: index out of range [7] with length 7
+
+… (goroutine izi qisqartirildi)
+exit status 2
+

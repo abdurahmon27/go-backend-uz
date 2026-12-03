@@ -1,0 +1,310 @@
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkDoubling/impl=linear/n=1024         	 6786754	       173.4 ns/op
+BenchmarkDoubling/impl=linear/n=2048         	 3687744	       317.3 ns/op
+BenchmarkDoubling/impl=linear/n=4096         	 2195282	       548.9 ns/op
+BenchmarkDoubling/impl=linear/n=8192         	 1000000	      1204 ns/op
+BenchmarkDoubling/impl=linear/n=16384        	  463609	      2669 ns/op
+BenchmarkDoubling/impl=linear/n=32768        	  247987	      4630 ns/op
+BenchmarkDoubling/impl=linear/n=65536        	  135756	      8975 ns/op
+BenchmarkDoubling/impl=linear/n=131072       	   60392	     20080 ns/op
+BenchmarkDoubling/impl=linear/n=262144       	   33230	     36732 ns/op
+BenchmarkDoubling/impl=linear/n=524288       	   15235	     76987 ns/op
+BenchmarkDoubling/impl=linear/n=1048576      	    7639	    157149 ns/op
+BenchmarkDoubling/impl=binary/n=1024         	24356322	        51.72 ns/op
+BenchmarkDoubling/impl=binary/n=2048         	19448193	        63.41 ns/op
+BenchmarkDoubling/impl=binary/n=4096         	17354640	        64.68 ns/op
+BenchmarkDoubling/impl=binary/n=8192         	16084624	        78.18 ns/op
+BenchmarkDoubling/impl=binary/n=16384        	12984771	        90.55 ns/op
+BenchmarkDoubling/impl=binary/n=32768        	11886568	        91.27 ns/op
+BenchmarkDoubling/impl=binary/n=65536        	12021717	       104.2 ns/op
+BenchmarkDoubling/impl=binary/n=131072       	11539567	       111.4 ns/op
+BenchmarkDoubling/impl=binary/n=262144       	 8569833	       138.6 ns/op
+BenchmarkDoubling/impl=binary/n=524288       	 6739462	       189.6 ns/op
+BenchmarkDoubling/impl=binary/n=1048576      	 5702148	       246.8 ns/op
+BenchmarkDoubling/impl=binary/n=2097152      	 3363685	       359.9 ns/op
+BenchmarkDoubling/impl=binary/n=4194304      	 2397312	       497.5 ns/op
+BenchmarkDoubling/impl=binary/n=8388608      	 2006522	       608.8 ns/op
+BenchmarkDoubling/impl=binary/n=16777216     	 1656796	       710.6 ns/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkDoubling/impl=linear/n=1024         	 8251460	       138.0 ns/op
+BenchmarkDoubling/impl=linear/n=2048         	 4532064	       261.5 ns/op
+BenchmarkDoubling/impl=linear/n=4096         	 2368972	       512.8 ns/op
+BenchmarkDoubling/impl=linear/n=8192         	 1000000	      1085 ns/op
+BenchmarkDoubling/impl=linear/n=16384        	  592490	      2082 ns/op
+BenchmarkDoubling/impl=linear/n=32768        	  283610	      4185 ns/op
+BenchmarkDoubling/impl=linear/n=65536        	  139867	      8111 ns/op
+BenchmarkDoubling/impl=linear/n=131072       	   75116	     16726 ns/op
+BenchmarkDoubling/impl=linear/n=262144       	   35085	     33487 ns/op
+BenchmarkDoubling/impl=linear/n=524288       	   17782	     68292 ns/op
+BenchmarkDoubling/impl=linear/n=1048576      	    8216	    148117 ns/op
+BenchmarkDoubling/impl=binary/n=1024         	25561137	        45.99 ns/op
+BenchmarkDoubling/impl=binary/n=2048         	21320638	        54.40 ns/op
+BenchmarkDoubling/impl=binary/n=4096         	22642531	        56.07 ns/op
+BenchmarkDoubling/impl=binary/n=8192         	18641848	        62.04 ns/op
+BenchmarkDoubling/impl=binary/n=16384        	17581508	        72.55 ns/op
+BenchmarkDoubling/impl=binary/n=32768        	15601021	        78.46 ns/op
+BenchmarkDoubling/impl=binary/n=65536        	13983730	        86.10 ns/op
+BenchmarkDoubling/impl=binary/n=131072       	12171159	       100.0 ns/op
+BenchmarkDoubling/impl=binary/n=262144       	 9038473	       128.5 ns/op
+BenchmarkDoubling/impl=binary/n=524288       	 7621968	       149.6 ns/op
+BenchmarkDoubling/impl=binary/n=1048576      	 6038110	       199.5 ns/op
+BenchmarkDoubling/impl=binary/n=2097152      	 4104190	       295.1 ns/op
+BenchmarkDoubling/impl=binary/n=4194304      	 2568765	       472.3 ns/op
+BenchmarkDoubling/impl=binary/n=8388608      	 2025792	       576.3 ns/op
+BenchmarkDoubling/impl=binary/n=16777216     	 1680807	       714.1 ns/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkDoubling/impl=linear/n=1024         	 8445910	       142.1 ns/op
+BenchmarkDoubling/impl=linear/n=2048         	 4580871	       264.8 ns/op
+BenchmarkDoubling/impl=linear/n=4096         	 2365756	       507.4 ns/op
+BenchmarkDoubling/impl=linear/n=8192         	 1000000	      1019 ns/op
+BenchmarkDoubling/impl=linear/n=16384        	  609150	      2044 ns/op
+BenchmarkDoubling/impl=linear/n=32768        	  287013	      4096 ns/op
+BenchmarkDoubling/impl=linear/n=65536        	  144483	      8038 ns/op
+BenchmarkDoubling/impl=linear/n=131072       	   70794	     16803 ns/op
+BenchmarkDoubling/impl=linear/n=262144       	   36756	     32650 ns/op
+BenchmarkDoubling/impl=linear/n=524288       	   18099	     65615 ns/op
+BenchmarkDoubling/impl=linear/n=1048576      	    8959	    138857 ns/op
+BenchmarkDoubling/impl=binary/n=1024         	24717103	        50.60 ns/op
+BenchmarkDoubling/impl=binary/n=2048         	21688408	        52.17 ns/op
+BenchmarkDoubling/impl=binary/n=4096         	21972445	        56.61 ns/op
+BenchmarkDoubling/impl=binary/n=8192         	18424287	        65.38 ns/op
+BenchmarkDoubling/impl=binary/n=16384        	16017595	        70.10 ns/op
+BenchmarkDoubling/impl=binary/n=32768        	14543522	        79.93 ns/op
+BenchmarkDoubling/impl=binary/n=65536        	13969962	        88.17 ns/op
+BenchmarkDoubling/impl=binary/n=131072       	12193911	        98.93 ns/op
+BenchmarkDoubling/impl=binary/n=262144       	 8637220	       134.5 ns/op
+BenchmarkDoubling/impl=binary/n=524288       	 7598049	       165.4 ns/op
+BenchmarkDoubling/impl=binary/n=1048576      	 5566413	       212.6 ns/op
+BenchmarkDoubling/impl=binary/n=2097152      	 3862154	       315.6 ns/op
+BenchmarkDoubling/impl=binary/n=4194304      	 2365839	       468.5 ns/op
+BenchmarkDoubling/impl=binary/n=8388608      	 2147208	       545.2 ns/op
+BenchmarkDoubling/impl=binary/n=16777216     	 1983700	       609.9 ns/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkDoubling/impl=linear/n=1024         	 8398687	       140.6 ns/op
+BenchmarkDoubling/impl=linear/n=2048         	 4433913	       269.9 ns/op
+BenchmarkDoubling/impl=linear/n=4096         	 2255458	       523.7 ns/op
+BenchmarkDoubling/impl=linear/n=8192         	 1000000	      1064 ns/op
+BenchmarkDoubling/impl=linear/n=16384        	  579632	      2161 ns/op
+BenchmarkDoubling/impl=linear/n=32768        	  288759	      4075 ns/op
+BenchmarkDoubling/impl=linear/n=65536        	  147336	      8288 ns/op
+BenchmarkDoubling/impl=linear/n=131072       	   74576	     16347 ns/op
+BenchmarkDoubling/impl=linear/n=262144       	   35966	     32988 ns/op
+BenchmarkDoubling/impl=linear/n=524288       	   18132	     66468 ns/op
+BenchmarkDoubling/impl=linear/n=1048576      	    7878	    185464 ns/op
+BenchmarkDoubling/impl=binary/n=1024         	27442556	        45.71 ns/op
+BenchmarkDoubling/impl=binary/n=2048         	22570092	        50.47 ns/op
+BenchmarkDoubling/impl=binary/n=4096         	20634074	        55.34 ns/op
+BenchmarkDoubling/impl=binary/n=8192         	19244937	        66.17 ns/op
+BenchmarkDoubling/impl=binary/n=16384        	14943284	        77.24 ns/op
+BenchmarkDoubling/impl=binary/n=32768        	13875585	        82.86 ns/op
+BenchmarkDoubling/impl=binary/n=65536        	13854733	        87.32 ns/op
+BenchmarkDoubling/impl=binary/n=131072       	11644189	       100.5 ns/op
+BenchmarkDoubling/impl=binary/n=262144       	 9612940	       126.0 ns/op
+BenchmarkDoubling/impl=binary/n=524288       	 8139193	       148.5 ns/op
+BenchmarkDoubling/impl=binary/n=1048576      	 5914228	       230.7 ns/op
+BenchmarkDoubling/impl=binary/n=2097152      	 3442342	       316.4 ns/op
+BenchmarkDoubling/impl=binary/n=4194304      	 2624144	       457.7 ns/op
+BenchmarkDoubling/impl=binary/n=8388608      	 2300473	       521.1 ns/op
+BenchmarkDoubling/impl=binary/n=16777216     	 1841580	       653.5 ns/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkDoubling/impl=linear/n=1024         	 8708632	       143.6 ns/op
+BenchmarkDoubling/impl=linear/n=2048         	 4304918	       265.4 ns/op
+BenchmarkDoubling/impl=linear/n=4096         	 2331998	       531.7 ns/op
+BenchmarkDoubling/impl=linear/n=8192         	 1000000	      1033 ns/op
+BenchmarkDoubling/impl=linear/n=16384        	  562162	      2025 ns/op
+BenchmarkDoubling/impl=linear/n=32768        	  283372	      4059 ns/op
+BenchmarkDoubling/impl=linear/n=65536        	  148858	      8081 ns/op
+BenchmarkDoubling/impl=linear/n=131072       	   73675	     16890 ns/op
+BenchmarkDoubling/impl=linear/n=262144       	   33842	     33309 ns/op
+BenchmarkDoubling/impl=linear/n=524288       	   17894	     67521 ns/op
+BenchmarkDoubling/impl=linear/n=1048576      	    7852	    153949 ns/op
+BenchmarkDoubling/impl=binary/n=1024         	26028168	        45.87 ns/op
+BenchmarkDoubling/impl=binary/n=2048         	23403402	        50.32 ns/op
+BenchmarkDoubling/impl=binary/n=4096         	21468376	        54.86 ns/op
+BenchmarkDoubling/impl=binary/n=8192         	19120132	        63.15 ns/op
+BenchmarkDoubling/impl=binary/n=16384        	15967503	        73.18 ns/op
+BenchmarkDoubling/impl=binary/n=32768        	15582943	        78.72 ns/op
+BenchmarkDoubling/impl=binary/n=65536        	13386387	        87.49 ns/op
+BenchmarkDoubling/impl=binary/n=131072       	12239784	        96.91 ns/op
+BenchmarkDoubling/impl=binary/n=262144       	 9917643	       122.0 ns/op
+BenchmarkDoubling/impl=binary/n=524288       	 7296214	       170.9 ns/op
+BenchmarkDoubling/impl=binary/n=1048576      	 4953736	       218.9 ns/op
+BenchmarkDoubling/impl=binary/n=2097152      	 4210940	       301.7 ns/op
+BenchmarkDoubling/impl=binary/n=4194304      	 2704695	       444.5 ns/op
+BenchmarkDoubling/impl=binary/n=8388608      	 2244295	       534.8 ns/op
+BenchmarkDoubling/impl=binary/n=16777216     	 1788290	       671.3 ns/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkDoubling/impl=linear/n=1024         	 7843208	       147.7 ns/op
+BenchmarkDoubling/impl=linear/n=2048         	 4445157	       259.8 ns/op
+BenchmarkDoubling/impl=linear/n=4096         	 2300644	       515.1 ns/op
+BenchmarkDoubling/impl=linear/n=8192         	 1000000	      1057 ns/op
+BenchmarkDoubling/impl=linear/n=16384        	  567056	      2246 ns/op
+BenchmarkDoubling/impl=linear/n=32768        	  278116	      4203 ns/op
+BenchmarkDoubling/impl=linear/n=65536        	  147088	      8350 ns/op
+BenchmarkDoubling/impl=linear/n=131072       	   70453	     16663 ns/op
+BenchmarkDoubling/impl=linear/n=262144       	   29708	     38220 ns/op
+BenchmarkDoubling/impl=linear/n=524288       	   16476	     74519 ns/op
+BenchmarkDoubling/impl=linear/n=1048576      	    7407	    162298 ns/op
+BenchmarkDoubling/impl=binary/n=1024         	19817256	        53.41 ns/op
+BenchmarkDoubling/impl=binary/n=2048         	21621220	        55.85 ns/op
+BenchmarkDoubling/impl=binary/n=4096         	21238474	        62.95 ns/op
+BenchmarkDoubling/impl=binary/n=8192         	18474525	        66.45 ns/op
+BenchmarkDoubling/impl=binary/n=16384        	13463766	        78.78 ns/op
+BenchmarkDoubling/impl=binary/n=32768        	14548273	        97.68 ns/op
+BenchmarkDoubling/impl=binary/n=65536        	10763560	       100.6 ns/op
+BenchmarkDoubling/impl=binary/n=131072       	11388206	       113.8 ns/op
+BenchmarkDoubling/impl=binary/n=262144       	 8990276	       130.9 ns/op
+BenchmarkDoubling/impl=binary/n=524288       	 6543906	       177.3 ns/op
+BenchmarkDoubling/impl=binary/n=1048576      	 5641957	       206.5 ns/op
+BenchmarkDoubling/impl=binary/n=2097152      	 3865305	       318.1 ns/op
+BenchmarkDoubling/impl=binary/n=4194304      	 2753844	       441.3 ns/op
+BenchmarkDoubling/impl=binary/n=8388608      	 2070243	       563.7 ns/op
+BenchmarkDoubling/impl=binary/n=16777216     	 1873364	       687.5 ns/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkDoubling/impl=linear/n=1024         	 7883799	       151.8 ns/op
+BenchmarkDoubling/impl=linear/n=2048         	 4190719	       314.6 ns/op
+BenchmarkDoubling/impl=linear/n=4096         	 1904787	       595.2 ns/op
+BenchmarkDoubling/impl=linear/n=8192         	 1000000	      1098 ns/op
+BenchmarkDoubling/impl=linear/n=16384        	  525571	      2309 ns/op
+BenchmarkDoubling/impl=linear/n=32768        	  250974	      4730 ns/op
+BenchmarkDoubling/impl=linear/n=65536        	  136930	      9066 ns/op
+BenchmarkDoubling/impl=linear/n=131072       	   61023	     18423 ns/op
+BenchmarkDoubling/impl=linear/n=262144       	   33412	     36750 ns/op
+BenchmarkDoubling/impl=linear/n=524288       	   16167	     81963 ns/op
+BenchmarkDoubling/impl=linear/n=1048576      	    5353	    209752 ns/op
+BenchmarkDoubling/impl=binary/n=1024         	20277693	        56.90 ns/op
+BenchmarkDoubling/impl=binary/n=2048         	19376976	        56.61 ns/op
+BenchmarkDoubling/impl=binary/n=4096         	20017368	        66.83 ns/op
+BenchmarkDoubling/impl=binary/n=8192         	14924328	        78.84 ns/op
+BenchmarkDoubling/impl=binary/n=16384        	16338580	        80.08 ns/op
+BenchmarkDoubling/impl=binary/n=32768        	12356637	        89.41 ns/op
+BenchmarkDoubling/impl=binary/n=65536        	12091774	        97.29 ns/op
+BenchmarkDoubling/impl=binary/n=131072       	11523536	       109.6 ns/op
+BenchmarkDoubling/impl=binary/n=262144       	 9447243	       132.2 ns/op
+BenchmarkDoubling/impl=binary/n=524288       	 7275681	       173.3 ns/op
+BenchmarkDoubling/impl=binary/n=1048576      	 5813250	       223.6 ns/op
+BenchmarkDoubling/impl=binary/n=2097152      	 3375639	       348.3 ns/op
+BenchmarkDoubling/impl=binary/n=4194304      	 2722863	       434.5 ns/op
+BenchmarkDoubling/impl=binary/n=8388608      	 2170568	       577.6 ns/op
+BenchmarkDoubling/impl=binary/n=16777216     	 1776446	       659.5 ns/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkDoubling/impl=linear/n=1024         	 7987946	       149.6 ns/op
+BenchmarkDoubling/impl=linear/n=2048         	 3800812	       329.6 ns/op
+BenchmarkDoubling/impl=linear/n=4096         	 1833877	       658.4 ns/op
+BenchmarkDoubling/impl=linear/n=8192         	  915409	      1141 ns/op
+BenchmarkDoubling/impl=linear/n=16384        	  523740	      2262 ns/op
+BenchmarkDoubling/impl=linear/n=32768        	  273447	      4784 ns/op
+BenchmarkDoubling/impl=linear/n=65536        	  121987	      9451 ns/op
+BenchmarkDoubling/impl=linear/n=131072       	   59983	     20308 ns/op
+BenchmarkDoubling/impl=linear/n=262144       	   29755	     39344 ns/op
+BenchmarkDoubling/impl=linear/n=524288       	   16774	     72550 ns/op
+BenchmarkDoubling/impl=linear/n=1048576      	    6721	    175655 ns/op
+BenchmarkDoubling/impl=binary/n=1024         	20820625	        56.90 ns/op
+BenchmarkDoubling/impl=binary/n=2048         	19535050	        54.77 ns/op
+BenchmarkDoubling/impl=binary/n=4096         	19680093	        60.78 ns/op
+BenchmarkDoubling/impl=binary/n=8192         	15847482	        70.24 ns/op
+BenchmarkDoubling/impl=binary/n=16384        	13630137	        88.14 ns/op
+BenchmarkDoubling/impl=binary/n=32768        	14679991	        85.49 ns/op
+BenchmarkDoubling/impl=binary/n=65536        	12136849	       107.4 ns/op
+BenchmarkDoubling/impl=binary/n=131072       	 9805544	       119.9 ns/op
+BenchmarkDoubling/impl=binary/n=262144       	 7659712	       151.6 ns/op
+BenchmarkDoubling/impl=binary/n=524288       	 7573622	       158.5 ns/op
+BenchmarkDoubling/impl=binary/n=1048576      	 6000590	       207.3 ns/op
+BenchmarkDoubling/impl=binary/n=2097152      	 3733155	       340.6 ns/op
+BenchmarkDoubling/impl=binary/n=4194304      	 2632248	       461.9 ns/op
+BenchmarkDoubling/impl=binary/n=8388608      	 2073794	       577.9 ns/op
+BenchmarkDoubling/impl=binary/n=16777216     	 1738058	       691.9 ns/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkDoubling/impl=linear/n=1024         	 8078346	       148.2 ns/op
+BenchmarkDoubling/impl=linear/n=2048         	 4341512	       292.3 ns/op
+BenchmarkDoubling/impl=linear/n=4096         	 1855141	       644.8 ns/op
+BenchmarkDoubling/impl=linear/n=8192         	  904365	      1162 ns/op
+BenchmarkDoubling/impl=linear/n=16384        	  539061	      2174 ns/op
+BenchmarkDoubling/impl=linear/n=32768        	  268214	      4313 ns/op
+BenchmarkDoubling/impl=linear/n=65536        	  136662	      9925 ns/op
+BenchmarkDoubling/impl=linear/n=131072       	   60114	     20427 ns/op
+BenchmarkDoubling/impl=linear/n=262144       	   29546	     36839 ns/op
+BenchmarkDoubling/impl=linear/n=524288       	   17324	     69872 ns/op
+BenchmarkDoubling/impl=linear/n=1048576      	    7647	    151795 ns/op
+BenchmarkDoubling/impl=binary/n=1024         	23561210	        50.34 ns/op
+BenchmarkDoubling/impl=binary/n=2048         	20990354	        56.58 ns/op
+BenchmarkDoubling/impl=binary/n=4096         	20265390	        67.30 ns/op
+BenchmarkDoubling/impl=binary/n=8192         	17274475	        67.63 ns/op
+BenchmarkDoubling/impl=binary/n=16384        	14899378	        81.86 ns/op
+BenchmarkDoubling/impl=binary/n=32768        	11718507	        97.49 ns/op
+BenchmarkDoubling/impl=binary/n=65536        	11105432	       107.9 ns/op
+BenchmarkDoubling/impl=binary/n=131072       	10262959	       118.5 ns/op
+BenchmarkDoubling/impl=binary/n=262144       	 8364112	       148.5 ns/op
+BenchmarkDoubling/impl=binary/n=524288       	 6893188	       174.1 ns/op
+BenchmarkDoubling/impl=binary/n=1048576      	 5442148	       223.9 ns/op
+BenchmarkDoubling/impl=binary/n=2097152      	 3907821	       319.1 ns/op
+BenchmarkDoubling/impl=binary/n=4194304      	 2674318	       445.0 ns/op
+BenchmarkDoubling/impl=binary/n=8388608      	 2138354	       562.4 ns/op
+BenchmarkDoubling/impl=binary/n=16777216     	 1665434	       706.7 ns/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkDoubling/impl=linear/n=1024         	 8084872	       154.4 ns/op
+BenchmarkDoubling/impl=linear/n=2048         	 3958369	       309.7 ns/op
+BenchmarkDoubling/impl=linear/n=4096         	 1909621	       600.1 ns/op
+BenchmarkDoubling/impl=linear/n=8192         	 1000000	      1142 ns/op
+BenchmarkDoubling/impl=linear/n=16384        	  518395	      2255 ns/op
+BenchmarkDoubling/impl=linear/n=32768        	  261241	      4602 ns/op
+BenchmarkDoubling/impl=linear/n=65536        	  125674	      9467 ns/op
+BenchmarkDoubling/impl=linear/n=131072       	   60892	     19827 ns/op
+BenchmarkDoubling/impl=linear/n=262144       	   34016	     35037 ns/op
+BenchmarkDoubling/impl=linear/n=524288       	   17034	     70368 ns/op
+BenchmarkDoubling/impl=linear/n=1048576      	    7446	    165059 ns/op
+BenchmarkDoubling/impl=binary/n=1024         	24915926	        49.51 ns/op
+BenchmarkDoubling/impl=binary/n=2048         	22310403	        63.36 ns/op
+BenchmarkDoubling/impl=binary/n=4096         	18425991	        63.28 ns/op
+BenchmarkDoubling/impl=binary/n=8192         	17015552	        70.48 ns/op
+BenchmarkDoubling/impl=binary/n=16384        	15080786	        78.44 ns/op
+BenchmarkDoubling/impl=binary/n=32768        	15245920	        84.08 ns/op
+BenchmarkDoubling/impl=binary/n=65536        	12239580	        94.68 ns/op
+BenchmarkDoubling/impl=binary/n=131072       	11292052	       104.8 ns/op
+BenchmarkDoubling/impl=binary/n=262144       	 8848164	       132.7 ns/op
+BenchmarkDoubling/impl=binary/n=524288       	 7110240	       165.9 ns/op
+BenchmarkDoubling/impl=binary/n=1048576      	 5414779	       213.7 ns/op
+BenchmarkDoubling/impl=binary/n=2097152      	 3867009	       328.1 ns/op
+BenchmarkDoubling/impl=binary/n=4194304      	 2662622	       455.2 ns/op
+BenchmarkDoubling/impl=binary/n=8388608      	 2127060	       562.3 ns/op
+BenchmarkDoubling/impl=binary/n=16777216     	 1910599	       633.2 ns/op
+PASS

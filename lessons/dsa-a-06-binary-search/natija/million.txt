@@ -1,0 +1,70 @@
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkMillion/impl=linear         	    8092	    169342 ns/op
+BenchmarkMillion/impl=binary         	 4540528	       259.8 ns/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkMillion/impl=linear         	    6634	    174309 ns/op
+BenchmarkMillion/impl=binary         	 4771264	       278.3 ns/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkMillion/impl=linear         	    8754	    139233 ns/op
+BenchmarkMillion/impl=binary         	 4807585	       222.0 ns/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkMillion/impl=linear         	    7873	    155929 ns/op
+BenchmarkMillion/impl=binary         	 5192853	       230.6 ns/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkMillion/impl=linear         	    8340	    148050 ns/op
+BenchmarkMillion/impl=binary         	 5421014	       223.0 ns/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkMillion/impl=linear         	    8283	    147620 ns/op
+BenchmarkMillion/impl=binary         	 5558482	       224.6 ns/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkMillion/impl=linear         	    6231	    173820 ns/op
+BenchmarkMillion/impl=binary         	 4719268	       264.5 ns/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkMillion/impl=linear         	    7267	    164397 ns/op
+BenchmarkMillion/impl=binary         	 5095878	       245.3 ns/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkMillion/impl=linear         	    6474	    169015 ns/op
+BenchmarkMillion/impl=binary         	 4394833	       263.3 ns/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkMillion/impl=linear         	    6658	    184305 ns/op
+BenchmarkMillion/impl=binary         	 3948837	       269.7 ns/op
+PASS
