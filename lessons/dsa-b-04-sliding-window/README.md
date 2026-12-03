@@ -26,7 +26,7 @@ harf indekslash deb qabul qilmang (GB-2.10, DSA-B.02); bu yerda Unicode kengaytm
 
 ## Qanday taniladi
 
-Uzilmagan qism + chetdagi bitta elementning hissasini qoʻshish/ayirish mumkin → sliding window.
+Uzilmagan qism + chetdagi bitta elementning hissasini qoʻshish/ayirish mumkin + chiqarilgan boshlanish keyin kerak boʻlmaydi → sliding window.
 Tartibni buzib saralab boʻlmaydi. 76 da har boshlanish uchun qayta yurish no-answer holatida
 `n(n+1)/2` ichki qadam; oʻlchovda n=16384 uchun 134 225 920. Ikki indeksning har biri koʻpi bilan n marta
 surilsa, jami endpointlar ≤2n. `t` ning m ta byte'ini sanash bilan O(n+m); 3 esa O(n).
@@ -103,17 +103,17 @@ Finite doubling Big O'ni isbotlamaydi; jami oldinga yurish dalili va nazorat oʻ
 
 ## Haqiqiy kodda qayerda
 
-Go go1.27.4 `compress/flate/deflate.go` L91–92: ishlanmagan maʼlumot `window[index:windowEnd]`.
-L114–115 da `window` va toʻldirilgan oxir `windowEnd` maydonlari. Bu haqiqiy siqish oynasi;
+Go go1.27.4 `compress/flate/deflate.go` L91–92: ishlanmagan maʼlumot `window[index:windowEnd]`;
+`index` — `advancedState` maydoni. L114–115 dagi `window` va toʻldirilgan oxir `windowEnd` esa `compressor` maydonlari. Bu haqiqiy siqish oynasi;
 substring algoritmi shu kodda ishlaydi, degan daʼvo yoʻq.
-https://github.com/golang/go/blob/go1.27.4/src/compress/flate/deflate.go#L91-L114
+https://github.com/golang/go/blob/go1.27.4/src/compress/flate/deflate.go#L91-L115
 
-GB-6.07 dagi login limiti **token bucket**: avval 5 token, har 12 soniyada +1.
+GB-6.07 dagi login limiti **token bucket**: avval 5 token, har 12 soniyada +1; barcha login urinishlari cheklanadi.
 x/time v0.16.0 `rate.go` L394–400 da elapsed'dan delta hisoblanib, tokens burst'gacha cheklanadi.
 https://github.com/golang/time/blob/v0.16.0/rate/rate.go#L394-L400
 
 `_video/limit` mustaqil modulida xuddi shu parametrlar, `ReserveN` / `DelayFrom` / `CancelAt` bilan qoʻlda vaqt.
-Unda `go run .` haqiqiy chiqishi:
+Bu misolda har ruxsat etilgan urinish xato deb olindi. `go run .` haqiqiy chiqishi:
 
 ```text
 soniya=0 ruxsat=true oxirgi-daqiqa=5
