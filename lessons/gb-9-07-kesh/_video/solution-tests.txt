@@ -1,0 +1,27 @@
+?   	github.com/abdurahmon27/bozor	[no test files]
+ok  	github.com/abdurahmon27/bozor/cmd/api	(cached)
+?   	github.com/abdurahmon27/bozor/cmd/bosim	[no test files]
+?   	github.com/abdurahmon27/bozor/cmd/dualwrite	[no test files]
+?   	github.com/abdurahmon27/bozor/cmd/kesh	[no test files]
+?   	github.com/abdurahmon27/bozor/cmd/olchov	[no test files]
+?   	github.com/abdurahmon27/bozor/cmd/qaytakod	[no test files]
+?   	github.com/abdurahmon27/bozor/cmd/relay	[no test files]
+?   	github.com/abdurahmon27/bozor/cmd/sms	[no test files]
+ok  	github.com/abdurahmon27/bozor/cmd/tekshir	(cached)
+?   	github.com/abdurahmon27/bozor/cmd/tolov	[no test files]
+ok  	github.com/abdurahmon27/bozor/cmd/worker	(cached)
+?   	github.com/abdurahmon27/bozor/cmd/xatolar	[no test files]
+ok  	github.com/abdurahmon27/bozor/cmd/yetkazish	(cached)
+ok  	github.com/abdurahmon27/bozor/internal/catalog	(cached)
+ok  	github.com/abdurahmon27/bozor/internal/cursor	(cached)
+ok  	github.com/abdurahmon27/bozor/internal/events	(cached)
+ok  	github.com/abdurahmon27/bozor/internal/idem	(cached)
+ok  	github.com/abdurahmon27/bozor/internal/jobs	(cached)
+ok  	github.com/abdurahmon27/bozor/internal/outbox	(cached)
+ok  	github.com/abdurahmon27/bozor/internal/password	(cached)
+?   	github.com/abdurahmon27/bozor/internal/pgtest	[no test files]
+ok  	github.com/abdurahmon27/bozor/internal/retry	(cached)
+?   	github.com/abdurahmon27/bozor/internal/sms	[no test files]
+?   	github.com/abdurahmon27/bozor/internal/smsfake	[no test files]
+ok  	github.com/abdurahmon27/bozor/internal/store	(cached)
+ok  	github.com/abdurahmon27/bozor/internal/webhook	(cached)

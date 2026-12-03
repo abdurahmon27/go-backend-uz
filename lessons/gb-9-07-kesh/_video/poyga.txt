@@ -1,0 +1,2 @@
+SELECT eski -> COMMIT -> DEL -> SET eski
+DB=1200100 cache=1200000

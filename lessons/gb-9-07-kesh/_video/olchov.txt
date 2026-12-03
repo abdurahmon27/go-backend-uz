@@ -1,0 +1,3 @@
+DB p50=0.422ms p99=21.183ms DB=800 xato=0
+map p50=0.084ms p99=1.247ms DB=1 xato=0
+Redis p50=0.253ms p99=10.417ms DB=1 xato=0

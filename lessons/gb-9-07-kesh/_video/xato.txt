@@ -1,0 +1,2 @@
+DEL yoq: DB=1200100 cache=1200000
+DEL bor: DB=1200100 cache=1200100
