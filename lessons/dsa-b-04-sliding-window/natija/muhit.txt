@@ -1,0 +1,42 @@
+2026-12-03T13:21:50+05:00
+go version go1.27.4 linux/amd64
+Model name:                              12th Gen Intel(R) Core(TM) i5-12450H
+core=4 sibling=4-5
+/home/haywan/go/bin/benchstat: go1.27.4
+	path	golang.org/x/perf/cmd/benchstat
+	mod	golang.org/x/perf	v0.0.0-20261117185222-4febdb082b2c	h1:eIwwPvTmcIzTN2qXPzVy5oOvSX7f6C8S4JG9nSRf+pI=
+	dep	github.com/aclements/go-moremath	v0.0.0-20210112150236-f10218a38794	h1:xlwdaKcTNVW4PtpQb8aKA4Pjy0CdJHEqvFbAnvR5m2g=
+	build	-buildmode=exe
+	build	-compiler=gc
+	build	DefaultGODEBUG=tracebacklabels=0,x509sslcertoverrideplatform=0
+	build	CGO_ENABLED=0
+	build	GOARCH=amd64
+	build	GOOS=linux
+	build	GOAMD64=v1
+active
+12.03 8.85 5.86 10/1432 210700
+    PID PSR %CPU COMMAND
+ 201742   4  456 chrome-headless
+ 201913   9  163 ffmpeg
+ 208003   9 98.5 python
+ 201714   1 35.3 chrome-headless
+ 201685   1 11.4 node
+ 201859  11 10.8 chrome-headless
+ 201857  11 10.7 chrome-headless
+ 201858   3 10.7 chrome-headless
+ 203443   8  3.7 t3code
+    116   4  3.2 kswapd0
+ 205314   6  3.1 python
+round=1 2026-12-03T13:21:51+05:00 load=12.03 8.85 5.86 17/1432 210705
+round=2 2026-12-03T13:21:52+05:00 load=13.63 9.24 6.00 10/1448 210811
+round=3 2026-12-03T13:21:54+05:00 load=13.63 9.24 6.00 6/1432 210843
+round=4 2026-12-03T13:21:55+05:00 load=13.63 9.24 6.00 15/1424 210871
+round=5 2026-12-03T13:21:57+05:00 load=13.63 9.24 6.00 18/1439 210901
+round=6 2026-12-03T13:21:58+05:00 load=12.93 9.17 5.99 4/1424 210945
+round=7 2026-12-03T13:22:00+05:00 load=12.93 9.17 5.99 6/1428 210958
+round=8 2026-12-03T13:22:01+05:00 load=12.93 9.17 5.99 5/1427 210983
+round=9 2026-12-03T13:22:03+05:00 load=13.42 9.33 6.06 6/1427 211018
+round=10 2026-12-03T13:22:04+05:00 load=13.42 9.33 6.06 18/1431 211239
+2026-12-03T13:22:06+05:00
+13.42 9.33 6.06 21/1431 211245
+active

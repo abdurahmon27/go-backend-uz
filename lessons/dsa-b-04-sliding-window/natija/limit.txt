@@ -1,0 +1,2 @@
+soniya=0 ruxsat=true oxirgi-daqiqa=5
+soniya=12 ruxsat=true oxirgi-daqiqa=6

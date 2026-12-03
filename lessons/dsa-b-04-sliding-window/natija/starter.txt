@@ -1,0 +1,5 @@
+--- FAIL: TestErrorsReads (0.00s)
+    tekshiruv_test.go:69: TASK.md: qayta skanerlash: 12289 o'qish, chegara 12288; chap indeksni faqat oldinga suring
+FAIL
+FAIL	dsa	0.152s
+FAIL

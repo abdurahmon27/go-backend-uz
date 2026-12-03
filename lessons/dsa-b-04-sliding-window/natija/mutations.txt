@@ -1,0 +1,54 @@
+off-by-one: exit=1
+--- FAIL: TestErrorsExamples (0.00s)
+    tekshiruv_test.go:47: TASK.md: [{0 true} {59 true} {60 false} {119 true} {120 true}] uchun [1 2 1 1 2] kutilgan, [1 2 2 2 2] qaytdi; aynan 60 soniyalik hodisani chiqaring
+--- FAIL: TestErrorsStress (0.00s)
+    tekshiruv_test.go:61: seed 607, 7-urinish: kirish [{6 false} {49 false} {116 false} {139 false} {169 false} {200 false} {222 false} {228 false} {288 false} {334 true} {365 false} {405 true} {411 false} {440 false} {462 false} {465 false} {476 false} {506 true} {564 false} {584 false} {643 false}]: javob [0 0 0 0 0 0 0 0 0 1 1 1 1 1 1 1 0 1 1 0 0], oracle [0 0 0 0 0 0 0 0 0 1 1 1 1 1 1 0 0 1 1 0 0]
+--- FAIL: TestErrorsReads (0.00s)
+    tekshiruv_test.go:95: TASK.md: gap=1, i=60: 30 kutilgan, 31 qaytdi
+FAIL
+FAIL	dsa	0.069s
+FAIL
+
+direct-rescan: exit=1
+--- FAIL: TestErrorsReads (0.00s)
+    tekshiruv_test.go:75: TASK.md: qayta skanerlash: 12289 o'qish, chegara 12288; chap indeksni faqat oldinga suring
+--- FAIL: TestErrorsWork (0.07s)
+    tekshiruv_test.go:175: TASK.md: sikl qadam tekshiruvi o'tmadi: panic: TASK.md: qayta skanerlash: sikl qadamlar soni 4*n dan oshdi
+        
+        goroutine 1 [running]:
+        main.countErrors(0x1000, 0x1fb3d5cc4e98)
+        	/tmp/TestErrorsWork56458293/001/errors.go:21 +0x114
+        main.main()
+        	/tmp/TestErrorsWork56458293/001/main.go:7 +0x7f
+        exit status 2
+FAIL
+FAIL	dsa	0.199s
+FAIL
+
+output-cache: exit=1
+--- FAIL: TestErrorsWork (0.07s)
+    tekshiruv_test.go:175: TASK.md: sikl qadam tekshiruvi o'tmadi: panic: TASK.md: qayta skanerlash: sikl qadamlar soni 4*n dan oshdi
+        
+        goroutine 1 [running]:
+        main.countErrors(0x1000, 0x325e435a0e98)
+        	/tmp/TestErrorsWork2209765830/001/errors.go:14 +0x1fe
+        main.main()
+        	/tmp/TestErrorsWork2209765830/001/main.go:7 +0x7f
+        exit status 2
+FAIL
+FAIL	dsa	0.147s
+FAIL
+
+output-cache-simple: exit=1
+--- FAIL: TestErrorsWork (0.07s)
+    tekshiruv_test.go:175: TASK.md: sikl qadam tekshiruvi o'tmadi: panic: TASK.md: qayta skanerlash: sikl qadamlar soni 4*n dan oshdi
+        
+        goroutine 1 [running]:
+        main.countErrors(0x1000, 0x2dadb0248e98)
+        	/tmp/TestErrorsWork2166028402/001/errors.go:25 +0x178
+        main.main()
+        	/tmp/TestErrorsWork2166028402/001/main.go:7 +0x7f
+        exit status 2
+FAIL
+FAIL	dsa	0.193s
+FAIL

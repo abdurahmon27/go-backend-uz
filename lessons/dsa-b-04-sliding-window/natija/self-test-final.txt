@@ -1,0 +1,28 @@
+gofmt:
+vet:
+starter:
+--- FAIL: TestErrorsReads (0.00s)
+    tekshiruv_test.go:75: TASK.md: qayta skanerlash: 12289 o'qish, chegara 12288; chap indeksni faqat oldinga suring
+--- FAIL: TestErrorsWork (0.07s)
+    tekshiruv_test.go:175: TASK.md: sikl qadam tekshiruvi o'tmadi: panic: TASK.md: qayta skanerlash: sikl qadamlar soni 4*n dan oshdi
+        
+        goroutine 1 [running]:
+        main.countErrors(0x1000, 0x3ff015f54e98)
+        	/tmp/TestErrorsWork875406417/001/errors.go:21 +0x114
+        main.main()
+        	/tmp/TestErrorsWork875406417/001/main.go:7 +0x7f
+        exit status 2
+FAIL
+FAIL	dsa	0.235s
+FAIL
+starter exit 1
+solution:
+ok  	dsa	0.087s
+?   	dsa/bigo	[no test files]
+?   	dsa/stress	[no test files]
+solution exit 0
+solution over starter in temp:
+ok  	dsa	0.082s
+?   	dsa/bigo	[no test files]
+?   	dsa/stress	[no test files]
+overlay exit 0

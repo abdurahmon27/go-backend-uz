@@ -1,0 +1,8 @@
+HTTPError: HTTP Error 403: Forbidden https://leetcode.com/problems/longest-substring-without-repeating-characters/
+HTTPError: HTTP Error 403: Forbidden https://leetcode.com/problems/minimum-window-substring/
+200 https://raw.githubusercontent.com/golang/go/go1.27.4/src/compress/flate/deflate.go (25540 characters)
+200 https://raw.githubusercontent.com/golang/time/v0.16.0/rate/rate.go (12633 characters)
+
+GraphQL metadata fallback (canonical pages opened with web tool):
+200 {"data": {"question": {"questionId": "3", "title": "Longest Substring Without Repeating Characters", "isPaidOnly": false}}}
+200 {"data": {"question": {"questionId": "76", "title": "Minimum Window Substring", "isPaidOnly": false}}}

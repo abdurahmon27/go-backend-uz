@@ -1,0 +1,76 @@
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkLongest/n=256         	  287198	       824.3 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/n=256         	  293166	       829.8 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/n=256         	  337532	       820.7 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/n=256         	  281205	       835.4 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/n=256         	  295749	       813.8 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/n=256         	  283508	       841.4 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/n=256         	  301437	       829.7 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/n=256         	  284559	       807.6 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/n=256         	  280276	       830.5 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/n=256         	  275170	       829.1 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/n=512         	  144385	      1640 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/n=512         	  139268	      1621 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/n=512         	  147396	      1576 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/n=512         	  142100	      1606 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/n=512         	  164917	      1445 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/n=512         	  156302	      1444 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/n=512         	  164461	      1464 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/n=512         	  161158	      1440 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/n=512         	  161125	      1474 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/n=512         	  151365	      1394 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/n=1024        	   92799	      2623 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/n=1024        	   87783	      2795 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/n=1024        	   78141	      3131 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/n=1024        	   76038	      3154 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/n=1024        	   76604	      3148 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/n=1024        	   75999	      3143 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/n=1024        	   77754	      2657 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/n=1024        	   91819	      2629 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/n=1024        	   93177	      2565 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/n=1024        	   93573	      2578 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/n=2048        	   41066	      5846 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/n=2048        	   41265	      5877 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/n=2048        	   40124	      5916 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/n=2048        	   40857	      5857 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/n=2048        	   40813	      5814 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/n=2048        	   40876	      5796 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/n=2048        	   40821	      5715 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/n=2048        	   50976	      4481 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/n=2048        	   68454	      3551 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/n=2048        	   66543	      3596 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/n=4096        	   35538	      6557 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/n=4096        	   35281	      6952 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/n=4096        	   36712	      6896 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/n=4096        	   33507	      6842 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/n=4096        	   34122	      6899 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/n=4096        	   36943	      6771 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/n=4096        	   33745	      7018 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/n=4096        	   36062	      7031 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/n=4096        	   32823	      7190 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/n=4096        	   33613	      7199 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/n=8192        	   16474	     14461 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/n=8192        	   16468	     14569 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/n=8192        	   16921	     14168 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/n=8192        	   16645	     14267 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/n=8192        	   17041	     14074 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/n=8192        	   16375	     14644 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/n=8192        	   16784	     14279 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/n=8192        	   17886	     13533 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/n=8192        	   16809	     14249 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/n=8192        	   16299	     14726 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/n=16384       	    8426	     28568 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/n=16384       	    8648	     28635 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/n=16384       	    8660	     28278 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/n=16384       	    8605	     28395 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/n=16384       	    8547	     28263 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/n=16384       	    8414	     28149 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/n=16384       	    8466	     27505 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/n=16384       	    9222	     27938 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/n=16384       	    8683	     28233 ns/op	       0 B/op	       0 allocs/op
+BenchmarkLongest/n=16384       	    9073	     27747 ns/op	       0 B/op	       0 allocs/op
+PASS
+ok  	dsa	16.760s

@@ -1,0 +1,50 @@
+gofmt:
+vet:
+starter:
+--- FAIL: TestErrorsReads (0.00s)
+    tekshiruv_test.go:69: TASK.md: qayta skanerlash: 12289 o'qish, chegara 12288; chap indeksni faqat oldinga suring
+FAIL
+FAIL	dsa	0.157s
+FAIL
+starter exit 1
+solution:
+ok  	dsa	0.012s
+?   	dsa/bigo	[no test files]
+?   	dsa/stress	[no test files]
+solution exit 0
+solution over starter in temp:
+ok  	dsa	0.013s
+?   	dsa/bigo	[no test files]
+?   	dsa/stress	[no test files]
+overlay exit 0
+benchmark smoke:
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkWindow/n=256/impl=brute-12         	     100	     88770 ns/op
+BenchmarkWindow/n=256/impl=window-12        	     100	       656.4 ns/op
+BenchmarkWindow/n=512/impl=brute-12         	     100	    292333 ns/op
+BenchmarkWindow/n=512/impl=window-12        	     100	      1017 ns/op
+BenchmarkWindow/n=1024/impl=brute-12        	     100	   1021683 ns/op
+BenchmarkWindow/n=1024/impl=window-12       	     100	      1887 ns/op
+BenchmarkWindow/n=2048/impl=brute-12        	     100	   4316114 ns/op
+BenchmarkWindow/n=2048/impl=window-12       	     100	      4083 ns/op
+BenchmarkWindow/n=4096/impl=brute-12        	     100	  17134644 ns/op
+BenchmarkWindow/n=4096/impl=window-12       	     100	      8842 ns/op
+BenchmarkWindow/n=8192/impl=brute-12        	     100	  75175784 ns/op
+BenchmarkWindow/n=8192/impl=window-12       	     100	     18126 ns/op
+BenchmarkWindow/n=16384/impl=brute-12       	     100	 279215519 ns/op
+BenchmarkWindow/n=16384/impl=window-12      	     100	     37265 ns/op
+BenchmarkLongest/n=256-12                   	     100	       765.6 ns/op
+BenchmarkLongest/n=512-12                   	     100	      1537 ns/op
+BenchmarkLongest/n=1024-12                  	     100	      2994 ns/op
+BenchmarkLongest/n=2048-12                  	     100	      5902 ns/op
+BenchmarkLongest/n=4096-12                  	     100	     11787 ns/op
+BenchmarkLongest/n=8192-12                  	     100	     16918 ns/op
+BenchmarkLongest/n=16384-12                 	     100	     27841 ns/op
+PASS
+ok  	dsa	37.752s
+?   	dsa/bigo	[no test files]
+?   	dsa/stress	[no test files]
+benchmark exit 0

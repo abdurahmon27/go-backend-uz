@@ -1,0 +1,38 @@
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+        │ natija/longest-repeat.txt │
+        │          sec/op           │
+256                    829.4n ±  2%
+512                    1.469µ ± 10%
+1024                   2.726µ ± 15%
+2048                   5.805µ ± 38%
+4096                   6.926µ ±  4%
+8192                   14.27µ ±  3%
+16384                  28.25µ ±  2%
+geomean                4.741µ
+
+        │ natija/longest-repeat.txt │
+        │           B/op            │
+256                    0.000 ± 0%
+512                    0.000 ± 0%
+1024                   0.000 ± 0%
+2048                   0.000 ± 0%
+4096                   0.000 ± 0%
+8192                   0.000 ± 0%
+16384                  0.000 ± 0%
+geomean                           ¹
+¹ summaries must be >0 to compute geomean
+
+        │ natija/longest-repeat.txt │
+        │         allocs/op         │
+256                    0.000 ± 0%
+512                    0.000 ± 0%
+1024                   0.000 ± 0%
+2048                   0.000 ± 0%
+4096                   0.000 ± 0%
+8192                   0.000 ± 0%
+16384                  0.000 ± 0%
+geomean                           ¹
+¹ summaries must be >0 to compute geomean
