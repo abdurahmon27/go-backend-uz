@@ -2,7 +2,7 @@ package main
 
 import "runtime"
 
-// stackBytes powRec'ni d chuqurlikka yangi goroutine'da yuboradi va goroutine stack'lari egallagan
+// stackBytes powRec'ni yangi goroutine'da d+1 mantiqiy chaqiruvga yuboradi va stack span'laridagi
 // baytlar (MemStats.StackInuse) qanchaga oshganini qaytaradi. Yangi goroutine kichik stack bilan
 // boshlanadi. powRec qaytgandan keyin ham stack kichraymaydi (bu faqat GC paytida boʻladi; stackJadval
 // GC'ni oʻchiradi), shuning uchun oʻlchov qaytishdan keyin, goroutine hali tirik paytda olinadi.
@@ -16,7 +16,7 @@ func stackBytes(d int) int64 {
 	return int64(<-ch) - int64(before)
 }
 
-// stackInuse — hamma goroutine stack'lari uchun band baytlar.
+// stackInuse — stack span'lari uchun band baytlar, boʻsh sigʻim bilan.
 func stackInuse() uint64 {
 	var m runtime.MemStats
 	runtime.ReadMemStats(&m)

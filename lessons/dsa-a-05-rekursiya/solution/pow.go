@@ -21,7 +21,7 @@ func powLoop(x float64, n int) float64 {
 	return r
 }
 
-// powRec — xuddi shu, rekursiya bilan: har qavat bitta koʻpaytirish, chuqurlik n.
+// powRec — n ≥ 0 uchun n koʻpaytirish, base case bilan n+1 mantiqiy chaqiruv.
 func powRec(x float64, n int) float64 {
 	if n == 0 {
 		return 1
@@ -30,7 +30,7 @@ func powRec(x float64, n int) float64 {
 }
 
 // myPow — LeetCode 50: x ning n-darajasi. Daraja har qavatda yarmiga boʻlinadi: O(log n).
-// Manfiy n: x⁻ⁿ = 1 / (x · x^(−n−1)). −(n+1) har qanday int'da sigʻadi; −n esa eng kichik int'da
+// Manfiy n: xⁿ = 1 / (x · x^(−n−1)). −(n+1) har qanday int'da sigʻadi; −n esa eng kichik int'da
 // toʻlib ketadi (int 32 bitli boʻlsa, n = −2³¹ da −n yana −2³¹: cheksiz rekursiya).
 func myPow(x float64, n int) float64 {
 	if n < 0 {

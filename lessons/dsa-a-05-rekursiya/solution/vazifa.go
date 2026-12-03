@@ -27,7 +27,7 @@ func mulMod(a, b int64) int64 {
 }
 
 // powMod — x^n mod Mod, myPow kabi: daraja har qavatda yarmiga boʻlinadi, chuqurlik va
-// koʻpaytirishlar O(log n). n = 10¹⁵ da chuqurlik 50 ta qavat.
+// koʻpaytirishlar O(log n). n = 10¹⁵ da 50 musbat qavat va base case.
 func powMod(x, n int64) int64 {
 	if n == 0 {
 		return 1

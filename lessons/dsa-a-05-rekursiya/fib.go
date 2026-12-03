@@ -13,7 +13,7 @@ func fib(n int) int {
 	return fib(n-1) + fib(n-2)
 }
 
-// fibMemo — oʻsha rekursiya, lekin har fib(i) memo'da bir marta hisoblanadi.
+// fibMemo — oʻsha rekursiya, lekin i ≥ 2 natijalari bir marta hisoblanib, memo'da saqlanadi.
 // i ≥ 2 da fib(i) ≥ 1, shuning uchun memo[i] == 0 — «hali hisoblanmagan».
 func fibMemo(n int) int {
 	memo := make([]int, n+1)

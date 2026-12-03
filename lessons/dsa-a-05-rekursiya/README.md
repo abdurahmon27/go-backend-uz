@@ -2,10 +2,11 @@
 
 Rekursiv funksiyaning narxi ikki xil: **chaqiruvlar soni** (vaqt) va **chuqurlik** (goroutine stack'idagi xotira).
 Oddiy `fib(n)` daraxti eksponensial: `fib(40)` — 331 160 281 chaqiruv, memo bilan 79. `x`ning `n`-darajasini
-`n` qavatli rekursiya bilan hisoblasak, har qavat stack'da joy oladi: go1.27.4 da goroutine stack'i 2 KiB dan
-boshlanadi (linux/amd64), toʻlganda kamida ikki barobar koʻchib oʻsadi va 1 000 000 000 baytdan oshsa — `fatal error: stack overflow`,
+`powRec` bilan hisoblasak, base case bilan `n+1` mantiqiy chaqiruv boʻladi; fizik kadrlar soni kompilyatorga bogʻliq.
+go1.27.4 da boshlangʻich stack 2 KiB (linux/amd64; GC keyingi boshlanishlarni moslaydi). Joy yetmasa kamida ikki barobar
+oʻsib, ishlatilgan qism koʻchadi. Keyingi ajratish 1 000 000 000 baytdan oshsa — `fatal error: stack overflow`,
 uni `recover` ushlamaydi va butun jarayon toʻxtaydi. Yechim — daraja har qavatda **yarmiga** boʻlinsin:
-`2³¹−1` uchun 62 koʻpaytirish, 31 qavat.
+`2³¹−1` uchun 62 koʻpaytirish, 31 musbat qavat va base case.
 
 Platforma: hamma stack raqamlari **linux/amd64** uchun (boshqa tizimlarda boshlangʻich oʻlcham boshqacha, pastda).
 
@@ -43,10 +44,10 @@ Vazifa: **LeetCode 1922. Count Good Numbers** — [TASK.md](TASK.md).
 
 - **Bir xil qism-masala qayta-qayta hisoblanadi** (rekursiya daraxtida `fib(2)` ikki marta, `fib(1)` uch marta) →
   natijani bir marta hisoblab saqlang: **memo**. `fib`da chaqiruvlar n bilan eksponensial oʻsadi (`n+5` → ×11,
-  `n+20` → ×15 128), memo bilan `2n − 1`.
-- **`n` juda katta** (2³¹ yoki 10¹⁵) va javobni **yarim `n`** dan qurish mumkin (`xⁿ = (x^(n/2))²`, toq boʻlsa yana
+  `n+20` → ×15 128), memo bilan `2n − 1` (`n ≥ 1`; `n = 0` da 1).
+- **`n` juda katta** (2³¹ yoki 10¹⁵) va javobni **yarim `n`** dan qurish mumkin (`n` juft boʻlsa `xⁿ = (x^(n/2))²`, toq boʻlsa yana
   `· x`) → har qadamda `n` yarmiga: **O(log n)**. `n` ta koʻpaytirish 2³¹ da shu noutbukda ~4,3 s (`muls` hisoblagichi bilan; hisoblagichsiz oddiy sikl ~2,3 s); rekursiya bilan
-  esa `n` qavat — stack toʻladi.
+  esa `n+1` mantiqiy qavat — stack toʻladi.
 - **Rekursiya chuqurligi tashqi maʼlumotga bogʻliq** (foydalanuvchi yuborgan ichma-ich JSON, daraxt, kategoriyalar) →
   chuqurlikka **chegara** qoʻying yoki siklga oʻtkazing: stack overflow `recover` bilan ushlanmaydi.
 
@@ -57,8 +58,8 @@ Bu qatorlar `JADVAL.md`ning «Darslar» jadvaliga qoʻshildi.
 | Fayl | Nima |
 |---|---|
 | `fib.go` | `calls` hisoblagich, `fib` (oddiy rekursiya), `fibMemo` (`var dfs func(int) int` + `memo` slice) |
-| `pow.go` | `muls` hisoblagich va `mul`, `powLoop` (sikl, O(n)), `powRec` (rekursiya, chuqurlik n), `myPow` (yarmiga boʻlish, O(log n)) |
-| `stack.go` | `stackBytes(d)`: `powRec`ni yangi goroutine'da `d` chuqurlikka yuborib, `MemStats.StackInuse` oʻsishini qaytaradi |
+| `pow.go` | `muls` hisoblagich va `mul`, `powLoop` (sikl, O(n)), `powRec` (rekursiya, n+1 mantiqiy chaqiruv), `myPow` (yarmiga boʻlish, O(log n)) |
+| `stack.go` | `stackBytes(d)`: `powRec`ni yangi goroutine'da `d` argumenti bilan yuborib, `MemStats.StackInuse` oʻsishini qaytaradi |
 | `main.go` | `go run . sanoq / pow / stack / sikl` |
 | `vazifa.go` | **vazifa**: `mulMod` (sanaydi), `countGoodNumbers` (hozir O(n)) |
 | `tekshiruv_test.go` | tekshiruv: video kodi + vazifa (vaqt oʻlchamaydi, sanaydi) |
@@ -91,7 +92,7 @@ deterministik, `ms` — bitta `fib(n)` (`testing.Benchmark`), `nisbat` — oldin
   40    331160281    658.725   11.31     79
 ```
 
-Chaqiruvlar aniq `2·fib(n+1) − 1`; `n+5` da ×11.09 (= φ⁵, φ ≈ 1.618 — oltin nisbat). Memo: `2n − 1`.
+Chaqiruvlar aniq `2·fib(n+1) − 1`; `n+5` da ×11.09 (= φ⁵, φ ≈ 1.618 — oltin nisbat). Memo: `2n − 1` (`n ≥ 1`): faqat hisoblanmagan `i ≥ 2` ikkita kichik chaqiruv qiladi. `n = 0` da 1 chaqiruv.
 
 ### `dfs :=` xatosi (`go run ./_video/xato`)
 
@@ -117,11 +118,13 @@ yangi goroutine: 2032 bayt (1000 tasining oʻrtachasi)
 ```
 
 Uch marta ishlatildi (`natija/stack3.txt`), har safar bir xil. `stack` — `StackInuse` oʻsishi (`StackInuse` —
-«bytes in stack spans»: stack'lar uchun band span'lar, boʻsh oʻrinlari bilan), doim ikkining darajasi (stack ikki
-barobar oʻsadi; kichik stack'lar 32 KiB'lik span'lardan olinadi). `bayt/qavat` = stack ÷ chuqurlik — **yuqori
-chegara**, jadvaldan: bir qavat ≤ 16,8 bayt. Haqiqiy narx 16 bayt (Chuqurroq: kompilyator `powRec`ni oʻziga bir
-marta inline qilgan, bitta 32 baytli kadr ikki qavatni bajaradi). Oʻlchov paytida GC oʻchiq
-(`debug.SetGCPercent(-1)`, `main.go` `stackJadval`): stack'ni faqat GC kichraytiradi (`shrinkstack`).
+«bytes in stack spans»: stack'lar uchun band span'lar, boʻsh oʻrinlari bilan). Bitta stack ikki barobar oʻsadi,
+lekin jarayon boʻyicha umumiy `StackInuse` yoki uning farqi doim ikkining darajasi emas.
+`2032 B` — ming goroutine uchun span farqining oʻrtachasi, aynan boshlangʻich ajratish emas.
+`bayt/qavat` = band stack baytlari ÷ argument `d`: jadvalda taxminan **17–27 B/qavat**; bu fizik kadr narxi emas.
+Millionlik qatorda 16,8 B/qavat. Shu binary'da haqiqiy kadr 32 bayt: kompilyator `powRec`ni oʻziga bir marta inline
+qilgan, bitta kadr ikki mantiqiy qavatni bajaradi (Chuqurroq). Oʻlchov paytida GC oʻchiq
+(`debug.SetGCPercent(-1)`, `main.go` `stackJadval`): stack'ni GC kichraytirishi mumkin (`shrinkstack`).
 
 ### Stack overflow (`go run ./_video/toshish`)
 
@@ -144,7 +147,8 @@ exit status 2
 
 Ikkinchi qatordagi `stack=[lo, hi]`: `0x35e6b7d60000 − 0x35e697d60000 = 0x20000000` = 512 MiB. Keyingi ikki
 barobar 1 GiB = 1 073 741 824 bayt > 1 000 000 000 → `throw("stack overflow")`. `kichik` bilan oʻsha xato
-1 MiB da (`0x100000`). Ikkalasida `main`dagi `defer` + `recover` qatori **chiqmadi**.
+1 MiB stack'dan keyingi oʻsishda (`0x100000`). `SetMaxStack` faqat kelgusi oʻsishni cheklaydi.
+`exit status 2` bola binary haqida; `go run` qobiqqa 1 qaytaradi. Ikkalasida `main`dagi `defer` + `recover` qatori **chiqmadi**.
 
 ### `myPow`: koʻpaytirishlar (`go run . pow`, `go run . sikl`)
 
@@ -157,9 +161,10 @@ barobar 1 GiB = 1 073 741 824 bayt > 1 000 000 000 → `throw("stack overflow")`
   2147483647   2147483647     62
 ```
 
-`2³¹−1` da hamma 31 bit bir: 31 qavat × 2 koʻpaytirish = 62. `go run . sikl` (`natija/sikl.txt`, uch marta):
+`2³¹−1` da hamma 31 bit bir: 31 musbat qavat × 2 koʻpaytirish = 62; base case bilan 32 mantiqiy chaqiruv. `go run . sikl` (`natija/sikl.txt`, uch marta):
 `powLoop(x, 2147483647)` — 4.355 s, 4.318 s, 4.339 s; hisoblagichsiz `r *= x` sikli — 2.492 s, 2.349 s, 2.318 s
 (`muls++` har koʻpaytirishga xotiraga yozish qoʻshadi: vaqt deyarli ikki barobar).
+`x = 1.0000001, n = 2³¹−1` — faqat oʻlchov kirishi: javobi asl masalaning `−10⁴ … 10⁴` chegarasidan tashqarida.
 
 ### Oraliq savol: `half`siz (`go run ./_video/ikki`)
 
@@ -168,7 +173,8 @@ n = 1000: 2023 koʻpaytirish
 n = 1000000: 2048575 koʻpaytirish
 ```
 
-`mul(myPow(x, n/2), myPow(x, n/2))` — har qavat ikki chaqiruv: daraxtda ~2n tugun, natija oʻsha, narx O(n).
+`mul(myPow(x, n/2), myPow(x, n/2))` — har qavat ikki chaqiruv: musbat `n` va `h = bitlen(n)` uchun daraxtda
+`2^(h+1)−1` tugun. Bu son 4n ga yaqinlashishi mumkin, lekin undan kichik; natija oʻsha, narx O(n).
 
 ### `encoding/json` chuqurlik chegarasi (`go run ./_video/json`)
 
@@ -176,6 +182,8 @@ n = 1000000: 2048575 koʻpaytirish
 10000 <nil>
 10001 exceeded max depth
 ```
+
+10 000 — Go tanlagan chegara; RFC 8259 §9 chegaralashga ruxsat beradi. Handler qaytgan error'ni tekshirib, soʻrovni rad etishi kerak.
 
 ## Oʻlchovlar
 
@@ -191,15 +199,15 @@ aylanishda almashadi (interleaved), hammasi `taskset -c 4`.
 | `2³¹−1` ta koʻpaytirish: powLoop ~4.3 s, hisoblagichsiz ~2.3 s | `go run . sikl` ×3 | `natija/sikl.txt` | 4.355 / 4.318 / 4.339 s; 2.492 / 2.349 / 2.318 s |
 | chuqurlik → stack | `go run . stack` | `natija/stack.txt`, `stack3.txt` | 10⁴ → 256 KiB … 10⁷ → 256 MiB, yangi goroutine 2032 B |
 | stack overflow 512 MiB da, recover yoʻq | `go run ./_video/toshish` | `natija/toshish.txt` | `stack=[…]` farqi 0x20000000; `recover:` qatori 0 |
-| `half`siz: ~2n koʻpaytirish | `go run ./_video/ikki` | `natija/ikki.txt` | 10⁶ → 2 048 575 |
+| `half`siz: O(n) koʻpaytirish | `go run ./_video/ikki` | `natija/ikki.txt` | 10⁶ → 2 048 575 |
 | kadr oʻlchami | `go build -gcflags=-S`, `go tool objdump` | `natija/kadr.txt` | `powRec $24-16`; `SUBQ $0x10, SP`, `ADDQ $-0x2, AX`, `CALL main.powRec` |
 | tekshiruv notoʻgʻri yechimlarni rad etadi | 10 variant | `natija/checker-probes.txt` | 9 ta notoʻgʻri/aldov yechim rad (O(n) sikl, n qavatli rekursiya, half ikki marta, juft/toq almashgan, toq koʻpaytuvchisiz, off-by-one, `mulMod`siz, xom arifmetika + bitta `mulMod` ×2); toʻgʻri sikl-yechim oʻtadi |
 
 **Mashina:** 12th Gen Intel i5-12450H (P-yadrolar cpu0–7 HT bilan, E-yadrolar cpu8–11), `taskset -c 4` (sibling
 cpu5), shuning uchun Go runtime bitta CPU koʻradi. Render navbati (`yt-queue`) butun oʻlchov davomida **active**;
-loadavg 3.47 → 3.46 … 4.24 → 4.10 (`natija/muhit.txt`, oxirgi oʻtish 2026-12-03 15:58). Tarqoqlik 10–56 %, shuning
+loadavg 3.47 → 3.46 … 4.24 → 4.10 (`natija/muhit.txt`, oxirgi oʻtish 2026-12-03 15:58). Mediana ishonch oraliqlari (benchstat `±`) 10–56 %, shuning
 uchun vaqtlar videoda «atrofida», «taxminiy» deb aytiladi; nisbatlar (×11 har `n+5` da, ~18 000×) ikki oʻtishda ham
-yoʻnalishini oʻzgartirmagan. `calls`/`muls` hisoblagichlari vaqtga kiradi (oddiy sikl bilan farq yuqorida).
+yoʻnalishini oʻzgartirmagan. `calls`/`muls` hisoblagichlari vaqtga kiradi (oddiy sikl bilan farq yuqorida). `p=0.000` yaxlitlangan, aynan nol emas.
 
 ## Haqiqiy kodda qayerda
 
@@ -209,7 +217,8 @@ yoʻnalishini oʻzgartirmagan. `calls`/`muls` hisoblagichlari vaqtga kiradi (odd
   (L929–L1031) yangi stack ajratadi, ishlatilgan qismini `memmove` bilan koʻchiradi, kadrlardagi pointer'larni
   `adjustframe` bilan toʻgʻrilaydi va eskisini `stackfree` qiladi. Boshlangʻich oʻlcham `stackMin = 2048` (L78).
   Funksiya boshidagi tekshiruv: faylning boshidagi izoh (L24–L27) va `natija/kadr.txt` dagi `CMPQ SP, 0x10(R14)`
-  (objdump'da) — joy yetmasa `morestack` → `newstack`.
+  (objdump'da) — joy yetmasa `morestack` → `newstack`. `nosplit` funksiyalar tekshiruvdan mustasno.
+  Kichrayishsiz oʻsish ketma-ketligida jami koʻchirilgan baytlar oxirgi sigʻimdan kam; GC bilan kichrayish/qayta oʻsish boʻlsa, bu umrboqiy chegara emas.
 - **Chegara** — `runtime/proc.go` L159–L172: 64 bitda `maxstacksize = 1000000000` («Using decimal instead of binary
   GB and MB because they look nicer in the stack overflow failure message»), `maxstackceiling = 2 * maxstacksize`.
   `runtime/debug.SetMaxStack` (`runtime/debug/garbage.go` L105–L117): «If any goroutine exceeds this limit while
@@ -223,7 +232,8 @@ yoʻnalishini oʻzgartirmagan. `calls`/`muls` hisoblagichlari vaqtga kiradi (odd
   ishlatilayotgan boʻlsa, stack yarmiga kichraytiriladi (2 KiB dan kam emas).
 - **Yarmiga boʻlib daraja** — `math/pow.go` L131–L156:
   https://github.com/golang/go/blob/go1.27.4/src/math/pow.go#L131-L156 — `for i := int64(yi); i != 0; i >>= 1`,
-  `if i&1 == 1 { a1 *= x1 … }`, `x1 *= x1`: rekursiyasiz, oʻsha O(log n).
+  `if i&1 == 1 { a1 *= x1 … }`, `x1 *= x1`: rekursiyasiz, oʻsha O(log n). Videoda parcha:
+  `yi` mutlaq darajaning butun qismidan boshlanadi, kasr tarmogʻida oshishi mumkin; `xe`/`ae` va normalizatsiya qismlari yashirilgan.
 - **Chuqurlik chegarasi backend'da** — `encoding/json/jsontext/state.go` L51–L53: «Per RFC 8259, section 9,
   implementations may enforce a maximum depth. Such a limit is necessary to prevent stack overflows.»
   `const maxNestingDepth = 10000`. go1.27.4 da `encoding/json` (v1 API) shu v2 dvigatelida ishlaydi
@@ -250,7 +260,8 @@ ikkining darajasiga yaxlitlangan (L75–L89). Linux'da `stackSystem = 0` → 2 K
 iOS/arm64 va Plan 9 da 4 KiB. Ikkinchidan, GC:
 
 `stack.go` L1415–L1459, `gcComputeStartingStackSize`: har GC skanerlangan stack'larning oʻrtacha oʻlchamini
-hisoblaydi va **yangi goroutine'lar shu oʻlchamda** (ikkining darajasiga yaxlitlab) boshlanadi
+hisoblaydi, himoya joyini qoʻshib, limit bilan cheklaydi va ikkining darajasiga yaxlitlaydi;
+**yangi goroutine'lar shu moslangan oʻlchamda** boshlanadi
 (`GODEBUG=adaptivestackstart=1` — boshlangʻich qiymat, `runtime1.go` L397). `go run ./_video/boshlangich`
 (`natija/boshlangich.txt`):
 
