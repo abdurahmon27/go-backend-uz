@@ -8,7 +8,7 @@ import (
 var sinkInt int
 var sinkSlice []int
 
-// BenchmarkQueue: navbatda doim 1024 element; bitta op = bitta qoʻshish + bitta olish.
+// BenchmarkQueue: aylanish chegaralarida 1024 element, Push dan keyin 1025; op = Push+Pop.
 func BenchmarkQueue(b *testing.B) {
 	const backlog = 1024
 	b.Run("impl=ring-mod", func(b *testing.B) {

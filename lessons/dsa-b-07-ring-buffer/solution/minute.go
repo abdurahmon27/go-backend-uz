@@ -3,7 +3,7 @@ package main
 // cheapestLastMinute — TASK.md. times kamaymaydi (soniya). Har i uchun (times[i]−60, times[i]]
 // oraligʻidagi va i dan oldingi yoki i ning oʻzi boʻlgan takliflardan eng arzonining indeksini qaytaring;
 // teng narxlarda eng yangisi (kattaroq indeks). noMore(a, b) — a narxi b narxidan katta emasmi (≤).
-// Narxlarning oʻzi berilmaydi: solishtirish faqat noMore orqali.
+// Narxlarning oʻzi berilmaydi: solishtirish faqat noMore orqali; times[i]−60 int64 ga sigʻadi.
 //
 // Yechim: monotonic deque. dq[head:] — oynadagi nomzod indekslar, narxlari qatʼiy oʻsib boradi.
 // Har indeks bir marta kiradi, koʻpi bilan bir marta chiqadi: noMore chaqiruvlari < 2n.

@@ -4,6 +4,7 @@
 Bu bizning bozor masalamiz; LeetCode matni ham, yangi LeetCode kontrakti ham emas.
 
 Bozorga yetkazib beruvchilardan narx takliflari keladi. `times[i]` — `i`-taklif kelgan soniya, **kamaymaydi**.
+Vaqtlar amaliy soniyalar: `times[i] − 60` ayirmasi `int64`ga sigʻadi.
 Har taklif kelganda oxirgi bir daqiqadagi eng arzon taklifning **indeksini** qaytaring:
 `j ≤ i` va `times[j] > times[i] − 60` boʻlgan takliflar orasidan. Yaʼni oyna `(now−60, now]`:
 roppa-rosa 60 soniya oldingi taklif endi oynada emas (DSA-B.04 dagi chegara).

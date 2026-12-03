@@ -70,7 +70,7 @@ Bizning tajribada bu holat yoʻq: `cap` 511.)
 Sigʻim 3, 900, 600, 800 qoʻshilib, bittasi olinib, 1000 qoʻshilsa 1000 0-slotga tushadi (videodagi xotira sahnasi).
 
 `ring.go`: `Ring[T]` (`buf`, `head`, `n`), `NewRing`, `Push`, `Pop` (slotni `zero` bilan tozalaydi), `Front`, `Back`,
-`at`. Videoda avval indeks `%` bilan yozildi; oʻsha versiya oʻlchov uchun `ringmod.go`da `RingMod` nomi bilan turibdi.
+`at`. `buf` — oʻsmaydigan `[]T`; qurish O(k), `int` bilan keyingi amallar O(1). Videoda avval indeks `%` bilan yozildi; oʻsha versiya oʻlchov uchun `ringmod.go`da `RingMod` nomi bilan turibdi.
 
 Umumiy xato — oxirgi indeksni halqaga qaytarmaslik (`RingMod.badBack`):
 
@@ -105,7 +105,7 @@ Sigʻim 3: boʻsh navbatda `Front` −1, `IsEmpty` true; 900, 600, 800 kiradi, 7
 
 ### 3. Narx: ring, slice va channel
 
-`BenchmarkQueue`: navbatda doim 1024 element; bitta op = bitta qoʻshish + bitta olish (bitta goroutine).
+`BenchmarkQueue`: aylanish boshida va oxirida 1024 element, Push dan keyin 1025; op = Push+Pop (bitta goroutine).
 
 | variant | sec/op (1-oʻlchov, 200ms) | sec/op (2-oʻlchov, 500ms) | B/op |
 |---|---|---|---|
@@ -115,21 +115,22 @@ Sigʻim 3: boʻsh navbatda `Front` −1, `IsEmpty` true; 900, 600, 800 kiradi, 7
 | chan (buffered, 1025) | 30.660n ± 2% | 31.975n ± 3% | 0 |
 
 `benchstat -col /impl`, ikkala oʻlchovda hamma farq `p=0.000 n=10` (`natija/benchstat-queue*.txt`).
-`±` — mediananing 95 % ishonch oraligʻi. Ring tarqalishi 2-oʻlchovda 10 % dan oshdi: sonlarni taxminiy deb oling;
+`±` — mediananing 95 % ishonch oraligʻi. Ring medianasining ishonch oraligʻi 2-oʻlchovda ±10 % dan keng: sonlarni taxminiy deb oling;
 medianalar ikki oʻlchovda 3 % ichida mos keldi.
 
 Nega `%` sekin? Boʻluvchi oʻzgaruvchi (`len(r.buf)`), shuning uchun kompilyator haqiqiy boʻlish koʻrsatmasini
 (`IDIVQ`) qoʻyadi: `go tool objdump` bilan benchmark binarida `ringmod.go:15` (Push) va `ringmod.go:27` (Pop)
 qatorlarida koʻrinadi (`natija/idiv.txt`; `ring-at` sikli ichida `IDIVQ` yoʻq). `at()` esa bitta
-solishtirish va ayirish: `head < len`, `n ≤ len`, demak `head+n < 2·len`. Runtime ham shunday qiladi (pastda).
+solishtirish va ayirish: ichki chaqiruvlarda `len > 0`, `0 ≤ head < len`, `0 ≤ n ≤ len`, demak `0 ≤ i < 2·len`.
+Push toʻlalikni, Pop/Back boʻshlikni tekshiradi; nol sigʻimda `at` chaqirilmaydi. Runtime ham shunday qiladi (pastda).
 Slice navbat vaqt boʻyicha yaxshi, lekin `append` vaqti-vaqti bilan yangi massiv ajratib, 1024 elementni koʻchiradi:
 oʻrtacha ~24 bayt/op (`allocs/op` 0.000: ajratish har op'da emas, har bir necha yuz op'da bir).
 
 Channel: har amal ikki runtime chaqiruvi (`chansend1`, `chanrecv1`, inline qilinmaydi) va ichida runtime lock'i.
-Foydalanuvchi mutex yozmaydi (GB-7.02), lekin narx bor.
+Foydalanuvchi mutex yozmaydi (GB-7.02). Bu oʻlchov lock narxini alohida ajratmaydi.
 
 O(1) tekshiruvi (`bash natija/backlog.sh 2`, load ≈10, render ishlab turgan): `Ring` Push+Pop navbatda 16 / 1024 /
-65536 element boʻlganda 3.619n ± 27% / 3.856n ± 12% / 4.118n ± 18%, benchstat `~` (p=0.393, p=0.247): farq yoʻq.
+65536 element boʻlganda 3.619n ± 27% / 3.856n ± 12% / 4.118n ± 18%, benchstat `~` (p=0.393, p=0.247): statistik ishonchli farq topilmadi. O(1) dalili — koddagi chegaralangan ish.
 
 ### 4. Buffered channel ichida nima bor
 
@@ -192,19 +193,18 @@ deque 32768 0.303721 2.05
 deque 65536 0.621745 2.05
 ```
 
-`k = n/4` boʻlgani uchun brute ≈ (3n/4)(n/4): n×2 → ×4. Deque n ≥ 16384 da ×2.05. n = 2048 → 8192 oraligʻidagi
-×3.15 va ×2.77 shovqin emas (10 namuna zich: n = 4096 da 0.0236…0.0253 ms): `nums` + `dq` + `out` taxminan 24 bayt ×
-n, n = 2048 da ~48 KiB (P-yadro L1d) dan oshadi — bitta element narxi ~4 ns dan ~9 ns ga koʻtariladi, DSA-A.01 dagi
-zinapoya. Chiziqlilikning dalili — `counts` dagi sanoq; vaqt uni katta n'da tasdiqlaydi.
+`k = n/4` boʻlgani uchun brute ≈ (3n/4)(n/4): n×2 → ×4. Deque 16384 ga oʻtishda ×2.20, keyingi ikki oʻtishda ×2.05. n = 2048 → 8192 oraligʻidagi
+×3.15 va ×2.77 sakrashida 10 namuna zich (n = 4096 da 0.0236…0.0253 ms). `nums` + `dq` + `out` mantiqiy hajmi
+taxminan 22n bayt; element narxi ~4 ns dan ~9 ns ga oʻsishi, ehtimol, kesh taʼsiri. L1→L2 sababi alohida tekshirilmagan. Chiziqlilikning dalili — `counts` dagi sanoq; vaqt uni katta n'da tasdiqlaydi.
 
 ## Qanday taniladi
 
-- Sigʻim oldindan maʼlum, FIFO, oʻsish kerak emas → ring buffer (massiv + `head` + `n`), har amal O(1).
+- Sigʻim oldindan maʼlum, FIFO, oʻsish kerak emas → ring buffer (massiv + `head` + `n`), qurish O(k), keyingi amallar O(1).
 - Navbat uzoq yashaydi va pointer saqlaydi → olingan slotni nollang; `q = q[1:]` nollamaydi.
 - «Oyna + eng katta/kichik» → sanoq bilan tiklab boʻlmaydi (DSA-B.04 sanoqdan farqi), ikki uchdan olish kerak →
   monotonic deque, O(n).
 - n ≤ 10⁵, k ≤ n → n·k 2,5·10⁹ gacha (k = 5·10⁴ da hisoblangan, oʻlchanmagan) → O(n) kerak.
-- Bir goroutine ichidagi navbat → channel emas: har amal runtime chaqiruvi va lock, `Front` va oxiridan olish yoʻq.
+- Bir goroutine ichida `Front` yoki oxiridan olish kerak → channel API mos emas; buffered channel sinxronlash ham bajaradi.
   Channel — goroutine'lar orasidagi navbat.
 
 ## Chuqurroq
@@ -223,17 +223,18 @@ zinapoya. Chiziqlilikning dalili — `counts` dagi sanoq; vaqt uni katta n'da ta
 - [hchan, L34–L55](https://github.com/golang/go/blob/go1.27.4/src/runtime/chan.go#L34-L55): `qcount`, `dataqsiz`,
   `buf`, `sendx`, `recvx` — halqa; `recvq`, `sendq` — kutayotgan goroutine'lar; `lock` — runtime mutex'i.
 - [chanrecv buffer'dan olish, L612–L626](https://github.com/golang/go/blob/go1.27.4/src/runtime/chan.go#L612-L626):
-  `chanbuf(c, c.recvx)` → `typedmemmove` qabul qiluvchiga, `typedmemclr` slotni nollaydi (bizning `zero`),
+  kutayotgan yuboruvchi uchun alohida yoʻl bor. Oddiy buffer yoʻlida `chanbuf(c, c.recvx)` → `ep != nil` boʻlsa `typedmemmove` qabul qiluvchiga, `typedmemclr` slotni nollaydi (bizning `zero`),
   `recvx++` va `recvx == dataqsiz` boʻlsa 0 — `%` yoʻq.
 - [chansend, L213–L283](https://github.com/golang/go/blob/go1.27.4/src/runtime/chan.go#L213-L283): L213
-  bloklanmaydigan yuborish **toʻla** channel'da lock olmasdan `false` (toʻla boʻlmasa L222 dagi lock olinadi);
+  bloklanmaydigan yuborish **ochiq, toʻla** channel'ning tez yoʻlida lock olmasdan `false`; tayyor yuborish L222 dagi lock'ni oladi, yopiq channel'ga yuborish panic;
   L229 kutayotgan qabul qiluvchiga buffer'siz toʻgʻridan uzatish; L236–L250 buffer'ga yozish (`sendx` ham `%`siz);
   L273 `sendq.enqueue`, L283 `gopark` — goroutine kutishga oʻtadi. Qabulda ham shunday tez yoʻl bor (L549).
 - `select { case c <- v: … default: … }` ni kompilyator bitta bloklanmaydigan yuborishga aylantiradi
   ([walk/select.go L99–L119](https://github.com/golang/go/blob/go1.27.4/src/cmd/compile/internal/walk/select.go#L99-L119)
   → [selectnbsend, chan.go L770–L786](https://github.com/golang/go/blob/go1.27.4/src/runtime/chan.go#L770-L786) =
   `chansend(c, elem, false, …)`). GB-9.08 dagi `Gate.Wrap`ning `default` shoxobchasi shu yoʻl; oddiy
-  `slots <- struct{}{}` esa toʻla channel'da `sendq`da kutadi.
+  `slots <- struct{}{}` esa ochiq, toʻla buffered channel'da `sendq`da kutadi. Bir nechta aloqa case'li select
+  [kanallarni lock qiladi](https://github.com/golang/go/blob/go1.27.4/src/runtime/select.go#L251-L307), `default` boʻlsa ham.
 
 Lokal toolchain fayli GitHub'dagi `go1.27.4` tegi bilan baytma-bayt bir xil (`natija/links.txt`).
 
@@ -250,11 +251,10 @@ go test -run '^$' -bench . -benchtime 100x ./...
 ```
 
 Checker: misollar va chekka holatlar (boʻsh, bitta, teng narx, aynan 60 soniya chegarasi, bir qadamda ikki taklif
-eskirishi, manfiy vaqt/narx), mustaqil oracle bilan 3000 qatʼiy seed'li kirish, 4096 taklifda `noMore ≤ 4n` ikki
+eskirishi, manfiy vaqt/narx), mustaqil oracle bilan bitta qatʼiy seed'dan 3000 kirish, 4096 taklifda `noMore ≤ 4n` ikki
 rejimda: oyna butun kirish (0…40 s) va oyna haqiqatan suriladi (har soniyada bitta taklif). Vaqt emas, sanoq.
 Mutantlar: har oynani qayta koʻrish, eng arzoni eskirganda qayta koʻrish, `<` / `<=` chegarasi, teng narxda eskisini
-qoldirish, eskirganni `for` emas `if` bilan chiqarish — hammasi rad etiladi (`natija/selftest.txt`). Heap bilan
-O(n log n) yechim ham 4n dan oshadi.
+qoldirish, eskirganni `for` emas `if` bilan chiqarish — hammasi rad etiladi (`natija/selftest.txt`). `4n` chegarasi barcha kirishlarda O(n) yoki aynan deque ishlatilganining isboti emas.
 
 ## Oʻlchovlarni takrorlash
 
