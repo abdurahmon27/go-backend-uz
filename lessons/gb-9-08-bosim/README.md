@@ -3,7 +3,7 @@
 Kurs: **Go backend: noldan guru'gacha** · loyiha: **bozor** · video: kanaldagi “Golang backend #73”
 ([Go backend playlist](https://www.youtube.com/playlist?list=PLcBeQEOwNSOg)) · yozma dars: [haywan.uz/lab](https://haywan.uz/lab).
 Oldingi: [GB-9.07 Cache-aside](../gb-9-07-kesh). Kod asosi: [GB-9.06 solution](../gb-9-06-cursor/solution).
-Keyingi: GB-10.01, Prometheus metrikalari (playlistda).
+Nashr tartibida keyingi: DSA-A.05, rekursiya va chaqiruvlar steki; soʻng GB-10.01, Prometheus metrikalari (playlistda).
 
 > **Go versiyasi.** Modul 2 dan boshlab darslar Go 1.27 bilan yozilgan (`go.mod`: `go 1.27`).
 > Eskiroq Go kerakli toolchain'ni avtomatik yuklaydi; `GOTOOLCHAIN=local` boʻlsa [Go'ni yangilang](https://go.dev/dl/).
@@ -33,10 +33,10 @@ yechimdagi API uni ulaydi va avvalgi problem-JSON formatini saqlaydi.
 - Admission payload ajratish va dependency kutishidan **oldin**. Joy yoʻq → next chaqirilmaydi.
 - Qabul qilingan soʻrovning `context.WithTimeout(r.Context(), 250*time.Millisecond)` muddati dependency'dagi barcha kutishni qamraydi.
 - `Client.Preview` `ctx.Done()`'ni sigʻim kutishda ham, taymer kutishda ham kuzatadi. Context goroutine'ni majburan oʻldirmaydi.
-- Har soʻrov 128 KiB payload'ni xotirada tutadi (`runtime.KeepAlive`); dependency 8 ishni parallel bajaradi, har biri 80 ms.
+- Har soʻrov 128 KiB payload'ni xotirada tutadi (`runtime.KeepAlive`); dependency 8 ishni parallel bajaradi, taymer kechikishi 80 ms.
   Hajm ataylab oʻlchov uchun tanlangan, haqiqiy notification xizmatining xotirasi deb daʼvo qilinmaydi.
-- `204` — preview tugadi, body yoʻq. `503` — vaqtinchalik umumiy sigʻim/muddat muammosi. `429` — mijoz tezlik kvotasi
-  oshganda mos (GB-6.07). `Retry-After` — kutish tavsiyasi; GB-9.02 backoff+jitter va retry budget ham zarur.
+- `204` — preview tugadi, body yoʻq. `503` — vaqtinchalik umumiy sigʻim/muddat muammosi. `429` — bizning kontraktda mijoz tezlik kvotasi
+  oshganda mos (GB-6.07); RFC mijozni aniqlash/sanash usulini belgilamaydi. `Retry-After` — ixtiyoriy kutish tavsiyasi; GB-9.02 backoff+jitter va retry budget ham zarur.
 
 ## Buyruqlar va haqiqiy chiqishlar
 
@@ -52,10 +52,11 @@ jarayonlar har bosqichda yangilanadi, oxirida yopiladi, binary'lar oʻchiriladi.
 
 Har buyruqning toʻliq chiqishi `_video/cheksiz.txt`, `chegara.txt`, `kutish.txt`; aniq kasrli qiymatlar yonidagi JSON'da.
 Video eng yuqori bosqichning ikki qatorini koʻrsatadi; boshqa bosqichlar yozma jadvalda va JSON'da. Ikkita chart uchala bosqichni solishtiradi. Har bosqich 3 soniya: 80, 240, 480 soʻrov/soniya, oldingi javobni kutmay
-(open-loop). Boshlangan barcha soʻrovlar tugashini kutamiz. p99 = rejalangan boshlanishdan javobgacha oʻlchangan, faqat muvaffaqiyatli 204 javoblarning saralangan vaqtida
-`ceil(n*0.99)-1` indeks. 503 javoblar va xatolar alohida. Bu yugurishlarda deadline javobi yoʻq; umuman 503 ham sigʻim radini, ham qabuldan keyingi deadline xatosini bildirishi mumkin.
-`xato` transport yoki kutilmagan javobni sanaydi, bu yerda hammasi **nol**.
-Choʻqqilar har 10 ms da: serverdagi `runtime.NumGoroutine()`, Linux `/proc/self/status` `VmRSS` (KiB → MiB).
+(open-loop). Boshlangan barcha soʻrovlar tugashini kutamiz. p99 = rejalangan boshlanishdan javob sarlavhalari kelguncha oʻlchangan (body keyin oʻqiladi), faqat muvaffaqiyatli 204 javoblarning saralangan vaqtida
+`ceil(n*0.99)-1` indeks. 503 javoblar va xatolar alohida. Bu yugurishlarda deadline javobi yoʻq; umuman 503 sigʻim radini, deadline yoki bekor qilish xatosini bildirishi mumkin. `rad` faqat `Retry-After: 1` bilan kelgan 503 ni sanaydi.
+`xato` transport yoki kutilmagan status/sarlavhani (starterdagi sarlavhasiz 503 ham) sanaydi, bu yerda hammasi **nol**.
+Har 10 ms namunalar maksimumi: serverdagi `runtime.NumGoroutine()`, Linux `/proc/self/status` `VmRSS` (KiB → MiB).
+VmRSS taxminiy; Gate faqat qimmat ishlarni cheklaydi, jami goroutine sonini emas.
 Generator alohida jarayon, uning xotirasi hisobga kirmaydi. Eng katta launch kechikishi haqiqiy goroutine ichida olinib JSON'da yoziladi; p99 rejalangan vaqtdan boshlanib generator kechikishini ham qamraydi.
 Natijalar ushbu mashina va qisqa yuk oraligʻiga tegishli, universal sigʻim kafolati emas.
 
