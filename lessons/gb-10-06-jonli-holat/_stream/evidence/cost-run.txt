@@ -1,0 +1,5 @@
+ulimit -n: 524288
+N=1000 goroutines=2007 RSS/conn=30027.8 B fd=1006
+N=5000 goroutines=10007 RSS/conn=27637.4 B fd=5006
+N=10000 goroutines=20007 RSS/conn=27363.7 B fd=10006
+tozalandi: barcha o‘lchov ulanishlari

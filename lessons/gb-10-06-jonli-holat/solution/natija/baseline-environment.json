@@ -1,0 +1,33 @@
+{
+  "go": "go version go1.27.4 linux/amd64",
+  "os": "Linux-6.18.56-x86_64-with-glibc2.42",
+  "cpu": "12th Gen Intel(R) Core(TM) i5-12450H",
+  "server_cpu": 8,
+  "client_cpu": 9,
+  "GOMAXPROCS": 1,
+  "CGO_ENABLED": 0,
+  "load_before": "2.61 2.65 3.32 2/1346 877062",
+  "warmup_seconds": 2,
+  "duration_seconds": 8,
+  "open_rate": 400,
+  "closed_workers": 4,
+  "stall_after_seconds": 2,
+  "stall_seconds": 1.5,
+  "background": "Shared host: render queue and unrelated services may run; CPU affinity is not exclusive isolation.",
+  "topology": "CPU CORE SOCKET\n  0    0      0\n  1    0      0\n  2    1      0\n  3    1      0\n  4    2      0\n  5    2      0\n  6    3      0\n  7    3      0\n  8    4      0\n  9    5      0\n 10    6      0\n 11    7      0\n",
+  "kernel": "6.18.56",
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "toolchain": "go version go1.27.4 linux/amd64",
+  "CGO_ENABLED": "0",
+  "ulimit_n": "524288",
+  "platform": "6.18.56",
+  "samples": [
+    {
+      "connections": 1000,
+      "goroutines": 2007,
+      "rss_kib": 45404,
+      "fds": 1006,
+      "baseline": {
+        "goroutines": 7,
+        "pid": 259607,
+        "rss_kib": 16080,
+        "fds": 6
+      },
+      "after_close": {
+        "goroutines": 7,
+        "pid": 259607,
+        "rss_kib": 41716,
+        "fds": 6
+      },
+      "rss_bytes_per_connection": 30027.8
+    },
+    {
+      "connections": 5000,
+      "goroutines": 10007,
+      "rss_kib": 150872,
+      "fds": 5006,
+      "baseline": {
+        "goroutines": 7,
+        "pid": 259776,
+        "rss_kib": 15924,
+        "fds": 6
+      },
+      "after_close": {
+        "goroutines": 7,
+        "pid": 259776,
+        "rss_kib": 147044,
+        "fds": 6
+      },
+      "rss_bytes_per_connection": 27637.4
+    },
+    {
+      "connections": 10000,
+      "goroutines": 20007,
+      "rss_kib": 283216,
+      "fds": 10006,
+      "baseline": {
+        "goroutines": 7,
+        "pid": 259885,
+        "rss_kib": 15992,
+        "fds": 6
+      },
+      "after_close": {
+        "goroutines": 7,
+        "pid": 259885,
+        "rss_kib": 283464,
+        "fds": 6
+      },
+      "rss_bytes_per_connection": 27363.7
+    }
+  ],
+  "method": "fresh HTTP/1.1 server per N; separate client; baseline/loaded GC; 2s idle; post-close check; no DB/event workload"
+}

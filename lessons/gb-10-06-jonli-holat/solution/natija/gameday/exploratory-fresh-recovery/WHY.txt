@@ -1,0 +1,1 @@
+Bu toʻliq run oʻtdi; faqat yangi adapter bilan recovery bor edi. Yakuniy run bir xil retry adapterini qayta boshlamasdan toxicni oʻchirib live-recovery ham oʻlchaydi. Dastlabki toʻliq run yashirilmadi.

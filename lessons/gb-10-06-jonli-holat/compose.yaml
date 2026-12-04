@@ -1,0 +1,125 @@
+# GB-9.08 laboratoriyasi: bozor (GB-8.07: API + Postgres konteynerda, tiklash mashqi uchun ikkinchi Postgres) + jobs (GB-9.01) + retry (GB-9.02) + idempotency (GB-9.03) + outbox (GB-9.04) + webhook (GB-9.05) + cursor pagination (GB-9.06).
+# Videoda: docker compose up -d --wait db (API kerak boʻlsa: docker compose up -d --build --wait)
+# Hammasini oʻchirish (maʼlumot bilan): docker compose down -v
+name: gb1006
+
+services:
+  toxiproxy:
+    image: ghcr.io/shopify/toxiproxy:2.13.0
+    ports:
+      - "127.0.0.1:18674:8474"
+      - "127.0.0.1:16065:8666"
+
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: bozor
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-bozor-lab} # faqat shu laboratoriya uchun; .env'dan oʻqiladi
+      POSTGRES_DB: bozor
+      PGUSER: bozor # psql shu foydalanuvchi va bazaga ulanadi: -U va -d yozish shart emas
+      PGDATABASE: bozor
+    volumes:
+      - pgdata:/var/lib/postgresql
+      - ./seed.sql:/lab/seed.sql:ro # faqat kerakli fayllar: .env va boshqalar konteynerga tushmaydi
+      - ./kop.sql:/lab/kop.sql:ro
+      - ./navbat.sql:/lab/navbat.sql:ro # GB-9.01: sinov uchun n ta job (psql -v n=200)
+      - ./holat.sql:/lab/holat.sql:ro # GB-9.04: buyurtma bormi va yetkazish yozuvlari nechta (psql -v id=43)
+      - ./buyurtmalar.sql:/lab/buyurtmalar.sql:ro # GB-9.06: koʻp buyurtma (psql -v n=2000000)
+    ports:
+      - "127.0.0.1:16063:5432" # goose, psql va testlar uchun: faqat shu kompyuterdan
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "bozor", "-d", "bozor"]
+      start_period: 30s
+      start_interval: 1s
+      interval: 10s
+
+  api:
+    build: .
+    environment:
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://jaeger:4318
+      DATABASE_URL: postgres://bozor:${POSTGRES_PASSWORD:-bozor-lab}@db:5432/bozor
+      TOLOV_WEBHOOK_SECRET: ${TOLOV_WEBHOOK_SECRET:-} # GB-9.05: .env'dan; boʻsh — webhook'lar rad etiladi
+    ports:
+      - "127.0.0.1:19063:8765"
+    depends_on:
+      db:
+        condition: service_healthy
+    stop_grace_period: 20s # HTTP 8 s + trace flush 5 s; tashqi muddat ikkalasidan uzun
+    healthcheck: # vazifa (TASK.md): distroless'da curl yoʻq — tekshiruvni binary'ning oʻzi qiladi
+      test: ["CMD", "/api", "health"]
+      start_period: 10s
+      start_interval: 1s
+      interval: 10s
+
+  # GB-9.01: fon ishlari — xuddi shu image, boshqa binary. Bir nechta nusxa ham mumkin: docker compose up -d --scale worker=2
+  worker:
+    build: .
+    entrypoint: ["/worker"]
+    environment:
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://jaeger:4318
+      DATABASE_URL: postgres://bozor:${POSTGRES_PASSWORD:-bozor-lab}@db:5432/bozor
+    depends_on:
+      db:
+        condition: service_healthy
+    stop_grace_period: 10s # SIGTERM → boshlangan job tugaydi; lease (30 s) undan uzun
+
+  # GB-9.04: outbox relay — xuddi shu image, uchinchi binary. Event'larni yetkazish servisiga yuboradi.
+  # Laboratoriyada yetkazish servisi (cmd/yetkazish) kompyuterning oʻzida: host.docker.internal orqali.
+  relay:
+    build: .
+    entrypoint: ["/relay", "-url", "${YETKAZISH_URL:-http://host.docker.internal:8807/events}"]
+    environment:
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://jaeger:4318
+      DATABASE_URL: postgres://bozor:${POSTGRES_PASSWORD:-bozor-lab}@db:5432/bozor
+      YETKAZISH_WEBHOOK_SECRET: ${YETKAZISH_WEBHOOK_SECRET:-} # GB-9.05: .env'dan; boʻsh boʻlsa relay ishga tushmaydi
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      db:
+        condition: service_healthy
+    stop_grace_period: 40s # default 10 ta event × HTTP 2 s + trace flush 5 s uchun margin
+    profiles: [relay] # videoda relay go run bilan; konteynerda: docker compose --profile relay up -d
+
+  # Tiklash mashqi (GB-8.07): yangi server oʻrnida boʻsh Postgres. Foydalanuvchisi standart — postgres, bozor yoʻq.
+  tiklash:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_PASSWORD: tiklash-lab # faqat laboratoriya uchun
+      PGUSER: postgres # konteyner ichidagi psql, createdb, pg_restore shu foydalanuvchi bilan ulanadi
+    volumes:
+      - tiklashdata:/var/lib/postgresql
+    ports:
+      - "127.0.0.1:16064:5432"
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres"]
+      start_period: 30s
+      start_interval: 1s
+      interval: 10s
+
+
+  # Native API va Prometheus bir Linux hostda; listenerlar faqat loopback.
+  prometheus:
+    image: prom/prometheus:v3.16.0@sha256:e04987641b57704f408e31f6373ba4138ecf27cb4a165d24aabb6c38fddd0f06
+    profiles: [metrics]
+    network_mode: host
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - promdata:/prometheus
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --web.listen-address=127.0.0.1:19363
+      - --storage.tsdb.path=/prometheus
+
+  jaeger:
+    image: jaegertracing/jaeger:2.23.0@sha256:3823829974ccfc2485d2e48b165579091f32295022ae80ca49704e2f4834116e
+    command: ["--config", "/etc/jaeger/config.yaml"]
+    volumes:
+      - ./monitoring/jaeger.yaml:/etc/jaeger/config.yaml:ro
+    ports:
+      - "127.0.0.1:16963:16686"
+      - "127.0.0.1:14663:4318"
+
+volumes:
+  promdata:
+  pgdata:
+  tiklashdata:

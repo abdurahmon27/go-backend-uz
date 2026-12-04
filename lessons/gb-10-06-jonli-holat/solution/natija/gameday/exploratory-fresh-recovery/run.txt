@@ -1,0 +1,46 @@
+ Network gb1004_default Creating 
+ Network gb1004_default Creating 
+ Volume gb1004_pgdata Creating 
+ Volume gb1004_pgdata Creating 
+ Volume gb1004_promdata Creating 
+ Volume gb1004_promdata Creating 
+ Volume gb1004_pgdata Created 
+ Volume gb1004_pgdata Created 
+ Volume gb1004_promdata Created 
+ Volume gb1004_promdata Created 
+ Container gb1004-prometheus-1 Creating 
+ Network gb1004_default Created 
+ Network gb1004_default Created 
+ Container gb1004-toxiproxy-1 Creating 
+ Container gb1004-jaeger-1 Creating 
+ Container gb1004-db-1 Creating 
+ Container gb1004-prometheus-1 Created 
+ Container gb1004-jaeger-1 Created 
+ Container gb1004-db-1 Created 
+ Container gb1004-toxiproxy-1 Created 
+ Container gb1004-prometheus-1 Starting 
+ Container gb1004-toxiproxy-1 Starting 
+ Container gb1004-jaeger-1 Starting 
+ Container gb1004-db-1 Starting 
+ Container gb1004-prometheus-1 Started 
+ Container gb1004-jaeger-1 Started 
+ Container gb1004-db-1 Started 
+ Container gb1004-toxiproxy-1 Started 
+ Container gb1004-toxiproxy-1 Waiting 
+ Container gb1004-jaeger-1 Waiting 
+ Container gb1004-db-1 Waiting 
+ Container gb1004-prometheus-1 Waiting 
+ Container gb1004-prometheus-1 Healthy 
+ Container gb1004-jaeger-1 Healthy 
+ Container gb1004-toxiproxy-1 Healthy 
+ Container gb1004-db-1 Healthy 
+normal: open n=400 503=0 errors=0 | p50=1.257 p99=1.888 ms | p99.9=3.238 max=3.238 ms
+latency: open n=400 503=242 errors=0 | p50=1.115 p99=252.049 ms | p99.9=252.324 max=252.324 ms
+timeout: open n=400 503=245 errors=0 | p50=1.130 p99=252.197 ms | p99.9=253.103 max=253.103 ms
+retry: open n=400 503=261 errors=0 | p50=1.078 p99=514.160 ms | p99.9=521.956 max=521.956 ms
+recovery: open n=400 503=0 errors=0 | p50=1.222 p99=2.362 ms | p99.9=3.697 max=3.697 ms
+normal: success=400 503=0 504=0 attempts=400
+latency: success=24 503=242 504=134 attempts=158
+timeout: success=0 503=245 504=155 attempts=155
+retry: success=0 503=261 504=139 attempts=155
+recovery: success=400 503=0 504=0 attempts=400

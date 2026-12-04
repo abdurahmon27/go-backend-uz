@@ -1,0 +1,159 @@
+{"time": "2026-12-03T17:47:48.361248201+05:00", "level": "INFO", "msg": "katalog", "trace_id": "13b43892692f39820fbbd97bb2310288", "status": 200, "dur_ms": 203, "err": null}
+{"time": "2026-12-03T17:47:48.421015876+05:00", "level": "INFO", "msg": "katalog", "trace_id": "ec68768620fe1fcc724c9997ad9f8184", "status": 504, "dur_ms": 250, "err": "timeout: context deadline exceeded"}
+{"time": "2026-12-03T17:47:48.433486519+05:00", "level": "INFO", "msg": "katalog", "trace_id": "7e54b2f60d519948aa5db41b2946166e", "status": 504, "dur_ms": 250, "err": "timeout: context deadline exceeded"}
+{"time": "2026-12-03T17:47:48.446477929+05:00", "level": "INFO", "msg": "katalog", "trace_id": "6d7bacd8f2e0cf02ba9eb631a2651814", "status": 504, "dur_ms": 250, "err": "timeout: context deadline exceeded"}
+{"time": "2026-12-03T17:47:48.459073836+05:00", "level": "INFO", "msg": "katalog", "trace_id": "56604001363e63a0aa3c3b32157e4c64", "status": 504, "dur_ms": 250, "err": "timeout: context deadline exceeded"}
+{"time": "2026-12-03T17:47:48.471641532+05:00", "level": "INFO", "msg": "katalog", "trace_id": "a01fafd2b2b1dabd271cb4b37135cecf", "status": 504, "dur_ms": 250, "err": "timeout: context deadline exceeded"}
+{"time": "2026-12-03T17:47:48.483175629+05:00", "level": "INFO", "msg": "katalog", "trace_id": "c2457759fe28a8a5fb7ffdedaa5cc46d", "status": 504, "dur_ms": 250, "err": "timeout: context deadline exceeded"}
+{"time": "2026-12-03T17:47:48.495588477+05:00", "level": "INFO", "msg": "katalog", "trace_id": "e4f2278ec061fcc03b74126c20c097fb", "status": 504, "dur_ms": 250, "err": "timeout: context deadline exceeded"}
+{"time": "2026-12-03T17:47:48.554950575+05:00", "level": "INFO", "msg": "katalog", "trace_id": "9a12a25dd5e95ee9aa9c1a1670557db6", "status": 200, "dur_ms": 184, "err": null}
+{"time": "2026-12-03T17:47:48.682607393+05:00", "level": "INFO", "msg": "katalog", "trace_id": "d4b447edeebe00ea5e6e8b4616e5cba4", "status": 504, "dur_ms": 250, "err": "timeout: context deadline exceeded"}
+{"time": "2026-12-03T17:47:48.694911465+05:00", "level": "INFO", "msg": "katalog", "trace_id": "a8c29eb132e9042aeb13f34703ca35ff", "status": 504, "dur_ms": 250, "err": "context deadline exceeded"}
+{"time": "2026-12-03T17:47:48.708367991+05:00", "level": "INFO", "msg": "katalog", "trace_id": "8c3435eaa23176e9e5dd8b7704de0975", "status": 504, "dur_ms": 250, "err": "context deadline exceeded"}
+{"time": "2026-12-03T17:47:48.720754375+05:00", "level": "INFO", "msg": "katalog", "trace_id": "6fe1549115ca554bc13b8e3c7faa9251", "status": 504, "dur_ms": 250, "err": "context deadline exceeded"}
+{"time": "2026-12-03T17:47:48.733302577+05:00", "level": "INFO", "msg": "katalog", "trace_id": "1db1278c21a947cf9363714744b3d99d", "status": 504, "dur_ms": 250, "err": "context deadline exceeded"}
+{"time": "2026-12-03T17:47:48.746320091+05:00", "level": "INFO", "msg": "katalog", "trace_id": "4688ee6183ebc6e3aa7d37ad0c6eaa41", "status": 504, "dur_ms": 250, "err": "context deadline exceeded"}
+{"time": "2026-12-03T17:47:48.758796675+05:00", "level": "INFO", "msg": "katalog", "trace_id": "bdf01e1c2c3ac22c7bf1ecfc5d6d90ca", "status": 504, "dur_ms": 250, "err": "context deadline exceeded"}
+{"time": "2026-12-03T17:47:48.77435644+05:00", "level": "INFO", "msg": "katalog", "trace_id": "f30f9e3ee275db88ca5a2b50bbf67b69", "status": 200, "dur_ms": 216, "err": null}
+{"time": "2026-12-03T17:47:48.945713231+05:00", "level": "INFO", "msg": "katalog", "trace_id": "6dc7f4b6d96ba2e7104263401db98048", "status": 504, "dur_ms": 250, "err": "context deadline exceeded"}
+{"time": "2026-12-03T17:47:48.957858869+05:00", "level": "INFO", "msg": "katalog", "trace_id": "1d2bef1e6ace998a31975b7a9966500e", "status": 504, "dur_ms": 250, "err": "context deadline exceeded"}
+{"time": "2026-12-03T17:47:48.969702573+05:00", "level": "INFO", "msg": "katalog", "trace_id": "215243991531ec697629df0e61cfbae3", "status": 504, "dur_ms": 250, "err": "context deadline exceeded"}
+{"time": "2026-12-03T17:47:48.982208816+05:00", "level": "INFO", "msg": "katalog", "trace_id": "46a08f2a6656437766d5b7b59a40b342", "status": 504, "dur_ms": 250, "err": "context deadline exceeded"}
+{"time": "2026-12-03T17:47:48.986932854+05:00", "level": "INFO", "msg": "katalog", "trace_id": "2f00c6bc1d318744695714549b4acd04", "status": 200, "dur_ms": 204, "err": null}
+{"time": "2026-12-03T17:47:48.995234025+05:00", "level": "INFO", "msg": "katalog", "trace_id": "45973064c4369546363739cd6ac20f5c", "status": 504, "dur_ms": 250, "err": "context deadline exceeded"}
+{"time": "2026-12-03T17:47:49.008502237+05:00", "level": "INFO", "msg": "katalog", "trace_id": "3fc969d5020fed12e352e6da8c88bc11", "status": 504, "dur_ms": 250, "err": "context deadline exceeded"}
+{"time": "2026-12-03T17:47:49.020770175+05:00", "level": "INFO", "msg": "katalog", "trace_id": "31e9acc519e5280385ba1fa9de93bb23", "status": 504, "dur_ms": 250, "err": "context deadline exceeded"}
+{"time": "2026-12-03T17:47:49.174765919+05:00", "level": "INFO", "msg": "katalog", "trace_id": "57966d03e5004481a4878a5d712c087b", "status": 200, "dur_ms": 192, "err": null}
+{"time": "2026-12-03T17:47:49.208653104+05:00", "level": "INFO", "msg": "katalog", "trace_id": "68ff2091d7c99bf1722a0970150f061e", "status": 504, "dur_ms": 250, "err": "context deadline exceeded"}
+{"time": "2026-12-03T17:47:49.220074981+05:00", "level": "INFO", "msg": "katalog", "trace_id": "5acc5fb03b0ae451d6f7b3349e5edca6", "status": 504, "dur_ms": 250, "err": "context deadline exceeded"}
+{"time": "2026-12-03T17:47:49.245888504+05:00", "level": "INFO", "msg": "katalog", "trace_id": "88dcd50f853f06a055089f5611556591", "status": 504, "dur_ms": 250, "err": "timeout: context deadline exceeded"}
+{"time": "2026-12-03T17:47:49.258298088+05:00", "level": "INFO", "msg": "katalog", "trace_id": "b402fc304ff04b36d9d81e37e8dec68e", "status": 504, "dur_ms": 250, "err": "timeout: context deadline exceeded"}
+{"time": "2026-12-03T17:47:49.270633742+05:00", "level": "INFO", "msg": "katalog", "trace_id": "b814deaefe1a1ed39b3a6c7e277349f4", "status": 504, "dur_ms": 250, "err": "timeout: context deadline exceeded"}
+{"time": "2026-12-03T17:47:49.283986489+05:00", "level": "INFO", "msg": "katalog", "trace_id": "17cb4705785c2def08d2ff2ee71ee8d1", "status": 504, "dur_ms": 250, "err": "timeout: context deadline exceeded"}
+{"time": "2026-12-03T17:47:49.295376334+05:00", "level": "INFO", "msg": "katalog", "trace_id": "9adfd7689b494a41adc789f90839f197", "status": 504, "dur_ms": 250, "err": "timeout: context deadline exceeded"}
+{"time": "2026-12-03T17:47:49.37619319+05:00", "level": "INFO", "msg": "katalog", "trace_id": "324f00d14cf68580b00940a2a35aad42", "status": 200, "dur_ms": 194, "err": null}
+{"time": "2026-12-03T17:47:49.47072848+05:00", "level": "INFO", "msg": "katalog", "trace_id": "8d56fd1d7d1036341f74f070cc7a138c", "status": 504, "dur_ms": 250, "err": "timeout: context deadline exceeded"}
+{"time": "2026-12-03T17:47:49.482631827+05:00", "level": "INFO", "msg": "katalog", "trace_id": "97a9f1de5ae2105caa48d093acd1f897", "status": 504, "dur_ms": 250, "err": "context deadline exceeded"}
+{"time": "2026-12-03T17:47:49.508209376+05:00", "level": "INFO", "msg": "katalog", "trace_id": "e5d44739b4c17cfcf946c850167aeb75", "status": 504, "dur_ms": 250, "err": "context deadline exceeded"}
+{"time": "2026-12-03T17:47:49.521642635+05:00", "level": "INFO", "msg": "katalog", "trace_id": "ed609aa54869b38319cc833cc3d214dc", "status": 504, "dur_ms": 251, "err": "timeout: context deadline exceeded"}
+{"time": "2026-12-03T17:47:49.533260977+05:00", "level": "INFO", "msg": "katalog", "trace_id": "a5e126be6efe3b893d8d30d0b331a8af", "status": 504, "dur_ms": 250, "err": "context deadline exceeded"}
+{"time": "2026-12-03T17:47:49.545379105+05:00", "level": "INFO", "msg": "katalog", "trace_id": "1f17e7834e2b389493198def72f82b33", "status": 504, "dur_ms": 250, "err": "context deadline exceeded"}
+{"time": "2026-12-03T17:47:49.558709481+05:00", "level": "INFO", "msg": "katalog", "trace_id": "5b2fa018360237dfbfe9fc5031453ba8", "status": 504, "dur_ms": 251, "err": "context deadline exceeded"}
+{"time": "2026-12-03T17:47:49.583489028+05:00", "level": "INFO", "msg": "katalog", "trace_id": "fe591eabfb9317563ce7706edc37b6bb", "status": 200, "dur_ms": 200, "err": null}
+{"time": "2026-12-03T17:47:49.733386163+05:00", "level": "INFO", "msg": "katalog", "trace_id": "874a4becf33c84de54f3cbd5507d0580", "status": 504, "dur_ms": 250, "err": "timeout: context deadline exceeded"}
+{"time": "2026-12-03T17:47:49.745780753+05:00", "level": "INFO", "msg": "katalog", "trace_id": "76a6447516c45f3ffed6fe5622ba2844", "status": 504, "dur_ms": 250, "err": "timeout: context deadline exceeded"}
+{"time": "2026-12-03T17:47:49.771324536+05:00", "level": "INFO", "msg": "katalog", "trace_id": "566ba635d76ccb20cf127c358ff41a8d", "status": 504, "dur_ms": 250, "err": "timeout: context deadline exceeded"}
+{"time": "2026-12-03T17:47:49.782621667+05:00", "level": "INFO", "msg": "katalog", "trace_id": "50887353635f18c91469d888d52ad621", "status": 504, "dur_ms": 250, "err": "timeout: context deadline exceeded"}
+{"time": "2026-12-03T17:47:49.795956519+05:00", "level": "INFO", "msg": "katalog", "trace_id": "86af4958a457154e5c4187b6e8fd02df", "status": 504, "dur_ms": 250, "err": "timeout: context deadline exceeded"}
+{"time": "2026-12-03T17:47:49.797645398+05:00", "level": "INFO", "msg": "katalog", "trace_id": "0db6b463a0865616fda8bf315b74a46d", "status": 200, "dur_ms": 202, "err": null}
+{"time": "2026-12-03T17:47:49.807974948+05:00", "level": "INFO", "msg": "katalog", "trace_id": "1ea19c98f4aa6b00b70f823de750e30f", "status": 504, "dur_ms": 250, "err": "timeout: context deadline exceeded"}
+{"time": "2026-12-03T17:47:49.820349391+05:00", "level": "INFO", "msg": "katalog", "trace_id": "34990150df9cbf5c13a0f30dceeeb51d", "status": 504, "dur_ms": 250, "err": "timeout: context deadline exceeded"}
+{"time": "2026-12-03T17:47:49.995136751+05:00", "level": "INFO", "msg": "katalog", "trace_id": "b8a2fd70cb1c4e144b3396d839f7aeb1", "status": 504, "dur_ms": 250, "err": "timeout: context deadline exceeded"}
+{"time": "2026-12-03T17:47:50.008513929+05:00", "level": "INFO", "msg": "katalog", "trace_id": "7c582891167f3825606b6eaf273b24e3", "status": 504, "dur_ms": 250, "err": "context deadline exceeded"}
+{"time": "2026-12-03T17:47:50.017060352+05:00", "level": "INFO", "msg": "katalog", "trace_id": "b222c86ca2fdaa5e0dd67c4c4ed5d821", "status": 200, "dur_ms": 222, "err": null}
+{"time": "2026-12-03T17:47:50.033522089+05:00", "level": "INFO", "msg": "katalog", "trace_id": "aa7ea27f11cddd03d2a58067173cb348", "status": 504, "dur_ms": 250, "err": "context deadline exceeded"}
+{"time": "2026-12-03T17:47:50.058331888+05:00", "level": "INFO", "msg": "katalog", "trace_id": "4769e1b344d66acbb72e2edf4a20194a", "status": 504, "dur_ms": 250, "err": "context deadline exceeded"}
+{"time": "2026-12-03T17:47:50.071651721+05:00", "level": "INFO", "msg": "katalog", "trace_id": "cbad40bee1faec2d2a1eb424663aacd9", "status": 504, "dur_ms": 251, "err": "timeout: context deadline exceeded"}
+{"time": "2026-12-03T17:47:50.082853698+05:00", "level": "INFO", "msg": "katalog", "trace_id": "a3f15d72b1874713ccb215be5ddc0533", "status": 504, "dur_ms": 250, "err": "timeout: context deadline exceeded"}
+{"time": "2026-12-03T17:47:50.095200305+05:00", "level": "INFO", "msg": "katalog", "trace_id": "40108f95f26efa48559d375c20d6df1d", "status": 504, "dur_ms": 250, "err": "timeout: context deadline exceeded"}
+{"time": "2026-12-03T17:47:50.235502062+05:00", "level": "INFO", "msg": "katalog", "trace_id": "836399633f637eb88b0e8fc40fc24c37", "status": 200, "dur_ms": 215, "err": null}
+{"time": "2026-12-03T17:47:50.257715173+05:00", "level": "INFO", "msg": "katalog", "trace_id": "9e8a3b26e22d76f9b7054be68fcee9c6", "status": 504, "dur_ms": 250, "err": "timeout: context deadline exceeded"}
+{"time": "2026-12-03T17:47:50.283377173+05:00", "level": "INFO", "msg": "katalog", "trace_id": "8e2364af3403f3df95a1917255fcd155", "status": 504, "dur_ms": 250, "err": "timeout: context deadline exceeded"}
+{"time": "2026-12-03T17:47:50.295826034+05:00", "level": "INFO", "msg": "katalog", "trace_id": "a998cf8d5d1aeece6f18748556e4fd78", "status": 504, "dur_ms": 250, "err": "context deadline exceeded"}
+{"time": "2026-12-03T17:47:50.320375329+05:00", "level": "INFO", "msg": "katalog", "trace_id": "d870aaedeb409857ff9a68b33b984dab", "status": 504, "dur_ms": 250, "err": "context deadline exceeded"}
+{"time": "2026-12-03T17:47:50.333823499+05:00", "level": "INFO", "msg": "katalog", "trace_id": "178079868160ecaf782d8cc45c7bd87a", "status": 504, "dur_ms": 250, "err": "context deadline exceeded"}
+{"time": "2026-12-03T17:47:50.345209066+05:00", "level": "INFO", "msg": "katalog", "trace_id": "c401b4bfa0c4d3862d35bf1725d78385", "status": 504, "dur_ms": 250, "err": "context deadline exceeded"}
+{"time": "2026-12-03T17:47:50.357562838+05:00", "level": "INFO", "msg": "katalog", "trace_id": "9ba5e538ae2bf69dcca1f26b3ecfd5a0", "status": 504, "dur_ms": 250, "err": "context deadline exceeded"}
+{"time": "2026-12-03T17:47:50.455531061+05:00", "level": "INFO", "msg": "katalog", "trace_id": "51a22c63b89acb46e7a3c9b0c3a4522e", "status": 200, "dur_ms": 210, "err": null}
+{"time": "2026-12-03T17:47:50.508066679+05:00", "level": "INFO", "msg": "katalog", "trace_id": "194ae16f6fc56197cb8aa78c4fccad04", "status": 504, "dur_ms": 250, "err": "context deadline exceeded"}
+{"time": "2026-12-03T17:47:50.544785225+05:00", "level": "INFO", "msg": "katalog", "trace_id": "feaa3d8fe6fd714a5268a3681ea41743", "status": 504, "dur_ms": 250, "err": "context deadline exceeded"}
+{"time": "2026-12-03T17:47:50.55799219+05:00", "level": "INFO", "msg": "katalog", "trace_id": "43c26ce5b5b50df34bb74c056750afe3", "status": 504, "dur_ms": 250, "err": "context deadline exceeded"}
+{"time": "2026-12-03T17:47:50.58349227+05:00", "level": "INFO", "msg": "katalog", "trace_id": "03b7fa8686204fde8e8bf4c3f303a959", "status": 504, "dur_ms": 250, "err": "context deadline exceeded"}
+{"time": "2026-12-03T17:47:50.595810179+05:00", "level": "INFO", "msg": "katalog", "trace_id": "938c9d2746e28901ec57dac90ff004f1", "status": 504, "dur_ms": 250, "err": "context deadline exceeded"}
+{"time": "2026-12-03T17:47:50.608031907+05:00", "level": "INFO", "msg": "katalog", "trace_id": "d15792b1cc54dedc4f4ca86537fffc49", "status": 504, "dur_ms": 250, "err": "timeout: context deadline exceeded"}
+{"time": "2026-12-03T17:47:50.620238386+05:00", "level": "INFO", "msg": "katalog", "trace_id": "13ce1f675cff1c60b6c491ced5244e27", "status": 504, "dur_ms": 250, "err": "timeout: context deadline exceeded"}
+{"time": "2026-12-03T17:47:50.638686719+05:00", "level": "INFO", "msg": "katalog", "trace_id": "f7b2e1cf744cfd2264ff46f6d90463bd", "status": 200, "dur_ms": 180, "err": null}
+{"time": "2026-12-03T17:47:50.770678739+05:00", "level": "INFO", "msg": "katalog", "trace_id": "4cf4759abe57c98fbad438fc1800e359", "status": 504, "dur_ms": 250, "err": "timeout: context deadline exceeded"}
+{"time": "2026-12-03T17:47:50.808466171+05:00", "level": "INFO", "msg": "katalog", "trace_id": "9aa9d8448a6a27bbb46fc516f9f82bc8", "status": 504, "dur_ms": 250, "err": "context deadline exceeded"}
+{"time": "2026-12-03T17:47:50.820813957+05:00", "level": "INFO", "msg": "katalog", "trace_id": "493c570fd760213dcb342bab8904b20b", "status": 504, "dur_ms": 250, "err": "context deadline exceeded"}
+{"time": "2026-12-03T17:47:50.821088066+05:00", "level": "INFO", "msg": "katalog", "trace_id": "92dde526bdbc2522f730ee1c791c111b", "status": 200, "dur_ms": 212, "err": null}
+{"time": "2026-12-03T17:47:50.845477945+05:00", "level": "INFO", "msg": "katalog", "trace_id": "9be3eb5500e5ea131766b0ec58f3ce92", "status": 504, "dur_ms": 250, "err": "context deadline exceeded"}
+{"time": "2026-12-03T17:47:50.871033766+05:00", "level": "INFO", "msg": "katalog", "trace_id": "c096263afb983f72247990d583c582f5", "status": 504, "dur_ms": 250, "err": "timeout: context deadline exceeded"}
+{"time": "2026-12-03T17:47:50.883344717+05:00", "level": "INFO", "msg": "katalog", "trace_id": "8d2f55d904b2f9bc8a90333805902d2b", "status": 504, "dur_ms": 250, "err": "timeout: context deadline exceeded"}
+{"time": "2026-12-03T17:47:50.895663144+05:00", "level": "INFO", "msg": "katalog", "trace_id": "f610920de3973c05c29dc610d06fc260", "status": 504, "dur_ms": 250, "err": "timeout: context deadline exceeded"}
+{"time": "2026-12-03T17:47:51.030535442+05:00", "level": "INFO", "msg": "katalog", "trace_id": "92f0d7f9b4fa4334e4767109324e7143", "status": 200, "dur_ms": 198, "err": null}
+{"time": "2026-12-03T17:47:51.03384638+05:00", "level": "INFO", "msg": "katalog", "trace_id": "37bd2818b707dc145f3146b7cacb199b", "status": 504, "dur_ms": 250, "err": "timeout: context deadline exceeded"}
+{"time": "2026-12-03T17:47:51.070049967+05:00", "level": "INFO", "msg": "katalog", "trace_id": "4299b6f16571b85f31dc82f2d369abd0", "status": 504, "dur_ms": 250, "err": "timeout: context deadline exceeded"}
+{"time": "2026-12-03T17:47:51.095641037+05:00", "level": "INFO", "msg": "katalog", "trace_id": "208fa41cbbf4ff9a4cb9e15603c95405", "status": 504, "dur_ms": 250, "err": "context deadline exceeded"}
+{"time": "2026-12-03T17:47:51.107806722+05:00", "level": "INFO", "msg": "katalog", "trace_id": "541232b81babd0759f1e1525fffe212b", "status": 504, "dur_ms": 250, "err": "timeout: context deadline exceeded"}
+{"time": "2026-12-03T17:47:51.132335144+05:00", "level": "INFO", "msg": "katalog", "trace_id": "a8632cb94012e8c3bb90f2602178531d", "status": 504, "dur_ms": 250, "err": "timeout: context deadline exceeded"}
+{"time": "2026-12-03T17:47:51.145640721+05:00", "level": "INFO", "msg": "katalog", "trace_id": "f096a4702cc1c8981cedded833f1e781", "status": 504, "dur_ms": 250, "err": "context deadline exceeded"}
+{"time": "2026-12-03T17:47:51.157983699+05:00", "level": "INFO", "msg": "katalog", "trace_id": "023d4b55558f0b89dd04759262ea6894", "status": 504, "dur_ms": 250, "err": "timeout: context deadline exceeded"}
+{"time": "2026-12-03T17:47:51.239123714+05:00", "level": "INFO", "msg": "katalog", "trace_id": "941c73f6e616f4e2dc1d4c6430346031", "status": 200, "dur_ms": 206, "err": null}
+{"time": "2026-12-03T17:47:51.295274031+05:00", "level": "INFO", "msg": "katalog", "trace_id": "7b2ce479a6fb24c931cb02019f141246", "status": 504, "dur_ms": 250, "err": "timeout: context deadline exceeded"}
+{"time": "2026-12-03T17:47:51.320908535+05:00", "level": "INFO", "msg": "katalog", "trace_id": "92d6cd008916931c1b22ffcc59215164", "status": 504, "dur_ms": 250, "err": "timeout: context deadline exceeded"}
+{"time": "2026-12-03T17:47:51.358655389+05:00", "level": "INFO", "msg": "katalog", "trace_id": "e5a9c2ce64d33a080b4726e6f10f4acc", "status": 504, "dur_ms": 250, "err": "context deadline exceeded"}
+{"time": "2026-12-03T17:47:51.371080225+05:00", "level": "INFO", "msg": "katalog", "trace_id": "67650fb43934d32c1ef4a8e3b7d1e2c2", "status": 504, "dur_ms": 250, "err": "context deadline exceeded"}
+{"time": "2026-12-03T17:47:51.39567034+05:00", "level": "INFO", "msg": "katalog", "trace_id": "123ee692dc9131269be09fd573fdeee9", "status": 504, "dur_ms": 250, "err": "context deadline exceeded"}
+{"time": "2026-12-03T17:47:51.407994132+05:00", "level": "INFO", "msg": "katalog", "trace_id": "474881bf31822386794d450d355510e7", "status": 504, "dur_ms": 250, "err": "timeout: context deadline exceeded"}
+{"time": "2026-12-03T17:47:51.420368392+05:00", "level": "INFO", "msg": "katalog", "trace_id": "6e6bcde81c252e8037b3e5818788fe03", "status": 504, "dur_ms": 250, "err": "context deadline exceeded"}
+{"time": "2026-12-03T17:47:51.440549782+05:00", "level": "INFO", "msg": "katalog", "trace_id": "1c241b3599692633f17982aad06471c2", "status": 200, "dur_ms": 195, "err": null}
+{"time": "2026-12-03T17:47:51.546114677+05:00", "level": "INFO", "msg": "katalog", "trace_id": "8ff35b10482ddda4dd5fae53122063da", "status": 504, "dur_ms": 250, "err": "timeout: context deadline exceeded"}
+{"time": "2026-12-03T17:47:51.582622356+05:00", "level": "INFO", "msg": "katalog", "trace_id": "56b7fb45b6360432de5032f23513199a", "status": 504, "dur_ms": 250, "err": "timeout: context deadline exceeded"}
+{"time": "2026-12-03T17:47:51.620827928+05:00", "level": "INFO", "msg": "katalog", "trace_id": "c60cd7083a91ae2cca5f0722935907d2", "status": 504, "dur_ms": 250, "err": "context deadline exceeded"}
+{"time": "2026-12-03T17:47:51.6336955+05:00", "level": "INFO", "msg": "katalog", "trace_id": "df7514f22f09ccc41309bbcde5a22bc4", "status": 504, "dur_ms": 251, "err": "context deadline exceeded"}
+{"time": "2026-12-03T17:47:51.640990611+05:00", "level": "INFO", "msg": "katalog", "trace_id": "fc8f37252367de51f082a735ffb93b6c", "status": 200, "dur_ms": 196, "err": null}
+{"time": "2026-12-03T17:47:51.658787792+05:00", "level": "INFO", "msg": "katalog", "trace_id": "a19738a9d8960f5d9aec600d76071a7f", "status": 504, "dur_ms": 250, "err": "context deadline exceeded"}
+{"time": "2026-12-03T17:47:51.67119437+05:00", "level": "INFO", "msg": "katalog", "trace_id": "103e99c9c53316d501bc17317c531874", "status": 504, "dur_ms": 250, "err": "context deadline exceeded"}
+{"time": "2026-12-03T17:47:51.683551305+05:00", "level": "INFO", "msg": "katalog", "trace_id": "551ce8d38d66d84ffa1b23ded9d8812b", "status": 504, "dur_ms": 250, "err": "timeout: context deadline exceeded"}
+{"time": "2026-12-03T17:47:51.807567454+05:00", "level": "INFO", "msg": "katalog", "trace_id": "5ce3e5b13cc8545dde5089cb1dfc6c83", "status": 504, "dur_ms": 250, "err": "timeout: context deadline exceeded"}
+{"time": "2026-12-03T17:47:51.83339102+05:00", "level": "INFO", "msg": "katalog", "trace_id": "a72c25f1bd3eb59a83bdbfe4c0720141", "status": 504, "dur_ms": 250, "err": "context deadline exceeded"}
+{"time": "2026-12-03T17:47:51.8381544+05:00", "level": "INFO", "msg": "katalog", "trace_id": "d581409b5ec41e5b5f0491b7f4324532", "status": 200, "dur_ms": 192, "err": null}
+{"time": "2026-12-03T17:47:51.882360843+05:00", "level": "INFO", "msg": "katalog", "trace_id": "617c70943834c1218edb416a8d136654", "status": 504, "dur_ms": 250, "err": "context deadline exceeded"}
+{"time": "2026-12-03T17:47:51.908026468+05:00", "level": "INFO", "msg": "katalog", "trace_id": "9995ea131e7c0bf402c0a5a9d76a4802", "status": 504, "dur_ms": 250, "err": "context deadline exceeded"}
+{"time": "2026-12-03T17:47:51.920286204+05:00", "level": "INFO", "msg": "katalog", "trace_id": "9fa1aff3f155128b1ac4d03cf94b27d6", "status": 504, "dur_ms": 250, "err": "timeout: context deadline exceeded"}
+{"time": "2026-12-03T17:47:51.932760315+05:00", "level": "INFO", "msg": "katalog", "trace_id": "c0cf38974a73155e8e0a86cd920dbced", "status": 504, "dur_ms": 250, "err": "context deadline exceeded"}
+{"time": "2026-12-03T17:47:51.945271955+05:00", "level": "INFO", "msg": "katalog", "trace_id": "1f9294f8e6e81303020f67aabcc4f363", "status": 504, "dur_ms": 250, "err": "timeout: context deadline exceeded"}
+{"time": "2026-12-03T17:47:52.042200299+05:00", "level": "INFO", "msg": "katalog", "trace_id": "5871d7d34c82ecd1a410572d1a220e7f", "status": 200, "dur_ms": 196, "err": null}
+{"time": "2026-12-03T17:47:52.058012291+05:00", "level": "INFO", "msg": "katalog", "trace_id": "fd45e6e30f24aed8ccde7e994e4efc01", "status": 504, "dur_ms": 250, "err": "timeout: context deadline exceeded"}
+{"time": "2026-12-03T17:47:52.107978394+05:00", "level": "INFO", "msg": "katalog", "trace_id": "20e9ecf0e95ef59fdbc8b76bab31360e", "status": 504, "dur_ms": 250, "err": "timeout: context deadline exceeded"}
+{"time": "2026-12-03T17:47:52.145726027+05:00", "level": "INFO", "msg": "katalog", "trace_id": "c6d8146be5ca34f99c20df3dfb7ccce7", "status": 504, "dur_ms": 250, "err": "context deadline exceeded"}
+{"time": "2026-12-03T17:47:52.171169862+05:00", "level": "INFO", "msg": "katalog", "trace_id": "75d724059279a3e6838ad19a251723b4", "status": 504, "dur_ms": 250, "err": "context deadline exceeded"}
+{"time": "2026-12-03T17:47:52.183553309+05:00", "level": "INFO", "msg": "katalog", "trace_id": "09e2d3704d9088ce910942baa992c38a", "status": 504, "dur_ms": 250, "err": "context deadline exceeded"}
+{"time": "2026-12-03T17:47:52.195954683+05:00", "level": "INFO", "msg": "katalog", "trace_id": "35a3f208f9cadb95b7c4ff1cabc74cec", "status": 504, "dur_ms": 250, "err": "context deadline exceeded"}
+{"time": "2026-12-03T17:47:52.208298396+05:00", "level": "INFO", "msg": "katalog", "trace_id": "46a094ae1e60a4cedb64e786a4621e4b", "status": 504, "dur_ms": 250, "err": "timeout: context deadline exceeded"}
+{"time": "2026-12-03T17:47:52.230075809+05:00", "level": "INFO", "msg": "katalog", "trace_id": "0680cca1df4b1e0a81e101c8c6ada842", "status": 200, "dur_ms": 184, "err": null}
+{"time": "2026-12-03T17:47:52.321354394+05:00", "level": "INFO", "msg": "katalog", "trace_id": "2597861d808c073a8cd8e493067503c2", "status": 504, "dur_ms": 251, "err": "timeout: context deadline exceeded"}
+{"time": "2026-12-03T17:47:52.370371245+05:00", "level": "INFO", "msg": "katalog", "trace_id": "bc1be6f4fc447b751a9fe57c4e768eba", "status": 504, "dur_ms": 250, "err": "timeout: context deadline exceeded"}
+{"time": "2026-12-03T17:47:52.408027393+05:00", "level": "INFO", "msg": "katalog", "trace_id": "ee52e7d99c44588e99501767f865ba8b", "status": 504, "dur_ms": 250, "err": "timeout: context deadline exceeded"}
+{"time": "2026-12-03T17:47:52.432619975+05:00", "level": "INFO", "msg": "katalog", "trace_id": "b98dbc68eec57ff52a69fca28b6eb3c8", "status": 504, "dur_ms": 250, "err": "context deadline exceeded"}
+{"time": "2026-12-03T17:47:52.432907066+05:00", "level": "INFO", "msg": "katalog", "trace_id": "e8212c9d6b0789b4f43aac469643099b", "status": 200, "dur_ms": 225, "err": null}
+{"time": "2026-12-03T17:47:52.445333688+05:00", "level": "INFO", "msg": "katalog", "trace_id": "54be838304fa21503d6bc6e17ec4c965", "status": 504, "dur_ms": 250, "err": "timeout: context deadline exceeded"}
+{"time": "2026-12-03T17:47:52.470800192+05:00", "level": "INFO", "msg": "katalog", "trace_id": "03d17f92eb08c348966e600258debc92", "status": 504, "dur_ms": 250, "err": "context deadline exceeded"}
+{"time": "2026-12-03T17:47:52.48315173+05:00", "level": "INFO", "msg": "katalog", "trace_id": "76f2786698a4463f6933f7e83d02ed92", "status": 504, "dur_ms": 250, "err": "context deadline exceeded"}
+{"time": "2026-12-03T17:47:52.583629777+05:00", "level": "INFO", "msg": "katalog", "trace_id": "447f4f12e8b5be9a9f16380e4177c1af", "status": 504, "dur_ms": 250, "err": "timeout: context deadline exceeded"}
+{"time": "2026-12-03T17:47:52.633051084+05:00", "level": "INFO", "msg": "katalog", "trace_id": "a303410b039f62ebdf3f13e214539201", "status": 504, "dur_ms": 250, "err": "timeout: context deadline exceeded"}
+{"time": "2026-12-03T17:47:52.660278195+05:00", "level": "INFO", "msg": "katalog", "trace_id": "984aa4ed7e56c1d6c8a03eda4eb52df1", "status": 200, "dur_ms": 215, "err": null}
+{"time": "2026-12-03T17:47:52.670499972+05:00", "level": "INFO", "msg": "katalog", "trace_id": "ab75c391cad209f5b379e6043d15ae80", "status": 504, "dur_ms": 250, "err": "timeout: context deadline exceeded"}
+{"time": "2026-12-03T17:47:52.708215574+05:00", "level": "INFO", "msg": "katalog", "trace_id": "ecb72b59c350cc7b4e58087e5f8e6ac1", "status": 504, "dur_ms": 250, "err": "context deadline exceeded"}
+{"time": "2026-12-03T17:47:52.719824601+05:00", "level": "INFO", "msg": "katalog", "trace_id": "896e2dfdac1787eade4c98ac20a1a367", "status": 504, "dur_ms": 250, "err": "context deadline exceeded"}
+{"time": "2026-12-03T17:47:52.73234434+05:00", "level": "INFO", "msg": "katalog", "trace_id": "1c7d2419372e34d1da28cfd883ca1b8e", "status": 504, "dur_ms": 250, "err": "timeout: context deadline exceeded"}
+{"time": "2026-12-03T17:47:52.746050893+05:00", "level": "INFO", "msg": "katalog", "trace_id": "1fee4bf227aecd239a6619cd09d50d4b", "status": 504, "dur_ms": 250, "err": "timeout: context deadline exceeded"}
+{"time": "2026-12-03T17:47:52.845534278+05:00", "level": "INFO", "msg": "katalog", "trace_id": "6bfeb086207bc8509cbb54e57b6d9074", "status": 504, "dur_ms": 250, "err": "timeout: context deadline exceeded"}
+{"time": "2026-12-03T17:47:52.873979768+05:00", "level": "INFO", "msg": "katalog", "trace_id": "dc8274b62ab2c36bc1059e78824ea7a8", "status": 200, "dur_ms": 203, "err": null}
+{"time": "2026-12-03T17:47:52.895407704+05:00", "level": "INFO", "msg": "katalog", "trace_id": "733a6ae6f5dbed553af62fc3b8647def", "status": 504, "dur_ms": 250, "err": "timeout: context deadline exceeded"}
+{"time": "2026-12-03T17:47:52.933321503+05:00", "level": "INFO", "msg": "katalog", "trace_id": "54efebfce9d987ad773568484ef591de", "status": 504, "dur_ms": 250, "err": "context deadline exceeded"}
+{"time": "2026-12-03T17:47:52.97105049+05:00", "level": "INFO", "msg": "katalog", "trace_id": "786115767d6fc1e6db978d82b5619ddf", "status": 504, "dur_ms": 250, "err": "context deadline exceeded"}
+{"time": "2026-12-03T17:47:52.983569365+05:00", "level": "INFO", "msg": "katalog", "trace_id": "47f6a4d4d1fb2163e6dec05f6c044a19", "status": 504, "dur_ms": 250, "err": "context deadline exceeded"}
+{"time": "2026-12-03T17:47:52.994935248+05:00", "level": "INFO", "msg": "katalog", "trace_id": "3f84c1cdd77c2eb8a08b432c35444400", "status": 504, "dur_ms": 250, "err": "context deadline exceeded"}
+{"time": "2026-12-03T17:47:53.00755438+05:00", "level": "INFO", "msg": "katalog", "trace_id": "cd79e0ccbea5a01659f3bc5717e745cc", "status": 504, "dur_ms": 250, "err": "timeout: context deadline exceeded"}
+{"time": "2026-12-03T17:47:53.066544685+05:00", "level": "INFO", "msg": "katalog", "trace_id": "b6b6ba5edfe6ad8bd9edf1df858fd38a", "status": 200, "dur_ms": 184, "err": null}
+{"time": "2026-12-03T17:47:53.108224674+05:00", "level": "INFO", "msg": "katalog", "trace_id": "ee75bfc2e06028e0870b7cb0584372e9", "status": 504, "dur_ms": 250, "err": "timeout: context deadline exceeded"}
+{"time": "2026-12-03T17:47:53.158677239+05:00", "level": "INFO", "msg": "katalog", "trace_id": "eb2e7cc804b9fb8eaaf75c6fa10915e0", "status": 504, "dur_ms": 250, "err": "timeout: context deadline exceeded"}
+{"time": "2026-12-03T17:47:53.196286353+05:00", "level": "INFO", "msg": "katalog", "trace_id": "385bce73a13dc5a378ef6abd66eaef84", "status": 504, "dur_ms": 250, "err": "context deadline exceeded"}
+{"time": "2026-12-03T17:47:53.232681638+05:00", "level": "INFO", "msg": "katalog", "trace_id": "13fbf4099dc07c0f127f3127f7661974", "status": 504, "dur_ms": 250, "err": "context deadline exceeded"}
+{"time": "2026-12-03T17:47:53.24492973+05:00", "level": "INFO", "msg": "katalog", "trace_id": "1ed075062b1ffbc3a2b0f317d9774919", "status": 504, "dur_ms": 250, "err": "context deadline exceeded"}
+{"time": "2026-12-03T17:47:53.25821572+05:00", "level": "INFO", "msg": "katalog", "trace_id": "5165ab67b2cac33e6e1ea9431e23bca9", "status": 504, "dur_ms": 250, "err": "context deadline exceeded"}
+{"time": "2026-12-03T17:47:53.270200599+05:00", "level": "INFO", "msg": "katalog", "trace_id": "6a1ecc974d967a389773cb3a7f6d124e", "status": 504, "dur_ms": 250, "err": "context deadline exceeded"}
+{"time": "2026-12-03T17:47:53.277539987+05:00", "level": "INFO", "msg": "katalog", "trace_id": "27ab95ac4c40c03835f6baeb59607151", "status": 200, "dur_ms": 207, "err": null}
+{"time": "2026-12-03T17:47:53.359021205+05:00", "level": "INFO", "msg": "katalog", "trace_id": "6cfd4df280835fc337bc2f916d130f6e", "status": 504, "dur_ms": 250, "err": "timeout: context deadline exceeded"}

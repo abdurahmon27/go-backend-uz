@@ -1,0 +1,47 @@
+ Network gb1004_default Creating 
+ Network gb1004_default Creating 
+ Volume gb1004_pgdata Creating 
+ Volume gb1004_pgdata Creating 
+ Volume gb1004_promdata Creating 
+ Volume gb1004_promdata Creating 
+ Volume gb1004_pgdata Created 
+ Volume gb1004_pgdata Created 
+ Volume gb1004_promdata Created 
+ Volume gb1004_promdata Created 
+ Container gb1004-prometheus-1 Creating 
+ Network gb1004_default Created 
+ Network gb1004_default Created 
+ Container gb1004-toxiproxy-1 Creating 
+ Container gb1004-jaeger-1 Creating 
+ Container gb1004-db-1 Creating 
+ Container gb1004-prometheus-1 Created 
+ Container gb1004-db-1 Created 
+ Container gb1004-toxiproxy-1 Created 
+ Container gb1004-jaeger-1 Created 
+ Container gb1004-prometheus-1 Starting 
+ Container gb1004-jaeger-1 Starting 
+ Container gb1004-toxiproxy-1 Starting 
+ Container gb1004-db-1 Starting 
+ Container gb1004-prometheus-1 Started 
+ Container gb1004-jaeger-1 Started 
+ Container gb1004-db-1 Started 
+ Container gb1004-toxiproxy-1 Started 
+ Container gb1004-db-1 Waiting 
+ Container gb1004-prometheus-1 Waiting 
+ Container gb1004-jaeger-1 Waiting 
+ Container gb1004-toxiproxy-1 Waiting 
+ Container gb1004-jaeger-1 Healthy 
+ Container gb1004-toxiproxy-1 Healthy 
+ Container gb1004-prometheus-1 Healthy 
+ Container gb1004-db-1 Healthy 
+normal: open n=400 503=0 errors=0 | p50=1.265 p99=1.927 ms | p99.9=3.840 max=3.840 ms
+latency: open n=400 503=241 errors=0 | p50=1.157 p99=252.184 ms | p99.9=252.533 max=252.533 ms
+timeout: open n=400 503=246 errors=0 | p50=1.104 p99=252.190 ms | p99.9=252.537 max=252.537 ms
+retry: open n=400 503=260 errors=0 | p50=0.997 p99=519.708 ms | p99.9=522.601 max=522.601 ms
+live-recovery: open n=400 503=0 errors=0 | p50=1.258 p99=2.078 ms | p99.9=3.440 max=3.440 ms
+recovery: open n=400 503=0 errors=0 | p50=1.274 p99=2.025 ms | p99.9=3.664 max=3.664 ms
+normal: success=400 503=0 504=0 attempts=400
+latency: success=25 503=241 504=134 attempts=159
+timeout: success=0 503=246 504=154 attempts=154
+retry: success=0 503=260 504=140 attempts=156
+recovery: success=400 503=0 504=0 attempts=400

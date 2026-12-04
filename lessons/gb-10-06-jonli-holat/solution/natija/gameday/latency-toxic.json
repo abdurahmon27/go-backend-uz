@@ -1,0 +1,19 @@
+{
+  "name": "pg",
+  "listen": "[::]:8666",
+  "upstream": "db:5432",
+  "enabled": true,
+  "Logger": {},
+  "toxics": [
+    {
+      "attributes": {
+        "latency": 200,
+        "jitter": 20
+      },
+      "name": "sekin",
+      "type": "latency",
+      "stream": "downstream",
+      "toxicity": 1
+    }
+  ]
+}

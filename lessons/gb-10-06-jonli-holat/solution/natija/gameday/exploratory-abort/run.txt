@@ -1,0 +1,47 @@
+ Network gb1004_default Creating 
+ Network gb1004_default Creating 
+ Volume gb1004_pgdata Creating 
+ Volume gb1004_pgdata Creating 
+ Volume gb1004_promdata Creating 
+ Volume gb1004_promdata Creating 
+ Volume gb1004_pgdata Created 
+ Volume gb1004_pgdata Created 
+ Volume gb1004_promdata Created 
+ Volume gb1004_promdata Created 
+ Container gb1004-prometheus-1 Creating 
+ Network gb1004_default Created 
+ Network gb1004_default Created 
+ Container gb1004-toxiproxy-1 Creating 
+ Container gb1004-jaeger-1 Creating 
+ Container gb1004-db-1 Creating 
+ Container gb1004-prometheus-1 Created 
+ Container gb1004-toxiproxy-1 Created 
+ Container gb1004-db-1 Created 
+ Container gb1004-jaeger-1 Created 
+ Container gb1004-prometheus-1 Starting 
+ Container gb1004-db-1 Starting 
+ Container gb1004-toxiproxy-1 Starting 
+ Container gb1004-jaeger-1 Starting 
+ Container gb1004-prometheus-1 Started 
+ Container gb1004-db-1 Started 
+ Container gb1004-toxiproxy-1 Started 
+ Container gb1004-jaeger-1 Started 
+ Container gb1004-toxiproxy-1 Waiting 
+ Container gb1004-prometheus-1 Waiting 
+ Container gb1004-jaeger-1 Waiting 
+ Container gb1004-db-1 Waiting 
+ Container gb1004-jaeger-1 Healthy 
+ Container gb1004-toxiproxy-1 Healthy 
+ Container gb1004-prometheus-1 Healthy 
+ Container gb1004-db-1 Healthy 
+normal: open n=400 503=0 errors=0 | p50=1.281 p99=1.877 ms | p99.9=2.059 max=2.059 ms
+latency: open n=400 503=241 errors=0 | p50=1.155 p99=252.174 ms | p99.9=252.371 max=252.371 ms
+timeout: open n=400 503=244 errors=0 | p50=1.256 p99=254.001 ms | p99.9=257.623 max=257.623 ms
+Traceback (most recent call last):
+  File "/home/haywan/Developer/go-backend-uz/lessons/gb-10-04-nosozlik/_gameday/run.py", line 92, in <module>
+    for p in PHASES:measure(p,bins)
+                    ~~~~~~~^^^^^^^^
+  File "/home/haywan/Developer/go-backend-uz/lessons/gb-10-04-nosozlik/_gameday/run.py", line 50, in measure
+    if report['lag']['max_ms']>100:raise RuntimeError('ABORT: generator lag >100 ms; run saqlandi')
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: ABORT: generator lag >100 ms; run saqlandi

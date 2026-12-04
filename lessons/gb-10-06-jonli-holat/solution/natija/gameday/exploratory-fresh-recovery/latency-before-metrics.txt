@@ -1,0 +1,42 @@
+# HELP bozor_http_request_duration_seconds Completed HTTP request duration in seconds.
+# TYPE bozor_http_request_duration_seconds histogram
+bozor_http_request_duration_seconds_bucket{route="GET /products",status="200",le="0.015"} 40
+bozor_http_request_duration_seconds_bucket{route="GET /products",status="200",le="0.025"} 40
+bozor_http_request_duration_seconds_bucket{route="GET /products",status="200",le="0.075"} 40
+bozor_http_request_duration_seconds_bucket{route="GET /products",status="200",le="0.085"} 40
+bozor_http_request_duration_seconds_bucket{route="GET /products",status="200",le="0.1"} 40
+bozor_http_request_duration_seconds_bucket{route="GET /products",status="200",le="0.25"} 40
+bozor_http_request_duration_seconds_bucket{route="GET /products",status="200",le="1"} 40
+bozor_http_request_duration_seconds_bucket{route="GET /products",status="200",le="+Inf"} 40
+bozor_http_request_duration_seconds_sum{route="GET /products",status="200"} 0.024706405999999993
+bozor_http_request_duration_seconds_count{route="GET /products",status="200"} 40
+# HELP bozor_http_requests_total Completed HTTP requests.
+# TYPE bozor_http_requests_total counter
+bozor_http_requests_total{route="GET /products",status="200"} 40
+# HELP process_cpu_seconds_total Total user and system CPU time spent in seconds.
+# TYPE process_cpu_seconds_total counter
+process_cpu_seconds_total 0.01
+# HELP process_max_fds Maximum number of open file descriptors.
+# TYPE process_max_fds gauge
+process_max_fds 524288
+# HELP process_network_receive_bytes_total Number of bytes received by the process over the network.
+# TYPE process_network_receive_bytes_total counter
+process_network_receive_bytes_total 2.54615109e+09
+# HELP process_network_transmit_bytes_total Number of bytes sent by the process over the network.
+# TYPE process_network_transmit_bytes_total counter
+process_network_transmit_bytes_total 3.087490814e+09
+# HELP process_open_fds Number of open file descriptors.
+# TYPE process_open_fds gauge
+process_open_fds 18
+# HELP process_resident_memory_bytes Resident memory size in bytes.
+# TYPE process_resident_memory_bytes gauge
+process_resident_memory_bytes 2.193408e+07
+# HELP process_start_time_seconds Start time of the process since unix epoch in seconds.
+# TYPE process_start_time_seconds gauge
+process_start_time_seconds 1.79630198887e+09
+# HELP process_virtual_memory_bytes Virtual memory size in bytes.
+# TYPE process_virtual_memory_bytes gauge
+process_virtual_memory_bytes 1.310052352e+09
+# HELP process_virtual_memory_max_bytes Maximum amount of virtual memory available in bytes.
+# TYPE process_virtual_memory_max_bytes gauge
+process_virtual_memory_max_bytes 1.8446744073709552e+19

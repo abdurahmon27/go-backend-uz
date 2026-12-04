@@ -1,0 +1,68 @@
+[
+  {
+    "cmd": "./jonli.sh up",
+    "stdout": "tayyor: order 41, user 1\nlokal SSE tayyor: 127.0.0.1:19166\n",
+    "stderr": "",
+    "exit": 0
+  },
+  {
+    "cmd": "./jonli.sh pay",
+    "stdout": "holat: tolandi\n",
+    "stderr": "",
+    "exit": 0
+  },
+  {
+    "cmd": "curl -sN --max-time 1 http://127.0.0.1:19166/orders/41/events",
+    "stdout": "retry: 1000\n\nid: 1\nevent: order.status\ndata: {\"status\": \"tolandi\"}\n\n",
+    "stderr": "",
+    "exit": 28
+  },
+  {
+    "cmd": "./jonli.sh cut",
+    "stdout": "curl uzildi: event 1 o‘qilgan\n",
+    "stderr": "",
+    "exit": 0
+  },
+  {
+    "cmd": "./jonli.sh ship",
+    "stdout": "holat: yuborildi\n",
+    "stderr": "",
+    "exit": 0
+  },
+  {
+    "cmd": "./jonli.sh resume",
+    "stdout": "id=2 {\"status\": \"yuborildi\"}\n",
+    "stderr": "",
+    "exit": 0
+  },
+  {
+    "cmd": "./jonli.sh broken",
+    "stdout": "Content-Type SSE emas: text/plain; charset=utf-8\n",
+    "stderr": "",
+    "exit": 0
+  },
+  {
+    "cmd": "./jonli.sh ws",
+    "stdout": "echo: holat?\n",
+    "stderr": "",
+    "exit": 0
+  },
+  {
+    "cmd": "./jonli.sh client",
+    "stdout": "id=1 {\"status\": \"tolandi\"}\nid=2 {\"status\": \"yuborildi\"}\n",
+    "stderr": "",
+    "exit": 0
+  },
+  {
+    "cmd": "./jonli.sh cost-read",
+    "stdout": "1000 2007 30027.8 1006\n5000 10007 27637.4 5006\n10000 20007 27363.7 10006\n",
+    "stderr": "",
+    "exit": 0
+  },
+  {
+    "cmd": "./jonli.sh down",
+    "stdout": "tozalandi: gb1006 server va baza\n",
+    "stderr": "",
+    "exit": 0
+  }
+]
