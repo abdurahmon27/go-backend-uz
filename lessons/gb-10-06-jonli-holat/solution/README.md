@@ -4,7 +4,7 @@
 
 Kurs: **Go backend: noldan guru'gacha** · loyiha: **bozor**.
 Video: kanaldagi “Golang backend #79” · [yozma dars](https://haywan.uz/lab/youtube/gb#gb-10-06).
-Oldingi: [GB-10.05 · gRPC](../gb-10-05-grpc). Keyingi: GB-11.01 · benchmark (kanaldagi playlistda).
+Oldingi: [GB-10.05 · gRPC](../gb-10-05-grpc). 11-modul: GB-11.01 · benchmark (kanaldagi playlistda).
 Asos: [GB-7.03 · select/context](../gb-7-03-select-context), [GB-9.04 · outbox](../gb-9-04-outbox).
 
 > **Go versiyasi.** Modul 2 va undan keyingi darslar Go 1.27 bilan yozilgan (`go.mod`: `go 1.27`). Eskiroq Go kerakli toolchainni avtomatik yuklashi mumkin. `GOTOOLCHAIN=local` qoʻyilgan boʻlsa, Goʼni go.dev/dlʼdan yangilang. Ushbu dalillar `GOTOOLCHAIN=go1.27.4 CGO_ENABLED=0` bilan olindi; gcc kerak emas.
@@ -52,7 +52,7 @@ data: {"status": "tolandi"}
 
 ```
 
-`-s` progress/xato matnini yashiradi, `-N` chiqish buferini oʻchiradi, `--max-time 1` bir soniyadan soʻng ulanishni uzadi (kutiladigan curl exit **28**). `data:` xabar, `event:` turi, `id:` cursor, `retry:` browser qayta ulanish kutishi (ms); **boʻsh qator** xabarni tugatadi. UTF-8 matn. Curl avtomatik qayta ulanmaydi.
+`-s` progress/xato matnini yashiradi, `-N` chiqish buferini oʻchiradi, `--max-time 1` bir soniyadan soʻng ulanishni uzadi (kutiladigan curl exit **28**). `data:` xabar, `event:` turi, `id:` cursor, `retry:` browser qayta ulanish kutishi (ms); **boʻsh qator** xabarni tugatadi. UTF-8 matn. Browser uzoqroq ham kutishi mumkin. Curl avtomatik qayta ulanmaydi.
 
 ```sh
 ./jonli.sh cut
@@ -86,7 +86,7 @@ id=1 {"status": "tolandi"}
 id=2 {"status": "yuborildi"}
 ```
 
-“Aynan bir marta biznes bajarilishi” kafolati yoʻq: ishlovdan soʻng, cursor saqlanishidan oldin klient oʻlsa, event takror kelishi mumkin. Ishlov ID boʻyicha takrorga chidamli boʻlsin. Nomaʼlum, boshqa buyurtmaning yoki tarixdan tozalangan cursor **409 Conflict** oladi; klient joriy buyurtma holatini qayta oʻqib, yangi cursor kontraktini belgilashi kerak. Outbox tozalash muddati replay vaʼdasiga mos boʻlsin.
+“Aynan bir marta biznes bajarilishi” kafolati yoʻq: ishlovdan soʻng, cursor saqlanishidan oldin klient oʻlsa, event takror kelishi mumkin. Ishlov ID boʻyicha takrorga chidamli boʻlsin. Nomaʼlum, boshqa buyurtmaning yoki tarixdan tozalangan **nol boʻlmagan** cursor **409 Conflict** oladi; klient joriy buyurtma holatini qayta oʻqib, yangi cursor kontraktini belgilashi kerak. Boʻsh sarlavha yoki nol tarixni boshidan boshlaydi; notoʻgʻri matn **400 Bad Request** oladi. Outbox tozalash muddati replay vaʼdasiga mos boʻlsin.
 
 Ataylab notoʻgʻri Content-Type:
 
@@ -121,7 +121,7 @@ N=10000 goroutines=20007 RSS/conn=27363.7 B fd=10006
 tozalandi: barcha o‘lchov ulanishlari
 ```
 
-Asl namuna: `_stream/evidence/cost.json`, `.csv`, `cost-run.txt`. Har N uchun yangi **HTTP/1.1** SSE server, alohida klient jarayoni, 2 s idle; baseline va loaded namuna GCdan keyin. `(loaded RSS − baseline RSS) / N`. Serverda bazasiz `EmptySource`: **transport narxi**, outbox/query yoki faol xabar yukining benchmarki emas. Linux `/proc/PID/status` → VmRSS, `/proc/PID/fd` → FD; `runtime.NumGoroutine` → goroutinelar. Bir martalik olingan kuzatuv; capacity, barcha serverlar uchun konstanta yoki tezlik daʼvosi emas. Har serverning baselineʼi 7 goroutine va 6 FD. RSS oʻsishi qariyb **29.3 / 27.0 / 26.7 KiB** har ulanishga; FD **1006 / 5006 / 10006**. Klientlar yopilgach goroutine va FD baselinega qaytdi; RSSning darhol tushmasligi goroutine sizishini isbotlamaydi. Cost oʻz bolalarini toʻxtatadi.
+Asl namuna: `_stream/evidence/cost.json`, `.csv`, `cost-run.txt`. Har N uchun yangi **HTTP/1.1** SSE server, alohida klient jarayoni, 2 s idle; baseline va loaded namuna GCdan keyin. `(loaded RSS − baseline RSS) / N`. Idle — ilova eventi yoʻq; boshlangʻich `retry` va keyingi `keepalive` baytlari mumkin. Serverda bazasiz `EmptySource`: **transport narxi**, outbox/query yoki faol xabar yukining benchmarki emas. Bu faqat server RSS oʻsishi; klient va OS yadrosi xarajati kirmaydi. Linux `/proc/PID/status` → taxminiy VmRSS, `/proc/PID/fd` → FD; `runtime.NumGoroutine` → goroutinelar. Bir martalik olingan kuzatuv; capacity, barcha serverlar uchun konstanta yoki tezlik daʼvosi emas. Har serverning baselineʼi 7 goroutine va 6 FD. RSS oʻsishi qariyb **29.3 / 27.0 / 26.7 KiB** har ulanishga; FD **1006 / 5006 / 10006**. Klientlar yopilgach goroutine va FD baselinega qaytdi; RSSning darhol tushmasligi goroutine sizishini isbotlamaydi. Cost oʻz bolalarini toʻxtatadi.
 
 `ulimit -n` deskriptor chegarasi; TCP socket ham deskriptor oladi. Limitni koʻr-koʻrona oshirish capacity rejalash oʻrnini bosmaydi. Proxy/load balancer SSE javobini buferlashi yoki idle timeoutda uzishi mumkin; bufferingni oqim routeʼi uchun moslang, idle timeout va keepalive oraligʻini tekshiring. Flush faqat ilova tarafidagi buferga taʼsir qiladi; proxyning alohida buferini oʻchirmaydi.
 
