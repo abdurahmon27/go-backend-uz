@@ -1,0 +1,2 @@
+proto/bozor/inventory/v1/stock.proto:11:3:Field "2" with name "available" on message "GetStockResponse" changed option "json_name" from "stock" to "available".
+proto/bozor/inventory/v1/stock.proto:11:9:Field "2" on message "GetStockResponse" changed name from "stock" to "available".

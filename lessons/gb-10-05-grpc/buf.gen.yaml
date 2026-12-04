@@ -1,0 +1,8 @@
+version: v2
+plugins:
+  - local: tools/bin/protoc-gen-go
+    out: .
+    opt: module=github.com/abdurahmon27/bozor
+  - local: tools/bin/protoc-gen-go-grpc
+    out: .
+    opt: module=github.com/abdurahmon27/bozor

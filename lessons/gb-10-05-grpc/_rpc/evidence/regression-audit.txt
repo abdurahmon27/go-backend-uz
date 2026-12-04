@@ -1,0 +1,18 @@
+fixed regressions exit 0
+ok  	github.com/abdurahmon27/bozor/internal/stockrpc	0.027s
+
+mutant: fixture ignores cancellation exit 1
+--- FAIL: TestServerObservesCancellation (1.02s)
+    stock_test.go:237: server Reader ctx.Done signaliga javob berishi kerak
+FAIL
+FAIL	github.com/abdurahmon27/bozor/internal/stockrpc	1.026s
+FAIL
+
+mutant: old HTTP mappings removed exit 1
+--- FAIL: TestHTTPStatusPreserves (0.00s)
+    stock_test.go:176: mavjud xarita saqlansin: HTTP 200 kerak, hozir 500
+    stock_test.go:176: mavjud xarita saqlansin: HTTP 400 kerak, hozir 500
+    stock_test.go:176: mavjud xarita saqlansin: HTTP 404 kerak, hozir 500
+FAIL
+FAIL	github.com/abdurahmon27/bozor/internal/stockrpc	0.004s
+FAIL

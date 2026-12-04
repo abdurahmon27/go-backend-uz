@@ -1,0 +1,2 @@
+WIRE: OK
+proto/bozor/inventory/v1/stock.proto:11:9:Field "2" on message "GetStockResponse" changed name from "stock" to "available".

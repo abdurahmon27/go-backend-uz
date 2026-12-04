@@ -1,0 +1,2 @@
+gRPC: 167 allocs/op
+JSON HTTP: 88 allocs/op

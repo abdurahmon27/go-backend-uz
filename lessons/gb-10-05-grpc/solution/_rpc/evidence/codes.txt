@@ -1,0 +1,3 @@
+id=0 InvalidArgument
+id=999 NotFound
+offline Unavailable

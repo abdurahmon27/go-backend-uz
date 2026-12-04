@@ -1,0 +1,6 @@
+{
+  "go": "go version go1.27.4 linux/amd64",
+  "load_before": "1.82 2.72 4.65 2/1183 1018351",
+  "render_queue": "fonda ishlaydi",
+  "machine": "Linux nixos 6.18.56 #1-NixOS SMP PREEMPT_DYNAMIC Sun Oct 11 13:26:12 UTC 2026 x86_64 GNU/Linux"
+}

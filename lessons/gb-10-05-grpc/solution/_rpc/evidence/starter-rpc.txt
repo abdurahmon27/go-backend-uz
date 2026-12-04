@@ -1,0 +1,8 @@
+--- FAIL: TestHTTPTask (0.00s)
+    --- FAIL: TestHTTPTask/uzilish (0.00s)
+        stock_test.go:118: TASK.md: uzilish uchun HTTP 503 bo'lishi kerak, hozir 500
+    --- FAIL: TestHTTPTask/deadline (0.00s)
+        stock_test.go:118: TASK.md: deadline uchun HTTP 504 bo'lishi kerak, hozir 500
+FAIL
+FAIL	github.com/abdurahmon27/bozor/internal/stockrpc	0.351s
+FAIL

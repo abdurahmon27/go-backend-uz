@@ -1,0 +1,199 @@
+{"time":"2026-12-03T17:45:27.62589488+05:00","level":"INFO","msg":"katalog","trace_id":"aae68d289e5ee6c2b10771e7da0437fd","status":200,"dur_ms":2,"err":null}
+{"time":"2026-12-03T17:45:27.674038942+05:00","level":"INFO","msg":"katalog","trace_id":"2635f87eb1e3469cd321dec1efefbbf8","status":200,"dur_ms":0,"err":null}
+{"time":"2026-12-03T17:45:27.72405404+05:00","level":"INFO","msg":"katalog","trace_id":"a196c5bc97130ef029b6dd01d242a554","status":200,"dur_ms":0,"err":null}
+{"time":"2026-12-03T17:45:27.773948844+05:00","level":"INFO","msg":"katalog","trace_id":"dbc1e7366db2e7202ed4defdc6dd366d","status":200,"dur_ms":0,"err":null}
+{"time":"2026-12-03T17:45:27.823698661+05:00","level":"INFO","msg":"katalog","trace_id":"a92dd41a973df5982e718b3ec77531a0","status":200,"dur_ms":0,"err":null}
+{"time":"2026-12-03T17:45:27.874405288+05:00","level":"INFO","msg":"katalog","trace_id":"4b2791b613e5dc30510629828b245ba4","status":200,"dur_ms":0,"err":null}
+{"time":"2026-12-03T17:45:27.924225113+05:00","level":"INFO","msg":"katalog","trace_id":"8b3b0e368448610f6382d320ca5c24f5","status":200,"dur_ms":0,"err":null}
+{"time":"2026-12-03T17:45:27.974224345+05:00","level":"INFO","msg":"katalog","trace_id":"f2d310fae7b5a5e4f80c728d81f8f0f3","status":200,"dur_ms":0,"err":null}
+{"time":"2026-12-03T17:45:28.02407508+05:00","level":"INFO","msg":"katalog","trace_id":"1e57cf738d7e820f10300e6e37b9ef02","status":200,"dur_ms":0,"err":null}
+{"time":"2026-12-03T17:45:28.073978944+05:00","level":"INFO","msg":"katalog","trace_id":"d495ce8ca2020ba0e278416bcbfe50d6","status":200,"dur_ms":0,"err":null}
+{"time":"2026-12-03T17:45:28.123970285+05:00","level":"INFO","msg":"katalog","trace_id":"2fad0cd0fb2852ef8f066d25a877e4f9","status":200,"dur_ms":0,"err":null}
+{"time":"2026-12-03T17:45:28.173829798+05:00","level":"INFO","msg":"katalog","trace_id":"dec1adb2d7d6aefc9e531c80a51e8d70","status":200,"dur_ms":0,"err":null}
+{"time":"2026-12-03T17:45:28.223799646+05:00","level":"INFO","msg":"katalog","trace_id":"0f88bb7840e12c5200a44748a2155091","status":200,"dur_ms":0,"err":null}
+{"time":"2026-12-03T17:45:28.273754008+05:00","level":"INFO","msg":"katalog","trace_id":"a07886c21a0808ddc2df845a8c363c2c","status":200,"dur_ms":0,"err":null}
+{"time":"2026-12-03T17:45:28.323712342+05:00","level":"INFO","msg":"katalog","trace_id":"23c5b592d537c6b51869f2f5985edbb8","status":200,"dur_ms":0,"err":null}
+{"time":"2026-12-03T17:45:28.373619543+05:00","level":"INFO","msg":"katalog","trace_id":"5c05badd373d6e6e1c80b4e82e0c8953","status":200,"dur_ms":0,"err":null}
+{"time":"2026-12-03T17:45:28.423543992+05:00","level":"INFO","msg":"katalog","trace_id":"17dae4a811b9b1aace00e00a47f00bc4","status":200,"dur_ms":0,"err":null}
+{"time":"2026-12-03T17:45:28.474583073+05:00","level":"INFO","msg":"katalog","trace_id":"c4c19d610b3e8311e2327159b33ce2c8","status":200,"dur_ms":0,"err":null}
+{"time":"2026-12-03T17:45:28.524628979+05:00","level":"INFO","msg":"katalog","trace_id":"04277b8905ff037d6e508bf6ce6f4995","status":200,"dur_ms":0,"err":null}
+{"time":"2026-12-03T17:45:28.573613643+05:00","level":"INFO","msg":"katalog","trace_id":"a56305c7d3281c7663859cc418bb85a5","status":200,"dur_ms":0,"err":null}
+{"time":"2026-12-03T17:45:28.624751193+05:00","level":"INFO","msg":"katalog","trace_id":"007613f0034cf91604d86f2c2ceda376","status":200,"dur_ms":0,"err":null}
+{"time":"2026-12-03T17:45:28.673679294+05:00","level":"INFO","msg":"katalog","trace_id":"9987e8e26839b31d52d63ed7424e70a0","status":200,"dur_ms":0,"err":null}
+{"time":"2026-12-03T17:45:28.723745047+05:00","level":"INFO","msg":"katalog","trace_id":"982829cec4f0e9a6b2921cd983671ecb","status":200,"dur_ms":0,"err":null}
+{"time":"2026-12-03T17:45:28.773732602+05:00","level":"INFO","msg":"katalog","trace_id":"fbd30e2886f1484d7dc1ebea261bc6a3","status":200,"dur_ms":0,"err":null}
+{"time":"2026-12-03T17:45:28.823793647+05:00","level":"INFO","msg":"katalog","trace_id":"57a4df957552ca5a953bbe81c7705dcc","status":200,"dur_ms":0,"err":null}
+{"time":"2026-12-03T17:45:28.873739389+05:00","level":"INFO","msg":"katalog","trace_id":"401a0e9279de382eb488c5a78a66e7a6","status":200,"dur_ms":0,"err":null}
+{"time":"2026-12-03T17:45:28.923657572+05:00","level":"INFO","msg":"katalog","trace_id":"adadb9403c14da75ca4c16f3af518df9","status":200,"dur_ms":0,"err":null}
+{"time":"2026-12-03T17:45:28.973717782+05:00","level":"INFO","msg":"katalog","trace_id":"4a04ce97b130fd0ee21daad3b6be8e6d","status":200,"dur_ms":0,"err":null}
+{"time":"2026-12-03T17:45:29.023993579+05:00","level":"INFO","msg":"katalog","trace_id":"b5262bd914ae805accc878ff889cf60d","status":200,"dur_ms":0,"err":null}
+{"time":"2026-12-03T17:45:29.07417044+05:00","level":"INFO","msg":"katalog","trace_id":"d0c0594a7c29ef36a50b5f8d2e860339","status":200,"dur_ms":0,"err":null}
+{"time":"2026-12-03T17:45:29.1242131+05:00","level":"INFO","msg":"katalog","trace_id":"f164b33f5cc9fa25986b2db221f4080e","status":200,"dur_ms":0,"err":null}
+{"time":"2026-12-03T17:45:29.174173513+05:00","level":"INFO","msg":"katalog","trace_id":"37ade7f2ed291b851f31e0c6aa7bb4ec","status":200,"dur_ms":0,"err":null}
+{"time":"2026-12-03T17:45:29.223975615+05:00","level":"INFO","msg":"katalog","trace_id":"12ed62f35ffb9a9276d0029f65afba1d","status":200,"dur_ms":0,"err":null}
+{"time":"2026-12-03T17:45:29.273883789+05:00","level":"INFO","msg":"katalog","trace_id":"427db4de0dfdf1a7194ff27708331d13","status":200,"dur_ms":0,"err":null}
+{"time":"2026-12-03T17:45:29.324284361+05:00","level":"INFO","msg":"katalog","trace_id":"a08516c3acf1e4e038ac60bff5425618","status":200,"dur_ms":0,"err":null}
+{"time":"2026-12-03T17:45:29.3745156+05:00","level":"INFO","msg":"katalog","trace_id":"0432ace5a033ed7248690b6432fb0907","status":200,"dur_ms":0,"err":null}
+{"time":"2026-12-03T17:45:29.424660466+05:00","level":"INFO","msg":"katalog","trace_id":"098b3b06608d5444eefcfb7ed3e63d8b","status":200,"dur_ms":0,"err":null}
+{"time":"2026-12-03T17:45:29.47384402+05:00","level":"INFO","msg":"katalog","trace_id":"3ba297f4f68e63a354b36d397af482c2","status":200,"dur_ms":0,"err":null}
+{"time":"2026-12-03T17:45:29.523909585+05:00","level":"INFO","msg":"katalog","trace_id":"48e81666f125005201fe0c221718f3de","status":200,"dur_ms":0,"err":null}
+{"time":"2026-12-03T17:45:29.574200312+05:00","level":"INFO","msg":"katalog","trace_id":"cf7f5c0b96037f7d61cf94e3d0224493","status":200,"dur_ms":0,"err":null}
+{"time":"2026-12-03T17:45:29.779251196+05:00","level":"INFO","msg":"katalog","trace_id":"64a19b29f6370bda38d20ffa5445339d","status":200,"dur_ms":198,"err":null}
+{"time":"2026-12-03T17:45:29.843797773+05:00","level":"INFO","msg":"katalog","trace_id":"9b66e97dac03936fd187009008b81de6","status":504,"dur_ms":250,"err":"timeout: context deadline exceeded"}
+{"time":"2026-12-03T17:45:29.856171964+05:00","level":"INFO","msg":"katalog","trace_id":"f005eee5beb3b34927374e6120f43850","status":504,"dur_ms":250,"err":"timeout: context deadline exceeded"}
+{"time":"2026-12-03T17:45:29.868619557+05:00","level":"INFO","msg":"katalog","trace_id":"82a619960428942458d9bd9222f4a422","status":504,"dur_ms":250,"err":"timeout: context deadline exceeded"}
+{"time":"2026-12-03T17:45:29.882142579+05:00","level":"INFO","msg":"katalog","trace_id":"cfe8c9fbe7104f5f8882dc62a2efcc48","status":504,"dur_ms":250,"err":"timeout: context deadline exceeded"}
+{"time":"2026-12-03T17:45:29.894751891+05:00","level":"INFO","msg":"katalog","trace_id":"7d39dd7d6f437a6a7c55f7353157f6d2","status":504,"dur_ms":250,"err":"timeout: context deadline exceeded"}
+{"time":"2026-12-03T17:45:29.906156603+05:00","level":"INFO","msg":"katalog","trace_id":"91de2f09c2221ea9dca1a81ee991f747","status":504,"dur_ms":250,"err":"timeout: context deadline exceeded"}
+{"time":"2026-12-03T17:45:29.918509694+05:00","level":"INFO","msg":"katalog","trace_id":"e7edea9b286d589b56722f91caf8cb60","status":504,"dur_ms":250,"err":"timeout: context deadline exceeded"}
+{"time":"2026-12-03T17:45:29.991757906+05:00","level":"INFO","msg":"katalog","trace_id":"cc492574558d04371ec3d0b35e730078","status":200,"dur_ms":211,"err":null}
+{"time":"2026-12-03T17:45:30.106349643+05:00","level":"INFO","msg":"katalog","trace_id":"e96a7179fd39a1fa83ee692980c57de7","status":504,"dur_ms":250,"err":"timeout: context deadline exceeded"}
+{"time":"2026-12-03T17:45:30.118654951+05:00","level":"INFO","msg":"katalog","trace_id":"d235f4ac237c3ebae9aa75b140c3dc0b","status":504,"dur_ms":250,"err":"context deadline exceeded"}
+{"time":"2026-12-03T17:45:30.130943895+05:00","level":"INFO","msg":"katalog","trace_id":"8dbd08b92ff72f7870986e6b601493a5","status":504,"dur_ms":250,"err":"context deadline exceeded"}
+{"time":"2026-12-03T17:45:30.144539567+05:00","level":"INFO","msg":"katalog","trace_id":"3ab51be3f3ed2038310637fd5f961165","status":504,"dur_ms":250,"err":"context deadline exceeded"}
+{"time":"2026-12-03T17:45:30.157021229+05:00","level":"INFO","msg":"katalog","trace_id":"e9c366d6ab475b637a9a80d47d91d2b7","status":504,"dur_ms":250,"err":"context deadline exceeded"}
+{"time":"2026-12-03T17:45:30.168492066+05:00","level":"INFO","msg":"katalog","trace_id":"33d41709b0bcbbf1065ecc6d542bfb74","status":504,"dur_ms":250,"err":"context deadline exceeded"}
+{"time":"2026-12-03T17:45:30.176346769+05:00","level":"INFO","msg":"katalog","trace_id":"4e6149807b36631723a95b028a98bfa7","status":200,"dur_ms":183,"err":null}
+{"time":"2026-12-03T17:45:30.181657624+05:00","level":"INFO","msg":"katalog","trace_id":"d2beb453fe1809c6cc04c842ed2ba03d","status":504,"dur_ms":250,"err":"context deadline exceeded"}
+{"time":"2026-12-03T17:45:30.368893716+05:00","level":"INFO","msg":"katalog","trace_id":"4631d9f627d0e49d619837e8997cbab6","status":504,"dur_ms":250,"err":"context deadline exceeded"}
+{"time":"2026-12-03T17:45:30.381621421+05:00","level":"INFO","msg":"katalog","trace_id":"9a53661c1a9643b0460871a3d9899d83","status":504,"dur_ms":250,"err":"context deadline exceeded"}
+{"time":"2026-12-03T17:45:30.387499103+05:00","level":"INFO","msg":"katalog","trace_id":"0db9a4528e484083abfd0dc11fb4e796","status":200,"dur_ms":206,"err":null}
+{"time":"2026-12-03T17:45:30.393978001+05:00","level":"INFO","msg":"katalog","trace_id":"3a3dcb958cf7079377fbe9446f3e1921","status":504,"dur_ms":250,"err":"context deadline exceeded"}
+{"time":"2026-12-03T17:45:30.406476709+05:00","level":"INFO","msg":"katalog","trace_id":"d6848aa428a9fb342c127aea966a7a18","status":504,"dur_ms":250,"err":"context deadline exceeded"}
+{"time":"2026-12-03T17:45:30.418984759+05:00","level":"INFO","msg":"katalog","trace_id":"fded64e102d7b85aba5ca9dd97d4cc20","status":504,"dur_ms":250,"err":"context deadline exceeded"}
+{"time":"2026-12-03T17:45:30.444022382+05:00","level":"INFO","msg":"katalog","trace_id":"25a721730e7ca6ad6094a84f1ab9c85e","status":504,"dur_ms":250,"err":"context deadline exceeded"}
+{"time":"2026-12-03T17:45:30.456674423+05:00","level":"INFO","msg":"katalog","trace_id":"a56349116f5389fa9d4962015c10db64","status":504,"dur_ms":250,"err":"context deadline exceeded"}
+{"time":"2026-12-03T17:45:30.578708069+05:00","level":"INFO","msg":"katalog","trace_id":"c6aac63adc954d9586319ba2008a60cc","status":200,"dur_ms":185,"err":null}
+{"time":"2026-12-03T17:45:30.630604203+05:00","level":"INFO","msg":"katalog","trace_id":"5cdc827b0305a070796fcee68994f145","status":504,"dur_ms":250,"err":"context deadline exceeded"}
+{"time":"2026-12-03T17:45:30.655328954+05:00","level":"INFO","msg":"katalog","trace_id":"30460f678050ad4eb7c17e17024792dc","status":504,"dur_ms":250,"err":"context deadline exceeded"}
+{"time":"2026-12-03T17:45:30.668791903+05:00","level":"INFO","msg":"katalog","trace_id":"4554ceb13459f27fcad4dc26e205db91","status":504,"dur_ms":250,"err":"timeout: context deadline exceeded"}
+{"time":"2026-12-03T17:45:30.681196517+05:00","level":"INFO","msg":"katalog","trace_id":"964a266e0d3d3c708dbdba99696b56ad","status":504,"dur_ms":250,"err":"timeout: context deadline exceeded"}
+{"time":"2026-12-03T17:45:30.693986426+05:00","level":"INFO","msg":"katalog","trace_id":"5252fc653b54c1dc93ee50c2b13f0b11","status":504,"dur_ms":251,"err":"timeout: context deadline exceeded"}
+{"time":"2026-12-03T17:45:30.706509329+05:00","level":"INFO","msg":"katalog","trace_id":"982509da4402f278b046829bb387402e","status":504,"dur_ms":250,"err":"timeout: context deadline exceeded"}
+{"time":"2026-12-03T17:45:30.718241775+05:00","level":"INFO","msg":"katalog","trace_id":"c272aa496fde76007b7fe858f8869d47","status":504,"dur_ms":250,"err":"timeout: context deadline exceeded"}
+{"time":"2026-12-03T17:45:30.790370578+05:00","level":"INFO","msg":"katalog","trace_id":"c8bb2579b11c3873153f14521942a445","status":200,"dur_ms":209,"err":null}
+{"time":"2026-12-03T17:45:30.893520548+05:00","level":"INFO","msg":"katalog","trace_id":"7805f21c8cc682a1cbae77348b95218d","status":504,"dur_ms":250,"err":"timeout: context deadline exceeded"}
+{"time":"2026-12-03T17:45:30.91825889+05:00","level":"INFO","msg":"katalog","trace_id":"a182ef2c284ac4acc929555e883d91db","status":504,"dur_ms":250,"err":"context deadline exceeded"}
+{"time":"2026-12-03T17:45:30.93154673+05:00","level":"INFO","msg":"katalog","trace_id":"43f280b29ea5cb0614872ec599d75c00","status":504,"dur_ms":250,"err":"context deadline exceeded"}
+{"time":"2026-12-03T17:45:30.943852662+05:00","level":"INFO","msg":"katalog","trace_id":"8e7b59291a1163e665cde133c1f37c18","status":504,"dur_ms":250,"err":"context deadline exceeded"}
+{"time":"2026-12-03T17:45:30.955957127+05:00","level":"INFO","msg":"katalog","trace_id":"532d3f20c8a028125b6ca94975023186","status":504,"dur_ms":250,"err":"context deadline exceeded"}
+{"time":"2026-12-03T17:45:30.96842896+05:00","level":"INFO","msg":"katalog","trace_id":"3e7eedeff0e717ddc3ea9e81e4f05781","status":504,"dur_ms":250,"err":"timeout: context deadline exceeded"}
+{"time":"2026-12-03T17:45:30.980850829+05:00","level":"INFO","msg":"katalog","trace_id":"b87ac7905ef5826098e79d26b4069904","status":504,"dur_ms":250,"err":"timeout: context deadline exceeded"}
+{"time":"2026-12-03T17:45:30.981455436+05:00","level":"INFO","msg":"katalog","trace_id":"713cd9c360a3066c44d66a99d7315c26","status":200,"dur_ms":188,"err":null}
+{"time":"2026-12-03T17:45:31.144445801+05:00","level":"INFO","msg":"katalog","trace_id":"2dff850dfb9528eb99f6059b8e054c12","status":504,"dur_ms":250,"err":"timeout: context deadline exceeded"}
+{"time":"2026-12-03T17:45:31.181029032+05:00","level":"INFO","msg":"katalog","trace_id":"c45a9624295f6c4a9a5bb11e00482d8a","status":504,"dur_ms":250,"err":"timeout: context deadline exceeded"}
+{"time":"2026-12-03T17:45:31.193484169+05:00","level":"INFO","msg":"katalog","trace_id":"63482bc13b5196870867355f51abbeb8","status":504,"dur_ms":250,"err":"timeout: context deadline exceeded"}
+{"time":"2026-12-03T17:45:31.207041408+05:00","level":"INFO","msg":"katalog","trace_id":"860cef62f6914b2a771bca99e088f195","status":504,"dur_ms":250,"err":"timeout: context deadline exceeded"}
+{"time":"2026-12-03T17:45:31.207374559+05:00","level":"INFO","msg":"katalog","trace_id":"e421f5e97f371c455c28458cdc46631a","status":200,"dur_ms":214,"err":null}
+{"time":"2026-12-03T17:45:31.218475532+05:00","level":"INFO","msg":"katalog","trace_id":"dad8bef74bc93b1f27fe8fe93f56ede2","status":504,"dur_ms":250,"err":"timeout: context deadline exceeded"}
+{"time":"2026-12-03T17:45:31.230913177+05:00","level":"INFO","msg":"katalog","trace_id":"af9b73724f265c23aa052469c9b9efe2","status":504,"dur_ms":250,"err":"timeout: context deadline exceeded"}
+{"time":"2026-12-03T17:45:31.256606719+05:00","level":"INFO","msg":"katalog","trace_id":"07170421b5ef8dee1b70698039c7a36f","status":504,"dur_ms":250,"err":"timeout: context deadline exceeded"}
+{"time":"2026-12-03T17:45:31.405792262+05:00","level":"INFO","msg":"katalog","trace_id":"7e3084ee39b592345c8baa34840ffddc","status":504,"dur_ms":250,"err":"context deadline exceeded"}
+{"time":"2026-12-03T17:45:31.424660108+05:00","level":"INFO","msg":"katalog","trace_id":"8d2f2c0a85e1ea93cc08178c7baba3cd","status":200,"dur_ms":205,"err":null}
+{"time":"2026-12-03T17:45:31.432024185+05:00","level":"INFO","msg":"katalog","trace_id":"43f20860ee54557e4df0522b591db28d","status":504,"dur_ms":250,"err":"context deadline exceeded"}
+{"time":"2026-12-03T17:45:31.456481323+05:00","level":"INFO","msg":"katalog","trace_id":"5a8bbedd185fca6decf771ee121b9495","status":504,"dur_ms":250,"err":"context deadline exceeded"}
+{"time":"2026-12-03T17:45:31.480898784+05:00","level":"INFO","msg":"katalog","trace_id":"6642fd46480942788b41f771430f4d0b","status":504,"dur_ms":250,"err":"context deadline exceeded"}
+{"time":"2026-12-03T17:45:31.49344666+05:00","level":"INFO","msg":"katalog","trace_id":"8f73ec0288983d3e28eff0efed0e3df6","status":504,"dur_ms":250,"err":"timeout: context deadline exceeded"}
+{"time":"2026-12-03T17:45:31.505815016+05:00","level":"INFO","msg":"katalog","trace_id":"cfc7467fc9b2f1f8b183ad7edb82abaa","status":504,"dur_ms":250,"err":"context deadline exceeded"}
+{"time":"2026-12-03T17:45:31.518223853+05:00","level":"INFO","msg":"katalog","trace_id":"8f44c0f63ceade69ba42ce2514f63e47","status":504,"dur_ms":250,"err":"timeout: context deadline exceeded"}
+{"time":"2026-12-03T17:45:31.62056935+05:00","level":"INFO","msg":"katalog","trace_id":"ac52409757b48a833df5aa35e2bee650","status":200,"dur_ms":189,"err":null}
+{"time":"2026-12-03T17:45:31.656286313+05:00","level":"INFO","msg":"katalog","trace_id":"31d10eaadcf6680e15028a4362513680","status":504,"dur_ms":250,"err":"timeout: context deadline exceeded"}
+{"time":"2026-12-03T17:45:31.693706904+05:00","level":"INFO","msg":"katalog","trace_id":"cfe307cf20876700280feea4f3c65422","status":504,"dur_ms":250,"err":"timeout: context deadline exceeded"}
+{"time":"2026-12-03T17:45:31.71839212+05:00","level":"INFO","msg":"katalog","trace_id":"6796faa59715ac8dc5ba50806887ea7b","status":504,"dur_ms":250,"err":"context deadline exceeded"}
+{"time":"2026-12-03T17:45:31.743943159+05:00","level":"INFO","msg":"katalog","trace_id":"d83d967cecff724cc1d384e97b377863","status":504,"dur_ms":250,"err":"context deadline exceeded"}
+{"time":"2026-12-03T17:45:31.756390765+05:00","level":"INFO","msg":"katalog","trace_id":"82d0eb4af058aeb1757be6551b026f56","status":504,"dur_ms":250,"err":"context deadline exceeded"}
+{"time":"2026-12-03T17:45:31.768968176+05:00","level":"INFO","msg":"katalog","trace_id":"72542c444a7224fe65bc68d30346d9a3","status":504,"dur_ms":250,"err":"context deadline exceeded"}
+{"time":"2026-12-03T17:45:31.781533223+05:00","level":"INFO","msg":"katalog","trace_id":"40ca6657e69a40c8f5077ec10b9065c6","status":504,"dur_ms":250,"err":"context deadline exceeded"}
+{"time":"2026-12-03T17:45:31.831452709+05:00","level":"INFO","msg":"katalog","trace_id":"9fef97e0cf60c6720fba8aeb63ba629a","status":200,"dur_ms":200,"err":null}
+{"time":"2026-12-03T17:45:31.918716756+05:00","level":"INFO","msg":"katalog","trace_id":"b70bd685e4934862c95a752d23e1167b","status":504,"dur_ms":250,"err":"context deadline exceeded"}
+{"time":"2026-12-03T17:45:31.956805852+05:00","level":"INFO","msg":"katalog","trace_id":"34e5dcd2274e0d2b94b9a9a6fdd2479b","status":504,"dur_ms":250,"err":"context deadline exceeded"}
+{"time":"2026-12-03T17:45:31.981415292+05:00","level":"INFO","msg":"katalog","trace_id":"3aa7ce9411e3c9bcb42b136acd17c210","status":504,"dur_ms":250,"err":"context deadline exceeded"}
+{"time":"2026-12-03T17:45:32.005894321+05:00","level":"INFO","msg":"katalog","trace_id":"7c6e5241e3d072471fc78cd1e58980e2","status":504,"dur_ms":250,"err":"timeout: context deadline exceeded"}
+{"time":"2026-12-03T17:45:32.018192634+05:00","level":"INFO","msg":"katalog","trace_id":"52bce17bb13053062c71c9f4ed20e7e1","status":504,"dur_ms":250,"err":"timeout: context deadline exceeded"}
+{"time":"2026-12-03T17:45:32.030551594+05:00","level":"INFO","msg":"katalog","trace_id":"e9b066503f847851af537d6f8120dfea","status":504,"dur_ms":250,"err":"timeout: context deadline exceeded"}
+{"time":"2026-12-03T17:45:32.043998841+05:00","level":"INFO","msg":"katalog","trace_id":"54db1b9c1d1aabeda59ff63baa6b8cd4","status":504,"dur_ms":250,"err":"context deadline exceeded"}
+{"time":"2026-12-03T17:45:32.060229974+05:00","level":"INFO","msg":"katalog","trace_id":"957ce5f71e9274fa442dc2b665321674","status":200,"dur_ms":217,"err":null}
+{"time":"2026-12-03T17:45:32.182096089+05:00","level":"INFO","msg":"katalog","trace_id":"3259dec69bc53ad1b4e2dfd8b3bbaada","status":504,"dur_ms":250,"err":"timeout: context deadline exceeded"}
+{"time":"2026-12-03T17:45:32.219027756+05:00","level":"INFO","msg":"katalog","trace_id":"f3fc7db8e642e716b347918a5b8a68f9","status":504,"dur_ms":250,"err":"timeout: context deadline exceeded"}
+{"time":"2026-12-03T17:45:32.243639263+05:00","level":"INFO","msg":"katalog","trace_id":"1fb0d529255a0ff69514317ec0e0240e","status":504,"dur_ms":250,"err":"context deadline exceeded"}
+{"time":"2026-12-03T17:45:32.254825328+05:00","level":"INFO","msg":"katalog","trace_id":"53c529efcb255af4694487dfc5c28dc0","status":200,"dur_ms":224,"err":null}
+{"time":"2026-12-03T17:45:32.268292102+05:00","level":"INFO","msg":"katalog","trace_id":"912f256b07ffb2063d9e3358d2199d65","status":504,"dur_ms":250,"err":"timeout: context deadline exceeded"}
+{"time":"2026-12-03T17:45:32.293639892+05:00","level":"INFO","msg":"katalog","trace_id":"5293bfbb3d1cf96299bde712b6ae439b","status":504,"dur_ms":250,"err":"timeout: context deadline exceeded"}
+{"time":"2026-12-03T17:45:32.305571178+05:00","level":"INFO","msg":"katalog","trace_id":"418bc758bba2686ed9a6992846645e7d","status":504,"dur_ms":250,"err":"timeout: context deadline exceeded"}
+{"time":"2026-12-03T17:45:32.31896061+05:00","level":"INFO","msg":"katalog","trace_id":"1342fa7017efe86f319914ef5848f128","status":504,"dur_ms":250,"err":"timeout: context deadline exceeded"}
+{"time":"2026-12-03T17:45:32.439522391+05:00","level":"INFO","msg":"katalog","trace_id":"4ac7256ec37c09ca42eeea650aecb1e5","status":200,"dur_ms":183,"err":null}
+{"time":"2026-12-03T17:45:32.444001587+05:00","level":"INFO","msg":"katalog","trace_id":"1bbc9f96616cf7308d06fc2d747db7e8","status":504,"dur_ms":250,"err":"timeout: context deadline exceeded"}
+{"time":"2026-12-03T17:45:32.481038919+05:00","level":"INFO","msg":"katalog","trace_id":"262c6eee5a6f72e77ec10830df9b226b","status":504,"dur_ms":250,"err":"context deadline exceeded"}
+{"time":"2026-12-03T17:45:32.51822167+05:00","level":"INFO","msg":"katalog","trace_id":"4eeb8b68cd71afa577be349c8e1f621c","status":504,"dur_ms":250,"err":"context deadline exceeded"}
+{"time":"2026-12-03T17:45:32.530657232+05:00","level":"INFO","msg":"katalog","trace_id":"91443638a6b2fba258feadc731faf22f","status":504,"dur_ms":250,"err":"context deadline exceeded"}
+{"time":"2026-12-03T17:45:32.556180111+05:00","level":"INFO","msg":"katalog","trace_id":"5f77401f94b4c22488e3bf453fd187a2","status":504,"dur_ms":250,"err":"timeout: context deadline exceeded"}
+{"time":"2026-12-03T17:45:32.568666995+05:00","level":"INFO","msg":"katalog","trace_id":"a17a6b131c5f825d51fd6ad6d29c4f77","status":504,"dur_ms":250,"err":"timeout: context deadline exceeded"}
+{"time":"2026-12-03T17:45:32.580824527+05:00","level":"INFO","msg":"katalog","trace_id":"5912f5725f339f2bd7889698403f5899","status":504,"dur_ms":250,"err":"context deadline exceeded"}
+{"time":"2026-12-03T17:45:32.644450012+05:00","level":"INFO","msg":"katalog","trace_id":"cbce81370747777b09e5c1bc28af9c80","status":200,"dur_ms":201,"err":null}
+{"time":"2026-12-03T17:45:32.705422591+05:00","level":"INFO","msg":"katalog","trace_id":"8062c5a8bcf773c3dffdeb9184d8eba5","status":504,"dur_ms":250,"err":"timeout: context deadline exceeded"}
+{"time":"2026-12-03T17:45:32.744138284+05:00","level":"INFO","msg":"katalog","trace_id":"47aa5044bdd2d5d9cf1afb0801bbf1af","status":504,"dur_ms":250,"err":"timeout: context deadline exceeded"}
+{"time":"2026-12-03T17:45:32.78072392+05:00","level":"INFO","msg":"katalog","trace_id":"788c906645aacc1b652b9b9ed7b158ed","status":504,"dur_ms":250,"err":"context deadline exceeded"}
+{"time":"2026-12-03T17:45:32.79312607+05:00","level":"INFO","msg":"katalog","trace_id":"8ad2b87942696ffc1c8d8aad118b048d","status":504,"dur_ms":250,"err":"context deadline exceeded"}
+{"time":"2026-12-03T17:45:32.818762263+05:00","level":"INFO","msg":"katalog","trace_id":"99f6191f0e79ba1e9156380ed2557415","status":504,"dur_ms":250,"err":"context deadline exceeded"}
+{"time":"2026-12-03T17:45:32.831107081+05:00","level":"INFO","msg":"katalog","trace_id":"81f8c45a5a9ba3f09dee05cce9a8a3d9","status":504,"dur_ms":250,"err":"context deadline exceeded"}
+{"time":"2026-12-03T17:45:32.843493215+05:00","level":"INFO","msg":"katalog","trace_id":"bb434187cd2ac28b67045667214c6c21","status":504,"dur_ms":250,"err":"context deadline exceeded"}
+{"time":"2026-12-03T17:45:32.858096811+05:00","level":"INFO","msg":"katalog","trace_id":"ebd8fccf02601bce8511110d5dc8fc7c","status":200,"dur_ms":202,"err":null}
+{"time":"2026-12-03T17:45:32.967868249+05:00","level":"INFO","msg":"katalog","trace_id":"f82c243899ae2a990f67e27977edb0b2","status":504,"dur_ms":250,"err":"timeout: context deadline exceeded"}
+{"time":"2026-12-03T17:45:33.005809711+05:00","level":"INFO","msg":"katalog","trace_id":"e8706d4f47539e19542c8434221af8b1","status":504,"dur_ms":250,"err":"context deadline exceeded"}
+{"time":"2026-12-03T17:45:33.031565944+05:00","level":"INFO","msg":"katalog","trace_id":"fa93fcf3c1e960abc8afb81cfc24bd5f","status":504,"dur_ms":250,"err":"context deadline exceeded"}
+{"time":"2026-12-03T17:45:33.051728105+05:00","level":"INFO","msg":"katalog","trace_id":"201eadb04e0cd487fa3f73fa2a79d679","status":200,"dur_ms":208,"err":null}
+{"time":"2026-12-03T17:45:33.055822885+05:00","level":"INFO","msg":"katalog","trace_id":"18938f960be16d198c59002d5a355514","status":504,"dur_ms":250,"err":"context deadline exceeded"}
+{"time":"2026-12-03T17:45:33.081396143+05:00","level":"INFO","msg":"katalog","trace_id":"2dee2cbf103ea39e55d0ae72d70975f1","status":504,"dur_ms":250,"err":"timeout: context deadline exceeded"}
+{"time":"2026-12-03T17:45:33.106810706+05:00","level":"INFO","msg":"katalog","trace_id":"edda52029c2f66bc37dcc32beaf2c6fc","status":504,"dur_ms":250,"err":"context deadline exceeded"}
+{"time":"2026-12-03T17:45:33.119261076+05:00","level":"INFO","msg":"katalog","trace_id":"ae4fd65fbd4edff391ce3f13b2eea218","status":504,"dur_ms":250,"err":"context deadline exceeded"}
+{"time":"2026-12-03T17:45:33.219454464+05:00","level":"INFO","msg":"katalog","trace_id":"0d884eb3df4b508217ee948834ca05e9","status":504,"dur_ms":250,"err":"timeout: context deadline exceeded"}
+{"time":"2026-12-03T17:45:33.256994817+05:00","level":"INFO","msg":"katalog","trace_id":"eab0dac84d35b33f346bdd00246df718","status":504,"dur_ms":250,"err":"timeout: context deadline exceeded"}
+{"time":"2026-12-03T17:45:33.258667032+05:00","level":"INFO","msg":"katalog","trace_id":"64feb6bf63a39060b54dd367869088c8","status":200,"dur_ms":202,"err":null}
+{"time":"2026-12-03T17:45:33.293192727+05:00","level":"INFO","msg":"katalog","trace_id":"82ea049fc5a615428bdc98cfc99bf5d9","status":504,"dur_ms":250,"err":"timeout: context deadline exceeded"}
+{"time":"2026-12-03T17:45:33.318813624+05:00","level":"INFO","msg":"katalog","trace_id":"34b8c061f07b9c34ca058ce81f45da8f","status":504,"dur_ms":250,"err":"timeout: context deadline exceeded"}
+{"time":"2026-12-03T17:45:33.344569537+05:00","level":"INFO","msg":"katalog","trace_id":"07f4d7e45cb9fc105fcf2f7470d9abda","status":504,"dur_ms":250,"err":"timeout: context deadline exceeded"}
+{"time":"2026-12-03T17:45:33.369057422+05:00","level":"INFO","msg":"katalog","trace_id":"84c40e0cb60f8f19895a01ee07976cfe","status":504,"dur_ms":250,"err":"context deadline exceeded"}
+{"time":"2026-12-03T17:45:33.381559209+05:00","level":"INFO","msg":"katalog","trace_id":"b54932798e6809988a17641a51613bfb","status":504,"dur_ms":250,"err":"timeout: context deadline exceeded"}
+{"time":"2026-12-03T17:45:33.456590854+05:00","level":"INFO","msg":"katalog","trace_id":"7a29246c1f030b544bf2a3cb9588a15a","status":200,"dur_ms":188,"err":null}
+{"time":"2026-12-03T17:45:33.481047741+05:00","level":"INFO","msg":"katalog","trace_id":"5cd2ece020b3b482888f9cd7bb1d9b61","status":504,"dur_ms":250,"err":"timeout: context deadline exceeded"}
+{"time":"2026-12-03T17:45:33.531349296+05:00","level":"INFO","msg":"katalog","trace_id":"04c551f1d73a52d9936ccc5dbefc8803","status":504,"dur_ms":250,"err":"timeout: context deadline exceeded"}
+{"time":"2026-12-03T17:45:33.555650256+05:00","level":"INFO","msg":"katalog","trace_id":"089b7b9b1db7fd1488a850d10a7dc8d2","status":504,"dur_ms":250,"err":"context deadline exceeded"}
+{"time":"2026-12-03T17:45:33.582215468+05:00","level":"INFO","msg":"katalog","trace_id":"3be1a92ac964dd2ebc01af6bdd27eac1","status":504,"dur_ms":251,"err":"timeout: context deadline exceeded"}
+{"time":"2026-12-03T17:45:33.606773692+05:00","level":"INFO","msg":"katalog","trace_id":"dd34b8a0be6cb6e911a05eaf75cec24f","status":504,"dur_ms":250,"err":"context deadline exceeded"}
+{"time":"2026-12-03T17:45:33.630414406+05:00","level":"INFO","msg":"katalog","trace_id":"39b7237604000ec0f5ec41324da7452d","status":504,"dur_ms":250,"err":"context deadline exceeded"}
+{"time":"2026-12-03T17:45:33.643872927+05:00","level":"INFO","msg":"katalog","trace_id":"912079153ed4ae5a5f3328b463ddb3c4","status":504,"dur_ms":250,"err":"timeout: context deadline exceeded"}
+{"time":"2026-12-03T17:45:33.675395777+05:00","level":"INFO","msg":"katalog","trace_id":"5f7fab711234fbd08db29611aa3a3881","status":200,"dur_ms":207,"err":null}
+{"time":"2026-12-03T17:45:33.743649602+05:00","level":"INFO","msg":"katalog","trace_id":"a599954ba78e94fe80f7c8eeb9504687","status":504,"dur_ms":250,"err":"timeout: context deadline exceeded"}
+{"time":"2026-12-03T17:45:33.793703193+05:00","level":"INFO","msg":"katalog","trace_id":"e020d1f4684785fa25e96b5bdbec4fb6","status":504,"dur_ms":250,"err":"timeout: context deadline exceeded"}
+{"time":"2026-12-03T17:45:33.81813675+05:00","level":"INFO","msg":"katalog","trace_id":"91fafce68bc2c68149e7eb73d2ba9ed1","status":504,"dur_ms":250,"err":"timeout: context deadline exceeded"}
+{"time":"2026-12-03T17:45:33.844579108+05:00","level":"INFO","msg":"katalog","trace_id":"d4d948ec7df89e00756f4ee0a7ed5a25","status":504,"dur_ms":251,"err":"context deadline exceeded"}
+{"time":"2026-12-03T17:45:33.869081054+05:00","level":"INFO","msg":"katalog","trace_id":"b2f19fcabc4f663d0102062489907732","status":504,"dur_ms":250,"err":"context deadline exceeded"}
+{"time":"2026-12-03T17:45:33.870393819+05:00","level":"INFO","msg":"katalog","trace_id":"5659d40cdbc05c8c54c76cc092cd8230","status":200,"dur_ms":189,"err":null}
+{"time":"2026-12-03T17:45:33.892806874+05:00","level":"INFO","msg":"katalog","trace_id":"c60ee1ec37987137b2942e83d56cda43","status":504,"dur_ms":250,"err":"context deadline exceeded"}
+{"time":"2026-12-03T17:45:33.906006739+05:00","level":"INFO","msg":"katalog","trace_id":"0e358f8fc5424e026ec8cbe2f95ca9ac","status":504,"dur_ms":250,"err":"context deadline exceeded"}
+{"time":"2026-12-03T17:45:34.006234141+05:00","level":"INFO","msg":"katalog","trace_id":"6cb86f864e00dc7655411029322b51d8","status":504,"dur_ms":250,"err":"context deadline exceeded"}
+{"time":"2026-12-03T17:45:34.056575652+05:00","level":"INFO","msg":"katalog","trace_id":"505be9e8b0c20fa9639519299435b5c6","status":504,"dur_ms":250,"err":"timeout: context deadline exceeded"}
+{"time":"2026-12-03T17:45:34.063437504+05:00","level":"INFO","msg":"katalog","trace_id":"3b64d11143d002c2f444b035c5f83466","status":200,"dur_ms":182,"err":null}
+{"time":"2026-12-03T17:45:34.080822478+05:00","level":"INFO","msg":"katalog","trace_id":"bb8665820723901b76a0c220468fc762","status":504,"dur_ms":250,"err":"context deadline exceeded"}
+{"time":"2026-12-03T17:45:34.106580297+05:00","level":"INFO","msg":"katalog","trace_id":"ba4319c95c8ec13eee6d1b68af851fa1","status":504,"dur_ms":250,"err":"context deadline exceeded"}
+{"time":"2026-12-03T17:45:34.143320695+05:00","level":"INFO","msg":"katalog","trace_id":"44e8ce8f5b61222567b5ad7104b8d921","status":504,"dur_ms":250,"err":"context deadline exceeded"}
+{"time":"2026-12-03T17:45:34.156846124+05:00","level":"INFO","msg":"katalog","trace_id":"7122b74d16341b2e50ebd36cedfa4272","status":504,"dur_ms":250,"err":"timeout: context deadline exceeded"}
+{"time":"2026-12-03T17:45:34.168429897+05:00","level":"INFO","msg":"katalog","trace_id":"d26efc873ba2bbf8eb0d3d697bf1daf4","status":504,"dur_ms":250,"err":"context deadline exceeded"}
+{"time":"2026-12-03T17:45:34.251541883+05:00","level":"INFO","msg":"katalog","trace_id":"98af4e5b0d17dabb6d6e63eaa40546a7","status":200,"dur_ms":183,"err":null}
+{"time":"2026-12-03T17:45:34.269333991+05:00","level":"INFO","msg":"katalog","trace_id":"667012c436bac5cfe8b07577d889d06a","status":504,"dur_ms":250,"err":"timeout: context deadline exceeded"}
+{"time":"2026-12-03T17:45:34.331490444+05:00","level":"INFO","msg":"katalog","trace_id":"8451ddb18962989369cdff2c599a6850","status":504,"dur_ms":250,"err":"timeout: context deadline exceeded"}
+{"time":"2026-12-03T17:45:34.343837193+05:00","level":"INFO","msg":"katalog","trace_id":"1d28ab0a839519ffeae791110233f4b2","status":504,"dur_ms":250,"err":"context deadline exceeded"}
+{"time":"2026-12-03T17:45:34.368305444+05:00","level":"INFO","msg":"katalog","trace_id":"cdea9a0434eba8996c5db9086fc2be31","status":504,"dur_ms":250,"err":"context deadline exceeded"}
+{"time":"2026-12-03T17:45:34.406008529+05:00","level":"INFO","msg":"katalog","trace_id":"6fd96ca54944a07306a826e56a1385a9","status":504,"dur_ms":250,"err":"context deadline exceeded"}
+{"time":"2026-12-03T17:45:34.418498816+05:00","level":"INFO","msg":"katalog","trace_id":"9ad00eb99e0a03569a781ac6f59c921f","status":504,"dur_ms":250,"err":"timeout: context deadline exceeded"}
+{"time":"2026-12-03T17:45:34.431053593+05:00","level":"INFO","msg":"katalog","trace_id":"8d758bd94808d8e777356a85bce40d9a","status":504,"dur_ms":250,"err":"timeout: context deadline exceeded"}
+{"time":"2026-12-03T17:45:34.440785853+05:00","level":"INFO","msg":"katalog","trace_id":"9e3f5044617bff7da6ee335ce0aa3f48","status":200,"dur_ms":184,"err":null}
+{"time":"2026-12-03T17:45:34.530727607+05:00","level":"INFO","msg":"katalog","trace_id":"94aca5bc98f4b09132ca35a8cbb2bce2","status":504,"dur_ms":250,"err":"timeout: context deadline exceeded"}
+{"time":"2026-12-03T17:45:34.592967197+05:00","level":"INFO","msg":"katalog","trace_id":"d8d60f919be37e008c67004f465f6729","status":504,"dur_ms":250,"err":"timeout: context deadline exceeded"}
+{"time":"2026-12-03T17:45:34.606467956+05:00","level":"INFO","msg":"katalog","trace_id":"dff289df86a9e60062b45e16e177dbaa","status":504,"dur_ms":250,"err":"context deadline exceeded"}
+{"time":"2026-12-03T17:45:34.631240005+05:00","level":"INFO","msg":"katalog","trace_id":"f040e711903d7bf3327f58fd09de5832","status":504,"dur_ms":250,"err":"timeout: context deadline exceeded"}
+{"time":"2026-12-03T17:45:34.6465668+05:00","level":"INFO","msg":"katalog","trace_id":"e31f9b1f24bb7d1222150d9b6f6cc967","status":200,"dur_ms":215,"err":null}
+{"time":"2026-12-03T17:45:34.656684789+05:00","level":"INFO","msg":"katalog","trace_id":"d40f82373b1f6a140db548bc57d1a40e","status":504,"dur_ms":250,"err":"context deadline exceeded"}
+{"time":"2026-12-03T17:45:34.693356744+05:00","level":"INFO","msg":"katalog","trace_id":"0b5a796e5934b6bb7ccf060956c93f5b","status":504,"dur_ms":250,"err":"context deadline exceeded"}
+{"time":"2026-12-03T17:45:34.705387432+05:00","level":"INFO","msg":"katalog","trace_id":"c570310a9f390fba7d0a6aec2f2a0d26","status":504,"dur_ms":250,"err":"timeout: context deadline exceeded"}
+{"time":"2026-12-03T17:45:34.781371313+05:00","level":"INFO","msg":"katalog","trace_id":"50f57686840e350578f433262d8fc945","status":504,"dur_ms":250,"err":"timeout: context deadline exceeded"}

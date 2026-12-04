@@ -1,0 +1,42 @@
+?   	github.com/abdurahmon27/bozor	[no test files]
+ok  	github.com/abdurahmon27/bozor/cmd/api	5.927s
+?   	github.com/abdurahmon27/bozor/cmd/bosim	[no test files]
+?   	github.com/abdurahmon27/bozor/cmd/bosimlab	[no test files]
+?   	github.com/abdurahmon27/bozor/cmd/dualwrite	[no test files]
+?   	github.com/abdurahmon27/bozor/cmd/gameday	[no test files]
+?   	github.com/abdurahmon27/bozor/cmd/metrikalab	[no test files]
+?   	github.com/abdurahmon27/bozor/cmd/olchov	[no test files]
+?   	github.com/abdurahmon27/bozor/cmd/qaytakod	[no test files]
+?   	github.com/abdurahmon27/bozor/cmd/relay	[no test files]
+?   	github.com/abdurahmon27/bozor/cmd/rpclab	[no test files]
+?   	github.com/abdurahmon27/bozor/cmd/sms	[no test files]
+ok  	github.com/abdurahmon27/bozor/cmd/stock	0.004s
+?   	github.com/abdurahmon27/bozor/cmd/stocksorov	[no test files]
+ok  	github.com/abdurahmon27/bozor/cmd/tekshir	0.476s
+?   	github.com/abdurahmon27/bozor/cmd/tolov	[no test files]
+ok  	github.com/abdurahmon27/bozor/cmd/worker	0.196s
+?   	github.com/abdurahmon27/bozor/cmd/xatolar	[no test files]
+ok  	github.com/abdurahmon27/bozor/cmd/yetkazish	0.498s
+?   	github.com/abdurahmon27/bozor/cmd/yuk	[no test files]
+?   	github.com/abdurahmon27/bozor/cmd/yuklab	[no test files]
+?   	github.com/abdurahmon27/bozor/cmd/yuktest	[no test files]
+ok  	github.com/abdurahmon27/bozor/internal/admission	0.009s
+ok  	github.com/abdurahmon27/bozor/internal/cursor	0.004s
+ok  	github.com/abdurahmon27/bozor/internal/events	0.007s
+ok  	github.com/abdurahmon27/bozor/internal/gameday	0.008s
+ok  	github.com/abdurahmon27/bozor/internal/idem	0.779s
+ok  	github.com/abdurahmon27/bozor/internal/jobs	2.607s
+ok  	github.com/abdurahmon27/bozor/internal/loadtest	0.295s
+ok  	github.com/abdurahmon27/bozor/internal/metrics	0.010s
+ok  	github.com/abdurahmon27/bozor/internal/notice	0.023s
+ok  	github.com/abdurahmon27/bozor/internal/outbox	1.884s
+ok  	github.com/abdurahmon27/bozor/internal/password	0.317s
+?   	github.com/abdurahmon27/bozor/internal/pgtest	[no test files]
+ok  	github.com/abdurahmon27/bozor/internal/retry	0.396s
+?   	github.com/abdurahmon27/bozor/internal/sms	[no test files]
+?   	github.com/abdurahmon27/bozor/internal/smsfake	[no test files]
+?   	github.com/abdurahmon27/bozor/internal/stockpb	[no test files]
+ok  	github.com/abdurahmon27/bozor/internal/stockrpc	0.720s
+ok  	github.com/abdurahmon27/bozor/internal/store	2.398s
+ok  	github.com/abdurahmon27/bozor/internal/tracing	0.005s
+ok  	github.com/abdurahmon27/bozor/internal/webhook	0.005s

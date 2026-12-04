@@ -1,0 +1,1 @@
+Retry runida generator lag max >100 ms: oldindan belgilangan abort. Barcha fazalar saqlandi, toxic finally bilan olib tashlandi. Yangi toʻliq run CPU affinity bilan qayta bajarildi. Har tayyor connectionda katalog SELECTi qizdirildi: prepared statement birinchi foydalanish narxi latency natijasiga aralashmaydi.

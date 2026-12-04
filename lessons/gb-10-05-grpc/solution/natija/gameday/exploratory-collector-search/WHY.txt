@@ -1,0 +1,1 @@
+Dastlabki normal oʻlchov saqlandi. Jaeger eski /api/traces?service qidiruviga 404 berdi; trace ID endpoint ishlaydi. Yakuniy toʻliq toʻplam yangi stackda qayta bajariladi.

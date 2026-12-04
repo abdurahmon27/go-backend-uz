@@ -1,0 +1,1 @@
+ok  	github.com/abdurahmon27/bozor/internal/stockrpc	0.374s

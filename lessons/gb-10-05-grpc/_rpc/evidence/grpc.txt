@@ -1,0 +1,60 @@
+goos: linux
+goarch: amd64
+pkg: github.com/abdurahmon27/bozor/internal/stockrpc
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkUnary 	   10000	     33181 ns/op	   11059 B/op	     167 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: github.com/abdurahmon27/bozor/internal/stockrpc
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkUnary 	   10000	     50528 ns/op	   11059 B/op	     167 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: github.com/abdurahmon27/bozor/internal/stockrpc
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkUnary 	    9403	     38964 ns/op	   11059 B/op	     167 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: github.com/abdurahmon27/bozor/internal/stockrpc
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkUnary 	   10000	     74033 ns/op	   11059 B/op	     167 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: github.com/abdurahmon27/bozor/internal/stockrpc
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkUnary 	    5498	     83808 ns/op	   11059 B/op	     167 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: github.com/abdurahmon27/bozor/internal/stockrpc
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkUnary 	    7134	     44505 ns/op	   11059 B/op	     167 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: github.com/abdurahmon27/bozor/internal/stockrpc
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkUnary 	    9114	     41575 ns/op	   11059 B/op	     167 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: github.com/abdurahmon27/bozor/internal/stockrpc
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkUnary 	   10000	     36028 ns/op	   11058 B/op	     167 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: github.com/abdurahmon27/bozor/internal/stockrpc
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkUnary 	   10000	     35328 ns/op	   11059 B/op	     167 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: github.com/abdurahmon27/bozor/internal/stockrpc
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkUnary 	   12532	     28945 ns/op	   11058 B/op	     167 allocs/op
+PASS

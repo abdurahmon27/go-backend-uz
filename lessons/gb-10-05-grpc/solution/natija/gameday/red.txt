@@ -1,0 +1,3 @@
+normal 200 le=0.025s: 400/400
+latency 200 le=0.1s: 0/25
+latency 200 le=0.25s: 25/25

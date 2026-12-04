@@ -1,0 +1,319 @@
+{
+  "mode": "open",
+  "scheduled": 40,
+  "completed": 40,
+  "success": 40,
+  "rejected_503": 0,
+  "errors": 0,
+  "other_status": 0,
+  "all": {
+    "n": 40,
+    "p50_ms": 1.416322,
+    "p99_ms": 1.915878,
+    "p999_ms": 1.915878,
+    "max_ms": 1.915878
+  },
+  "ok": {
+    "n": 40,
+    "p50_ms": 1.416322,
+    "p99_ms": 1.915878,
+    "p999_ms": 1.915878,
+    "max_ms": 1.915878
+  },
+  "wire": {
+    "n": 40,
+    "p50_ms": 0.877867,
+    "p99_ms": 1.309475,
+    "p999_ms": 1.309475,
+    "max_ms": 1.309475
+  },
+  "lag": {
+    "n": 40,
+    "p50_ms": 0.527261,
+    "p99_ms": 1.021879,
+    "p999_ms": 1.021879,
+    "max_ms": 1.021879
+  },
+  "samples": [
+    {
+      "planned_ns": 0,
+      "lag_ns": 23006,
+      "latency_ns": 1111101,
+      "wire_ns": 1088095,
+      "status": 200
+    },
+    {
+      "planned_ns": 50000000,
+      "lag_ns": 209240,
+      "latency_ns": 950848,
+      "wire_ns": 741608,
+      "status": 200
+    },
+    {
+      "planned_ns": 100000000,
+      "lag_ns": 110938,
+      "latency_ns": 1163177,
+      "wire_ns": 1052239,
+      "status": 200
+    },
+    {
+      "planned_ns": 150000000,
+      "lag_ns": 334323,
+      "latency_ns": 1263675,
+      "wire_ns": 929352,
+      "status": 200
+    },
+    {
+      "planned_ns": 200000000,
+      "lag_ns": 331128,
+      "latency_ns": 1196458,
+      "wire_ns": 865330,
+      "status": 200
+    },
+    {
+      "planned_ns": 250000000,
+      "lag_ns": 316886,
+      "latency_ns": 1187713,
+      "wire_ns": 870827,
+      "status": 200
+    },
+    {
+      "planned_ns": 300000000,
+      "lag_ns": 233848,
+      "latency_ns": 1312421,
+      "wire_ns": 1078573,
+      "status": 200
+    },
+    {
+      "planned_ns": 350000000,
+      "lag_ns": 442460,
+      "latency_ns": 1270105,
+      "wire_ns": 827645,
+      "status": 200
+    },
+    {
+      "planned_ns": 400000000,
+      "lag_ns": 306352,
+      "latency_ns": 1185131,
+      "wire_ns": 878779,
+      "status": 200
+    },
+    {
+      "planned_ns": 450000000,
+      "lag_ns": 342787,
+      "latency_ns": 1089517,
+      "wire_ns": 746730,
+      "status": 200
+    },
+    {
+      "planned_ns": 500000000,
+      "lag_ns": 127591,
+      "latency_ns": 1066380,
+      "wire_ns": 938789,
+      "status": 200
+    },
+    {
+      "planned_ns": 550000000,
+      "lag_ns": 100982,
+      "latency_ns": 1077356,
+      "wire_ns": 976374,
+      "status": 200
+    },
+    {
+      "planned_ns": 600000000,
+      "lag_ns": 242112,
+      "latency_ns": 1260290,
+      "wire_ns": 1018178,
+      "status": 200
+    },
+    {
+      "planned_ns": 650000000,
+      "lag_ns": 423215,
+      "latency_ns": 1732690,
+      "wire_ns": 1309475,
+      "status": 200
+    },
+    {
+      "planned_ns": 700000000,
+      "lag_ns": 785066,
+      "latency_ns": 1813571,
+      "wire_ns": 1028505,
+      "status": 200
+    },
+    {
+      "planned_ns": 750000000,
+      "lag_ns": 972005,
+      "latency_ns": 1915878,
+      "wire_ns": 943873,
+      "status": 200
+    },
+    {
+      "planned_ns": 800000000,
+      "lag_ns": 983346,
+      "latency_ns": 1761872,
+      "wire_ns": 778526,
+      "status": 200
+    },
+    {
+      "planned_ns": 850000000,
+      "lag_ns": 930119,
+      "latency_ns": 1708663,
+      "wire_ns": 778544,
+      "status": 200
+    },
+    {
+      "planned_ns": 900000000,
+      "lag_ns": 904237,
+      "latency_ns": 1702244,
+      "wire_ns": 798007,
+      "status": 200
+    },
+    {
+      "planned_ns": 950000000,
+      "lag_ns": 794489,
+      "latency_ns": 1802473,
+      "wire_ns": 1007984,
+      "status": 200
+    },
+    {
+      "planned_ns": 1000000000,
+      "lag_ns": 956851,
+      "latency_ns": 1834718,
+      "wire_ns": 877867,
+      "status": 200
+    },
+    {
+      "planned_ns": 1050000000,
+      "lag_ns": 935175,
+      "latency_ns": 1887628,
+      "wire_ns": 952453,
+      "status": 200
+    },
+    {
+      "planned_ns": 1100000000,
+      "lag_ns": 37727,
+      "latency_ns": 955396,
+      "wire_ns": 917669,
+      "status": 200
+    },
+    {
+      "planned_ns": 1150000000,
+      "lag_ns": 106049,
+      "latency_ns": 1113084,
+      "wire_ns": 1007035,
+      "status": 200
+    },
+    {
+      "planned_ns": 1200000000,
+      "lag_ns": 257168,
+      "latency_ns": 1041499,
+      "wire_ns": 784331,
+      "status": 200
+    },
+    {
+      "planned_ns": 1250000000,
+      "lag_ns": 209200,
+      "latency_ns": 1200556,
+      "wire_ns": 991356,
+      "status": 200
+    },
+    {
+      "planned_ns": 1300000000,
+      "lag_ns": 232957,
+      "latency_ns": 956415,
+      "wire_ns": 723458,
+      "status": 200
+    },
+    {
+      "planned_ns": 1350000000,
+      "lag_ns": 1005022,
+      "latency_ns": 1803889,
+      "wire_ns": 798867,
+      "status": 200
+    },
+    {
+      "planned_ns": 1400000000,
+      "lag_ns": 1021879,
+      "latency_ns": 1895709,
+      "wire_ns": 873830,
+      "status": 200
+    },
+    {
+      "planned_ns": 1450000000,
+      "lag_ns": 927267,
+      "latency_ns": 1676715,
+      "wire_ns": 749448,
+      "status": 200
+    },
+    {
+      "planned_ns": 1500000000,
+      "lag_ns": 838483,
+      "latency_ns": 1571002,
+      "wire_ns": 732519,
+      "status": 200
+    },
+    {
+      "planned_ns": 1550000000,
+      "lag_ns": 730278,
+      "latency_ns": 1587921,
+      "wire_ns": 857643,
+      "status": 200
+    },
+    {
+      "planned_ns": 1600000000,
+      "lag_ns": 755875,
+      "latency_ns": 1567403,
+      "wire_ns": 811528,
+      "status": 200
+    },
+    {
+      "planned_ns": 1650000000,
+      "lag_ns": 644783,
+      "latency_ns": 1594143,
+      "wire_ns": 949360,
+      "status": 200
+    },
+    {
+      "planned_ns": 1700000000,
+      "lag_ns": 731685,
+      "latency_ns": 1480827,
+      "wire_ns": 749142,
+      "status": 200
+    },
+    {
+      "planned_ns": 1750000000,
+      "lag_ns": 548595,
+      "latency_ns": 1466868,
+      "wire_ns": 918273,
+      "status": 200
+    },
+    {
+      "planned_ns": 1800000000,
+      "lag_ns": 634612,
+      "latency_ns": 1516522,
+      "wire_ns": 881910,
+      "status": 200
+    },
+    {
+      "planned_ns": 1850000000,
+      "lag_ns": 684965,
+      "latency_ns": 1416322,
+      "wire_ns": 731357,
+      "status": 200
+    },
+    {
+      "planned_ns": 1900000000,
+      "lag_ns": 576795,
+      "latency_ns": 1477385,
+      "wire_ns": 900590,
+      "status": 200
+    },
+    {
+      "planned_ns": 1950000000,
+      "lag_ns": 527261,
+      "latency_ns": 1372617,
+      "wire_ns": 845356,
+      "status": 200
+    }
+  ]
+}

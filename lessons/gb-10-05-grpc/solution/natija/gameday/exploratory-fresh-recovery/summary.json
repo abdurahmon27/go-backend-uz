@@ -1,0 +1,72 @@
+[
+  {
+    "phase": "normal",
+    "n": 400,
+    "success": 400,
+    "rejected": 0,
+    "other": 0,
+    "errors": 0,
+    "p99_ms": 1.888,
+    "ok_p99_ms": 1.888,
+    "lag_max_ms": 1.084,
+    "admitted": 400,
+    "attempts": 400,
+    "deadlines": 0
+  },
+  {
+    "phase": "latency",
+    "n": 400,
+    "success": 24,
+    "rejected": 242,
+    "other": 134,
+    "errors": 0,
+    "p99_ms": 252.049,
+    "ok_p99_ms": 240.942,
+    "lag_max_ms": 1.022,
+    "admitted": 158,
+    "attempts": 158,
+    "deadlines": 134
+  },
+  {
+    "phase": "timeout",
+    "n": 400,
+    "success": 0,
+    "rejected": 245,
+    "other": 155,
+    "errors": 0,
+    "p99_ms": 252.197,
+    "ok_p99_ms": 0,
+    "lag_max_ms": 3.028,
+    "admitted": 155,
+    "attempts": 155,
+    "deadlines": 155
+  },
+  {
+    "phase": "retry",
+    "n": 400,
+    "success": 0,
+    "rejected": 261,
+    "other": 139,
+    "errors": 0,
+    "p99_ms": 514.16,
+    "ok_p99_ms": 0,
+    "lag_max_ms": 3.401,
+    "admitted": 139,
+    "attempts": 155,
+    "deadlines": 155
+  },
+  {
+    "phase": "recovery",
+    "n": 400,
+    "success": 400,
+    "rejected": 0,
+    "other": 0,
+    "errors": 0,
+    "p99_ms": 2.362,
+    "ok_p99_ms": 2.362,
+    "lag_max_ms": 2.421,
+    "admitted": 400,
+    "attempts": 400,
+    "deadlines": 0
+  }
+]

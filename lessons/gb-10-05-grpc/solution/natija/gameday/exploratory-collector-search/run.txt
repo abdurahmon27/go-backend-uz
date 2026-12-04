@@ -1,0 +1,100 @@
+ Image ghcr.io/shopify/toxiproxy:2.13.0 Pulling 
+ 08c66f22226b Pulling fs layer 0B
+ 30059bc76721 Pulling fs layer 0B
+ 08c66f22226b Downloading 47.93kB
+ 30059bc76721 Downloading 49.15kB
+ 08c66f22226b Downloading 147.5kB
+ 30059bc76721 Downloading 147.5kB
+ 08c66f22226b Downloading 344.1kB
+ 30059bc76721 Downloading 344.1kB
+ 08c66f22226b Downloading 742.3kB
+ 30059bc76721 Downloading 649kB
+ 08c66f22226b Downloading 1.395MB
+ 30059bc76721 Downloading 747.3kB
+ 08c66f22226b Downloading 2.329MB
+ 30059bc76721 Downloading 1.792MB
+ 08c66f22226b Downloading 3.459MB
+ 30059bc76721 Downloading 1.89MB
+ 08c66f22226b Downloading 3.666MB
+ 08c66f22226b Verifying Checksum 0B
+ 08c66f22226b Download complete 0B
+ 08c66f22226b Extracting 65.54kB
+ 30059bc76721 Downloading 2.823MB
+ 08c66f22226b Extracting 4.67MB
+ 08c66f22226b Pull complete 0B
+ 30059bc76721 Downloading 3.237MB
+ 30059bc76721 Downloading 3.68MB
+ 30059bc76721 Downloading 4.073MB
+ 30059bc76721 Downloading 4.517MB
+ 30059bc76721 Verifying Checksum 0B
+ 30059bc76721 Download complete 0B
+ 30059bc76721 Extracting 65.54kB
+ 30059bc76721 Extracting 4.648MB
+ 30059bc76721 Extracting 4.648MB
+ 30059bc76721 Pull complete 0B
+ Image ghcr.io/shopify/toxiproxy:2.13.0 Pulled 
+ Volume gb1004_promdata Creating 
+ Network gb1004_default Creating 
+ Volume gb1004_pgdata Creating 
+ Volume gb1004_pgdata Creating 
+ Volume gb1004_promdata Creating 
+ Network gb1004_default Creating 
+ Volume gb1004_pgdata Created 
+ Volume gb1004_pgdata Created 
+ Volume gb1004_promdata Created 
+ Volume gb1004_promdata Created 
+ Container gb1004-prometheus-1 Creating 
+ Network gb1004_default Created 
+ Network gb1004_default Created 
+ Container gb1004-jaeger-1 Creating 
+ Container gb1004-toxiproxy-1 Creating 
+ Container gb1004-db-1 Creating 
+ Container gb1004-prometheus-1 Created 
+ Container gb1004-toxiproxy-1 Created 
+ Container gb1004-db-1 Created 
+ Container gb1004-jaeger-1 Created 
+ Container gb1004-jaeger-1 Starting 
+ Container gb1004-db-1 Starting 
+ Container gb1004-prometheus-1 Starting 
+ Container gb1004-toxiproxy-1 Starting 
+ Container gb1004-prometheus-1 Started 
+ Container gb1004-toxiproxy-1 Started 
+ Container gb1004-db-1 Started 
+ Container gb1004-jaeger-1 Started 
+ Container gb1004-jaeger-1 Waiting 
+ Container gb1004-prometheus-1 Waiting 
+ Container gb1004-toxiproxy-1 Waiting 
+ Container gb1004-db-1 Waiting 
+ Container gb1004-jaeger-1 Healthy 
+ Container gb1004-prometheus-1 Healthy 
+ Container gb1004-toxiproxy-1 Healthy 
+ Container gb1004-db-1 Healthy 
+normal: open n=400 503=0 errors=0 | p50=1.431 p99=6.209 ms | p99.9=19.075 max=19.075 ms
+Traceback (most recent call last):
+  File "/home/haywan/Developer/go-backend-uz/lessons/gb-10-04-nosozlik/_gameday/run.py", line 94, in <module>
+    for p in PHASES:measure(p,bins)
+                    ~~~~~~~^^^^^^^^
+  File "/home/haywan/Developer/go-backend-uz/lessons/gb-10-04-nosozlik/_gameday/run.py", line 62, in measure
+    time.sleep(.1);traces(phase)
+                   ~~~~~~^^^^^^^
+  File "/home/haywan/Developer/go-backend-uz/lessons/gb-10-04-nosozlik/_gameday/run.py", line 23, in traces
+    data=http('http://127.0.0.1:16743/api/traces?service=bozor-gameday&limit=1000');(E/(phase+'-traces.json')).write_text(json.dumps(data,indent=2))
+  File "/home/haywan/Developer/go-backend-uz/lessons/gb-10-04-nosozlik/_gameday/run.py", line 10, in http
+    with urllib.request.urlopen(req,timeout=3) as r:
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/nix/store/jy00n3jp5xj8s40n1fbldmkcr5n7avxc-python3-3.13.15/lib/python3.13/urllib/request.py", line 189, in urlopen
+    return opener.open(url, data, timeout)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/jy00n3jp5xj8s40n1fbldmkcr5n7avxc-python3-3.13.15/lib/python3.13/urllib/request.py", line 495, in open
+    response = meth(req, response)
+  File "/nix/store/jy00n3jp5xj8s40n1fbldmkcr5n7avxc-python3-3.13.15/lib/python3.13/urllib/request.py", line 604, in http_response
+    response = self.parent.error(
+        'http', request, response, code, msg, hdrs)
+  File "/nix/store/jy00n3jp5xj8s40n1fbldmkcr5n7avxc-python3-3.13.15/lib/python3.13/urllib/request.py", line 533, in error
+    return self._call_chain(*args)
+           ~~~~~~~~~~~~~~~~^^^^^^^
+  File "/nix/store/jy00n3jp5xj8s40n1fbldmkcr5n7avxc-python3-3.13.15/lib/python3.13/urllib/request.py", line 466, in _call_chain
+    result = func(*args)
+  File "/nix/store/jy00n3jp5xj8s40n1fbldmkcr5n7avxc-python3-3.13.15/lib/python3.13/urllib/request.py", line 613, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 404: Not Found

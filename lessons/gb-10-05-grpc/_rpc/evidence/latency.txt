@@ -1,0 +1,2 @@
+gRPC: 40.27 us/op
+JSON HTTP: 26.31 us/op

@@ -1,0 +1,15 @@
+{
+  "trace_id": "e8212c9d6b0789b4f43aac469643099b",
+  "http_ms": 225.681,
+  "db_ms": 202.738,
+  "db_start_ms": 22.907,
+  "log": {
+    "time": "2026-12-03T17:47:52.432907066+05:00",
+    "level": "INFO",
+    "msg": "katalog",
+    "trace_id": "e8212c9d6b0789b4f43aac469643099b",
+    "status": 200,
+    "dur_ms": 225,
+    "err": null
+  }
+}

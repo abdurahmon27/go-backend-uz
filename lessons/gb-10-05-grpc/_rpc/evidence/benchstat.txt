@@ -1,0 +1,15 @@
+goos: linux
+goarch: amd64
+pkg: github.com/abdurahmon27/bozor/internal/stockrpc
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+      │ _rpc/evidence/grpc.txt │        _rpc/evidence/http.txt        │
+      │         sec/op         │    sec/op     vs base                │
+Unary             40.27µ ± 84%   26.31µ ± 72%  -34.66% (p=0.015 n=10)
+
+      │ _rpc/evidence/grpc.txt │        _rpc/evidence/http.txt        │
+      │          B/op          │     B/op      vs base                │
+Unary            10.800Ki ± 0%   7.283Ki ± 0%  -32.56% (p=0.000 n=10)
+
+      │ _rpc/evidence/grpc.txt │       _rpc/evidence/http.txt       │
+      │       allocs/op        │ allocs/op   vs base                │
+Unary              167.00 ± 0%   88.00 ± 0%  -47.31% (p=0.000 n=10)

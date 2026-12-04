@@ -1,0 +1,1 @@
+_rpc/renumber/proto/bozor/inventory/v1/stock.proto:9:1:Previously present field "2" with name "stock" on message "GetStockResponse" was deleted without reserving the number "2".

@@ -1,0 +1,2 @@
+stock.pb.go
+stock_grpc.pb.go

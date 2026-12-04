@@ -1,0 +1,61 @@
+?   	github.com/abdurahmon27/bozor	[no test files]
+ok  	github.com/abdurahmon27/bozor/cmd/api	5.093s
+?   	github.com/abdurahmon27/bozor/cmd/bosim	[no test files]
+?   	github.com/abdurahmon27/bozor/cmd/bosimlab	[no test files]
+?   	github.com/abdurahmon27/bozor/cmd/dualwrite	[no test files]
+?   	github.com/abdurahmon27/bozor/cmd/gameday	[no test files]
+?   	github.com/abdurahmon27/bozor/cmd/metrikalab	[no test files]
+?   	github.com/abdurahmon27/bozor/cmd/olchov	[no test files]
+?   	github.com/abdurahmon27/bozor/cmd/qaytakod	[no test files]
+?   	github.com/abdurahmon27/bozor/cmd/relay	[no test files]
+?   	github.com/abdurahmon27/bozor/cmd/rpclab	[no test files]
+?   	github.com/abdurahmon27/bozor/cmd/sms	[no test files]
+ok  	github.com/abdurahmon27/bozor/cmd/stock	0.004s
+?   	github.com/abdurahmon27/bozor/cmd/stocksorov	[no test files]
+ok  	github.com/abdurahmon27/bozor/cmd/tekshir	0.521s
+?   	github.com/abdurahmon27/bozor/cmd/tolov	[no test files]
+ok  	github.com/abdurahmon27/bozor/cmd/worker	0.236s
+?   	github.com/abdurahmon27/bozor/cmd/xatolar	[no test files]
+ok  	github.com/abdurahmon27/bozor/cmd/yetkazish	0.517s
+?   	github.com/abdurahmon27/bozor/cmd/yuk	[no test files]
+?   	github.com/abdurahmon27/bozor/cmd/yuklab	[no test files]
+?   	github.com/abdurahmon27/bozor/cmd/yuktest	[no test files]
+ok  	github.com/abdurahmon27/bozor/internal/admission	0.008s
+ok  	github.com/abdurahmon27/bozor/internal/cursor	0.004s
+ok  	github.com/abdurahmon27/bozor/internal/events	0.008s
+ok  	github.com/abdurahmon27/bozor/internal/gameday	0.008s
+ok  	github.com/abdurahmon27/bozor/internal/idem	0.675s
+ok  	github.com/abdurahmon27/bozor/internal/jobs	2.097s
+ok  	github.com/abdurahmon27/bozor/internal/loadtest	0.301s
+ok  	github.com/abdurahmon27/bozor/internal/metrics	0.011s
+ok  	github.com/abdurahmon27/bozor/internal/notice	0.021s
+ok  	github.com/abdurahmon27/bozor/internal/outbox	1.563s
+ok  	github.com/abdurahmon27/bozor/internal/password	0.349s
+?   	github.com/abdurahmon27/bozor/internal/pgtest	[no test files]
+ok  	github.com/abdurahmon27/bozor/internal/retry	0.397s
+?   	github.com/abdurahmon27/bozor/internal/sms	[no test files]
+?   	github.com/abdurahmon27/bozor/internal/smsfake	[no test files]
+?   	github.com/abdurahmon27/bozor/internal/stockpb	[no test files]
+--- FAIL: TestHTTPTask (0.00s)
+    --- FAIL: TestHTTPTask/uzilish (0.00s)
+        stock_test.go:119: TASK.md: uzilish uchun HTTP 503 bo'lishi kerak, hozir 500
+    --- FAIL: TestHTTPTask/deadline (0.00s)
+        stock_test.go:119: TASK.md: deadline uchun HTTP 504 bo'lishi kerak, hozir 500
+--- FAIL: TestHTTPTaskOrderPreview (0.20s)
+    --- FAIL: TestHTTPTaskOrderPreview/qoldiq (0.00s)
+        stock_test.go:269: TASK.md: OrderPreview qoldiq uchun HTTP 200 bo'lishi kerak, hozir 501
+    --- FAIL: TestHTTPTaskOrderPreview/id (0.00s)
+        stock_test.go:269: TASK.md: OrderPreview id uchun HTTP 400 bo'lishi kerak, hozir 501
+    --- FAIL: TestHTTPTaskOrderPreview/topilmadi (0.00s)
+        stock_test.go:269: TASK.md: OrderPreview topilmadi uchun HTTP 404 bo'lishi kerak, hozir 501
+    --- FAIL: TestHTTPTaskOrderPreview/uzilish (0.00s)
+        stock_test.go:269: TASK.md: OrderPreview uzilish uchun HTTP 503 bo'lishi kerak, hozir 501
+    --- FAIL: TestHTTPTaskOrderPreview/deadline (0.20s)
+        stock_test.go:269: TASK.md: OrderPreview deadline uchun HTTP 504 bo'lishi kerak, hozir 501
+    stock_test.go:285: TASK.md: OrderPreview bekor qilingan parentni saqlasin, hozir HTTP 501
+FAIL
+FAIL	github.com/abdurahmon27/bozor/internal/stockrpc	0.639s
+ok  	github.com/abdurahmon27/bozor/internal/store	1.954s
+ok  	github.com/abdurahmon27/bozor/internal/tracing	0.004s
+ok  	github.com/abdurahmon27/bozor/internal/webhook	0.005s
+FAIL

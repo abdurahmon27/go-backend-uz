@@ -1,0 +1,5 @@
+=== RUN   TestStoreAdapter
+    store_test.go:28: haqiqiy Postgres: product_id=1 stock=40
+--- PASS: TestStoreAdapter (0.15s)
+PASS
+ok  	github.com/abdurahmon27/bozor/internal/stockrpc	0.151s
