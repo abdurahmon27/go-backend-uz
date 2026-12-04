@@ -1,0 +1,160 @@
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkCycle/n=1000/impl=map         	    2402	     95262 ns/op	   74264 B/op	      20 allocs/op
+BenchmarkCycle/n=10000/impl=map        	     252	    954559 ns/op	  591480 B/op	      79 allocs/op
+BenchmarkCycle/n=100000/impl=map       	      18	  14798160 ns/op	 4729336 B/op	     530 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkCycle/n=1000/impl=floyd         	  168355	      1393 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCycle/n=10000/impl=floyd        	   16908	     14215 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCycle/n=100000/impl=floyd       	    1436	    165998 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkCycle/n=1000/impl=floyd         	  163291	      1433 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCycle/n=10000/impl=floyd        	   16204	     14670 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCycle/n=100000/impl=floyd       	    1656	    151416 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkCycle/n=1000/impl=map         	    2114	    107037 ns/op	   74264 B/op	      20 allocs/op
+BenchmarkCycle/n=10000/impl=map        	     224	   1089175 ns/op	  591480 B/op	      79 allocs/op
+BenchmarkCycle/n=100000/impl=map       	      16	  16146074 ns/op	 4729336 B/op	     530 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkCycle/n=1000/impl=map         	    2493	     94612 ns/op	   74264 B/op	      20 allocs/op
+BenchmarkCycle/n=10000/impl=map        	     242	    959083 ns/op	  591480 B/op	      79 allocs/op
+BenchmarkCycle/n=100000/impl=map       	      18	  14226119 ns/op	 4729336 B/op	     530 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkCycle/n=1000/impl=floyd         	  168680	      1445 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCycle/n=10000/impl=floyd        	   16452	     14582 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCycle/n=100000/impl=floyd       	    1620	    148692 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkCycle/n=1000/impl=floyd         	  167822	      1399 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCycle/n=10000/impl=floyd        	   16878	     14203 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCycle/n=100000/impl=floyd       	    1538	    156065 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkCycle/n=1000/impl=map         	    2361	     99624 ns/op	   74264 B/op	      20 allocs/op
+BenchmarkCycle/n=10000/impl=map        	     243	    992854 ns/op	  591480 B/op	      79 allocs/op
+BenchmarkCycle/n=100000/impl=map       	      18	  14752823 ns/op	 4729336 B/op	     530 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkCycle/n=1000/impl=map         	    2418	     94584 ns/op	   74264 B/op	      20 allocs/op
+BenchmarkCycle/n=10000/impl=map        	     247	    979722 ns/op	  591480 B/op	      79 allocs/op
+BenchmarkCycle/n=100000/impl=map       	      18	  13984492 ns/op	 4729336 B/op	     530 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkCycle/n=1000/impl=floyd         	  167802	      1399 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCycle/n=10000/impl=floyd        	   16582	     14360 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCycle/n=100000/impl=floyd       	    1666	    153386 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkCycle/n=1000/impl=floyd         	  170347	      1420 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCycle/n=10000/impl=floyd        	   16350	     14493 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCycle/n=100000/impl=floyd       	    1636	    147671 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkCycle/n=1000/impl=map         	    2253	     99972 ns/op	   74264 B/op	      20 allocs/op
+BenchmarkCycle/n=10000/impl=map        	     247	    989756 ns/op	  591480 B/op	      79 allocs/op
+BenchmarkCycle/n=100000/impl=map       	      18	  14592801 ns/op	 4729336 B/op	     530 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkCycle/n=1000/impl=map         	    2312	     98915 ns/op	   74264 B/op	      20 allocs/op
+BenchmarkCycle/n=10000/impl=map        	     250	    988339 ns/op	  591480 B/op	      79 allocs/op
+BenchmarkCycle/n=100000/impl=map       	      15	  17204572 ns/op	 4731951 B/op	     530 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkCycle/n=1000/impl=floyd         	  156260	      1508 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCycle/n=10000/impl=floyd        	   15025	     15686 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCycle/n=100000/impl=floyd       	    1695	    145089 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkCycle/n=1000/impl=floyd         	  167857	      1395 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCycle/n=10000/impl=floyd        	   16892	     14198 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCycle/n=100000/impl=floyd       	    1532	    159226 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkCycle/n=1000/impl=map         	    2340	    100150 ns/op	   74264 B/op	      20 allocs/op
+BenchmarkCycle/n=10000/impl=map        	     235	   1017663 ns/op	  591480 B/op	      79 allocs/op
+BenchmarkCycle/n=100000/impl=map       	      16	  14833613 ns/op	 4731788 B/op	     530 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkCycle/n=1000/impl=map         	    2419	     99902 ns/op	   74264 B/op	      20 allocs/op
+BenchmarkCycle/n=10000/impl=map        	     238	   1008300 ns/op	  591480 B/op	      79 allocs/op
+BenchmarkCycle/n=100000/impl=map       	      16	  15060696 ns/op	 4731788 B/op	     530 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkCycle/n=1000/impl=floyd         	  166779	      1395 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCycle/n=10000/impl=floyd        	   16893	     14206 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCycle/n=100000/impl=floyd       	    1532	    155858 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkCycle/n=1000/impl=floyd         	  167727	      1395 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCycle/n=10000/impl=floyd        	   16815	     14865 ns/op	       0 B/op	       0 allocs/op
+BenchmarkCycle/n=100000/impl=floyd       	    1212	    183949 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkCycle/n=1000/impl=map         	    2038	    122984 ns/op	   74264 B/op	      20 allocs/op
+BenchmarkCycle/n=10000/impl=map        	     192	   1235108 ns/op	  591480 B/op	      79 allocs/op
+BenchmarkCycle/n=100000/impl=map       	      16	  14514162 ns/op	 4729336 B/op	     530 allocs/op
+PASS

@@ -1,0 +1,3 @@
+nol qiymat: 2 100
+begona Remove: 2 0
+Remove'dan keyin: 1 <nil>

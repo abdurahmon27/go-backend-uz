@@ -36,7 +36,7 @@ for round in $(seq 1 "$ROUNDS"); do
   taskset -c "$CPU" "$bin/bench.test" -test.run '^$' -test.bench "BenchmarkWalk/impl=$impl/" -test.benchtime "$BT" -test.count 1 >> natija/bench-walk$TAG.txt
  done
  for impl in "${cyc[@]}"; do
-  taskset -c "$CPU" "$bin/bench.test" -test.run '^$' -test.bench "BenchmarkCycle/impl=$impl\$" -test.benchtime "$BT" -test.count 1 -test.benchmem >> natija/bench-cycle$TAG.txt
+  taskset -c "$CPU" "$bin/bench.test" -test.run '^$' -test.bench "BenchmarkCycle/n=.*/impl=$impl\$" -test.benchtime "$BT" -test.count 1 -test.benchmem >> natija/bench-cycle$TAG.txt
  done
  for impl in "${dbl[@]}"; do
   taskset -c "$CPU" "$bin/dsa" doubling "$impl" | awk -v r="$round" -v impl="$impl" 'NR>1{print r,impl,$1,$2,$3}' >> natija/doubling$TAG.txt

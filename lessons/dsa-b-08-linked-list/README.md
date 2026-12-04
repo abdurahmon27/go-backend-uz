@@ -8,7 +8,7 @@ L1 keshdan operativ xotiragacha oʻlchaysiz.
 ## Uch masala, oʻz soʻzlarimiz bilan
 
 `ListNode` — LeetCode bergan tur (`list.go`): `Val int` va `Next *ListNode`, keyingi tugunning manzili; `Next == nil`
-roʻyxat oxiri. 64 bitli mashinada tugun 16 bayt.
+roʻyxat oxiri (halqasizda). Bu linux/amd64 mashinada tugun 16 bayt; noldan sanalgan i indeksga boshdan i qadam.
 
 - **206 Reverse Linked List:** roʻyxatni teskari qiling va yangi boshini qaytaring. `100 → 200 → 300` →
   `300 → 200 → 100`. Asl masalada tugunlar 0…5000, qiymatlar −5000…5000, xotira sharti yoʻq. O(1) qoʻshimcha
@@ -60,7 +60,7 @@ $ go run . xato
 ```
 
 `prev, cur = cur, cur.Next` qatorida oʻng tomon avval hisoblanadi, lekin `cur.Next` bir qator oldin `prev`ga, yaʼni
-`nil`ga burilgan. `200` va `300` ga hech kim ishora qilmaydi — GC ularni yigʻadi.
+`nil`ga burilgan. Qaytgan boshdan `200` va `300`ga yetib boʻlmaydi. Boshqa tirik ishora qolmasa, GC ularni yigʻishi mumkin; qachon yigʻilishi kafolatlanmaydi.
 
 ### 2. Halqa va uning boshi (141, 142)
 
@@ -68,8 +68,8 @@ Oracle (`detectCycleMap`): koʻrilgan tugunlar `map[*ListNode]bool`. Kalit — p
 koʻrsatsa teng (Go spec, Comparison operators); qiymati bir xil ikki tugun — boshqa-boshqa kalit. Birinchi qayta
 koʻrilgan tugun — halqa boshi. Xotira O(n).
 
-Fast/slow (`meet`): `slow` bir, `fast` ikki qadam. Halqasiz roʻyxatda `fast` `nil`ga yetadi. Halqada `fast` har
-qadamda `slow`ga bittaga yaqinlashadi (masofa halqa boʻylab bittadan kamayadi), shuning uchun sakrab oʻtib ketolmaydi.
+Fast/slow (`meet`): `slow` bir, `fast` ikki qadam. Halqasizda `fast == nil` yoki `fast.Next == nil` bilan toʻxtaydi
+(toq uzunlikda oxirgi tugunda). Ikkalasi halqaga kirgach, nisbiy masofa λ boʻyicha har qadamda bittaga oʻzgarib, nolga keladi.
 Shart `fast != nil && fast.Next != nil`: ikkinchi qism boʻlmasa, toq uzunlikdagi halqasiz roʻyxatda `fast.Next.Next`
 `nil`ning `Next`ini oʻqiydi (`natija/oraliq-savol.txt`: 2 tugunda `false`, 3 tugunda
 `panic: runtime error: invalid memory address or nil pointer dereference`).
@@ -104,10 +104,11 @@ n eng-kop-siljish siljish/n
 10000 49965 5.00
 ```
 
-n ikki barobar → siljish ham ikki barobar, nisbat ≤ 5: chiziqli. Vaqt bilan ham (`go run . doubling floyd|reverse`,
+Bu sonlar chegarani tasvirlaydi; `5.00` yaxlitlangan. Isbot: n=μ+λ, birinchi uchrashuvgacha t≤μ+λ,
+shuning uchun jami `3t+2μ≤3(μ+λ)+2μ≤5n` — O(n). Bu hisob shartdagi qoʻshimcha maydon oʻqishlarini sanamaydi. Vaqt bilan ham (`go run . doubling floyd|reverse`,
 `natija/doubling-summary.txt`): n = 1024 … 65536 da har ikki barobarda ×1,96 … ×2,11.
 
-**Xotira va vaqt (halqa oʻrtadan, `BenchmarkCycle`, `-benchmem`, 10 namuna, `natija/benchstat-cycle-n.txt`;
+**Saqlangan xotira va vaqt oʻlchovi (halqa oʻrtadan, `BenchmarkCycle`, `-benchmem`, 10 namuna, `natija/benchstat-cycle-n.txt`;
 n = 10⁴ yana ikki oʻlchovda `natija/benchstat-cycle*.txt`):**
 
 | n | map oracle: vaqt | map: xotira | fast/slow: vaqt | fast/slow: xotira |
@@ -116,7 +117,8 @@ n = 10⁴ yana ikki oʻlchovda `natija/benchstat-cycle*.txt`):**
 | 10⁴ | 563,5 µs ± 45 % (boshqa ikki oʻlchov: 582,6 ± 18 %, 571,8 ± 7 %) | 577,6 KiB, 79 ajratish | 18,1 µs ± 6 % | 0 |
 | 10⁵ | 8,43 ms ± 24 % | 4,51 MiB, 530 ajratish | 183 µs ± 6 % | 0 |
 
-Map xotirasi n bilan oʻsadi (O(n)), fast/slow — 0. benchstat: −96,8 … −97,8 % (p = 0,000, n = 10).
+10⁵ — asl 142 chegarasidan katta masshtab tajribasi. Map xotirasi n bilan oʻsadi (O(n)); fast/slow 0 B/op,
+0 allocs/op berdi, lekin lokal pointerlar O(1) qoʻshimcha xotira egallaydi. benchstat: −96,8 … −97,8 % (p = 0,000, n = 10).
 
 ### 3. `container/list` ichida (go1.27.4)
 
@@ -124,22 +126,24 @@ Map xotirasi n bilan oʻsadi (O(n)), fast/slow — 0. benchstat: −96,8 … −
 bayt-bayt bir xil (`natija/links.txt`).
 
 - **`Element`** (L15–L28): `next, prev *Element`, `list *List` (element qaysi roʻyxatniki), `Value any`.
-  64 bitda 40 bayt, ajratishda 48 baytlik oʻlcham sinfi; `Value`ga katta (≥ 256) `int` qoʻyilsa u ham alohida
-  ajratiladi: `PushBack(i)` — 2 ajratish (Element + qiymat), oʻlchangan.
+  Bu linux/amd64 da 40 bayt; oʻlchangan `PushBack(i)` kontekstida Element uchun 48 baytlik sinf,
+  katta (≥ 256) `int` uchun yana 8 bayt: 2 ajratish. Har qanday `any` qiymati uchun bu sonlar bir xil emas.
 - **Sentinel `root`** (L48–L51, `Init` L54–L59): `List` ichida qiymatsiz `root Element`. `Init` uning `next` va
   `prev`ini oʻziga ulaydi: boʻsh roʻyxat — halqa. Oxirgi elementning `next`i va birinchisining `prev`i `&l.root`.
-  Shuning uchun `insert` (L92–L100) toʻrtta pointer yozuvidan iborat, bitta ham `if` yoʻq: bosh, oxir va boʻsh roʻyxat
-  bir xil kod.
+  Shuning uchun ichki `insert`da (L92–L100) toʻrtta qoʻshnilik pointeri yoziladi, bitta ham `if` yoʻq.
+  Yana `e.list = l` egalik pointeri yoziladi va len oshadi. Bu Init/lazyInit dan keyingi ichki ulashga tegishli;
+  lazyInit va Next nil tekshiradi.
 - **`lazyInit`** (L85–L89): `root.next == nil` boʻlsa `Init`. Nol qiymatli `List`da hamma pointer `nil`, shuning
   uchun `var l list.List` darhol ishlaydi (`PushBack` L150–L153 avval `lazyInit`ni chaqiradi). `Front`/`Back`
   (L69–L82) avval `len`ni tekshiradi, shuning uchun nol qiymatda ham `nil` qaytaradi.
 - **Nega `Element.list`:** (1) `Next()` (L31–L36) `p != &e.list.root` bilan sentinel'ga yetganini biladi va `nil`
   qaytaradi — foydalanuvchi `root`ni koʻrmaydi; (2) `Remove` (L134–L141), `MoveToFront`, `InsertBefore` va boshqalar
-  `e.list == l` ni tekshiradi: boshqa roʻyxatning elementi bilan chaqirilsa hech narsa qilmaydi, `len` buzilmaydi;
+  `e.list == l` ni tekshiradi: begona element roʻyxatni oʻzgartirmaydi. `Remove` baribir `e.Value`ni qaytaradi;
   (3) `remove` (L108–L115) `e.next`, `e.prev`ni `nil` qiladi (izohda «avoid memory leaks») va `e.list = nil`: ikkinchi
   `Remove` xavfsiz, oʻchirilgan elementning `Next()`i `nil`. Bu DSA-B.07 dagi qoidaning teskari tomoni: u yerda
   konteyner (massiv) olingan obyektni ushlab qolardi; bu yerda roʻyxat `e`ni allaqachon tashlagan, lekin siz ushlab
-  turgan `e` qoʻshnilariga (va ular orqali butun roʻyxatga) pointer saqlasa, ular tirik qolardi.
+  turgan `e` qoʻshnilariga (va ular orqali butun roʻyxatga) pointer saqlasa, ular tirik qolardi. `Value` tozalanmaydi:
+  e tirik boʻlsa, uning qiymati ham ushlanishi mumkin; uni almashtirish yoki e ni tashlash kerak.
 
 ```text
 $ go run . stdlib
@@ -149,7 +153,7 @@ Remove'dan keyin: 1 <nil>
 ```
 
 Halollik uchun: `container/list` generik emas (`Value any`, olishda type assertion), har element alohida ajratiladi
-(`Element` 40 bayt, ajratishda 48 baytlik oʻlcham sinfi; 255 dan katta `int` `any` ichida yana 8 bayt — `PushBack`
+(bu linux/amd64 oʻlchovida `Element` 40 bayt, 48 baytlik sinf; katta `int` uchun yana 8 bayt — `PushBack`
 2 ajratish, 56 B, `natija/pushback.txt`) va yurish slice'dan sekin (pastdagi oʻlchov). Hujjat (L47): «The zero value
 for List is an empty list ready to use». U oʻrtadan O(1) olib tashlash yoki koʻchirish kerak boʻlganda, element
 pointeri boshqa joyda (masalan map'da) saqlanganda oʻrinli — `BenchmarkMiddle` (oʻrtadagi elementni olib, yana
@@ -161,6 +165,7 @@ joyiga qoʻyish, 10 namuna, `natija/benchstat-middle.txt`):
 | 8 192 | 46 ns ± 20 % | 1,23 µs ± 26 % |
 | 65 536 | 69 ns ± 21 % | 11,9 µs ± 27 % |
 
+Bu saqlangan vaqtlar faqat Remove emas: qayta kiritish va list uchun 48 bayt ajratish ham kiradi.
 Slice n bilan chiziqli oʻsadi (n × 64 → vaqt × 65); roʻyxatda oʻsish kichik (kesh: 64K elementli roʻyxat ~3,5 MiB).
 
 ## Qayerda ishlaydi: `net/http` Transport (go1.27.4)
@@ -168,10 +173,10 @@ Slice n bilan chiziqli oʻsadi (n × 64 → vaqt × 65); roʻyxatda oʻsish kich
 `src/net/http/transport.go` L3451–L3488, `connLRU`: boʻsh HTTP ulanishlar (`persistConn`) roʻyxati va
 `map[*persistConn]*list.Element`. Boʻsh ulanishlarning asosiy joyi `t.idleConn map[key][]*persistConn` (host
 boʻyicha slice, L1215); `idleLRU` (connLRU) — hamma hostlar boʻyicha umumiy LRU tartibi, chiqarib tashlash uchun.
-Qaytgan ulanish `PushFront` bilan boshiga qoʻyiladi (`add`), `MaxIdleConns` oshsa (L1217–L1219) `removeOldest`
+Qaytgan ulanish `PushFront` bilan boshiga qoʻyiladi (`add`), `MaxIdleConns != 0` va chegara oshsa (L1217–L1219; nol umumiy cheklovsiz) `removeOldest`
 `Back()`dagi eng eskisini oladi (`ele.Value.(*persistConn)` — bitta qiymatli type assertion: tur boshqa boʻlsa panic),
 `Remove` va `delete` qiladi. Ulanish qayta olinsa yoki yopilsa (L1300, L1342), `remove` (L3478–L3483) uni map orqali
-topib, roʻyxat oʻrtasidan O(1) da olib tashlaydi — roʻyxat aynan shu uchun. Bu LRU shakli — keyingi DSA darsi
+oʻrtacha O(1) da topib, roʻyxat oʻrtasidan O(1) da olib tashlaydi — roʻyxat aynan shu uchun. Bu LRU shakli — keyingi DSA darsi
 (DSA-G.01). Runtime'da ham bor: `runtime/chan.go` L57–L60 `waitq{first, last *sudog}` — channel'ni kutayotgan
 goroutine'lar ikki tomonlama roʻyxati (`sudog.next`, `sudog.prev`, runtime2.go), DSA-B.07 dagi `recvq`/`sendq`.
 
@@ -182,7 +187,7 @@ goroutine'lar ikki tomonlama roʻyxati (`sudog.next`, `sudog.prev`, runtime2.go)
 - `slice` — `[]int`, elementlar bitta massivda (8 bayt);
 - `tartibli` — `ListNode`lar ketma-ket yaratilgan va shu tartibda ulangan (Go allocator ularni odatda yonma-yon
   qoʻyadi, DSA-A.01 `YonmaYon`);
-- `aralash` — xuddi shunday yaratilgan (bitta uzluksiz blok), lekin tasodifiy tartibda ulangan: xotira tartibi va
+- `aralash` — alohida yaratilgan tugunlar tasodifiy tartibda ulangan (uzluksiz blok kafolatlanmaydi): xotira tartibi va
   roʻyxat tartibi mos emas. Uzoq ishlagan dasturdagi roʻyxat bunga oʻxshash boʻladi (qoʻshish/oʻchirishdan keyin; GC
   tugunlarni koʻchirmaydi), lekin u yerda tugunlar boshqa obyektlar orasida sochilgan boʻladi;
 - `stdlib` — `container/list`, `PushBack` bilan.
@@ -192,7 +197,7 @@ navbati; takror oldidan 1 % va 4 %, shuning uchun L1/L2 xulosalari takrorga ham 
 `-test.count 1`, 10 raund, tartib har raundda teskari; `ns/el` medianasi. Ikki oʻlchov: asosiy (benchtime 200 ms,
 yuk 3,2–7,1) va takror (500 ms, yuk 2,6–3,1). Render navbati (`yt-queue`) ikkalasida ham ishlab turdi.
 
-ns/element, mediana (asosiy · takror):
+Saqlangan ns/element medianalari (asosiy · takror); bu mashina va yukdagi tarixiy natijalar:
 
 | n | baytlar (tugun) | slice | tartibli | aralash | stdlib |
 |---|---|---|---|---|---|
@@ -207,13 +212,13 @@ Toʻliq: `natija/walk-median.txt`, `natija/walk-median-repeat.txt`, benchstat `n
 
 - **Tartibli roʻyxat slice'dan 3,4–5,4 barobar sekin** (barcha n, ikki oʻlchov; n = 2²⁰ da 4,1–4,4). Tugunlar
   ketma-ket, prefetcher keyingi qatorlarni oldindan olib keladi, lekin har qadam oldingi oʻqish natijasini kutadi:
-  ~1,2 ns — L1'dan bogʻliq oʻqish. Slice'da keyingi manzil oldindan maʼlum, protsessor bir necha oʻqishni birga kutadi.
-- **L1 ichida aralash = tartibli:** n = 1024 va 2048 da benchstat `~` (p = 0,99 / 0,62 va 0,72 / 0,48 —
-  `natija/benchstat-tartibli-aralash*.txt`): hamma tugun L1'da, tartib ahamiyatsiz.
+  ~1,2 ns — butun yurishning element boshiga narxi, sof L1 kechikishi emas. Slice'da keyingi manzil oldindan maʼlum, protsessor bir necha oʻqishni birga kutadi.
+- **Oʻsha L1 tajribasida ishonchli farq topilmadi:** n = 1024 va 2048 da benchstat `~` (p = 0,99 / 0,62 va 0,72 / 0,48 —
+  `natija/benchstat-tartibli-aralash*.txt`): bu tenglik isboti emas.
 - **L1'dan chiqqach aralash koʻtariladi:** 64 KiB da ~2,2–2,4 ns, L2 oraligʻida 2–7 ns, L3 oraligʻida (2–8 MiB)
   12–40 ns (bu oraliqda tarqoqlik katta: ±28 … ±85 %; L3 boshqa yadrolar bilan umumiy, render ishlab turgan edi),
   operativ xotirada ~92–94 ns — slice'dan ~190–200 barobar.
-- **container/list** tartibli yaratilsa ham 1,5 → 3,9 ns: element 48 bayt + qiymat alohida, bir kesh qatoriga kamroq
+- **container/list** tartibli yaratilsa ham 1,5 → 3,9 ns: Element 40 bayt, oʻlchovda 48 bayt ajratish + qiymat alohida, bir kesh qatoriga kamroq
   element sigʻadi va yurishda koʻproq qator olib kelinadi.
 - **TLB:** katta n'da manzil tarjimasi keshi (TLB) xatolari ham qoʻshiladi (DSA-A.01, Drepper §3.3.2) — L2
   oraligʻidagi 6–7 ns sof L2 kechikishidan katta; biz TLB'ni alohida oʻlchamadik.
@@ -229,10 +234,10 @@ element pointeri boshqa joyda saqlansa (LRU).
 
 ## Qanday taniladi
 
-- «Joyida», «qoʻshimcha xotirasiz», «roʻyxatni teskari/qayta ulang» → `prev/cur/next`, avval `next`ni saqlash.
+- «Joyida», «O(1) qoʻshimcha xotira», «roʻyxatni teskari/qayta ulang» → `prev/cur/next`, avval `next`ni saqlash.
 - «Halqa bormi», «qayta tashrif», O(1) xotira talabi → fast/slow; «halqa qayerdan boshlanadi» → uchrashuvdan keyin
   boshdan va uchrashuvdan bir qadamdan.
-- «Oʻrtasi», «ikki yarim», «oxiridan k-chi» → fast/slow (fast oxirida slow oʻrtada) — vazifa 234.
+- «Oʻrtasi», «ikki yarim», «oxiridan k-chi» → fast/slow — vazifa 234 dagi shart mid'ni birinchi yarim oxiriga, toq n da markazga olib keladi.
 - O(1) xotira talab qilinmasa: map oracle (O(n) xotira) ham toʻgʻri va oddiy; uni stress test uchun saqlang.
 
 Jadvaldagi qator: `JADVAL.md`, DSA-B.08.
@@ -272,8 +277,8 @@ sentinel'ning narxini aytadi: har roʻyxatga bitta qoʻshimcha element (bu yerda
 ## Oʻlchovlarni takrorlash
 
 ```bash
-bash olchov.sh 4                              # asosiy: natija/*.txt (~4 daqiqa)
-TAG=-repeat BENCHTIME=500ms bash olchov.sh 4  # takror: natija/*-repeat.txt (~8 daqiqa)
+bash olchov.sh 4                              # asosiy: natija/*.txt (bir necha daqiqa)
+TAG=-repeat BENCHTIME=500ms bash olchov.sh 4  # takror: natija/*-repeat.txt
 bash natija/extra.sh 4                        # BenchmarkCycle n=10³…10⁵, BenchmarkMiddle, BenchmarkPalindrome (~1 daqiqa)
 bash natija/cpu-check.sh                      # CPU bandligi va tor affinity'li jarayonlar
 bash natija/selftest.sh > natija/selftest.txt # papka self-testi va natija/mutant/ variantlari
@@ -282,6 +287,10 @@ bash natija/selftest.sh > natija/selftest.txt # papka self-testi va natija/mutan
 `natija/muhit*.txt`: go versiyasi, CPU, kesh oʻlchamlari (sysfs: L1d 48K, L2 1280K, L3 12288K), benchstat versiyasi
 (`golang.org/x/perf v0.0.0-20261117185222-4febdb082b2c`), har raund boshidagi yuk va navbat holati.
 `natija/ekran.txt` — videodagi buyruqlarning qayta ishga tushirilgan chiqishi.
+
+Cycle filtri tuzatildi: `BenchmarkCycle/n=.*/impl=$impl` (oxirida `$`), chunki nomlarda n qavati bor.
+Avvalgi `BenchmarkCycle/impl=...` hech narsa tanlamagan; videoning cycle qiymatlari alohida extra.sh
+yurishlari bilan tekshirilgan. `TAG=-precision` yurishi tuzatilgan skriptni tekshiradi; video raqamlari saqlangan.
 
 ## Havolalar va tayanchlar
 

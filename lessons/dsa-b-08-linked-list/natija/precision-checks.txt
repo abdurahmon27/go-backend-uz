@@ -1,0 +1,54 @@
+Precision verification, 2026-12-04
+CGO_ENABLED=0 GOTOOLCHAIN=go1.27.4 GOMAXPROCS=1 taskset -c 8
+
+2026-12-04T12:33:58+05:00
+CGO_ENABLED=0 GOTOOLCHAIN=go1.27.4 GOMAXPROCS=1; CPU 8 (E core, 5% busy in pre-run sample)
+3.90 4.32 5.88 3/1233 330242
+ok  	dsa	0.051s
+ok  	dsa/solution	0.090s
+--- FAIL: TestPalindromeXotira (0.00s)
+    tekshiruv_test.go:160: TASK.md: isPalindrome 1000 tugunli roʻyxatda har chaqiruvda 9 marta xotira ajratdi (qiymatlarni koʻchirish = O(n) qoʻshimcha xotira). Vazifa O(1) qoʻshimcha xotira: 0 ajratish kutilgan
+FAIL
+FAIL	dsa	0.055s
+FAIL
+starter exit 1 (expected 1)
+go run . demo
+[100 200 300] → [300 200 100]
+[10 20 30 40 50 → 30] halqa: true uchrashuv: 40 boshi: 30
+go run . xato
+[100 200 300] → [100]
+go run . qadam
+n eng-kop-siljish siljish/n
+1250 6240 4.99
+2500 12491 5.00
+5000 24990 5.00
+10000 49965 5.00
+go run . stdlib
+nol qiymat: 2 100
+begona Remove: 2 0
+Remove'dan keyin: 1 <nil>
+load after: 4.07 4.35 5.88 3/1232 330570
+
+=== RUN   TestPrecisionPrimary
+    precision_test.go:4: amd64 sizes: pointer=8 node=16 Element=40
+    precision_test.go:17: 129 acyclic lengths and 8256 cyclic cases verify the result and bound; algebra supplies the proof
+--- PASS: TestPrecisionPrimary (0.05s)
+PASS
+ok  	dsa	0.061s
+
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkPushBack 	     100	        36.08 ns/op	      56 B/op	       2 allocs/op
+BenchmarkPushBack 	     100	        33.32 ns/op	      56 B/op	       2 allocs/op
+BenchmarkPushBack 	     100	        31.71 ns/op	      56 B/op	       2 allocs/op
+BenchmarkPushBack 	     100	        30.38 ns/op	      56 B/op	       2 allocs/op
+BenchmarkPushBack 	     100	        30.21 ns/op	      56 B/op	       2 allocs/op
+BenchmarkPushBack 	     100	        30.90 ns/op	      56 B/op	       2 allocs/op
+BenchmarkPushBack 	     100	        29.66 ns/op	      56 B/op	       2 allocs/op
+BenchmarkPushBack 	     100	        29.12 ns/op	      56 B/op	       2 allocs/op
+BenchmarkPushBack 	     100	        29.80 ns/op	      56 B/op	       2 allocs/op
+BenchmarkPushBack 	     100	        28.96 ns/op	      56 B/op	       2 allocs/op
+PASS
+ok  	dsa	0.010s

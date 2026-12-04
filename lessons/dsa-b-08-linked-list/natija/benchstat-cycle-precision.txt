@@ -1,0 +1,28 @@
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+               │      map       │                floyd                │
+               │     sec/op     │   sec/op     vs base                │
+Cycle/n=1000      99.763µ ±  7%   1.399µ ± 3%  -98.60% (p=0.000 n=10)
+Cycle/n=10000     991.31µ ± 10%   14.43µ ± 3%  -98.54% (p=0.000 n=10)
+Cycle/n=100000   14775.5µ ±  9%   154.6µ ± 7%  -98.95% (p=0.000 n=10)
+geomean            1.135m         14.61µ       -98.71%
+
+               │     map      │                   floyd                   │
+               │     B/op     │     B/op      vs base                     │
+Cycle/n=1000     72.52Ki ± 0%    0.00Ki ± 0%  -100.00% (p=0.000 n=10)
+Cycle/n=10000    577.6Ki ± 0%     0.0Ki ± 0%  -100.00% (p=0.000 n=10)
+Cycle/n=100000   4.510Mi ± 0%   0.000Mi ± 0%  -100.00% (p=0.000 n=10)
+geomean          578.4Ki                      ?                       ¹ ²
+¹ summaries must be >0 to compute geomean
+² ratios must be >0 to compute geomean
+
+               │    map     │                 floyd                  │
+               │ allocs/op  │ allocs/op  vs base                     │
+Cycle/n=1000     20.00 ± 0%   0.00 ± 0%  -100.00% (p=0.000 n=10)
+Cycle/n=10000    79.00 ± 0%   0.00 ± 0%  -100.00% (p=0.000 n=10)
+Cycle/n=100000   530.0 ± 0%    0.0 ± 0%  -100.00% (p=0.000 n=10)
+geomean          94.26                   ?                       ¹ ²
+¹ summaries must be >0 to compute geomean
+² ratios must be >0 to compute geomean

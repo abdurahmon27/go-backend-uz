@@ -44,7 +44,8 @@ Tugallangan yechim `solution/` ichida.
 
 Maslahatlar:
 
-1. Darsdagi fast/slow: fast ikki qadam, slow bir qadam. fast oxiriga yetganda slow qayerda turadi?
+1. Darsdagi fast/slow: fast ikki qadam, slow bir qadam. Yechimdagi `fast.Next != nil && fast.Next.Next != nil` shartida slow birinchi yarim oxirida
+   (toq uzunlikda markazda) toʻxtaydi.
    Juft va toq uzunlikni qogʻozda tekshiring (`[1 2]`, `[1 2 3]`).
 2. Ikkinchi yarmini `reverseList` bilan teskari qilsangiz, ikki yarmni boshidan bir qadamdan solishtirish mumkin.
 3. Solishtirgandan keyin ikkinchi yarmini yana `reverseList` bilan qaytaring. Qaysi tugun uni koʻrsatishi kerak?

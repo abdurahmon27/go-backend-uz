@@ -1,8 +1,8 @@
 package main
 
 // meet — fast/slow (Floyd): slow bir qadam, fast ikki qadam yuradi.
-// Halqa boʻlsa ular halqa ichida uchrashadi va uchrashgan tugun qaytadi; boʻlmasa fast nil ga
-// yetadi va nil qaytadi. O(n) vaqt, O(1) qoʻshimcha xotira.
+// Halqa boʻlsa ular halqa ichida uchrashadi va uchrashgan tugun qaytadi; boʻlmasa fast yoki uning
+// Next’i nil boʻlganda nil qaytadi. O(n) vaqt, O(1) qoʻshimcha xotira.
 func meet(head *ListNode) *ListNode {
 	slow, fast := head, head
 	for fast != nil && fast.Next != nil {

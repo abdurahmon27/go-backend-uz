@@ -1,0 +1,760 @@
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkWalk/impl=slice/n=1024  	  452776	       509.7 ns/op	         0.4977 ns/el
+BenchmarkWalk/impl=slice/n=2048  	  235777	      1009 ns/op	         0.4926 ns/el
+BenchmarkWalk/impl=slice/n=4096  	  117814	      2001 ns/op	         0.4884 ns/el
+BenchmarkWalk/impl=slice/n=8192  	   60272	      3994 ns/op	         0.4875 ns/el
+BenchmarkWalk/impl=slice/n=16384 	   29926	      7987 ns/op	         0.4875 ns/el
+BenchmarkWalk/impl=slice/n=32768 	   14988	     15941 ns/op	         0.4865 ns/el
+BenchmarkWalk/impl=slice/n=65536 	    7272	     32450 ns/op	         0.4952 ns/el
+BenchmarkWalk/impl=slice/n=131072         	    3675	     64001 ns/op	         0.4883 ns/el
+BenchmarkWalk/impl=slice/n=262144         	    1886	    128734 ns/op	         0.4911 ns/el
+BenchmarkWalk/impl=slice/n=524288         	     924	    264237 ns/op	         0.5040 ns/el
+BenchmarkWalk/impl=slice/n=1048576        	     388	    612533 ns/op	         0.5842 ns/el
+BenchmarkWalk/impl=slice/n=2097152        	     166	   1418545 ns/op	         0.6764 ns/el
+BenchmarkWalk/impl=slice/n=4194304        	      78	   3837236 ns/op	         0.9149 ns/el
+BenchmarkWalk/impl=slice/n=8388608        	      30	   6806380 ns/op	         0.8114 ns/el
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkWalk/impl=tartibli/n=1024  	  237658	      1009 ns/op	         0.9849 ns/el
+BenchmarkWalk/impl=tartibli/n=2048  	  111214	      2101 ns/op	         1.026 ns/el
+BenchmarkWalk/impl=tartibli/n=4096  	   56193	      4217 ns/op	         1.030 ns/el
+BenchmarkWalk/impl=tartibli/n=8192  	   29112	      8311 ns/op	         1.015 ns/el
+BenchmarkWalk/impl=tartibli/n=16384 	   14385	     16579 ns/op	         1.012 ns/el
+BenchmarkWalk/impl=tartibli/n=32768 	    7099	     31077 ns/op	         0.9484 ns/el
+BenchmarkWalk/impl=tartibli/n=65536 	    3819	     62984 ns/op	         0.9611 ns/el
+BenchmarkWalk/impl=tartibli/n=131072         	    1894	    143407 ns/op	         1.094 ns/el
+BenchmarkWalk/impl=tartibli/n=262144         	     727	    317027 ns/op	         1.209 ns/el
+BenchmarkWalk/impl=tartibli/n=524288         	     319	    727308 ns/op	         1.387 ns/el
+BenchmarkWalk/impl=tartibli/n=1048576        	     150	   1608456 ns/op	         1.534 ns/el
+BenchmarkWalk/impl=tartibli/n=2097152        	      72	   3319154 ns/op	         1.583 ns/el
+BenchmarkWalk/impl=tartibli/n=4194304        	      37	   6739667 ns/op	         1.607 ns/el
+BenchmarkWalk/impl=tartibli/n=8388608        	      18	  13245803 ns/op	         1.579 ns/el
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkWalk/impl=aralash/n=1024  	  244015	       992.6 ns/op	         0.9693 ns/el
+BenchmarkWalk/impl=aralash/n=2048  	   93615	      2537 ns/op	         1.239 ns/el
+BenchmarkWalk/impl=aralash/n=4096  	   14401	     16645 ns/op	         4.064 ns/el
+BenchmarkWalk/impl=aralash/n=8192  	    5655	     42519 ns/op	         5.190 ns/el
+BenchmarkWalk/impl=aralash/n=16384 	    2229	    106280 ns/op	         6.487 ns/el
+BenchmarkWalk/impl=aralash/n=32768 	     900	    259582 ns/op	         7.922 ns/el
+BenchmarkWalk/impl=aralash/n=65536 	     276	    754023 ns/op	        11.51 ns/el
+BenchmarkWalk/impl=aralash/n=131072         	     128	   1877206 ns/op	        14.32 ns/el
+BenchmarkWalk/impl=aralash/n=262144         	      39	   6534367 ns/op	        24.93 ns/el
+BenchmarkWalk/impl=aralash/n=524288         	      12	  17428808 ns/op	        33.24 ns/el
+BenchmarkWalk/impl=aralash/n=1048576        	       4	  60634644 ns/op	        57.83 ns/el
+BenchmarkWalk/impl=aralash/n=2097152        	       1	 214528675 ns/op	       102.3 ns/el
+BenchmarkWalk/impl=aralash/n=4194304        	       1	 418798347 ns/op	        99.85 ns/el
+BenchmarkWalk/impl=aralash/n=8388608        	       1	 941610327 ns/op	       112.2 ns/el
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkWalk/impl=stdlib/n=1024  	  109035	      2155 ns/op	         2.104 ns/el
+BenchmarkWalk/impl=stdlib/n=2048  	   56096	      4289 ns/op	         2.094 ns/el
+BenchmarkWalk/impl=stdlib/n=4096  	   27897	      8286 ns/op	         2.023 ns/el
+BenchmarkWalk/impl=stdlib/n=8192  	   15859	     15185 ns/op	         1.854 ns/el
+BenchmarkWalk/impl=stdlib/n=16384 	    7981	     29984 ns/op	         1.830 ns/el
+BenchmarkWalk/impl=stdlib/n=32768 	    3688	     64865 ns/op	         1.980 ns/el
+BenchmarkWalk/impl=stdlib/n=65536 	    1594	    150750 ns/op	         2.300 ns/el
+BenchmarkWalk/impl=stdlib/n=131072         	     528	    411704 ns/op	         3.141 ns/el
+BenchmarkWalk/impl=stdlib/n=262144         	     234	   1053114 ns/op	         4.017 ns/el
+BenchmarkWalk/impl=stdlib/n=524288         	     100	   2292073 ns/op	         4.372 ns/el
+BenchmarkWalk/impl=stdlib/n=1048576        	      49	   4942127 ns/op	         4.713 ns/el
+BenchmarkWalk/impl=stdlib/n=2097152        	      24	   9955623 ns/op	         4.747 ns/el
+BenchmarkWalk/impl=stdlib/n=4194304        	      12	  19811482 ns/op	         4.723 ns/el
+BenchmarkWalk/impl=stdlib/n=8388608        	       6	  35659953 ns/op	         4.251 ns/el
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkWalk/impl=stdlib/n=1024  	  123045	      2008 ns/op	         1.961 ns/el
+BenchmarkWalk/impl=stdlib/n=2048  	   53674	      4288 ns/op	         2.094 ns/el
+BenchmarkWalk/impl=stdlib/n=4096  	   30489	      8412 ns/op	         2.054 ns/el
+BenchmarkWalk/impl=stdlib/n=8192  	   13651	     17600 ns/op	         2.148 ns/el
+BenchmarkWalk/impl=stdlib/n=16384 	    6633	     38367 ns/op	         2.342 ns/el
+BenchmarkWalk/impl=stdlib/n=32768 	    2563	     84598 ns/op	         2.582 ns/el
+BenchmarkWalk/impl=stdlib/n=65536 	    1354	    189885 ns/op	         2.897 ns/el
+BenchmarkWalk/impl=stdlib/n=131072         	     469	    511621 ns/op	         3.903 ns/el
+BenchmarkWalk/impl=stdlib/n=262144         	     198	   1204576 ns/op	         4.595 ns/el
+BenchmarkWalk/impl=stdlib/n=524288         	     100	   2162795 ns/op	         4.125 ns/el
+BenchmarkWalk/impl=stdlib/n=1048576        	      52	   4279036 ns/op	         4.081 ns/el
+BenchmarkWalk/impl=stdlib/n=2097152        	      28	   8625390 ns/op	         4.113 ns/el
+BenchmarkWalk/impl=stdlib/n=4194304        	      12	  18205121 ns/op	         4.340 ns/el
+BenchmarkWalk/impl=stdlib/n=8388608        	       6	  36117100 ns/op	         4.305 ns/el
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkWalk/impl=aralash/n=1024  	  243482	       950.4 ns/op	         0.9282 ns/el
+BenchmarkWalk/impl=aralash/n=2048  	   95008	      2530 ns/op	         1.235 ns/el
+BenchmarkWalk/impl=aralash/n=4096  	   14197	     17141 ns/op	         4.185 ns/el
+BenchmarkWalk/impl=aralash/n=8192  	    5337	     44418 ns/op	         5.422 ns/el
+BenchmarkWalk/impl=aralash/n=16384 	    2190	    112000 ns/op	         6.836 ns/el
+BenchmarkWalk/impl=aralash/n=32768 	     886	    258219 ns/op	         7.880 ns/el
+BenchmarkWalk/impl=aralash/n=65536 	     440	    546554 ns/op	         8.340 ns/el
+BenchmarkWalk/impl=aralash/n=131072         	     171	   1396352 ns/op	        10.65 ns/el
+BenchmarkWalk/impl=aralash/n=262144         	      56	   4335398 ns/op	        16.54 ns/el
+BenchmarkWalk/impl=aralash/n=524288         	      18	  12998291 ns/op	        24.79 ns/el
+BenchmarkWalk/impl=aralash/n=1048576        	       4	  54927166 ns/op	        52.38 ns/el
+BenchmarkWalk/impl=aralash/n=2097152        	       2	 177801589 ns/op	        84.78 ns/el
+BenchmarkWalk/impl=aralash/n=4194304        	       1	 412299352 ns/op	        98.30 ns/el
+BenchmarkWalk/impl=aralash/n=8388608        	       1	 909205179 ns/op	       108.4 ns/el
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkWalk/impl=tartibli/n=1024  	  237411	       973.7 ns/op	         0.9509 ns/el
+BenchmarkWalk/impl=tartibli/n=2048  	  109672	      2019 ns/op	         0.9859 ns/el
+BenchmarkWalk/impl=tartibli/n=4096  	   61531	      3975 ns/op	         0.9704 ns/el
+BenchmarkWalk/impl=tartibli/n=8192  	   30355	      7867 ns/op	         0.9604 ns/el
+BenchmarkWalk/impl=tartibli/n=16384 	   15196	     15691 ns/op	         0.9577 ns/el
+BenchmarkWalk/impl=tartibli/n=32768 	    7779	     31413 ns/op	         0.9587 ns/el
+BenchmarkWalk/impl=tartibli/n=65536 	    3804	     62713 ns/op	         0.9569 ns/el
+BenchmarkWalk/impl=tartibli/n=131072         	    1836	    130387 ns/op	         0.9948 ns/el
+BenchmarkWalk/impl=tartibli/n=262144         	     896	    267146 ns/op	         1.019 ns/el
+BenchmarkWalk/impl=tartibli/n=524288         	     360	    657092 ns/op	         1.253 ns/el
+BenchmarkWalk/impl=tartibli/n=1048576        	     150	   1722199 ns/op	         1.642 ns/el
+BenchmarkWalk/impl=tartibli/n=2097152        	      57	   4031383 ns/op	         1.922 ns/el
+BenchmarkWalk/impl=tartibli/n=4194304        	      36	   6627111 ns/op	         1.580 ns/el
+BenchmarkWalk/impl=tartibli/n=8388608        	      18	  13193273 ns/op	         1.573 ns/el
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkWalk/impl=slice/n=1024  	  449858	       519.3 ns/op	         0.5071 ns/el
+BenchmarkWalk/impl=slice/n=2048  	  234214	      1005 ns/op	         0.4907 ns/el
+BenchmarkWalk/impl=slice/n=4096  	  118635	      2006 ns/op	         0.4898 ns/el
+BenchmarkWalk/impl=slice/n=8192  	   60782	      3987 ns/op	         0.4867 ns/el
+BenchmarkWalk/impl=slice/n=16384 	   29404	      8175 ns/op	         0.4989 ns/el
+BenchmarkWalk/impl=slice/n=32768 	   14791	     16161 ns/op	         0.4932 ns/el
+BenchmarkWalk/impl=slice/n=65536 	    7615	     31910 ns/op	         0.4869 ns/el
+BenchmarkWalk/impl=slice/n=131072         	    3687	     64855 ns/op	         0.4948 ns/el
+BenchmarkWalk/impl=slice/n=262144         	    1866	    128899 ns/op	         0.4917 ns/el
+BenchmarkWalk/impl=slice/n=524288         	     898	    262295 ns/op	         0.5003 ns/el
+BenchmarkWalk/impl=slice/n=1048576        	     391	    612750 ns/op	         0.5844 ns/el
+BenchmarkWalk/impl=slice/n=2097152        	     165	   1445416 ns/op	         0.6892 ns/el
+BenchmarkWalk/impl=slice/n=4194304        	      76	   2945405 ns/op	         0.7022 ns/el
+BenchmarkWalk/impl=slice/n=8388608        	      39	   5942320 ns/op	         0.7084 ns/el
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkWalk/impl=slice/n=1024  	  452482	       518.2 ns/op	         0.5060 ns/el
+BenchmarkWalk/impl=slice/n=2048  	  227530	      1028 ns/op	         0.5021 ns/el
+BenchmarkWalk/impl=slice/n=4096  	  121244	      2017 ns/op	         0.4924 ns/el
+BenchmarkWalk/impl=slice/n=8192  	   59654	      3992 ns/op	         0.4873 ns/el
+BenchmarkWalk/impl=slice/n=16384 	   29887	      7998 ns/op	         0.4882 ns/el
+BenchmarkWalk/impl=slice/n=32768 	   15135	     15811 ns/op	         0.4825 ns/el
+BenchmarkWalk/impl=slice/n=65536 	    7598	     31637 ns/op	         0.4827 ns/el
+BenchmarkWalk/impl=slice/n=131072         	    3700	     64690 ns/op	         0.4935 ns/el
+BenchmarkWalk/impl=slice/n=262144         	    1824	    129587 ns/op	         0.4943 ns/el
+BenchmarkWalk/impl=slice/n=524288         	     873	    271407 ns/op	         0.5177 ns/el
+BenchmarkWalk/impl=slice/n=1048576        	     356	    670492 ns/op	         0.6394 ns/el
+BenchmarkWalk/impl=slice/n=2097152        	     157	   1526190 ns/op	         0.7277 ns/el
+BenchmarkWalk/impl=slice/n=4194304        	      74	   3102147 ns/op	         0.7396 ns/el
+BenchmarkWalk/impl=slice/n=8388608        	      37	   6172236 ns/op	         0.7358 ns/el
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkWalk/impl=tartibli/n=1024  	  248421	       952.1 ns/op	         0.9298 ns/el
+BenchmarkWalk/impl=tartibli/n=2048  	  122340	      1957 ns/op	         0.9553 ns/el
+BenchmarkWalk/impl=tartibli/n=4096  	   61105	      3921 ns/op	         0.9573 ns/el
+BenchmarkWalk/impl=tartibli/n=8192  	   31010	      7728 ns/op	         0.9433 ns/el
+BenchmarkWalk/impl=tartibli/n=16384 	   15456	     15494 ns/op	         0.9457 ns/el
+BenchmarkWalk/impl=tartibli/n=32768 	    7725	     30789 ns/op	         0.9396 ns/el
+BenchmarkWalk/impl=tartibli/n=65536 	    3823	     62104 ns/op	         0.9476 ns/el
+BenchmarkWalk/impl=tartibli/n=131072         	    1880	    128034 ns/op	         0.9768 ns/el
+BenchmarkWalk/impl=tartibli/n=262144         	     831	    281503 ns/op	         1.074 ns/el
+BenchmarkWalk/impl=tartibli/n=524288         	     362	    658883 ns/op	         1.257 ns/el
+BenchmarkWalk/impl=tartibli/n=1048576        	     148	   1604657 ns/op	         1.530 ns/el
+BenchmarkWalk/impl=tartibli/n=2097152        	      72	   3313349 ns/op	         1.580 ns/el
+BenchmarkWalk/impl=tartibli/n=4194304        	      37	   6612034 ns/op	         1.576 ns/el
+BenchmarkWalk/impl=tartibli/n=8388608        	      13	  17215375 ns/op	         2.052 ns/el
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkWalk/impl=aralash/n=1024  	  242028	       979.7 ns/op	         0.9568 ns/el
+BenchmarkWalk/impl=aralash/n=2048  	   94945	      2533 ns/op	         1.237 ns/el
+BenchmarkWalk/impl=aralash/n=4096  	   14746	     16276 ns/op	         3.974 ns/el
+BenchmarkWalk/impl=aralash/n=8192  	    5766	     42058 ns/op	         5.134 ns/el
+BenchmarkWalk/impl=aralash/n=16384 	    2290	    108804 ns/op	         6.641 ns/el
+BenchmarkWalk/impl=aralash/n=32768 	     909	    259792 ns/op	         7.928 ns/el
+BenchmarkWalk/impl=aralash/n=65536 	     415	    569941 ns/op	         8.697 ns/el
+BenchmarkWalk/impl=aralash/n=131072         	     166	   1428469 ns/op	        10.90 ns/el
+BenchmarkWalk/impl=aralash/n=262144         	      54	   4338309 ns/op	        16.55 ns/el
+BenchmarkWalk/impl=aralash/n=524288         	      16	  13877679 ns/op	        26.47 ns/el
+BenchmarkWalk/impl=aralash/n=1048576        	       4	  59407161 ns/op	        56.66 ns/el
+BenchmarkWalk/impl=aralash/n=2097152        	       2	 185264848 ns/op	        88.34 ns/el
+BenchmarkWalk/impl=aralash/n=4194304        	       1	 414305630 ns/op	        98.78 ns/el
+BenchmarkWalk/impl=aralash/n=8388608        	       1	 900074440 ns/op	       107.3 ns/el
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkWalk/impl=stdlib/n=1024  	  122642	      1935 ns/op	         1.889 ns/el
+BenchmarkWalk/impl=stdlib/n=2048  	   62685	      3837 ns/op	         1.873 ns/el
+BenchmarkWalk/impl=stdlib/n=4096  	   31220	      7666 ns/op	         1.871 ns/el
+BenchmarkWalk/impl=stdlib/n=8192  	   15130	     15846 ns/op	         1.934 ns/el
+BenchmarkWalk/impl=stdlib/n=16384 	    6969	     34045 ns/op	         2.078 ns/el
+BenchmarkWalk/impl=stdlib/n=32768 	    3036	     76162 ns/op	         2.324 ns/el
+BenchmarkWalk/impl=stdlib/n=65536 	    1640	    147705 ns/op	         2.254 ns/el
+BenchmarkWalk/impl=stdlib/n=131072         	     628	    397951 ns/op	         3.036 ns/el
+BenchmarkWalk/impl=stdlib/n=262144         	     229	   1081339 ns/op	         4.125 ns/el
+BenchmarkWalk/impl=stdlib/n=524288         	     100	   2396214 ns/op	         4.570 ns/el
+BenchmarkWalk/impl=stdlib/n=1048576        	      49	   4752531 ns/op	         4.532 ns/el
+BenchmarkWalk/impl=stdlib/n=2097152        	      25	   9427058 ns/op	         4.495 ns/el
+BenchmarkWalk/impl=stdlib/n=4194304        	      12	  18967255 ns/op	         4.522 ns/el
+BenchmarkWalk/impl=stdlib/n=8388608        	       5	  47364053 ns/op	         5.646 ns/el
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkWalk/impl=stdlib/n=1024  	  123984	      1926 ns/op	         1.880 ns/el
+BenchmarkWalk/impl=stdlib/n=2048  	   61738	      3884 ns/op	         1.897 ns/el
+BenchmarkWalk/impl=stdlib/n=4096  	   31335	      7661 ns/op	         1.870 ns/el
+BenchmarkWalk/impl=stdlib/n=8192  	   15878	     15118 ns/op	         1.845 ns/el
+BenchmarkWalk/impl=stdlib/n=16384 	    8002	     30270 ns/op	         1.848 ns/el
+BenchmarkWalk/impl=stdlib/n=32768 	    3606	     66773 ns/op	         2.038 ns/el
+BenchmarkWalk/impl=stdlib/n=65536 	    1580	    150947 ns/op	         2.303 ns/el
+BenchmarkWalk/impl=stdlib/n=131072         	     603	    388068 ns/op	         2.961 ns/el
+BenchmarkWalk/impl=stdlib/n=262144         	     226	   1047374 ns/op	         3.995 ns/el
+BenchmarkWalk/impl=stdlib/n=524288         	     100	   2237889 ns/op	         4.268 ns/el
+BenchmarkWalk/impl=stdlib/n=1048576        	      52	   4485248 ns/op	         4.277 ns/el
+BenchmarkWalk/impl=stdlib/n=2097152        	      25	   9131267 ns/op	         4.354 ns/el
+BenchmarkWalk/impl=stdlib/n=4194304        	       9	  23850966 ns/op	         5.687 ns/el
+BenchmarkWalk/impl=stdlib/n=8388608        	       6	  35032425 ns/op	         4.176 ns/el
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkWalk/impl=aralash/n=1024  	  245092	       976.6 ns/op	         0.9538 ns/el
+BenchmarkWalk/impl=aralash/n=2048  	   95246	      2553 ns/op	         1.246 ns/el
+BenchmarkWalk/impl=aralash/n=4096  	   14516	     16616 ns/op	         4.057 ns/el
+BenchmarkWalk/impl=aralash/n=8192  	    5779	     42074 ns/op	         5.136 ns/el
+BenchmarkWalk/impl=aralash/n=16384 	    2245	    106187 ns/op	         6.481 ns/el
+BenchmarkWalk/impl=aralash/n=32768 	     940	    261150 ns/op	         7.970 ns/el
+BenchmarkWalk/impl=aralash/n=65536 	     238	    925772 ns/op	        14.13 ns/el
+BenchmarkWalk/impl=aralash/n=131072         	      51	   4035350 ns/op	        30.79 ns/el
+BenchmarkWalk/impl=aralash/n=262144         	      12	  19807892 ns/op	        75.56 ns/el
+BenchmarkWalk/impl=aralash/n=524288         	       4	  68866898 ns/op	       131.4 ns/el
+BenchmarkWalk/impl=aralash/n=1048576        	       2	 160773361 ns/op	       153.3 ns/el
+BenchmarkWalk/impl=aralash/n=2097152        	       1	 337697751 ns/op	       161.0 ns/el
+BenchmarkWalk/impl=aralash/n=4194304        	       1	 506731079 ns/op	       120.8 ns/el
+BenchmarkWalk/impl=aralash/n=8388608        	       1	 955296094 ns/op	       113.9 ns/el
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkWalk/impl=tartibli/n=1024  	  243304	       952.3 ns/op	         0.9300 ns/el
+BenchmarkWalk/impl=tartibli/n=2048  	  122289	      1960 ns/op	         0.9572 ns/el
+BenchmarkWalk/impl=tartibli/n=4096  	   61462	      3905 ns/op	         0.9534 ns/el
+BenchmarkWalk/impl=tartibli/n=8192  	   30912	      7753 ns/op	         0.9464 ns/el
+BenchmarkWalk/impl=tartibli/n=16384 	   15474	     15502 ns/op	         0.9462 ns/el
+BenchmarkWalk/impl=tartibli/n=32768 	    7688	     31350 ns/op	         0.9567 ns/el
+BenchmarkWalk/impl=tartibli/n=65536 	    3597	     65436 ns/op	         0.9985 ns/el
+BenchmarkWalk/impl=tartibli/n=131072         	    1773	    134662 ns/op	         1.027 ns/el
+BenchmarkWalk/impl=tartibli/n=262144         	     826	    289134 ns/op	         1.103 ns/el
+BenchmarkWalk/impl=tartibli/n=524288         	     316	    749338 ns/op	         1.429 ns/el
+BenchmarkWalk/impl=tartibli/n=1048576        	     134	   1772722 ns/op	         1.691 ns/el
+BenchmarkWalk/impl=tartibli/n=2097152        	      73	   3592020 ns/op	         1.713 ns/el
+BenchmarkWalk/impl=tartibli/n=4194304        	      33	   7242017 ns/op	         1.727 ns/el
+BenchmarkWalk/impl=tartibli/n=8388608        	      18	  13106948 ns/op	         1.562 ns/el
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkWalk/impl=slice/n=1024  	  454369	       533.5 ns/op	         0.5210 ns/el
+BenchmarkWalk/impl=slice/n=2048  	  219183	      1090 ns/op	         0.5324 ns/el
+BenchmarkWalk/impl=slice/n=4096  	  109582	      2182 ns/op	         0.5327 ns/el
+BenchmarkWalk/impl=slice/n=8192  	   53383	      4451 ns/op	         0.5433 ns/el
+BenchmarkWalk/impl=slice/n=16384 	   27598	      8153 ns/op	         0.4976 ns/el
+BenchmarkWalk/impl=slice/n=32768 	   15302	     15677 ns/op	         0.4784 ns/el
+BenchmarkWalk/impl=slice/n=65536 	    7672	     31483 ns/op	         0.4804 ns/el
+BenchmarkWalk/impl=slice/n=131072         	    3813	     63577 ns/op	         0.4851 ns/el
+BenchmarkWalk/impl=slice/n=262144         	    1862	    128109 ns/op	         0.4887 ns/el
+BenchmarkWalk/impl=slice/n=524288         	     915	    264704 ns/op	         0.5049 ns/el
+BenchmarkWalk/impl=slice/n=1048576        	     390	    611948 ns/op	         0.5836 ns/el
+BenchmarkWalk/impl=slice/n=2097152        	     164	   1478370 ns/op	         0.7049 ns/el
+BenchmarkWalk/impl=slice/n=4194304        	      73	   3154854 ns/op	         0.7522 ns/el
+BenchmarkWalk/impl=slice/n=8388608        	      37	   6366914 ns/op	         0.7590 ns/el
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkWalk/impl=slice/n=1024  	  452257	       501.7 ns/op	         0.4900 ns/el
+BenchmarkWalk/impl=slice/n=2048  	  242245	       991.3 ns/op	         0.4840 ns/el
+BenchmarkWalk/impl=slice/n=4096  	  121287	      1979 ns/op	         0.4831 ns/el
+BenchmarkWalk/impl=slice/n=8192  	   60852	      3942 ns/op	         0.4812 ns/el
+BenchmarkWalk/impl=slice/n=16384 	   30482	      7864 ns/op	         0.4800 ns/el
+BenchmarkWalk/impl=slice/n=32768 	   15265	     15705 ns/op	         0.4793 ns/el
+BenchmarkWalk/impl=slice/n=65536 	    7620	     35424 ns/op	         0.5405 ns/el
+BenchmarkWalk/impl=slice/n=131072         	    3468	     73204 ns/op	         0.5585 ns/el
+BenchmarkWalk/impl=slice/n=262144         	    1594	    146348 ns/op	         0.5583 ns/el
+BenchmarkWalk/impl=slice/n=524288         	     718	    306026 ns/op	         0.5837 ns/el
+BenchmarkWalk/impl=slice/n=1048576        	     398	    598813 ns/op	         0.5711 ns/el
+BenchmarkWalk/impl=slice/n=2097152        	     168	   1426596 ns/op	         0.6803 ns/el
+BenchmarkWalk/impl=slice/n=4194304        	      76	   3025883 ns/op	         0.7214 ns/el
+BenchmarkWalk/impl=slice/n=8388608        	      37	   5965075 ns/op	         0.7111 ns/el
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkWalk/impl=tartibli/n=1024  	  244994	       950.7 ns/op	         0.9284 ns/el
+BenchmarkWalk/impl=tartibli/n=2048  	  122982	      1948 ns/op	         0.9511 ns/el
+BenchmarkWalk/impl=tartibli/n=4096  	   61243	      3908 ns/op	         0.9540 ns/el
+BenchmarkWalk/impl=tartibli/n=8192  	   31066	      7717 ns/op	         0.9420 ns/el
+BenchmarkWalk/impl=tartibli/n=16384 	   15514	     15455 ns/op	         0.9433 ns/el
+BenchmarkWalk/impl=tartibli/n=32768 	    7682	     31077 ns/op	         0.9484 ns/el
+BenchmarkWalk/impl=tartibli/n=65536 	    3699	     65189 ns/op	         0.9947 ns/el
+BenchmarkWalk/impl=tartibli/n=131072         	    1801	    133540 ns/op	         1.019 ns/el
+BenchmarkWalk/impl=tartibli/n=262144         	     849	    284407 ns/op	         1.085 ns/el
+BenchmarkWalk/impl=tartibli/n=524288         	     324	    744448 ns/op	         1.420 ns/el
+BenchmarkWalk/impl=tartibli/n=1048576        	     133	   1774689 ns/op	         1.692 ns/el
+BenchmarkWalk/impl=tartibli/n=2097152        	      68	   3627681 ns/op	         1.730 ns/el
+BenchmarkWalk/impl=tartibli/n=4194304        	      32	   7241208 ns/op	         1.726 ns/el
+BenchmarkWalk/impl=tartibli/n=8388608        	      13	  17602113 ns/op	         2.098 ns/el
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkWalk/impl=aralash/n=1024  	  232118	       964.7 ns/op	         0.9421 ns/el
+BenchmarkWalk/impl=aralash/n=2048  	   94819	      2537 ns/op	         1.239 ns/el
+BenchmarkWalk/impl=aralash/n=4096  	   14694	     16326 ns/op	         3.986 ns/el
+BenchmarkWalk/impl=aralash/n=8192  	    5772	     41896 ns/op	         5.114 ns/el
+BenchmarkWalk/impl=aralash/n=16384 	    2283	    104591 ns/op	         6.384 ns/el
+BenchmarkWalk/impl=aralash/n=32768 	     952	    252117 ns/op	         7.694 ns/el
+BenchmarkWalk/impl=aralash/n=65536 	     428	    558143 ns/op	         8.517 ns/el
+BenchmarkWalk/impl=aralash/n=131072         	     150	   1573300 ns/op	        12.00 ns/el
+BenchmarkWalk/impl=aralash/n=262144         	      49	   5726845 ns/op	        21.85 ns/el
+BenchmarkWalk/impl=aralash/n=524288         	      12	  18389886 ns/op	        35.08 ns/el
+BenchmarkWalk/impl=aralash/n=1048576        	       3	  71420205 ns/op	        68.11 ns/el
+BenchmarkWalk/impl=aralash/n=2097152        	       2	 188903478 ns/op	        90.08 ns/el
+BenchmarkWalk/impl=aralash/n=4194304        	       1	 425969227 ns/op	       101.6 ns/el
+BenchmarkWalk/impl=aralash/n=8388608        	       1	 942088101 ns/op	       112.3 ns/el
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkWalk/impl=stdlib/n=1024  	  118530	      1996 ns/op	         1.950 ns/el
+BenchmarkWalk/impl=stdlib/n=2048  	   59800	      3996 ns/op	         1.951 ns/el
+BenchmarkWalk/impl=stdlib/n=4096  	   29816	      8007 ns/op	         1.955 ns/el
+BenchmarkWalk/impl=stdlib/n=8192  	   14874	     16064 ns/op	         1.961 ns/el
+BenchmarkWalk/impl=stdlib/n=16384 	    7480	     33649 ns/op	         2.054 ns/el
+BenchmarkWalk/impl=stdlib/n=32768 	    2997	     78904 ns/op	         2.408 ns/el
+BenchmarkWalk/impl=stdlib/n=65536 	    1413	    171101 ns/op	         2.611 ns/el
+BenchmarkWalk/impl=stdlib/n=131072         	     492	    499951 ns/op	         3.814 ns/el
+BenchmarkWalk/impl=stdlib/n=262144         	     202	   1198659 ns/op	         4.573 ns/el
+BenchmarkWalk/impl=stdlib/n=524288         	      97	   2510730 ns/op	         4.789 ns/el
+BenchmarkWalk/impl=stdlib/n=1048576        	      44	   5231447 ns/op	         4.989 ns/el
+BenchmarkWalk/impl=stdlib/n=2097152        	      22	  10227847 ns/op	         4.877 ns/el
+BenchmarkWalk/impl=stdlib/n=4194304        	      10	  23502482 ns/op	         5.603 ns/el
+BenchmarkWalk/impl=stdlib/n=8388608        	       6	  36910282 ns/op	         4.400 ns/el
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkWalk/impl=stdlib/n=1024  	  123696	      1910 ns/op	         1.865 ns/el
+BenchmarkWalk/impl=stdlib/n=2048  	   63040	      3807 ns/op	         1.859 ns/el
+BenchmarkWalk/impl=stdlib/n=4096  	   31526	      7618 ns/op	         1.860 ns/el
+BenchmarkWalk/impl=stdlib/n=8192  	   15549	     15296 ns/op	         1.867 ns/el
+BenchmarkWalk/impl=stdlib/n=16384 	    7945	     30166 ns/op	         1.841 ns/el
+BenchmarkWalk/impl=stdlib/n=32768 	    3716	     65722 ns/op	         2.006 ns/el
+BenchmarkWalk/impl=stdlib/n=65536 	    1629	    148125 ns/op	         2.260 ns/el
+BenchmarkWalk/impl=stdlib/n=131072         	     613	    386987 ns/op	         2.952 ns/el
+BenchmarkWalk/impl=stdlib/n=262144         	     234	   1033899 ns/op	         3.944 ns/el
+BenchmarkWalk/impl=stdlib/n=524288         	     100	   2254373 ns/op	         4.300 ns/el
+BenchmarkWalk/impl=stdlib/n=1048576        	      54	   4464232 ns/op	         4.257 ns/el
+BenchmarkWalk/impl=stdlib/n=2097152        	      26	   8975453 ns/op	         4.280 ns/el
+BenchmarkWalk/impl=stdlib/n=4194304        	      13	  22802346 ns/op	         5.437 ns/el
+BenchmarkWalk/impl=stdlib/n=8388608        	       6	  36812842 ns/op	         4.388 ns/el
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkWalk/impl=aralash/n=1024  	  244045	       952.5 ns/op	         0.9302 ns/el
+BenchmarkWalk/impl=aralash/n=2048  	   94990	      2523 ns/op	         1.232 ns/el
+BenchmarkWalk/impl=aralash/n=4096  	   14743	     16318 ns/op	         3.984 ns/el
+BenchmarkWalk/impl=aralash/n=8192  	    5755	     42567 ns/op	         5.196 ns/el
+BenchmarkWalk/impl=aralash/n=16384 	    2232	    107787 ns/op	         6.579 ns/el
+BenchmarkWalk/impl=aralash/n=32768 	     948	    252751 ns/op	         7.713 ns/el
+BenchmarkWalk/impl=aralash/n=65536 	     434	    555342 ns/op	         8.474 ns/el
+BenchmarkWalk/impl=aralash/n=131072         	     174	   1403121 ns/op	        10.70 ns/el
+BenchmarkWalk/impl=aralash/n=262144         	      55	   4335665 ns/op	        16.54 ns/el
+BenchmarkWalk/impl=aralash/n=524288         	      16	  12887413 ns/op	        24.58 ns/el
+BenchmarkWalk/impl=aralash/n=1048576        	       4	  61108367 ns/op	        58.28 ns/el
+BenchmarkWalk/impl=aralash/n=2097152        	       2	 176923843 ns/op	        84.36 ns/el
+BenchmarkWalk/impl=aralash/n=4194304        	       1	 414414856 ns/op	        98.80 ns/el
+BenchmarkWalk/impl=aralash/n=8388608        	       1	 912645321 ns/op	       108.8 ns/el
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkWalk/impl=tartibli/n=1024  	  244638	       951.6 ns/op	         0.9293 ns/el
+BenchmarkWalk/impl=tartibli/n=2048  	  122244	      1963 ns/op	         0.9583 ns/el
+BenchmarkWalk/impl=tartibli/n=4096  	   61186	      3904 ns/op	         0.9531 ns/el
+BenchmarkWalk/impl=tartibli/n=8192  	   30964	      7745 ns/op	         0.9454 ns/el
+BenchmarkWalk/impl=tartibli/n=16384 	   15532	     15445 ns/op	         0.9427 ns/el
+BenchmarkWalk/impl=tartibli/n=32768 	    7749	     30909 ns/op	         0.9433 ns/el
+BenchmarkWalk/impl=tartibli/n=65536 	    3775	     62519 ns/op	         0.9540 ns/el
+BenchmarkWalk/impl=tartibli/n=131072         	    1905	    127377 ns/op	         0.9718 ns/el
+BenchmarkWalk/impl=tartibli/n=262144         	     898	    263971 ns/op	         1.007 ns/el
+BenchmarkWalk/impl=tartibli/n=524288         	     349	    667216 ns/op	         1.273 ns/el
+BenchmarkWalk/impl=tartibli/n=1048576        	     148	   1622383 ns/op	         1.547 ns/el
+BenchmarkWalk/impl=tartibli/n=2097152        	      74	   3289032 ns/op	         1.568 ns/el
+BenchmarkWalk/impl=tartibli/n=4194304        	      37	   6598319 ns/op	         1.573 ns/el
+BenchmarkWalk/impl=tartibli/n=8388608        	      16	  14730867 ns/op	         1.756 ns/el
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkWalk/impl=slice/n=1024  	  441438	       521.9 ns/op	         0.5097 ns/el
+BenchmarkWalk/impl=slice/n=2048  	  210104	      1021 ns/op	         0.4984 ns/el
+BenchmarkWalk/impl=slice/n=4096  	  118878	      2027 ns/op	         0.4948 ns/el
+BenchmarkWalk/impl=slice/n=8192  	   59312	      3990 ns/op	         0.4871 ns/el
+BenchmarkWalk/impl=slice/n=16384 	   30558	      7845 ns/op	         0.4788 ns/el
+BenchmarkWalk/impl=slice/n=32768 	   15260	     15708 ns/op	         0.4794 ns/el
+BenchmarkWalk/impl=slice/n=65536 	    7626	     31416 ns/op	         0.4794 ns/el
+BenchmarkWalk/impl=slice/n=131072         	    3800	     63444 ns/op	         0.4840 ns/el
+BenchmarkWalk/impl=slice/n=262144         	    1875	    128398 ns/op	         0.4898 ns/el
+BenchmarkWalk/impl=slice/n=524288         	     921	    263237 ns/op	         0.5021 ns/el
+BenchmarkWalk/impl=slice/n=1048576        	     392	    617891 ns/op	         0.5893 ns/el
+BenchmarkWalk/impl=slice/n=2097152        	     151	   1559777 ns/op	         0.7438 ns/el
+BenchmarkWalk/impl=slice/n=4194304        	      73	   2950802 ns/op	         0.7035 ns/el
+BenchmarkWalk/impl=slice/n=8388608        	      38	   5994430 ns/op	         0.7146 ns/el
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkWalk/impl=slice/n=1024  	  386242	       975.4 ns/op	         0.9525 ns/el
+BenchmarkWalk/impl=slice/n=2048  	  122155	      2019 ns/op	         0.9860 ns/el
+BenchmarkWalk/impl=slice/n=4096  	   55965	      4044 ns/op	         0.9873 ns/el
+BenchmarkWalk/impl=slice/n=8192  	   30446	      7999 ns/op	         0.9765 ns/el
+BenchmarkWalk/impl=slice/n=16384 	   15314	     15787 ns/op	         0.9636 ns/el
+BenchmarkWalk/impl=slice/n=32768 	   10000	     38292 ns/op	         1.169 ns/el
+BenchmarkWalk/impl=slice/n=65536 	    3470	     83760 ns/op	         1.278 ns/el
+BenchmarkWalk/impl=slice/n=131072         	    1668	    134197 ns/op	         1.024 ns/el
+BenchmarkWalk/impl=slice/n=262144         	     918	    254558 ns/op	         0.9711 ns/el
+BenchmarkWalk/impl=slice/n=524288         	     474	    529016 ns/op	         1.009 ns/el
+BenchmarkWalk/impl=slice/n=1048576        	     182	   1285571 ns/op	         1.226 ns/el
+BenchmarkWalk/impl=slice/n=2097152        	     100	   2971698 ns/op	         1.417 ns/el
+BenchmarkWalk/impl=slice/n=4194304        	      39	   5942010 ns/op	         1.417 ns/el
+BenchmarkWalk/impl=slice/n=8388608        	      20	  11919223 ns/op	         1.421 ns/el
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkWalk/impl=tartibli/n=1024  	  123898	      1860 ns/op	         1.816 ns/el
+BenchmarkWalk/impl=tartibli/n=2048  	  113583	      1974 ns/op	         0.9640 ns/el
+BenchmarkWalk/impl=tartibli/n=4096  	   60422	      3921 ns/op	         0.9572 ns/el
+BenchmarkWalk/impl=tartibli/n=8192  	   30949	      7760 ns/op	         0.9472 ns/el
+BenchmarkWalk/impl=tartibli/n=16384 	   15531	     15442 ns/op	         0.9425 ns/el
+BenchmarkWalk/impl=tartibli/n=32768 	    7594	     30829 ns/op	         0.9408 ns/el
+BenchmarkWalk/impl=tartibli/n=65536 	    3793	     63701 ns/op	         0.9720 ns/el
+BenchmarkWalk/impl=tartibli/n=131072         	    1894	    128121 ns/op	         0.9775 ns/el
+BenchmarkWalk/impl=tartibli/n=262144         	     903	    264330 ns/op	         1.008 ns/el
+BenchmarkWalk/impl=tartibli/n=524288         	     336	    677277 ns/op	         1.292 ns/el
+BenchmarkWalk/impl=tartibli/n=1048576        	     150	   1611359 ns/op	         1.537 ns/el
+BenchmarkWalk/impl=tartibli/n=2097152        	      69	   3293385 ns/op	         1.570 ns/el
+BenchmarkWalk/impl=tartibli/n=4194304        	      30	   7772137 ns/op	         1.853 ns/el
+BenchmarkWalk/impl=tartibli/n=8388608        	      18	  13134273 ns/op	         1.566 ns/el
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkWalk/impl=aralash/n=1024  	  239868	       982.9 ns/op	         0.9599 ns/el
+BenchmarkWalk/impl=aralash/n=2048  	   89071	      2592 ns/op	         1.266 ns/el
+BenchmarkWalk/impl=aralash/n=4096  	   14695	     16364 ns/op	         3.995 ns/el
+BenchmarkWalk/impl=aralash/n=8192  	    5528	     42481 ns/op	         5.186 ns/el
+BenchmarkWalk/impl=aralash/n=16384 	    2234	    106671 ns/op	         6.511 ns/el
+BenchmarkWalk/impl=aralash/n=32768 	     913	    262235 ns/op	         8.003 ns/el
+BenchmarkWalk/impl=aralash/n=65536 	     328	    718119 ns/op	        10.96 ns/el
+BenchmarkWalk/impl=aralash/n=131072         	     100	   2247847 ns/op	        17.15 ns/el
+BenchmarkWalk/impl=aralash/n=262144         	      37	   6144323 ns/op	        23.44 ns/el
+BenchmarkWalk/impl=aralash/n=524288         	      12	  18293729 ns/op	        34.89 ns/el
+BenchmarkWalk/impl=aralash/n=1048576        	       4	  61385644 ns/op	        58.54 ns/el
+BenchmarkWalk/impl=aralash/n=2097152        	       2	 177439343 ns/op	        84.61 ns/el
+BenchmarkWalk/impl=aralash/n=4194304        	       1	 408450816 ns/op	        97.38 ns/el
+BenchmarkWalk/impl=aralash/n=8388608        	       1	 919687245 ns/op	       109.6 ns/el
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkWalk/impl=stdlib/n=1024  	  123972	      1916 ns/op	         1.871 ns/el
+BenchmarkWalk/impl=stdlib/n=2048  	   62745	      3830 ns/op	         1.870 ns/el
+BenchmarkWalk/impl=stdlib/n=4096  	   31784	      7559 ns/op	         1.845 ns/el
+BenchmarkWalk/impl=stdlib/n=8192  	   15937	     15089 ns/op	         1.842 ns/el
+BenchmarkWalk/impl=stdlib/n=16384 	    7815	     30291 ns/op	         1.849 ns/el
+BenchmarkWalk/impl=stdlib/n=32768 	    3250	    134254 ns/op	         4.097 ns/el
+BenchmarkWalk/impl=stdlib/n=65536 	     795	    313393 ns/op	         4.782 ns/el
+BenchmarkWalk/impl=stdlib/n=131072         	     198	   1248292 ns/op	         9.524 ns/el
+BenchmarkWalk/impl=stdlib/n=262144         	     124	   1769472 ns/op	         6.750 ns/el
+BenchmarkWalk/impl=stdlib/n=524288         	      79	   2590690 ns/op	         4.941 ns/el
+BenchmarkWalk/impl=stdlib/n=1048576        	      50	   4646721 ns/op	         4.431 ns/el
+BenchmarkWalk/impl=stdlib/n=2097152        	      25	   9289259 ns/op	         4.429 ns/el
+BenchmarkWalk/impl=stdlib/n=4194304        	      12	  19221624 ns/op	         4.583 ns/el
+BenchmarkWalk/impl=stdlib/n=8388608        	       6	  38889985 ns/op	         4.636 ns/el
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkWalk/impl=stdlib/n=1024  	  124815	      1963 ns/op	         1.917 ns/el
+BenchmarkWalk/impl=stdlib/n=2048  	   60415	      3974 ns/op	         1.941 ns/el
+BenchmarkWalk/impl=stdlib/n=4096  	   30294	      7930 ns/op	         1.936 ns/el
+BenchmarkWalk/impl=stdlib/n=8192  	   15079	     15948 ns/op	         1.947 ns/el
+BenchmarkWalk/impl=stdlib/n=16384 	    7027	     33867 ns/op	         2.067 ns/el
+BenchmarkWalk/impl=stdlib/n=32768 	    3069	     78529 ns/op	         2.397 ns/el
+BenchmarkWalk/impl=stdlib/n=65536 	    1366	    170391 ns/op	         2.600 ns/el
+BenchmarkWalk/impl=stdlib/n=131072         	     526	    458314 ns/op	         3.497 ns/el
+BenchmarkWalk/impl=stdlib/n=262144         	     198	   1194262 ns/op	         4.556 ns/el
+BenchmarkWalk/impl=stdlib/n=524288         	      99	   2455109 ns/op	         4.683 ns/el
+BenchmarkWalk/impl=stdlib/n=1048576        	      56	   4399434 ns/op	         4.196 ns/el
+BenchmarkWalk/impl=stdlib/n=2097152        	      26	   9149510 ns/op	         4.363 ns/el
+BenchmarkWalk/impl=stdlib/n=4194304        	      12	  18171236 ns/op	         4.332 ns/el
+BenchmarkWalk/impl=stdlib/n=8388608        	       5	  43738281 ns/op	         5.214 ns/el
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkWalk/impl=aralash/n=1024  	  241250	       975.8 ns/op	         0.9529 ns/el
+BenchmarkWalk/impl=aralash/n=2048  	   95210	      2527 ns/op	         1.234 ns/el
+BenchmarkWalk/impl=aralash/n=4096  	   14720	     16292 ns/op	         3.977 ns/el
+BenchmarkWalk/impl=aralash/n=8192  	    5769	     41656 ns/op	         5.085 ns/el
+BenchmarkWalk/impl=aralash/n=16384 	    2263	    108109 ns/op	         6.598 ns/el
+BenchmarkWalk/impl=aralash/n=32768 	     882	    262420 ns/op	         8.008 ns/el
+BenchmarkWalk/impl=aralash/n=65536 	     428	    569184 ns/op	         8.685 ns/el
+BenchmarkWalk/impl=aralash/n=131072         	     169	   1409709 ns/op	        10.76 ns/el
+BenchmarkWalk/impl=aralash/n=262144         	      54	   4766005 ns/op	        18.18 ns/el
+BenchmarkWalk/impl=aralash/n=524288         	      18	  13404085 ns/op	        25.57 ns/el
+BenchmarkWalk/impl=aralash/n=1048576        	       4	  58172492 ns/op	        55.48 ns/el
+BenchmarkWalk/impl=aralash/n=2097152        	       2	 180774600 ns/op	        86.20 ns/el
+BenchmarkWalk/impl=aralash/n=4194304        	       1	 437939386 ns/op	       104.4 ns/el
+BenchmarkWalk/impl=aralash/n=8388608        	       1	 955773468 ns/op	       113.9 ns/el
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkWalk/impl=tartibli/n=1024  	  244412	       951.0 ns/op	         0.9287 ns/el
+BenchmarkWalk/impl=tartibli/n=2048  	  121947	      1963 ns/op	         0.9587 ns/el
+BenchmarkWalk/impl=tartibli/n=4096  	   61428	      3901 ns/op	         0.9525 ns/el
+BenchmarkWalk/impl=tartibli/n=8192  	   30801	      7762 ns/op	         0.9475 ns/el
+BenchmarkWalk/impl=tartibli/n=16384 	   15460	     15502 ns/op	         0.9461 ns/el
+BenchmarkWalk/impl=tartibli/n=32768 	    7630	     30969 ns/op	         0.9451 ns/el
+BenchmarkWalk/impl=tartibli/n=65536 	    3663	     65341 ns/op	         0.9970 ns/el
+BenchmarkWalk/impl=tartibli/n=131072         	    1807	    133565 ns/op	         1.019 ns/el
+BenchmarkWalk/impl=tartibli/n=262144         	     792	    285464 ns/op	         1.089 ns/el
+BenchmarkWalk/impl=tartibli/n=524288         	     330	    743862 ns/op	         1.419 ns/el
+BenchmarkWalk/impl=tartibli/n=1048576        	     136	   1757931 ns/op	         1.676 ns/el
+BenchmarkWalk/impl=tartibli/n=2097152        	      68	   3574656 ns/op	         1.705 ns/el
+BenchmarkWalk/impl=tartibli/n=4194304        	      31	   9682632 ns/op	         2.309 ns/el
+BenchmarkWalk/impl=tartibli/n=8388608        	      12	  18634499 ns/op	         2.221 ns/el
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkWalk/impl=slice/n=1024  	  341654	       600.4 ns/op	         0.5863 ns/el
+BenchmarkWalk/impl=slice/n=2048  	  233343	      1057 ns/op	         0.5163 ns/el
+BenchmarkWalk/impl=slice/n=4096  	  115622	      2045 ns/op	         0.4993 ns/el
+BenchmarkWalk/impl=slice/n=8192  	   61048	      3926 ns/op	         0.4793 ns/el
+BenchmarkWalk/impl=slice/n=16384 	   30554	      7842 ns/op	         0.4786 ns/el
+BenchmarkWalk/impl=slice/n=32768 	   15303	     15680 ns/op	         0.4785 ns/el
+BenchmarkWalk/impl=slice/n=65536 	    7665	     31443 ns/op	         0.4798 ns/el
+BenchmarkWalk/impl=slice/n=131072         	    3765	     64034 ns/op	         0.4885 ns/el
+BenchmarkWalk/impl=slice/n=262144         	    1735	    134696 ns/op	         0.5138 ns/el
+BenchmarkWalk/impl=slice/n=524288         	     898	    272275 ns/op	         0.5193 ns/el
+BenchmarkWalk/impl=slice/n=1048576        	     376	    629529 ns/op	         0.6004 ns/el
+BenchmarkWalk/impl=slice/n=2097152        	     162	   1470006 ns/op	         0.7010 ns/el
+BenchmarkWalk/impl=slice/n=4194304        	      78	   2994426 ns/op	         0.7139 ns/el
+BenchmarkWalk/impl=slice/n=8388608        	      38	   5955743 ns/op	         0.7100 ns/el
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkWalk/impl=slice/n=1024  	  462895	       502.1 ns/op	         0.4903 ns/el
+BenchmarkWalk/impl=slice/n=2048  	  241514	      1013 ns/op	         0.4945 ns/el
+BenchmarkWalk/impl=slice/n=4096  	  112718	      2183 ns/op	         0.5329 ns/el
+BenchmarkWalk/impl=slice/n=8192  	   53527	      4472 ns/op	         0.5458 ns/el
+BenchmarkWalk/impl=slice/n=16384 	   26745	      8943 ns/op	         0.5458 ns/el
+BenchmarkWalk/impl=slice/n=32768 	   13444	     17316 ns/op	         0.5284 ns/el
+BenchmarkWalk/impl=slice/n=65536 	    7650	     31731 ns/op	         0.4842 ns/el
+BenchmarkWalk/impl=slice/n=131072         	    3819	     63097 ns/op	         0.4814 ns/el
+BenchmarkWalk/impl=slice/n=262144         	    1893	    127819 ns/op	         0.4876 ns/el
+BenchmarkWalk/impl=slice/n=524288         	     918	    268187 ns/op	         0.5115 ns/el
+BenchmarkWalk/impl=slice/n=1048576        	     328	    651640 ns/op	         0.6215 ns/el
+BenchmarkWalk/impl=slice/n=2097152        	     154	   1544422 ns/op	         0.7364 ns/el
+BenchmarkWalk/impl=slice/n=4194304        	      73	   3060299 ns/op	         0.7296 ns/el
+BenchmarkWalk/impl=slice/n=8388608        	      39	   5999775 ns/op	         0.7152 ns/el
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkWalk/impl=tartibli/n=1024  	  243028	       954.4 ns/op	         0.9320 ns/el
+BenchmarkWalk/impl=tartibli/n=2048  	  121348	      1965 ns/op	         0.9593 ns/el
+BenchmarkWalk/impl=tartibli/n=4096  	   60999	      3927 ns/op	         0.9586 ns/el
+BenchmarkWalk/impl=tartibli/n=8192  	   30595	      7859 ns/op	         0.9594 ns/el
+BenchmarkWalk/impl=tartibli/n=16384 	   12848	     22442 ns/op	         1.370 ns/el
+BenchmarkWalk/impl=tartibli/n=32768 	    3608	     67236 ns/op	         2.052 ns/el
+BenchmarkWalk/impl=tartibli/n=65536 	    2742	     79851 ns/op	         1.218 ns/el
+BenchmarkWalk/impl=tartibli/n=131072         	    1875	    129550 ns/op	         0.9884 ns/el
+BenchmarkWalk/impl=tartibli/n=262144         	     871	    296627 ns/op	         1.132 ns/el
+BenchmarkWalk/impl=tartibli/n=524288         	     326	    746724 ns/op	         1.424 ns/el
+BenchmarkWalk/impl=tartibli/n=1048576        	     134	   1784195 ns/op	         1.702 ns/el
+BenchmarkWalk/impl=tartibli/n=2097152        	      60	   3568843 ns/op	         1.702 ns/el
+BenchmarkWalk/impl=tartibli/n=4194304        	      33	   7180687 ns/op	         1.712 ns/el
+BenchmarkWalk/impl=tartibli/n=8388608        	      15	  14701217 ns/op	         1.753 ns/el
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkWalk/impl=aralash/n=1024  	  243888	       952.4 ns/op	         0.9300 ns/el
+BenchmarkWalk/impl=aralash/n=2048  	   93763	      2561 ns/op	         1.250 ns/el
+BenchmarkWalk/impl=aralash/n=4096  	   14486	     16550 ns/op	         4.040 ns/el
+BenchmarkWalk/impl=aralash/n=8192  	    5592	     42519 ns/op	         5.190 ns/el
+BenchmarkWalk/impl=aralash/n=16384 	    2253	    106191 ns/op	         6.481 ns/el
+BenchmarkWalk/impl=aralash/n=32768 	     909	    259695 ns/op	         7.925 ns/el
+BenchmarkWalk/impl=aralash/n=65536 	     442	    821667 ns/op	        12.54 ns/el
+BenchmarkWalk/impl=aralash/n=131072         	      99	   2267408 ns/op	        17.30 ns/el
+BenchmarkWalk/impl=aralash/n=262144         	      36	   6426152 ns/op	        24.51 ns/el
+BenchmarkWalk/impl=aralash/n=524288         	       8	  26949047 ns/op	        51.40 ns/el
+BenchmarkWalk/impl=aralash/n=1048576        	       4	  55219312 ns/op	        52.66 ns/el
+BenchmarkWalk/impl=aralash/n=2097152        	       2	 174820217 ns/op	        83.36 ns/el
+BenchmarkWalk/impl=aralash/n=4194304        	       1	 451974794 ns/op	       107.8 ns/el
+BenchmarkWalk/impl=aralash/n=8388608        	       1	 946142558 ns/op	       112.8 ns/el
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkWalk/impl=stdlib/n=1024  	  113785	      2056 ns/op	         2.008 ns/el
+BenchmarkWalk/impl=stdlib/n=2048  	   57195	      4046 ns/op	         1.976 ns/el
+BenchmarkWalk/impl=stdlib/n=4096  	   29896	      7985 ns/op	         1.949 ns/el
+BenchmarkWalk/impl=stdlib/n=8192  	   15025	     15986 ns/op	         1.951 ns/el
+BenchmarkWalk/impl=stdlib/n=16384 	    7123	     31190 ns/op	         1.904 ns/el
+BenchmarkWalk/impl=stdlib/n=32768 	    3747	     67138 ns/op	         2.049 ns/el
+BenchmarkWalk/impl=stdlib/n=65536 	    1670	    148284 ns/op	         2.263 ns/el
+BenchmarkWalk/impl=stdlib/n=131072         	     634	    396263 ns/op	         3.023 ns/el
+BenchmarkWalk/impl=stdlib/n=262144         	     222	   1330249 ns/op	         5.074 ns/el
+BenchmarkWalk/impl=stdlib/n=524288         	      90	   2715514 ns/op	         5.179 ns/el
+BenchmarkWalk/impl=stdlib/n=1048576        	      43	   5440379 ns/op	         5.188 ns/el
+BenchmarkWalk/impl=stdlib/n=2097152        	      27	   8771149 ns/op	         4.182 ns/el
+BenchmarkWalk/impl=stdlib/n=4194304        	      12	  17686896 ns/op	         4.217 ns/el
+BenchmarkWalk/impl=stdlib/n=8388608        	       6	  36396952 ns/op	         4.339 ns/el
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkWalk/impl=stdlib/n=1024  	  117456	      2002 ns/op	         1.955 ns/el
+BenchmarkWalk/impl=stdlib/n=2048  	   60076	      3976 ns/op	         1.942 ns/el
+BenchmarkWalk/impl=stdlib/n=4096  	   29990	      7984 ns/op	         1.949 ns/el
+BenchmarkWalk/impl=stdlib/n=8192  	   15049	     15976 ns/op	         1.950 ns/el
+BenchmarkWalk/impl=stdlib/n=16384 	    7113	     34031 ns/op	         2.077 ns/el
+BenchmarkWalk/impl=stdlib/n=32768 	    3031	     80643 ns/op	         2.461 ns/el
+BenchmarkWalk/impl=stdlib/n=65536 	    1398	    172408 ns/op	         2.631 ns/el
+BenchmarkWalk/impl=stdlib/n=131072         	     512	    469304 ns/op	         3.581 ns/el
+BenchmarkWalk/impl=stdlib/n=262144         	     198	   1192995 ns/op	         4.551 ns/el
+BenchmarkWalk/impl=stdlib/n=524288         	      98	   2513753 ns/op	         4.795 ns/el
+BenchmarkWalk/impl=stdlib/n=1048576        	      45	   4929612 ns/op	         4.701 ns/el
+BenchmarkWalk/impl=stdlib/n=2097152        	      20	  12850292 ns/op	         6.127 ns/el
+BenchmarkWalk/impl=stdlib/n=4194304        	       9	  23315427 ns/op	         5.559 ns/el
+BenchmarkWalk/impl=stdlib/n=8388608        	       6	  37271780 ns/op	         4.443 ns/el
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkWalk/impl=aralash/n=1024  	  242352	       953.2 ns/op	         0.9309 ns/el
+BenchmarkWalk/impl=aralash/n=2048  	   94302	      2544 ns/op	         1.242 ns/el
+BenchmarkWalk/impl=aralash/n=4096  	   14504	     16556 ns/op	         4.042 ns/el
+BenchmarkWalk/impl=aralash/n=8192  	    5634	     42594 ns/op	         5.199 ns/el
+BenchmarkWalk/impl=aralash/n=16384 	    2253	    106485 ns/op	         6.499 ns/el
+BenchmarkWalk/impl=aralash/n=32768 	     906	    261313 ns/op	         7.975 ns/el
+BenchmarkWalk/impl=aralash/n=65536 	     342	    704346 ns/op	        10.75 ns/el
+BenchmarkWalk/impl=aralash/n=131072         	     100	   2195599 ns/op	        16.75 ns/el
+BenchmarkWalk/impl=aralash/n=262144         	      42	   5629064 ns/op	        21.47 ns/el
+BenchmarkWalk/impl=aralash/n=524288         	      13	  20565474 ns/op	        39.23 ns/el
+BenchmarkWalk/impl=aralash/n=1048576        	       3	  76186876 ns/op	        72.66 ns/el
+BenchmarkWalk/impl=aralash/n=2097152        	       2	 188663846 ns/op	        89.96 ns/el
+BenchmarkWalk/impl=aralash/n=4194304        	       1	 478207799 ns/op	       114.0 ns/el
+BenchmarkWalk/impl=aralash/n=8388608        	       1	 932234643 ns/op	       111.1 ns/el
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkWalk/impl=tartibli/n=1024  	  234739	       960.9 ns/op	         0.9384 ns/el
+BenchmarkWalk/impl=tartibli/n=2048  	  122433	      1961 ns/op	         0.9575 ns/el
+BenchmarkWalk/impl=tartibli/n=4096  	   60888	      3922 ns/op	         0.9574 ns/el
+BenchmarkWalk/impl=tartibli/n=8192  	   31027	      7739 ns/op	         0.9447 ns/el
+BenchmarkWalk/impl=tartibli/n=16384 	   15530	     15461 ns/op	         0.9437 ns/el
+BenchmarkWalk/impl=tartibli/n=32768 	    7575	     30749 ns/op	         0.9384 ns/el
+BenchmarkWalk/impl=tartibli/n=65536 	    3921	     61864 ns/op	         0.9440 ns/el
+BenchmarkWalk/impl=tartibli/n=131072         	    1893	    127144 ns/op	         0.9700 ns/el
+BenchmarkWalk/impl=tartibli/n=262144         	     885	    265926 ns/op	         1.014 ns/el
+BenchmarkWalk/impl=tartibli/n=524288         	     367	    790071 ns/op	         1.507 ns/el
+BenchmarkWalk/impl=tartibli/n=1048576        	     100	   2117931 ns/op	         2.020 ns/el
+BenchmarkWalk/impl=tartibli/n=2097152        	      54	   4148760 ns/op	         1.978 ns/el
+BenchmarkWalk/impl=tartibli/n=4194304        	      36	   6492260 ns/op	         1.548 ns/el
+BenchmarkWalk/impl=tartibli/n=8388608        	      19	  13013246 ns/op	         1.551 ns/el
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkWalk/impl=slice/n=1024  	  457274	       501.5 ns/op	         0.4898 ns/el
+BenchmarkWalk/impl=slice/n=2048  	  241942	       994.6 ns/op	         0.4857 ns/el
+BenchmarkWalk/impl=slice/n=4096  	  121981	      1974 ns/op	         0.4819 ns/el
+BenchmarkWalk/impl=slice/n=8192  	   60513	      3977 ns/op	         0.4854 ns/el
+BenchmarkWalk/impl=slice/n=16384 	   30537	      7877 ns/op	         0.4808 ns/el
+BenchmarkWalk/impl=slice/n=32768 	   15027	     15905 ns/op	         0.4854 ns/el
+BenchmarkWalk/impl=slice/n=65536 	    7576	     31527 ns/op	         0.4811 ns/el
+BenchmarkWalk/impl=slice/n=131072         	    3604	     70036 ns/op	         0.5343 ns/el
+BenchmarkWalk/impl=slice/n=262144         	    1687	    132026 ns/op	         0.5036 ns/el
+BenchmarkWalk/impl=slice/n=524288         	     747	    329741 ns/op	         0.6289 ns/el
+BenchmarkWalk/impl=slice/n=1048576        	     290	    806674 ns/op	         0.7693 ns/el
+BenchmarkWalk/impl=slice/n=2097152        	     139	   1732580 ns/op	         0.8262 ns/el
+BenchmarkWalk/impl=slice/n=4194304        	      61	   3477486 ns/op	         0.8291 ns/el
+BenchmarkWalk/impl=slice/n=8388608        	      36	   6460830 ns/op	         0.7702 ns/el
+PASS
