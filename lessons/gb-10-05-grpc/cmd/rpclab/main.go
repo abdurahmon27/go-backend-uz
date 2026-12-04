@@ -77,6 +77,13 @@ func run() error {
 	if mode == "deadline" {
 		limit = 20 * time.Millisecond
 	}
+	if mode == "call" {
+		_, invalidErr := call(local.Client, 0, time.Second)
+		if status.Code(invalidErr) != codes.InvalidArgument {
+			return fmt.Errorf("InvalidArgument kutilgan: %v", invalidErr)
+		}
+		fmt.Println(status.Code(invalidErr))
+	}
 	reply, err := call(local.Client, 150, limit)
 	if mode == "deadline" {
 		if status.Code(err) != codes.DeadlineExceeded {

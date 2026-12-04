@@ -34,10 +34,11 @@ export GOTOOLCHAIN=go1.27.4 CGO_ENABLED=0
 ```
 
 ```
+InvalidArgument
 product_id=150 stock=7
 ```
 
-`rpc.sh` shu ikki muhit oʻzgaruvchisini oʻzi ham eksport qiladi. `call` Go orqali `cmd/rpclab`ni ishga tushiradi.
+`rpc.sh` shu ikki muhit oʻzgaruvchisini oʻzi ham eksport qiladi. `call` avval notoʻgʻri nol IDni tekshiradi, soʻng toʻgʻri qoldiqni soʻraydi. Go orqali `cmd/rpclab` ishlaydi.
 U haqiqiy loopback TCP listener va `grpc.NewClient` yaratadi; server ham, mijoz ham bitta jarayonda,
 lekin chaqiruv tarmoq stekidan oʻtadi. Port `127.0.0.1:0`: OS boʻsh port tanlaydi. Fixture:
 Product ID 150, Name olma, Price 1200000 tiyin, Stock 7. Server `Get`dan kelgan Productni javobga oʻgiradi.
