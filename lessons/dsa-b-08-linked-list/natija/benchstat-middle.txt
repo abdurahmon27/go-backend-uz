@@ -1,0 +1,28 @@
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+               │     list     │                   slice                    │
+               │    sec/op    │     sec/op       vs base                   │
+Middle/n=1024    37.45n ± 12%     182.70n ± 14%    +387.92% (p=0.000 n=10)
+Middle/n=8192    46.25n ± 20%    1228.50n ± 26%   +2555.93% (p=0.000 n=10)
+Middle/n=65536   68.54n ± 21%   11870.50n ± 27%  +17219.08% (p=0.000 n=10)
+geomean          49.15n            1.386µ         +2720.73%
+
+               │    list    │                 slice                  │
+               │    B/op    │   B/op     vs base                     │
+Middle/n=1024    48.00 ± 0%   0.00 ± 0%  -100.00% (p=0.000 n=10)
+Middle/n=8192    48.00 ± 0%   0.00 ± 0%  -100.00% (p=0.000 n=10)
+Middle/n=65536   48.00 ± 0%   0.00 ± 0%  -100.00% (p=0.000 n=10)
+geomean          48.00                   ?                       ¹ ²
+¹ summaries must be >0 to compute geomean
+² ratios must be >0 to compute geomean
+
+               │    list    │                  slice                  │
+               │ allocs/op  │ allocs/op   vs base                     │
+Middle/n=1024    1.000 ± 0%   0.000 ± 0%  -100.00% (p=0.000 n=10)
+Middle/n=8192    1.000 ± 0%   0.000 ± 0%  -100.00% (p=0.000 n=10)
+Middle/n=65536   1.000 ± 0%   0.000 ± 0%  -100.00% (p=0.000 n=10)
+geomean          1.000                    ?                       ¹ ²
+¹ summaries must be >0 to compute geomean
+² ratios must be >0 to compute geomean

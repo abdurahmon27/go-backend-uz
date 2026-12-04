@@ -1,0 +1,15 @@
+package main
+
+// sigʻimi oldindan berilgan slice: kichik n da stack'da qoladi (0 ajratish), lekin baribir O(n) xotira
+func isPalindrome(head *ListNode) bool {
+	vals := make([]int, 0, 1024)
+	for p := head; p != nil; p = p.Next {
+		vals = append(vals, p.Val)
+	}
+	for i, j := 0, len(vals)-1; i < j; i, j = i+1, j-1 {
+		if vals[i] != vals[j] {
+			return false
+		}
+	}
+	return true
+}

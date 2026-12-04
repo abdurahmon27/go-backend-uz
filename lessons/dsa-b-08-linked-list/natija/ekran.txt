@@ -1,0 +1,29 @@
+$ go run . xato
+[100 200 300] → [100]
+[exit 0]
+$ go run . demo
+[100 200 300] → [300 200 100]
+[10 20 30 40 50 → 30] halqa: true uchrashuv: 40 boshi: 30
+[exit 0]
+$ go test -run 'Reverse|Cycle' .
+ok  	dsa	0.027s
+[exit 0]
+$ go run . qadam
+n eng-kop-siljish siljish/n
+1250 6240 4.99
+2500 12491 5.00
+5000 24990 5.00
+10000 49965 5.00
+[exit 0]
+$ go run . stdlib
+nol qiymat: 2 100
+begona Remove: 2 0
+Remove'dan keyin: 1 <nil>
+[exit 0]
+$ go test .
+--- FAIL: TestPalindromeXotira (0.00s)
+    tekshiruv_test.go:160: TASK.md: isPalindrome 1000 tugunli roʻyxatda har chaqiruvda 9 marta xotira ajratdi (qiymatlarni koʻchirish = O(n) qoʻshimcha xotira). Vazifa O(1) qoʻshimcha xotira: 0 ajratish kutilgan
+FAIL
+FAIL	dsa	0.028s
+FAIL
+[exit 1]

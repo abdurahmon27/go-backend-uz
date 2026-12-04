@@ -1,0 +1,19 @@
+package main
+
+// tiklamaydi: ikkinchi yarm teskari holda qoladi
+func isPalindrome(head *ListNode) bool {
+	if head == nil || head.Next == nil {
+		return true
+	}
+	mid, fast := head, head
+	for fast.Next != nil && fast.Next.Next != nil {
+		mid, fast = mid.Next, fast.Next.Next
+	}
+	second := reverseList(mid.Next)
+	for p, q := head, second; q != nil; p, q = p.Next, q.Next {
+		if p.Val != q.Val {
+			return false
+		}
+	}
+	return true
+}

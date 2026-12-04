@@ -1,0 +1,17 @@
+package main
+
+// stack'dagi qatʼiy massiv: n ≤ 8192 da 0 ajratish, katta n da sigʻmaydi
+func isPalindrome(head *ListNode) bool {
+	var buf [8192]int
+	n := 0
+	for p := head; p != nil; p = p.Next {
+		buf[n] = p.Val
+		n++
+	}
+	for i, j := 0, n-1; i < j; i, j = i+1, j-1 {
+		if buf[i] != buf[j] {
+			return false
+		}
+	}
+	return true
+}

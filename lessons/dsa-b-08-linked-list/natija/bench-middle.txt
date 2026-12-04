@@ -1,0 +1,110 @@
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkMiddle/n=1024/impl=list         	 7185660	        37.29 ns/op	      48 B/op	       1 allocs/op
+BenchmarkMiddle/n=1024/impl=slice        	 1304493	       183.0 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMiddle/n=8192/impl=list         	 5272353	        46.61 ns/op	      48 B/op	       1 allocs/op
+BenchmarkMiddle/n=8192/impl=slice        	  184496	      1230 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMiddle/n=65536/impl=list        	 3544620	        68.82 ns/op	      48 B/op	       1 allocs/op
+BenchmarkMiddle/n=65536/impl=slice       	   20036	     11759 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkMiddle/n=1024/impl=list         	 6116150	        40.16 ns/op	      48 B/op	       1 allocs/op
+BenchmarkMiddle/n=1024/impl=slice        	 1272703	       188.6 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMiddle/n=8192/impl=list         	 5256612	        46.75 ns/op	      48 B/op	       1 allocs/op
+BenchmarkMiddle/n=8192/impl=slice        	  177361	      1307 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMiddle/n=65536/impl=list        	 3258382	        70.64 ns/op	      48 B/op	       1 allocs/op
+BenchmarkMiddle/n=65536/impl=slice       	   19066	     15093 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkMiddle/n=1024/impl=list         	 6880509	        44.13 ns/op	      48 B/op	       1 allocs/op
+BenchmarkMiddle/n=1024/impl=slice        	 1000000	       208.1 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMiddle/n=8192/impl=list         	 4252702	        55.78 ns/op	      48 B/op	       1 allocs/op
+BenchmarkMiddle/n=8192/impl=slice        	  194714	      1542 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMiddle/n=65536/impl=list        	 3131082	        82.90 ns/op	      48 B/op	       1 allocs/op
+BenchmarkMiddle/n=65536/impl=slice       	   17484	     14005 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkMiddle/n=1024/impl=list         	 5914658	        42.11 ns/op	      48 B/op	       1 allocs/op
+BenchmarkMiddle/n=1024/impl=slice        	 1000000	       230.7 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMiddle/n=8192/impl=list         	 4364985	        55.65 ns/op	      48 B/op	       1 allocs/op
+BenchmarkMiddle/n=8192/impl=slice        	  179893	      1574 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMiddle/n=65536/impl=list        	 2916860	        76.68 ns/op	      48 B/op	       1 allocs/op
+BenchmarkMiddle/n=65536/impl=slice       	   15316	     15069 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkMiddle/n=1024/impl=list         	 7024885	        37.16 ns/op	      48 B/op	       1 allocs/op
+BenchmarkMiddle/n=1024/impl=slice        	 1282364	       188.8 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMiddle/n=8192/impl=list         	 4845354	        47.12 ns/op	      48 B/op	       1 allocs/op
+BenchmarkMiddle/n=8192/impl=slice        	  187129	      1300 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMiddle/n=65536/impl=list        	 3396393	        84.46 ns/op	      48 B/op	       1 allocs/op
+BenchmarkMiddle/n=65536/impl=slice       	   14712	     14772 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkMiddle/n=1024/impl=list         	 7009966	        36.26 ns/op	      48 B/op	       1 allocs/op
+BenchmarkMiddle/n=1024/impl=slice        	 1347549	       178.0 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMiddle/n=8192/impl=list         	 5382645	        44.48 ns/op	      48 B/op	       1 allocs/op
+BenchmarkMiddle/n=8192/impl=slice        	  198614	      1191 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMiddle/n=65536/impl=list        	 3605192	        66.25 ns/op	      48 B/op	       1 allocs/op
+BenchmarkMiddle/n=65536/impl=slice       	   21112	     11371 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkMiddle/n=1024/impl=list         	 7080878	        36.26 ns/op	      48 B/op	       1 allocs/op
+BenchmarkMiddle/n=1024/impl=slice        	 1318696	       182.4 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMiddle/n=8192/impl=list         	 5371144	        45.21 ns/op	      48 B/op	       1 allocs/op
+BenchmarkMiddle/n=8192/impl=slice        	  193288	      1213 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMiddle/n=65536/impl=list        	 3574396	        66.88 ns/op	      48 B/op	       1 allocs/op
+BenchmarkMiddle/n=65536/impl=slice       	   20763	     11476 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkMiddle/n=1024/impl=list         	 7184523	        36.86 ns/op	      48 B/op	       1 allocs/op
+BenchmarkMiddle/n=1024/impl=slice        	 1346025	       178.3 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMiddle/n=8192/impl=list         	 5338311	        45.49 ns/op	      48 B/op	       1 allocs/op
+BenchmarkMiddle/n=8192/impl=slice        	  193228	      1218 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMiddle/n=65536/impl=list        	 3464005	        67.72 ns/op	      48 B/op	       1 allocs/op
+BenchmarkMiddle/n=65536/impl=slice       	   20714	     11524 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkMiddle/n=1024/impl=list         	 6890670	        38.00 ns/op	      48 B/op	       1 allocs/op
+BenchmarkMiddle/n=1024/impl=slice        	 1325032	       180.5 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMiddle/n=8192/impl=list         	 5216253	        45.79 ns/op	      48 B/op	       1 allocs/op
+BenchmarkMiddle/n=8192/impl=slice        	  188661	      1227 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMiddle/n=65536/impl=list        	 3391812	        68.26 ns/op	      48 B/op	       1 allocs/op
+BenchmarkMiddle/n=65536/impl=slice       	   19999	     11982 ns/op	       0 B/op	       0 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkMiddle/n=1024/impl=list         	 6971636	        37.60 ns/op	      48 B/op	       1 allocs/op
+BenchmarkMiddle/n=1024/impl=slice        	 1337205	       180.9 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMiddle/n=8192/impl=list         	 5233983	        45.90 ns/op	      48 B/op	       1 allocs/op
+BenchmarkMiddle/n=8192/impl=slice        	  194797	      1202 ns/op	       0 B/op	       0 allocs/op
+BenchmarkMiddle/n=65536/impl=list        	 3501668	        67.12 ns/op	      48 B/op	       1 allocs/op
+BenchmarkMiddle/n=65536/impl=slice       	   20626	     11585 ns/op	       0 B/op	       0 allocs/op
+PASS

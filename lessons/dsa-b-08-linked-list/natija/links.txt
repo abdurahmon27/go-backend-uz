@@ -1,0 +1,17 @@
+# 2026-12-04T11:21:24+05:00
+IDENTICAL go1.27.4 src/container/list/list.go (GitHub raw vs local toolchain)
+IDENTICAL go1.27.4 src/net/http/transport.go (GitHub raw vs local toolchain)
+200 https://github.com/golang/go/blob/go1.27.4/src/container/list/list.go#L15-L51
+200 https://github.com/golang/go/blob/go1.27.4/src/container/list/list.go#L85-L89
+200 https://github.com/golang/go/blob/go1.27.4/src/container/list/list.go#L92-L100
+200 https://github.com/golang/go/blob/go1.27.4/src/container/list/list.go#L31-L36
+200 https://github.com/golang/go/blob/go1.27.4/src/net/http/transport.go#L3451-L3488
+403 https://leetcode.com/problems/reverse-linked-list/
+403 https://leetcode.com/problems/linked-list-cycle/
+403 https://leetcode.com/problems/linked-list-cycle-ii/
+403 https://leetcode.com/problems/palindrome-linked-list/
+LeetCode pages answer 403 to curl (Cloudflare); GraphQL metadata (questionFrontendId, title, isPaidOnly):
+206 Reverse Linked List isPaidOnly False
+141 Linked List Cycle isPaidOnly False
+142 Linked List Cycle II isPaidOnly False
+234 Palindrome Linked List isPaidOnly False

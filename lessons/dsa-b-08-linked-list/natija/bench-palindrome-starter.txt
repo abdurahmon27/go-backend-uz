@@ -1,0 +1,80 @@
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkPalindrome/n=1000         	   67615	      3503 ns/op	   25208 B/op	      11 allocs/op
+BenchmarkPalindrome/n=10000        	    3457	     70410 ns/op	  357624 B/op	      18 allocs/op
+BenchmarkPalindrome/n=100000       	      61	   6351124 ns/op	 4101374 B/op	      27 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkPalindrome/n=1000         	   43548	      4846 ns/op	   25208 B/op	      11 allocs/op
+BenchmarkPalindrome/n=10000        	    2631	     86831 ns/op	  357624 B/op	      18 allocs/op
+BenchmarkPalindrome/n=100000       	      38	   6825015 ns/op	 4101374 B/op	      27 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkPalindrome/n=1000         	   62766	      3900 ns/op	   25208 B/op	      11 allocs/op
+BenchmarkPalindrome/n=10000        	    2989	     83810 ns/op	  357624 B/op	      18 allocs/op
+BenchmarkPalindrome/n=100000       	      45	   7523353 ns/op	 4101374 B/op	      27 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkPalindrome/n=1000         	   65737	      3909 ns/op	   25208 B/op	      11 allocs/op
+BenchmarkPalindrome/n=10000        	    3429	     84840 ns/op	  357624 B/op	      18 allocs/op
+BenchmarkPalindrome/n=100000       	      54	   7354382 ns/op	 4101374 B/op	      27 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkPalindrome/n=1000         	   70500	      3191 ns/op	   25208 B/op	      11 allocs/op
+BenchmarkPalindrome/n=10000        	    3498	     69059 ns/op	  357624 B/op	      18 allocs/op
+BenchmarkPalindrome/n=100000       	      62	   6010880 ns/op	 4101374 B/op	      27 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkPalindrome/n=1000         	   71330	      3222 ns/op	   25208 B/op	      11 allocs/op
+BenchmarkPalindrome/n=10000        	    3535	     68950 ns/op	  357624 B/op	      18 allocs/op
+BenchmarkPalindrome/n=100000       	      67	   6030660 ns/op	 4101375 B/op	      27 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkPalindrome/n=1000         	   71612	      3248 ns/op	   25208 B/op	      11 allocs/op
+BenchmarkPalindrome/n=10000        	    3181	    104872 ns/op	  357624 B/op	      18 allocs/op
+BenchmarkPalindrome/n=100000       	      43	  10538383 ns/op	 4101374 B/op	      27 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkPalindrome/n=1000         	   70680	      3209 ns/op	   25208 B/op	      11 allocs/op
+BenchmarkPalindrome/n=10000        	    3205	     69268 ns/op	  357624 B/op	      18 allocs/op
+BenchmarkPalindrome/n=100000       	      70	   6062145 ns/op	 4101375 B/op	      27 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkPalindrome/n=1000         	   71628	      4352 ns/op	   25208 B/op	      11 allocs/op
+BenchmarkPalindrome/n=10000        	    1551	    141867 ns/op	  357624 B/op	      18 allocs/op
+BenchmarkPalindrome/n=100000       	      31	  13008413 ns/op	 4101373 B/op	      27 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkPalindrome/n=1000         	   70706	      3219 ns/op	   25208 B/op	      11 allocs/op
+BenchmarkPalindrome/n=10000        	    3441	     69433 ns/op	  357624 B/op	      18 allocs/op
+BenchmarkPalindrome/n=100000       	      70	   6088933 ns/op	 4101375 B/op	      27 allocs/op
+PASS

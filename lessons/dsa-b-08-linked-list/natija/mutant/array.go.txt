@@ -1,0 +1,17 @@
+package main
+
+// [100000]int massiv: heap'da 1 ajratish, baribir O(n) xotira
+func isPalindrome(head *ListNode) bool {
+	var buf [100000]int // «qatʼiy» massiv — baribir O(n) xotira
+	n := 0
+	for p := head; p != nil; p = p.Next {
+		buf[n] = p.Val
+		n++
+	}
+	for i, j := 0, n-1; i < j; i, j = i+1, j-1 {
+		if buf[i] != buf[j] {
+			return false
+		}
+	}
+	return true
+}

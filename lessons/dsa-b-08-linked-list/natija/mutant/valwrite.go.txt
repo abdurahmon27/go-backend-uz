@@ -1,0 +1,22 @@
+package main
+
+// Next'larni tiklaydi, lekin birinchi yarmdagi Val'ni buzadi
+func isPalindrome(head *ListNode) bool {
+	if head == nil || head.Next == nil {
+		return true
+	}
+	mid, fast := head, head
+	for fast.Next != nil && fast.Next.Next != nil {
+		mid, fast = mid.Next, fast.Next.Next
+	}
+	second := reverseList(mid.Next)
+	ok := true
+	for p, q := head, second; q != nil; p, q = p.Next, q.Next {
+		if p.Val != q.Val {
+			ok = false
+		}
+		p.Val = -1
+	}
+	mid.Next = reverseList(second)
+	return ok
+}

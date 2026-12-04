@@ -1,0 +1,25 @@
+2026-12-04T11:10:43+05:00
+go version go1.27.4 linux/amd64
+Model name:                              12th Gen Intel(R) Core(TM) i5-12450H
+benchtime=500ms CPU=4 sibling=4-5 GOMAXPROCS=1 CGO_ENABLED=0
+cpu4 cache index0: 48K
+cpu4 cache index2: 1280K
+cpu4 cache index3: 12288K
+/home/haywan/go/bin/benchstat: go1.27.4
+	path	golang.org/x/perf/cmd/benchstat
+	mod	golang.org/x/perf	v0.0.0-20261117185222-4febdb082b2c	h1:eIwwPvTmcIzTN2qXPzVy5oOvSX7f6C8S4JG9nSRf+pI=
+queue=active
+load before: 2.61 5.49 5.43 2/1237 96686
+round 1 start 11:10:43 load 2.61 5.49 5.43 2/1237 96703 queue=active
+round 2 start 11:11:28 load 2.74 5.06 5.29 2/1225 97846 queue=active
+round 3 start 11:12:14 load 2.77 4.73 5.16 2/1239 98770 queue=active
+round 4 start 11:12:58 load 2.63 4.44 5.04 3/1230 99759 queue=active
+round 5 start 11:13:43 load 2.75 4.21 4.93 2/1238 100743 queue=active
+round 6 start 11:14:28 load 2.96 4.05 4.85 6/1258 101802 queue=active
+round 7 start 11:15:13 load 2.84 3.86 4.74 2/1243 102877 queue=active
+round 8 start 11:15:58 load 2.85 3.71 4.65 2/1224 104254 queue=active
+round 9 start 11:16:44 load 3.11 3.62 4.57 2/1240 105517 queue=active
+round 10 start 11:17:29 load 2.97 3.52 4.49 2/1226 106744 queue=active
+load after: 2.72 3.38 4.39 3/1239 107686
+queue after: active
+2026-12-04T11:18:14+05:00

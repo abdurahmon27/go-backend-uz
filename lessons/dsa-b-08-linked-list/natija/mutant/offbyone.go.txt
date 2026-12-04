@@ -1,0 +1,22 @@
+package main
+
+// oʻrtani notoʻgʻri topadi (off-by-one)
+func isPalindrome(head *ListNode) bool {
+	if head == nil || head.Next == nil {
+		return true
+	}
+	mid, fast := head, head
+	for fast != nil && fast.Next != nil { // mid bitta oʻtib ketadi
+		mid, fast = mid.Next, fast.Next.Next
+	}
+	second := reverseList(mid.Next)
+	ok := true
+	for p, q := head, second; q != nil; p, q = p.Next, q.Next {
+		if p.Val != q.Val {
+			ok = false
+			break
+		}
+	}
+	mid.Next = reverseList(second)
+	return ok
+}

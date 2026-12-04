@@ -1,0 +1,48 @@
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+                    │   starter    │
+                    │    sec/op    │
+Palindrome/n=1000     3.376µ ± 29%
+Palindrome/n=10000    77.11µ ± 36%
+Palindrome/n=100000   6.588m ± 60%
+geomean               119.7µ
+
+                    │   starter    │
+                    │     B/op     │
+Palindrome/n=1000     24.62Ki ± 0%
+Palindrome/n=10000    349.2Ki ± 0%
+Palindrome/n=100000   3.911Mi ± 0%
+geomean               325.3Ki
+
+                    │  starter   │
+                    │ allocs/op  │
+Palindrome/n=1000     11.00 ± 0%
+Palindrome/n=10000    18.00 ± 0%
+Palindrome/n=100000   27.00 ± 0%
+geomean               17.49
+
+pkg: dsa/solution
+                    │   solution   │
+                    │    sec/op    │
+Palindrome/n=1000     3.098µ ± 16%
+Palindrome/n=10000    30.89µ ±  5%
+Palindrome/n=100000   342.4µ ±  2%
+geomean               32.00µ
+
+                    │   solution   │
+                    │     B/op     │
+Palindrome/n=1000     0.000 ± 0%
+Palindrome/n=10000    0.000 ± 0%
+Palindrome/n=100000   0.000 ± 0%
+geomean                          ¹
+¹ summaries must be >0 to compute geomean
+
+                    │   solution   │
+                    │  allocs/op   │
+Palindrome/n=1000     0.000 ± 0%
+Palindrome/n=10000    0.000 ± 0%
+Palindrome/n=100000   0.000 ± 0%
+geomean                          ¹
+¹ summaries must be >0 to compute geomean

@@ -1,0 +1,5 @@
+$ go run . (natija/kopiya.txt — README «Chuqurroq» dasturi)
+a.Len: 1 b.Len: 2
+1 2 <nil> 
+$ go vet .
+(jim)

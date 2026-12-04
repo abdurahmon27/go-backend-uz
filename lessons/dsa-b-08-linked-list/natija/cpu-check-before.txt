@@ -1,0 +1,2 @@
+cpu0 7%  cpu1 44%  cpu2 29%  cpu3 43%  cpu4 38%  cpu5 18%  cpu6 35%  cpu7 37%  cpu8 10%  cpu9 14%  cpu10 3%  cpu11 5%  
+load 7.61 9.14 6.20 5/1204 84067 queue=active

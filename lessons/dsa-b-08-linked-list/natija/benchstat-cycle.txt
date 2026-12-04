@@ -1,0 +1,15 @@
+goos: linux
+goarch: amd64
+pkg: dsa
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+      │      map      │                floyd                 │
+      │    sec/op     │    sec/op     vs base                │
+Cycle   582.63µ ± 18%   18.92µ ± 13%  -96.75% (p=0.000 n=10)
+
+      │     map      │                floyd                │
+      │     B/op     │    B/op     vs base                 │
+Cycle   577.6Ki ± 0%   0.0Ki ± 0%  -100.00% (p=0.000 n=10)
+
+      │    map     │               floyd                │
+      │ allocs/op  │ allocs/op  vs base                 │
+Cycle   79.00 ± 0%   0.00 ± 0%  -100.00% (p=0.000 n=10)
